@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doğal Dil İşlemeye Kavramsal Bir Bakış - Test 6</title>
+    <!-- A4 baski duzenine uygun, siyah-beyaz, Times New Roman 7pt ve iki sutunlu sayfa yapisi -->
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 7pt;
+            margin: 20px 40px;
+            background-color: #fff;
+            color: #000;
+        }
+        .header {
+            text-align: center;
+            font-size: 10pt;
+            font-weight: bold;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            padding-bottom: 6px;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 30px;
+            column-rule: 1px solid #000;
+        }
+        .q {
+            margin-bottom: 11px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .q p {
+            margin: 0 0 4px 0;
+            font-weight: bold;
+            text-align: justify;
+        }
+        ol {
+            margin: 0;
+            padding-left: 18px;
+            list-style-type: upper-alpha;
+        }
+        li {
+            margin-bottom: 2.5px;
+            text-align: justify;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 5px 0;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 3px;
+            text-align: center;
+            color: #000;
+            background-color: #fff;
+        }
+        .code-text {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+        }
+        .answer-key {
+            column-span: all;
+            margin-top: 24px;
+            border-top: 2px solid #000;
+            padding-top: 10px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        @media print {
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sinav Basligi -->
+    <div class="header">
+        DOĞAL DİL İŞLEMEYE KAVRAMSAL BİR BAKIŞ DERSİ DEĞERLENDİRME TESTİ - 6<br>
+        (Kavramsal ve Analitik Değerlendirme Sınavı) - Soru Sayısı: 50
+    </div>
+
+    <!-- Iki Sutunlu Soru Alani -->
+    <div class="columns">
+
+        <!-- Soru 1 (A) -->
+        <div class="q">
+            <p>1. Konuşma sırasında ses telleri, gırtlak, dil, damak, diş ve dudaklarla çıkarılan fiziksel sesleri ve akustik dalgaları inceleyen dil işleme düzeyi ile bu seslerin dil içindeki işlevlerini ve sistematiğini inceleyen dil işleme düzeyi sırasıyla aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Fonetik (Sesbilgisi) – Fonoloji (Sesbilim)</li>
+                <li>Fonoloji (Sesbilim) – Morfoloji (Biçimbilim)</li>
+                <li>Morfoloji (Biçimbilim) – Fonetik (Sesbilgisi)</li>
+                <li>Fonoloji (Sesbilim) – Fonetik (Sesbilgisi)</li>
+                <li>Sözdizim (Sentaks) – Fonoloji (Sesbilim)</li>
+            </ol>
+        </div>
+
+        <!-- Soru 2 (C) -->
+        <div class="q">
+            <p>2. "Ali uyumuştu" ifadesi iki birim, "Ali uyumuş idi" ifadesi ise üç birim olarak ele alındığında; bu iki sayım yaklaşımının dayandığı temel ölçütler sırasıyla aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Birincisi yalnızca hece sayısını, ikincisi yalnızca kelime kökündeki sessiz harf sayısını esas alır.</li>
+                <li>Birincisi kelimenin sözlük anlamı sayısını, ikincisi cümledeki fiil sayısını esas alır.</li>
+                <li>Birincisi iki yanına boşluk konularak yazılma ölçütünü (yazımsal sözcük), ikincisi ünlü uyumu ve tek vurgu gibi sesbilimsel ölçütleri (sesbilimsel sözcük) esas alır.</li>
+                <li>Birincisi yalnızca yapım eklerini, ikincisi yalnızca cümle sonundaki noktalama işaretlerini esas alır.</li>
+                <li>Birincisi sesbilimsel sözcük ölçütünü, ikincisi iki yanına boşluk bırakılma ölçütünü esas alır.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 3 (E) -->
+        <div class="q">
+            <p>3. Biçimbirimsel analizde ek fonksiyonu belirsizliği gösteren "kitapları" sözcüğünün;<br>
+            I. "Bunlar Ahmet'in kitapları"<br>
+            II. "Kardeşimin kitaplarını kaplamalıyım"<br>
+            III. "Ahmet kitapları okudu"<br>
+            cümlelerindeki doğru biçimbirimsel çözümlemeleri sırasıyla aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>I. Kök + Çoğul + Belirtme Hali – II. Kök + Çoğul + 3. Tekil İyelik – III. Kök + 3. Çoğul İyelik</li>
+                <li>I. Kök + 3. Çoğul İyelik – II. Kök + Çoğul + Belirtme Hali – III. Kök + Çoğul + 3. Tekil İyelik</li>
+                <li>I. Kök + Çoğul + 3. Tekil İyelik – II. Kök + Çoğul + Belirtme Hali – III. Kök + 3. Çoğul İyelik</li>
+                <li>I. Kök + 3. Çoğul İyelik – II. Kök + Çoğul + 3. Tekil İyelik – III. Kök + Çoğul + Belirtme Hali</li>
+                <li>I. Kök + Çoğul + 3. Tekil İyelik – II. Kök + 3. Çoğul İyelik – III. Kök + Çoğul + Belirtme Hali</li>
+            </ol>
+        </div>
+
+        <!-- Soru 4 (B) -->
+        <div class="q">
+            <p>4. Sözdizimsel analizde kullanılan Sözcük Türü Etiketlemesi (POS Tagging) kısaltmalarından NN, VB ve JJ etiketlerinin karşılıkları ile Türkçede en yaygın ikinci öğe diziliş kalıbı aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>NN: Fiil, VB: Sıfat, JJ: İsim – İkinci en yaygın diziliş %7 ile NÖY</li>
+                <li>NN: İsim (Noun), VB: Fiil (Verb), JJ: Sıfat (Adjective) – İkinci en yaygın diziliş %20 ile NYÖ</li>
+                <li>NN: Zarf, VB: Bağlaç, JJ: Edat – İkinci en yaygın diziliş %46 ile ÖNY</li>
+                <li>NN: İsim, VB: Sıfat, JJ: Fiil – İkinci en yaygın diziliş %10 ile YNÖ</li>
+                <li>NN: Zamir, VB: İsim, JJ: Fiil – İkinci en yaygın diziliş %20 ile NÖY</li>
+            </ol>
+        </div>
+
+        <!-- Soru 5 (D) -->
+        <div class="q">
+            <p>5. Doğal dil işleme düzeylerinden Anlambilim (Semantik) ile Sözdizim (Sentaks) arasındaki belirsizlik farkı düşünüldüğünde aşağıdaki yargılardan hangisi doğrudur?</p>
+            <ol>
+                <li>Anlambilim yalnızca kelimelerin harf sırasını ve ek dizilimini denetler; kelimelerin sözlük anlamlarıyla ilgilenmez.</li>
+                <li>Sözdizim tek bir kelimenin sözlükteki farklı anlamları arasından seçim yapar; anlambilim ise cümledeki öbeklerin hiyerarşisini kurar.</li>
+                <li>Anlambilim yalnızca birden fazla paragraftan oluşan söylemlerdeki zamirleri bağlar; tek cümle üzerinde çalışmaz.</li>
+                <li>Sözdizim belirsizliği bir öbeğin veya belirtecin cümle hiyerarşisinde hangi öğeye bağlanacağıyla ilgiliyken, anlambilim belirsizliği tek bir sözcüğün sözlükte sahip olduğu birden çok gerçek (literal) anlamdan hangisinin kastedildiğiyle ilgilidir.</li>
+                <li>Sözdizim ve anlambilim belirsizlikleri her zaman konuşmacının alaycı tonlamasından kaynaklanır ve yalnızca kullanımbilimle ayrıştırılır.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 6 (E) -->
+        <div class="q">
+            <p>6. WordNet anlamsal ilişkilerinde Karşıt Anlamlılık (Antonym) türleri incelenirken, bir ifadenin olumsuzlanmasının karşıt kavramı verip vermemesi ölçütüne göre aşağıdaki eşleştirmelerden hangisi doğrudur?</p>
+            <ol>
+                <li>"Genç değil" ifadesi kesinlikle "yaşlı" anlamına geldiğinden genç/yaşlı derecelendirilemeyen karşıtlıktır.</li>
+                <li>"Ölü değil" ifadesi "canlı" anlamına gelmek zorunda olmadığından ölü/canlı derecelendirilebilen karşıtlıktır.</li>
+                <li>"Bekar değil" ifadesi evli olma konusunda belirsizlik taşıdığından bekar/evli derecelendirilebilen karşıtlıktır.</li>
+                <li>"Uzun değil" ifadesi mantıksal olarak kesinlikle "kısa" kavramına eşit olduğundan uzun/kısa derecelendirilemeyen karşıtlıktır.</li>
+                <li>"Kısa değil" ifadesi "uzun" demek olmadığı için uzun/kısa ve genç/yaşlı derecelendirilebilen karşıtlıktır; "ölü değil" kesinlikle "canlı" ve "bekar değil" kesinlikle "evli" demek olduğu için ölü/canlı ve bekar/evli derecelendirilemeyen karşıtlıktır.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 7 (A) -->
+        <div class="q">
+            <p>7. "The dog entered my room. It scared me." metnindeki "It" zamirinin önceki cümlede yer alan "the dog" öncülüne (antecedent) bağlanması işlemi, hangi doğal dil işleme bilgi düzeyinin ve temel görevinin kapsamındadır?</p>
+            <ol>
+                <li>Söylem Bilgisi (Discourse) düzeyi – Zamir Çözümleme (Anaphora Resolution) görevi</li>
+                <li>Biçimbilim (Morphology) düzeyi – Kök ve Gövde Ayrıştırma görevi</li>
+                <li>Sesbilim (Phonology) düzeyi – Sıralı Fonem Çıkarımı görevi</li>
+                <li>Anlambilim (Semantics) düzeyi – Bütün-Parça (Holonym-Meronym) Tespiti görevi</li>
+                <li>Kullanımbilim (Pragmatics) düzeyi – Mübalağa (Hyperbole) Analizi görevi</li>
+            </ol>
+        </div>
+
+        <!-- Soru 8 (B) -->
+        <div class="q">
+            <p>8. Bir arkadaş grubunun sohbetinde söylenen "Saat beşte orada buluşuruz" cümlesinin yalnızca kelimelerin harfi harfine anlamına bakılarak tam olarak çözülememesinin ve konuşulan yer ile ortak geçmişe ihtiyaç duymasının sebebi hangi pragmatik kavramla açıklanır?</p>
+            <ol>
+                <li>Alay Etme (Sarcasm)</li>
+                <li>Bağlama Bağımlı İfadeler (Deixis)</li>
+                <li>Mübalağa (Hyperbole)</li>
+                <li>Eş Anlamlılık (Synonymy)</li>
+                <li>Alt Kavram İlişkisi (Hyponymy)</li>
+            </ol>
+        </div>
+
+        <!-- Soru 9 (C) -->
+        <div class="q">
+            <p>9. Biçimbilimde kullanılan Kök (Root), Gövde / Başsözcük (Lemma) ve Köken (Racine) kavramları karşılaştırıldığında, çekim eklerinden arındırılmış sözlük madde başı biçimi ile dilin eski dönemlerinde parçalanabilir olup günümüzde artık anlamlı parçalara ayrılamayan sözcük biçimi sırasıyla hangileridir?</p>
+            <ol>
+                <li>Kök (Root) – Sözcükbirim (Lexeme)</li>
+                <li>Köken (Racine) – Gövde / Başsözcük (Lemma)</li>
+                <li>Gövde / Başsözcük (Lemma) – Köken (Racine)</li>
+                <li>Sözcükbiçim – Bağımsız Biçimbirim</li>
+                <li>Kök (Root) – Altbiçimcik (Allomorph)</li>
+            </ol>
+        </div>
+
+        <!-- Soru 10 (D) -->
+        <div class="q">
+            <p>10. Cümlede tek başına bir kelime olarak bulunabilen birimlere Bağımsız Biçimbirim (Free Morpheme), tek başına bulunamayıp başka bir birime eklenmek zorunda olan yapılara ise Bağımlı Biçimbirim (Bound Morpheme) denir. Buna göre aşağıdaki gruplardan hangisinin TAMAMI bağımsız biçimbirimlerden oluşmaktadır?</p>
+            <ol>
+                <li>-ler, -den, -lik, -da</li>
+                <li>gel-, bak-, öğren-, nite-</li>
+                <li>ev, -lik, yavaş, -den</li>
+                <li>ev, kapı, yavaş, akşam</li>
+                <li>kapı, -mur, akşam, -ler</li>
+            </ol>
+        </div>
+
+        <!-- Soru 11 (E) -->
+        <div class="q">
+            <p>11. Türkçede "geldi" (geçmiş zaman 3. tekil şahıs), "gel" (emir kipi) ve "ev" (ismin yalın durumu) örneklerinin fiziksel bir ek taşımamalarına rağmen belirli dilbilgisel kategorileri ifade etmeleri hangi biçimbirim türüyle açıklanır?</p>
+            <ol>
+                <li>Tekçil biçimbirim (Unique morph)</li>
+                <li>Portmanto biçimcik (Portmanteau morph)</li>
+                <li>Altbiçimciklenme (Allomorphy)</li>
+                <li>Köken (Racine)</li>
+                <li>Sıfır biçimcik (Zero morph)</li>
+            </ol>
+        </div>
+
+        <!-- Soru 12 (B) -->
+        <div class="q">
+            <p>12. Biçimbirim türlerinden Portmanto Biçimcik ile Tekçil Biçimbirim arasındaki ayırt edici fark aşağıdakilerden hangisinde doğru açıklanmıştır?</p>
+            <ol>
+                <li>Portmanto biçimcik yalnızca tek bir kelimede görünürken, tekçil biçimbirim bütün fiil çekimlerinde birden fazla görevi taşır.</li>
+                <li>Portmanto biçimcik birden fazla biçimbirimin görevini tek bir ekte birleştirirken ({sInIz} ekinde 2. şahıs ve çoğulluk gibi), tekçil biçimbirim dilde yalnızca tek bir kelimede köke eklenmiş olup başka hiçbir kelimede üretken olarak kullanılmaz ("yağmur"daki -mur veya "cranberry"deki cran- gibi).</li>
+                <li>Portmanto biçimcik hiçbir sesbilgisel içerik taşımazken, tekçil biçimbirim cümlede tek başına kelime olarak kullanılabilir.</li>
+                <li>Tekçil biçimbirim ses uyumuyla birden fazla biçimciğe dönüşürken, portmanto biçimcik yalnızca isimlerin yalın halinde bulunur.</li>
+                <li>Her iki kavram da yalnızca yabancı dillerden alınan birleşik sözcüklerde görülen eş anlamlı terimlerdir.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 13 (D) -->
+        <div class="q">
+            <p>13. Sondan eklemeli Türkçe sözcük yapısında yer alan eklerin sınıflandırmasına göre, yalnızca Fiil Çekim Ekleri grubunda bulunan alt başlıklar ve bunların Yapım Eklerinden temel ayrımı aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Çoğul, Hal, İyelik ve İlgi ekleri fiil çekim ekleridir; kelimeden her zaman yeni bir kavram türetirler.</li>
+                <li>Zaman, İyelik ve Ek Eylem ekleri fiil çekim ekleridir; isimden fiil veya fiilden isim türetirler.</li>
+                <li>Çoğul, Zaman ve Şahıs ekleri yapım ekleridir; kelimenin temel anlamını değiştirmeden cümle içi görev belirlerler.</li>
+                <li>Zaman Ekleri, Dilek Ekleri ve Şahıs Ekleri fiil çekim eklerini oluşturur; yapım ekleri (isimden isim, isimden fiil, fiilden isim, fiilden fiil) kelimenin türünü veya anlamını değiştirerek yeni sözcük üretirken, çekim ekleri kelimenin cümle içindeki dilbilgisel çekimini düzenler.</li>
+                <li>Fiil çekim ekleri yalnızca isim köklerine eklenebilirken, yapım ekleri yalnızca cümle sonundaki edatlara eklenir.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 14 (C) -->
+        <div class="q">
+            <p>14. Bilgisayar destekli biçimbirimsel çözümlemede Prosedürlü Yöntem mimarisinin çalışma prensibi ve Türkçe gibi bitişken dillerde tercih edilmesinin temel nedeni aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Olası tüm çekimli kelimeleri tek bir veritabanında eksiksiz saklayarak ek soyma işlemini tamamen ortadan kaldırması.</li>
+                <li>Hiçbir sözlük kullanmadan kelimeleri yalnızca harf sayılarına göre ikiye bölerek kök bulması.</li>
+                <li>Sözlükte yalnızca kelime köklerini saklayıp ekleri kurallara göre soyarak denetimlerden geçirmesi; böylece Türkçe ve Fince gibi sonsuz türetim imkanı olan bitişken dillerde tüm biçimleri saklamanın imkansızlığını aşması.</li>
+                <li>Yalnızca İngilizce gibi az ek alan dillerde çalışabilmesi ve Türkçede yalnızca yalın haldeki isimleri tanıması.</li>
+                <li>Kelime köklerini silip yalnızca eklerin frekansını hesaplayarak cümlenin konusunu belirlemesi.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 15 (A) -->
+        <div class="q">
+            <p>15. Biçimsel diller kuramında sonlu sayıdaki simgeler kümesine Alfabe, bu simgelerin yan yana getirilmesiyle oluşturulan geçerli yapılara ise Dizgi/Tümce denir. Alfabedeki simgelerden oluşan dizgilerin hangilerinin o dilde geçerli tümce olduğunu belirleyen kurallar bütünü ve dörtlü gösterimi hangisidir?</p>
+            <ol>
+                <li>Dilbilgisi (Grammar) – G = (V, T, P, S)</li>
+                <li>Sözlük (Lexicon) – L = (A, B, C, D)</li>
+                <li>Ters Dizin (Inverted Index) – I = (V, T, N, M)</li>
+                <li>Anlamsal Ağ (WordNet) – W = (S, P, Q, R)</li>
+                <li>Hata Matrisi (Confusion Matrix) – M = (TP, FP, FN, TN)</li>
+            </ol>
+        </div>
+
+        <!-- Soru 16 (E) -->
+        <div class="q">
+            <p>16. Chomsky Hiyerarşisinde dil sınıflarının karmaşıklık artışı ve bu dilleri tanıyan soyut otomatların güç sıralaması aşağıdakilerden hangisinde en basit/dar sınıftan en karmaşık/genel sınıfa doğru verilmiştir?</p>
+            <ol>
+                <li>Tip 0 (Turing Makinesi) &rarr; Tip 1 (LBA) &rarr; Tip 2 (PDA) &rarr; Tip 3 (FSA)</li>
+                <li>Tip 3 (PDA) &rarr; Tip 2 (FSA) &rarr; Tip 1 (Turing Makinesi) &rarr; Tip 0 (LBA)</li>
+                <li>Tip 2 (FSA) &rarr; Tip 3 (PDA) &rarr; Tip 0 (LBA) &rarr; Tip 1 (Turing Makinesi)</li>
+                <li>Tip 1 (FSA) &rarr; Tip 2 (LBA) &rarr; Tip 3 (PDA) &rarr; Tip 0 (Turing Makinesi)</li>
+                <li>Tip 3 (Sonlu Durum Otomatı / FSA) &rarr; Tip 2 (Yığıtlı Otomat / PDA) &rarr; Tip 1 (Lineer Sınırlı Otomat / LBA) &rarr; Tip 0 (Turing Makinesi)</li>
+            </ol>
+        </div>
+
+        <!-- Soru 17 (B) -->
+        <div class="q">
+            <p>17. Chomsky Hiyerarşisindeki Tip 2 (Bağlamdan Bağımsız) dilbilgisinin "bağlamdan bağımsız" olarak adlandırılmasının kural düzeyindeki doğrudan nedeni nedir?</p>
+            <ol>
+                <li>Üretim kurallarının sağ tarafında hiçbir uç simge bulunmaması ve tüm kelimelerin bağlamdan kopuk olması.</li>
+                <li>Üretim kurallarının A &rarr; &alpha; biçiminde olması, yani sol tarafta yalnızca tek bir değişken bulunması nedeniyle bu değişkenin çevresindeki diğer simgelerden bağımsız olarak dönüştürülebilmesi.</li>
+                <li>Üretim kurallarının &alpha;A&beta; &rarr; &alpha;&gamma;&beta; biçiminde olması ve sol tarafta en az üç sembolün zorunlu tutulması.</li>
+                <li>Kural uygulandıktan sonra cümledeki tüm kelimelerin anlamsal bağlamlarının otomatik olarak silinmesi.</li>
+                <li>Bu sınıfın yalnızca tek bir sabit kelimeden oluşan sonlu dilleri üretebilmesi.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 18 (C) -->
+        <div class="q">
+            <p>18. Doğal dil işleme boru hattında Sözdizimsel Analizin (Syntax Analysis) temel girdisi ve ürettiği yapısal çıktı aşağıdakilerden hangisinde doğru tanımlanmıştır?</p>
+            <ol>
+                <li>Girdisi ham akustik ses dalgasıdır; çıktısı ise fonetik alfabedeki tekil seslerdir.</li>
+                <li>Girdisi görsel piksellerden oluşan tensördür; çıktısı ise 512 boyutlu görüntü özellik haritasıdır.</li>
+                <li>Girdisi morfolojik analizin çıktısı olan etiketlenmiş kelimelerdir; çıktısı ise art arda gelen kelime yığınının Özne, Nesne, Tümleç ve Yüklem gibi cümle yapı taşlarına ve hiyerarşik bağlara dönüştürülmüş halidir.</li>
+                <li>Girdisi terim-doküman matrisidir; çıktısı ise dokümanların TF-IDF ağırlıklarının sıralanmış listesidir.</li>
+                <li>Girdisi paragraf düzeyindeki söylemdir; çıktısı ise konuşmacının alaycı niyetini gösteren ikili sınıftır.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 19 (A) -->
+        <div class="q">
+            <p>19. Bir cümle çözümleyicisi (parser) elindeki "Çocuk elmayı yedi" kelimelerinden başlayarak bağlamdan bağımsız dilbilgisi kurallarını tersten eşleştirip aşama aşama en tepedeki S (cümle) kök düğümüne ulaşmaya çalışmaktadır. Bu çözümleyicinin kullandığı kural tabanlı yöntem hangisidir?</p>
+            <ol>
+                <li>Aşağıdan-Yukarıya Ayrıştırma (Bottom-Up Parsing)</li>
+                <li>Yukarıdan-Aşağıya Ayrıştırma (Top-Down Parsing)</li>
+                <li>Sıkıştırılmış Trie Ayrıştırması</li>
+                <li>Tekil Değer Ayrışımı (SVD)</li>
+                <li>Back-off (Geri Çekilme) Yöntemi</li>
+            </ol>
+        </div>
+
+        <!-- Soru 20 (D) -->
+        <div class="q">
+            <p>20. Doğal dillerin esnekliğini ve karmaşıklığını ifade etmekte biçimsel dillerin yetersiz kaldığı durumlarda tercih edilen Genişletilmiş Geçiş Ağlarında (GGA / ATN), bir sıfat grubu alt ağının tümcenin farklı yerlerinde tekrar tekrar çağrılabilmesi ve ağ içinde döngülerin bulunması hangi iki sonucu doğurur?</p>
+            <ol>
+                <li>Ağ yalnızca sabit uzunlukta cümleler kabul eder ve her cümle yapısı için kuralların baştan yazılması gerekir.</li>
+                <li>Ağın durum sayısı sonsuza çıkar ve geçiş kuralları ortadan kalkar.</li>
+                <li>Sözdizimsel belirsizlik yerine yalnızca kelimelerin harf sıklıkları hesaplanır.</li>
+                <li>Modülerlik ve yeniden kullanılabilirlik sağlanırken, özyineleme ve döngüler sayesinde ağın kabul edebileceği cümle uzunluğu ve çeşitliliği sonsuza kadar artırılabilir.</li>
+                <li>Ağ yalnızca Tip 3 düzenli dillerdeki tek karakterli geçişlerle sınırlandırılır.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 21 (E) -->
+        <div class="q">
+            <p>21. Büyük-küçük harfe duyarlı Düzenli İfadelerde (RegEx) kullanılan <span class="code-text">makin[ae]</span> ve <span class="code-text">[^d]</span> karakter sınıflarıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?</p>
+            <ol>
+                <li><span class="code-text">makin[ae]</span> yalnızca "makinae" dizgisiyle eşleşirken, <span class="code-text">[^d]</span> yalnızca satır başındaki "d" harfiyle eşleşir.</li>
+                <li><span class="code-text">makin[ae]</span> hem "Makina" hem de "makine" ile eşleşir; çünkü düzenli ifadeler harf büyüklüğüne duyarsızdır.</li>
+                <li><span class="code-text">[^d]</span> ifadesi yalnızca "d" harfinin 0 veya daha fazla tekrarlanmasıyla eşleşir.</li>
+                <li><span class="code-text">makin[ae]</span> "a" ve "e" dışındaki tüm harflerle biten "makin" kelimelerini bulur.</li>
+                <li><span class="code-text">makin[ae]</span> "makina" ve "makine" kelimelerinin her ikisiyle eşleşir; <span class="code-text">[^d]</span> ise köşeli parantez başındaki şapka sembolü nedeniyle "d" harfi dışındaki herhangi bir tek karakterle eşleşir.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 22 (C) -->
+        <div class="q">
+            <p>22. Düzenli ifadelerde işlem önceliği sırası (Parantez &gt; Sayaçlar &gt; Ardışıl Bağlama &gt; Veya) dikkate alındığında, <span class="code-text">a|bc*</span> düzenli ifadesinin eşdeğer parantezli yapısı ve eşleştiği dizgi kümesi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>(a|bc)* olup boş dizgi, "a", "bc", "abc", "bcbc" dizgileriyle eşleşir.</li>
+                <li>(a|b)(c*) olup "a", "ac", "acc", "b", "bc" dizgileriyle eşleşir.</li>
+                <li>a|(b(c*)) olup "a", "b", "bc", "bcc", "bccc", ... dizgileriyle eşleşir.</li>
+                <li>a|((bc)*) olup boş dizgi, "a", "bc", "bcbc" dizgileriyle eşleşir.</li>
+                <li>(ab)|(c*) olup "ab", boş dizgi, "c", "cc" dizgileriyle eşleşir.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 23 (B) -->
+        <div class="q">
+            <p>23. Düzenli ifadelerin Sonlu Durum Otomatlarına (FSA) dönüştürülme zinciri ve iki otomatın seri bağlanması (ekleme / concatenation: FSA<sub>1</sub> &middot; FSA<sub>2</sub>) kuralı aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Düzenli ifade önce Turing Makinesine, sonra NFSA'ya dönüştürülür; seri bağlamada iki otomatın başlangıç durumları birleştirilir.</li>
+                <li>Herhangi bir düzenli ifade doğrudan Belirsiz Sonlu Durum Otomatına (NFSA), buradan da Deterministik Sonlu Durum Otomatına (DFSA) dönüştürülebilir; seri bağlamada FSA<sub>1</sub>'in kabul/son durumu (q<sub>f</sub>), bir &epsilon; oku ile FSA<sub>2</sub>'nin başlangıç durumuna (q<sub>0</sub>) bağlanır.</li>
+                <li>Düzenli ifadeler yalnızca DFSA'ya dönüştürülebilir, NFSA kullanılmaz; seri bağlamada FSA<sub>2</sub>'nin son durumu FSA<sub>1</sub>'in son durumuna bağlanır.</li>
+                <li>Seri bağlama işleminde yeni bir başlangıç durumundan hem FSA<sub>1</sub> hem de FSA<sub>2</sub>'nin başlangıcına paralel iki &epsilon; dalı ayrılır.</li>
+                <li>Herhangi bir düzenli ifade yalnızca Yığıtlı Otomata (PDA) dönüştürülebilir; sonlu durum otomatları seri bağlanamaz.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 24 (A) -->
+        <div class="q">
+            <p>24. Birinci Trie ağacında 100 farklı kelime, ikinci Trie ağacında ise 1.000.000 farklı kelime saklanmaktadır. Her iki Trie ağacında da 8 karakter uzunluğundaki bir kelimenin var olup olmadığını aramanın işlem maliyeti açısından karşılaştırılması aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Trie ağacında arama karmaşıklığı ağaçtaki toplam kelime sayısından bağımsız olarak yalnızca aranan metnin uzunluğu kadar (O(n)) olduğundan, her iki ağaçta da en fazla 8 harflik yol kontrolü yapılarak eşit düzeyde arama maliyeti oluşur.</li>
+                <li>İkinci Trie ağacında 10.000 kat daha fazla kelime bulunduğu için arama süresi mutlaka 10.000 kat daha uzun sürer.</li>
+                <li>Trie ağacının derinliği toplam kelime sayısına eşit olduğundan ikinci ağaçta 1.000.000 düğüm gezilmeden sonuca ulaşılamaz.</li>
+                <li>Birinci Trie ağacında her düğümden aynı harfi taşıyan birden fazla dal çıktığı için ikinci ağaçtan daha yavaş çalışır.</li>
+                <li>Her iki Trie ağacında da arama yapabilmek için önce tüm yaprak düğümlerin alfabetik olarak yeniden sıralanması gerekir.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 25 (D) -->
+        <div class="q">
+            <p>25. Uzunluğu m = 10.000.000 karakter olan bir DNA dizisinde, uzunluğu n = 20 karakter olan bir gen alt dizgisini (substring) hızlı biçimde aramak için Sonek Ağacı (Suffix Tree) kullanılmaktadır. Bu problemde Sonek Ağacının kurulması ve sorgunun aranması için gereken zaman karmaşıklıkları sırasıyla nedir?</p>
+            <ol>
+                <li>Ağaç kurma: O(n) – Sorgu arama: O(m)</li>
+                <li>Ağaç kurma: O(m &times; n) – Sorgu arama: O(m)</li>
+                <li>Ağaç kurma: O(2<sup>m</sup>) – Sorgu arama: O(n<sup>2</sup>)</li>
+                <li>Ağaç kurma: O(m) – Sorgu arama: O(n)</li>
+                <li>Ağaç kurma: O(m<sup>2</sup>) – Sorgu arama: O(1)</li>
+            </ol>
+        </div>
+
+        <!-- Soru 26 (E) -->
+        <div class="q">
+            <p>26. Bir karakter dizisinin alt dizisi (subsequence), karakterlerin soldan sağa sırasını bozmadan (ancak ardışık olma zorunluluğu olmadan) seçilmesiyle elde edilir. Buna göre "KARTAL" dizgisi için aşağıdakilerden hangisi geçerli bir alt dizi (subsequence) DEĞİLDİR?</p>
+            <ol>
+                <li>KRL</li>
+                <li>ATA</li>
+                <li>KTAL</li>
+                <li>ARAL</li>
+                <li>TLK</li>
+            </ol>
+        </div>
+
+        <!-- Soru 27 (C) -->
+        <div class="q">
+            <p>27. İstatistiksel dil modellerinin konuşma tanıma, el yazısı tanıma, imla hatalarının düzeltilmesi ("piece/peace", "whether/weather"), makine çevirisi ve OCR gibi farklı uygulamalarda üstlendiği ortak temel görev nedir?</p>
+            <ol>
+                <li>Metindeki tüm kelimelerin sözlük tanımlarındaki ortak kelime sayılarını sayarak WordNet hiyerarşisi oluşturmak.</li>
+                <li>Cümledeki her kelimenin kökünü ve yapım eklerini ayırarak sonlu durum makinesi geçiş tablosu çizmek.</li>
+                <li>Bir dildeki kelimelerin sıralanışının olasılık dağılımını modelleyerek aday bir S cümlesinin veya kelime dizisinin dilde gerçekleşme olasılığını (P(S)) hesaplayıp bağlama en uygun seçeneği belirlemek.</li>
+                <li>Verilen bir görüntünün piksellerinden evrişimli katmanlar aracılığıyla nesne kategorilerini tespit etmek.</li>
+                <li>Etiketsiz web sayfalarını yalnızca HTML etiket sayılarına göre kümelere ayırmak.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 28 (B) -->
+        <div class="q">
+            <p>28. Harf tabanlı dil modellerini açıklayan Shannon Oyununda Birinci Derece Yaklaşımı (First-Order Approximation), Sıfırıncı Derece Yaklaşımdan (Zero-Order Approximation) ayıran temel özellik nedir?</p>
+            <ol>
+                <li>Birinci derece yaklaşımda her harf kendisinden önce gelen iki harfe koşullu olarak bağlıdır.</li>
+                <li>Her iki yaklaşımda da harfler birbirinden bağımsız üretilir; ancak sıfırıncı derecede harfler tamamen rastgele seçilirken, birinci derecede harfler dildeki doğal harf frekanslarına göre dağılır.</li>
+                <li>Sıfırıncı derecede harfler bir önceki harfe bağlıyken, birinci derecede tüm harfler eşit olasılıkla rastgele üretilir.</li>
+                <li>Birinci derece yaklaşım harf yerine yalnızca üç kelimelik trigram bloklarını tahmin eder.</li>
+                <li>Sıfırıncı derece yaklaşım yalnızca Türkçe gibi fonetik dillerde, birinci derece yaklaşım ise yalnızca İngilizcede uygulanabilir.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 29 (D) -->
+        <div class="q">
+            <p>29. Bir Bigram dil modelinde dört geçişten oluşan bir cümlenin olasılıkları sırasıyla 0.40, 0.50, 0.00 ve 0.80 olarak hesaplanmıştır. Bu durumda cümlenin toplam gerçekleşme olasılığı kaç olur ve bu sorunun adı ile çözüm yaklaşımı nedir?</p>
+            <ol>
+                <li>Toplam olasılık 1.70 olur; bu soruna gradyan patlaması denir ve eşik değerle budanır.</li>
+                <li>Toplam olasılık 0.16 olur; sıfır değeri çarpımdan otomatik çıkarıldığı için herhangi bir çözüm gerekmez.</li>
+                <li>Toplam olasılık 0.425 olur; bu soruna aşırı öğrenme denir ve veri boyutu küçültülür.</li>
+                <li>Çarpım kuralı gereği tek bir sıfır tüm sonucu sıfırladığı için cümle olasılığı 0.00 olur; bu duruma Seyrek Veri (Sparse Data) sorunu denir ve sıfır frekanslı durumlara küçük bir olasılık payı aktaran Yumuşatma (Smoothing) teknikleriyle çözülür.</li>
+                <li>Toplam olasılık 1.00 olur; bu soruna kelime anlam belirsizliği denir ve POS etiketleme ile giderilir.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 30 (A) -->
+        <div class="q">
+            <p>30. Sözlük boyutu V = 160 olan bir eğitim derleminde "bilgisayar" kelimesi toplam 40 kez, "bilgisayar mühendisliği" ikilisi ise 3 kez geçmiştir. Add-One (Laplace) yumuşatma formülü uygulandığında elde edilen P<sub>Laplace</sub>(mühendisliği | bilgisayar) koşullu olasılığı kaçtır?</p>
+            <ol>
+                <li>0.020</li>
+                <li>0.075</li>
+                <li>0.100</li>
+                <li>0.015</li>
+                <li>0.025</li>
+            </ol>
+        </div>
+
+        <!-- Soru 31 (E) -->
+        <div class="q">
+            <p>31. Toplam 50 kelimelik bir derlem örneklemi incelendiğinde; 12 farklı kelime türünün yalnızca 1'er kez, 5 farklı kelime türünün 2'şer kez ve 2 farklı kelime türünün ise 14'er kez geçtiği belirlenmiştir. Good-Turing yumuşatma yöntemine göre, bu derlemde gözlemlenecek bir sonraki kelimenin daha önce hiç görülmemiş yepyeni bir kelime türü olma olasılığı kaçtır?</p>
+            <ol>
+                <li>0.04 (2/50)</li>
+                <li>0.10 (5/50)</li>
+                <li>0.38 (19/50)</li>
+                <li>0.28 (14/50)</li>
+                <li>0.24 (12/50)</li>
+            </ol>
+        </div>
+
+        <!-- Soru 32 (D) -->
+        <div class="q">
+            <p>32. Sözlük boyutu V = 20.000 olan bir dilde geleneksel One-Hot Gösterimi (One-Hot Encoding) ile temsil edilen tek bir kelimenin vektör yapısı aşağıdakilerden hangisinde doğru betimlenmiştir?</p>
+            <ol>
+                <li>300 boyutlu yoğun bir vektördür ve tüm elemanları sıfırdan farklı ondalık sayılardır.</li>
+                <li>20.000 boyutlu bir vektördür ve kelimenin derlemdeki toplam geçiş sayısı kadar 1 içerir.</li>
+                <li>Kelimenin harf sayısı kadar uzunluğa sahip olup yalnızca ilk ve son elemanı 1 değerini alır.</li>
+                <li>20.000 uzunluğunda yüksek boyutlu ve seyrek (sparse) bir vektördür; yalnızca ilgili kelimenin indeksinde 1 adet "1", diğer 19.999 konumda ise "0" değerini taşır.</li>
+                <li>20.000 &times; 20.000 boyutunda bir matristir ve kelimeler arasındaki kosinüs benzerliğini doğrudan saklar.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 33 (B) -->
+        <div class="q">
+            <p>33. Kelime gömmelerinde her bir kelimenin d = 100 boyutlu yoğun (dense) vektörle temsil edildiği ve sözlüğünde m = 25.000 kelime bulunan bir doğal dil işleme modelinde, tüm kelimelerin sütunlar halinde saklandığı Vektör Matrisinin (Embedding Matrix) boyutu ve içerdiği toplam sayısal değer adedi kaçtır?</p>
+            <ol>
+                <li>Boyut: 25.000 &times; 25.000 – Toplam eleman: 625.000.000</li>
+                <li>Boyut: 100 &times; 25.000 – Toplam eleman: 2.500.000</li>
+                <li>Boyut: 100 &times; 100 – Toplam eleman: 10.000</li>
+                <li>Boyut: 1 &times; 25.100 – Toplam eleman: 25.100</li>
+                <li>Boyut: 25.000 &times; 1 – Toplam eleman: 25.000</li>
+            </ol>
+        </div>
+
+        <!-- Soru 34 (C) -->
+        <div class="q">
+            <p>34. Birinci araştırmacı küçük bir veri setinde kısıtlı işlem gücüyle hızlı bir Word2Vec modeli eğitmek istemekte; ikinci araştırmacı ise çok büyük bir derlemde nadir geçen ve çok anlamlı kelimeleri en yüksek kalitede öğrenmek istemektedir. Bu iki araştırmacının seçmesi gereken Word2Vec mimarileri sırasıyla hangileridir?</p>
+            <ol>
+                <li>Birinci: Skip-Gram – İkinci: CBOW</li>
+                <li>Birinci: Skip-Gram – İkinci: Skip-Gram</li>
+                <li>Birinci: CBOW (Continuous Bag of Words) – İkinci: Skip-Gram</li>
+                <li>Birinci: CBOW – İkinci: CBOW</li>
+                <li>Birinci: One-Hot – İkinci: Bag of Words</li>
+            </ol>
+        </div>
+
+        <!-- Soru 35 (A) -->
+        <div class="q">
+            <p>35. FastText modelinde bir kelimenin nihai gömme vektörünün oluşturulma biçimi ve bu yöntemin imla hatası içeren kelimelere karşı dirençli olmasının sebebi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kelimeler karakter n-gramlarına parçalanıp nihai kelime vektörü tüm karakter n-gram vektörlerinin toplamı olarak hesaplandığından, hatalı yazılmış bir kelime doğru kelimeyle birçok ortak karakter n-gramı paylaşarak ona çok yakın bir vektör değeri alır.</li>
+                <li>FastText eğitimden önce tüm hatalı kelimeleri sözlükten siler ve kalan kelimeleri tam bütün halinde sinir ağına verir.</li>
+                <li>FastText yalnızca kelimenin ilk ve son harfini alıp aradaki tüm harfleri yok sayarak vektör oluşturur.</li>
+                <li>FastText hatalı yazılan her kelime için dışsal bir arama motorundan doğru yazılımı çekip yeniden eğitim yapar.</li>
+                <li>FastText kelimelerin karakter n-gram vektörlerini birbirinden çıkararak sıfır vektörüne yaklaştırır.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 36 (E) -->
+        <div class="q">
+            <p>36. BERT modelinin ön eğitiminde birlikte kullanılan Masked Language Modeling (MLM) ve Next Sentence Prediction (NSP) tekniklerinin üstlendiği roller aşağıdakilerden hangisinde doğru ayırt edilmiştir?</p>
+            <ol>
+                <li>MLM iki cümlenin peş peşe gelip gelmediğini sınıflandırırken, NSP cümledeki kelimelerin %15'ini maskeleyip tahmin eder.</li>
+                <li>MLM yalnızca cümlelerin sonundaki kelimeleri sağdan sola tahmin ederken, NSP kelimelerin karakter n-gramlarını üretir.</li>
+                <li>Her iki teknik de yalnızca kelimelerin harf sayısını tahmin etmek için kullanılan frekans tabanlı yöntemlerdir.</li>
+                <li>NSP tekniği bir metindeki kelimelerin tamamını maskeleyip çeviri yaparken, MLM yalnızca doküman sınıflandırmada kullanılır.</li>
+                <li>MLM cümle içindeki kelimelerin %15'ini rastgele maskeleyip sağ ve sol bağlama bakarak maskeli kelimeyi tahmin ettirirken, NSP verilen iki cümlenin metinde peş peşe gelip gelmediğini ikili sınıflandırma ile tahmin ettirir.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 37 (D) -->
+        <div class="q">
+            <p>37. Aşağıdaki üç makine öğrenmesi senaryosu sırasıyla hangi temel öğrenme türlerine karşılık gelmektedir?<br>
+            I. Etiketli e-postalar üzerinden yeni gelen bir e-postanın spam veya normal olduğunu belirlemek<br>
+            II. Herhangi bir kategori etiketi bulunmayan binlerce haber metnini benzerliklerine göre gizli gruplara ayırmak<br>
+            III. Bir ajanın ortamda çeşitli eylemler gerçekleştirip ödül veya ceza alarak deneme-yanılma yoluyla en iyi stratejiyi öğrenmesi</p>
+            <ol>
+                <li>I. Denetimsiz – II. Denetimli – III. Güçlendirme</li>
+                <li>I. Güçlendirme – II. Denetimsiz – III. Denetimli</li>
+                <li>I. Denetimli – II. Güçlendirme – III. Denetimsiz</li>
+                <li>I. Denetimli (Supervised) – II. Denetimsiz (Unsupervised) – III. Güçlendirme / Pekiştirmeli (Reinforcement)</li>
+                <li>I. Denetimsiz – II. Güçlendirme – III. Denetimli</li>
+            </ol>
+        </div>
+
+        <!-- Soru 38 (C) -->
+        <div class="q">
+            <p>38. Doküman sınıflandırma öncesinde metinlerin ön işlenmesinde uygulanan;<br>
+            I. "bir, ben, o, ve" gibi yüksek frekanslı ancak ayırt edici olmayan kelimelerin çıkarılması<br>
+            II. Tüm derlemde yalnızca 1-3 kez geçen aşırı düşük frekanslı kelimelerin elenmesi<br>
+            III. "ağaçlarımı" ve "ağaçlarını" sözcüklerinin ortak "ağaç" biçimine indirgenmesi<br>
+            işlemlerinin adları sırasıyla aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>I. Stemming – II. Stop-words – III. Document Frequency Thresholding</li>
+                <li>I. Document Frequency Thresholding – II. Stemming – III. Stop-words</li>
+                <li>I. Stop-words / Function-words Eleme – II. Document Frequency Thresholding – III. Gövdeleme (Stemming)</li>
+                <li>I. Stop-words Eleme – II. Gövdeleme (Stemming) – III. Bag of Words</li>
+                <li>I. Bag of Words – II. Stop-words Eleme – III. Document Frequency Thresholding</li>
+            </ol>
+        </div>
+
+        <!-- Soru 39 (A) -->
+        <div class="q">
+            <p>39. Temel Bileşen Analizi (PCA) algoritmasında, merkezleştirilmiş N boyutlu verinin kovaryans matrisinin özdeğerleri hesaplandıktan sonra en büyük ilk M özdeğere karşılık gelen özvektörlerin seçilmesinin temel gerekçesi nedir?</p>
+            <ol>
+                <li>Büyük özdeğerler verinin en fazla varyans/değişim gösterdiği ortogonal eksenleri temsil ettiğinden, bu eksenlere izdüşüm yapılarak toplam enerjinin (genellikle %90-%95'inin) korunması ve bilgi kaybının en aza indirilmesi.</li>
+                <li>En büyük özdeğerler sınıf etiketlerini doğrudan içerdiği için sınıf içi varyansı sıfıra indirmesi.</li>
+                <li>Küçük özdeğerlerin her zaman negatif olması nedeniyle matris çarpımının matematiksel olarak yapılamaması.</li>
+                <li>Yalnızca en büyük özdeğerlere karşılık gelen özvektörlerin orijinal kelime kökleriyle birebir aynı olması.</li>
+                <li>En büyük özdeğerlerin seçilmesiyle veri boyutunun N'den N<sup>2</sup>'ye yükseltilerek seyrekliğin artırılması.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 40 (B) -->
+        <div class="q">
+            <p>40. Toplam N = 1000 dokümandan oluşan bir derlemdeki bir d dokümanında; X terimi 4 kez geçmekte ve derlemde toplam 100 dokümanda (df<sub>X</sub> = 100) yer almakta; Y terimi ise aynı d dokümanında 3 kez geçmekte ve derlemde yalnızca 10 dokümanda (df<sub>Y</sub> = 10) yer almaktadır. Logaritma 10 tabanında TF-IDF formülü <span class="code-text">tf &times; log<sub>10</sub>(N / df)</span> uygulandığında bu iki terimin ağırlıkları ve yorumu aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>X'in ağırlığı 8, Y'nin ağırlığı 3 olur; belgede daha sık geçen X terimi her zaman daha yüksek ağırlık alır.</li>
+                <li>X'in ağırlığı 4, Y'nin ağırlığı 6 olur; Y terimi belgede daha az geçmesine rağmen tüm derlemde çok daha nadir ve ayırt edici olduğu için daha yüksek TF-IDF ağırlığına ulaşır.</li>
+                <li>Her iki terimin de TF-IDF ağırlığı eşit olup 4'tür; çünkü ters doküman frekansı ağırlığı etkilemez.</li>
+                <li>X'in ağırlığı 400, Y'nin ağırlığı 30 olur; yaygın terimler doküman sayısının fazlalığı nedeniyle ödüllendirilir.</li>
+                <li>X'in ağırlığı 0, Y'nin ağırlığı 3 olur; 100 dokümanda geçen terimler etkisiz kabul edilip sıfırlanır.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 41 (E) -->
+        <div class="q">
+            <p>41. Boyut indirgeme yöntemlerinden Gizli Anlambilimsel Dizinleme (LSI) ile Soyut Özellik Çıkarımı (Abstract Feature Extraction - AFE) arasındaki temel matematiksel yaklaşım farkı aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>LSI yalnızca etiketli verilerde sınıf olasılıklarını toplarken, AFE yalnızca etiketsiz verilerde kovaryans matrisini kullanır.</li>
+                <li>Her iki yöntem de terim-doküman matrisine zorunlu olarak Tekil Değer Ayrışımı (SVD) uygular.</li>
+                <li>AFE yalnızca eş sesli kelimeleri ayırmak için SVD kullanırken, LSI yalnızca stop-words eleme işlemi yapar.</li>
+                <li>LSI verinin boyutunu artırarak yüksek boyutlu one-hot vektörler üretirken, AFE özvektörlerin çarpımını alır.</li>
+                <li>LSI terim-doküman matrisi üzerinde Tekil Değer Ayrışımı (SVD) uygulayarak eş anlamlı ve eş sesli sözcükler arasındaki gizli anlamsal ilişkileri yakalarken; AFE SVD veya kovaryans matrisi kullanmadan terimlerin sınıflar üzerindeki olasılıksal dağılımını hesaplayarak boyut indirger.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 42 (C) -->
+        <div class="q">
+            <table style="width:95%; font-size:6.5pt; margin: 2px auto;">
+                <tr><th>Doküman ID</th><th>Metin İçeriği (0'dan Başlayan Kelime Konumları ile)</th></tr>
+                <tr><td>Metin 0</td><td>doğal<sub>(0)</sub> dil<sub>(1)</sub> işleme<sub>(2)</sub></td></tr>
+                <tr><td>Metin 1</td><td>dil<sub>(0)</sub> modeli<sub>(1)</sub> ve<sub>(2)</sub> doğal<sub>(3)</sub> dil<sub>(4)</sub></td></tr>
+            </table>
+            <p>42. Yukarıdaki iki doküman için oluşturulan Tam Ters Dosya Dizininde (Full Inverted Index) "dil" kelimesinin doküman ve pozisyon gösterimi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>"dil": {0, 1}</li>
+                <li>"dil": {(0, 0), (1, 1), (1, 3)}</li>
+                <li>"dil": {(0, 1), (1, 0), (1, 4)}</li>
+                <li>"dil": {(0, 1), (1, 0)}</li>
+                <li>"dil": {(1, 0), (0, 1), (4, 1)}</li>
+            </ol>
+        </div>
+
+        <!-- Soru 43 (D) -->
+        <div class="q">
+            <p>43. Bilgiye Erişim (IR) ile karıştırılabilen Bilgi Çıkarımı (Information Extraction - IE) sürecinin temel tanımı ve ürettiği nihai çıktı aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kullanıcının girdiği anahtar kelimelere göre ilgili web sayfalarını benzerlik puanına göre sıralayıp bağlantıları listelemek.</li>
+                <li>Bir metni başka bir doğal dile cümle cümle çevirerek yeni bir serbest metin oluşturmak.</li>
+                <li>Bir konuşma kaydındaki akustik dalgaları fonetik alfabeye ve sıralı fonemlere dönüştürmek.</li>
+                <li>Serbest metin halindeki yapılandırılmamış veya yarı yapılandırılmış dokümanlardan önceden tanımlanmış şablonlara uygun bilgileri ayıklayıp ilişkisel veritabanı tablolarına dönüştürmek.</li>
+                <li>Verilen bir metnin tamamını silip yalnızca kelimelerin alfabetik sıklık histogramını çizmek.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 44 (A) -->
+        <div class="q">
+            <p>44. Varlık İsmi Tanıma (NER) sistemlerinde kullanılan üç temel varlık kategorisi (ENAMEX, TIMEX, NUMEX) dikkate alındığında, bir haber metninde geçen "Saat 14:30", "%15 faiz" ve "İstanbul Üniversitesi" ifadeleri sırasıyla hangi kategorilere aittir?</p>
+            <ol>
+                <li>TIMEX – NUMEX – ENAMEX</li>
+                <li>NUMEX – TIMEX – ENAMEX</li>
+                <li>ENAMEX – NUMEX – TIMEX</li>
+                <li>TIMEX – ENAMEX – NUMEX</li>
+                <li>NUMEX – ENAMEX – TIMEX</li>
+            </ol>
+        </div>
+
+        <!-- Soru 45 (B) -->
+        <div class="q">
+            <p>45. Bir varlık ismi tanıma (NER) sisteminin test aşamasında Kesinlik (Precision) değeri 0.80 ve Duyarlılık (Recall) değeri 0.20 olarak ölçülmüştür. Bu sistemin dengelenmiş F1-Skoru (Precision ve Recall değerlerinin harmonik ortalaması) kaçtır?</p>
+            <ol>
+                <li>0.50</li>
+                <li>0.32</li>
+                <li>0.40</li>
+                <li>0.16</li>
+                <li>0.64</li>
+            </ol>
+        </div>
+
+        <!-- Soru 46 (E) -->
+        <div class="q">
+            <p>46. Özyinelemeli Sinir Ağlarının (RNN) ileri beslemeli (Feed-Forward) sinir ağlarından ayrılan yapısal özelliği ve bu özelliğin doğal dil işleme görevlerindeki kullanım alanları hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>RNN'ler yalnızca durağan ve birbirinden bağımsız verileri işler; bu yüzden metin ve ses verilerinde kullanılamazlar.</li>
+                <li>İleri beslemeli ağlar gizli durumları zaman adımları arasında döngüsel olarak aktarırken, RNN'ler her girdiyi tek seferde bağımsız işler.</li>
+                <li>RNN'lerde gizli durum bulunmaz; yalnızca çıktı katmanı doğrudan girdi katmanına kopyalanır.</li>
+                <li>RNN'ler yalnızca görüntü piksellerini sınıflandırmak için kullanılır; konuşma tanıma veya makine çevirisinde uygulanamazlar.</li>
+                <li>İleri beslemeli ağlarda her girdi birbirinden bağımsızken, RNN'ler kendi içlerindeki döngüsel (loop) yapı sayesinde her adımın gizli durumunu sonraki adıma aktararak sıralı verilerdeki ilişkileri hatırlar; bu nedenle metin ve ses verileri, zaman serileri, doğal dil üretimi, konuşma tanıma ve makine çevirisinde kullanılırlar.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 47 (C) -->
+        <div class="q">
+            <p>47. Uzun Kısa Süreli Hafıza (LSTM) hücresinde yer alan Unutma Kapısının (Forget Gate) Sigmoid aktivasyon fonksiyonundan elde ettiği çıktının 0'a çok yakın (örn. 0.02) olması ile 1'e çok yakın (örn. 0.98) olması hücre durumu (Cell State) üzerinde nasıl bir etki yaratır?</p>
+            <ol>
+                <li>Çıktı 0'a yakınsa geçmiş bilgi tamamen korunur, 1'e yakınsa geçmiş bilginin tamamı hücre durumundan silinir.</li>
+                <li>Forget Gate çıktısı hücre durumunu hiç etkilemez; yalnızca yeni eklenecek kelimenin gömme boyutunu belirler.</li>
+                <li>Çıktı 0'a ne kadar yakınsa geçmiş hücre durumundaki bilgi o kadar büyük ölçüde unutulur/silinir; 1'e ne kadar yakınsa geçmiş bilgi o kadar büyük ölçüde korunur ve bir sonraki adıma taşınır.</li>
+                <li>Sigmoid fonksiyonu &minus;1 ile +1 arasında değer ürettiği için 0'a yakın çıktı hücre durumunu tersine çevirir.</li>
+                <li>Her iki durumda da Forget Gate tüm eski bilgileri silerek hücre durumunu sabit 0.50 değerine eşitler.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 48 (D) -->
+        <div class="q">
+            <p>48. Gradyan yok olması problemini çözmek için tasarlanan GRU (Gated Recurrent Unit) mimarisinin iç yapısındaki kapılar ve LSTM'e kıyasla sahip olduğu eğitim avantajı aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Forget Gate, Input Gate ve Output Gate olmak üzere üç kapı ile ayrı bir Cell State kullanır; LSTM'den daha fazla parametre içerir.</li>
+                <li>Hiçbir kapı mekanizması içermez; yalnızca standart tanh aktivasyonlu tek bir gizli durum döngüsü kullanır.</li>
+                <li>Yalnızca Output Gate ve Attention Gate kullanır; parametre sayısı fazla olduğu için LSTM'den daha yavaş eğitilir.</li>
+                <li>Ayrı bir hücre durumu (Cell State) barındırmaz; yalnızca Güncelleme Kapısı (Update Gate) ve Sıfırlama Kapısı (Reset Gate) kullanır ve daha az parametreye sahip olduğu için LSTM'e göre daha hızlı eğitilir.</li>
+                <li>Sıralı verileri paralel olarak işleyen Q, K ve V dikkat matrislerinden oluşur ve özyineleme içermez.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 49 (A) -->
+        <div class="q">
+            <p>49. Standart Encoder-Decoder RNN mimarisindeki sabit boyutlu gizli vektör darboğazını gidermek üzere geliştirilen Dikkat (Attention) mekanizmasının temel çalışma prensibi nedir?</p>
+            <ol>
+                <li>Encoder yalnızca en son gizli katmanı göndermek yerine oluşan tüm gizli katmanları Decoder'a aktarır; Decoder ise her çıktı kelimesini üretirken girdi cümlesindeki hangi kelimelere daha fazla ağırlık/dikkat vermesi gerektiğini dinamik olarak hesaplar.</li>
+                <li>Encoder cümlenin ilk yarısını silip yalnızca son üç kelimeyi sabit uzunlukta bir vektöre sıkıştırarak Decoder'a iletir.</li>
+                <li>Decoder girdi cümlesindeki tüm kelimelere her adımda kesinlikle eşit ve sabit bir ağırlık atar.</li>
+                <li>Attention mekanizması Encoder bloğunu tamamen ortadan kaldırıp yalnızca Decoder çıktısını kendine geri besler.</li>
+                <li>Encoder her kelime için yalnızca One-Hot vektörü gönderir ve gizli katman hesaplamasını tamamen iptal eder.</li>
+            </ol>
+        </div>
+
+        <!-- Soru 50 (B) -->
+        <div class="q">
+            <p>50. Bir metin üretimi veya makine çevirisi modelinin çıktısı olan "iri köpekler koşmaktadır" cümlesi, insan referansı olan "büyük köpek koşuyor" cümlesiyle karşılaştırılmaktadır. Birebir kelime örtüşmesi düşük olmasına rağmen kök eşleşmesini (stemming) ve WordNet eş anlamlı (synonym) eşleşmelerini de dikkate alarak harmonik bir başarı skoru üreten değerlendirme metriği aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>BLEU-4</li>
+                <li>METEOR</li>
+                <li>ROUGE-L</li>
+                <li>CIDEr</li>
+                <li>Kosinüs Benzerliği</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <!-- Cevap Anahtari Bolumu -->
+    <div class="answer-key">
+        <h2 style="text-align: center; font-size: 9pt; margin: 0 0 8px 0;">CEVAP ANAHTARI</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td><strong>1.</strong> A</td>
+                <td><strong>2.</strong> C</td>
+                <td><strong>3.</strong> E</td>
+                <td><strong>4.</strong> B</td>
+                <td><strong>5.</strong> D</td>
+                <td><strong>6.</strong> E</td>
+                <td><strong>7.</strong> A</td>
+                <td><strong>8.</strong> B</td>
+                <td><strong>9.</strong> C</td>
+                <td><strong>10.</strong> D</td>
+            </tr>
+            <tr>
+                <td><strong>11.</strong> E</td>
+                <td><strong>12.</strong> B</td>
+                <td><strong>13.</strong> D</td>
+                <td><strong>14.</strong> C</td>
+                <td><strong>15.</strong> A</td>
+                <td><strong>16.</strong> E</td>
+                <td><strong>17.</strong> B</td>
+                <td><strong>18.</strong> C</td>
+                <td><strong>19.</strong> A</td>
+                <td><strong>20.</strong> D</td>
+            </tr>
+            <tr>
+                <td><strong>21.</strong> E</td>
+                <td><strong>22.</strong> C</td>
+                <td><strong>23.</strong> B</td>
+                <td><strong>24.</strong> A</td>
+                <td><strong>25.</strong> D</td>
+                <td><strong>26.</strong> E</td>
+                <td><strong>27.</strong> C</td>
+                <td><strong>28.</strong> B</td>
+                <td><strong>29.</strong> D</td>
+                <td><strong>30.</strong> A</td>
+            </tr>
+            <tr>
+                <td><strong>31.</strong> E</td>
+                <td><strong>32.</strong> D</td>
+                <td><strong>33.</strong> B</td>
+                <td><strong>34.</strong> C</td>
+                <td><strong>35.</strong> A</td>
+                <td><strong>36.</strong> E</td>
+                <td><strong>37.</strong> D</td>
+                <td><strong>38.</strong> C</td>
+                <td><strong>39.</strong> A</td>
+                <td><strong>40.</strong> B</td>
+            </tr>
+            <tr>
+                <td><strong>41.</strong> E</td>
+                <td><strong>42.</strong> C</td>
+                <td><strong>43.</strong> D</td>
+                <td><strong>44.</strong> A</td>
+                <td><strong>45.</strong> B</td>
+                <td><strong>46.</strong> E</td>
+                <td><strong>47.</strong> C</td>
+                <td><strong>48.</strong> D</td>
+                <td><strong>49.</strong> A</td>
+                <td><strong>50.</strong> B</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

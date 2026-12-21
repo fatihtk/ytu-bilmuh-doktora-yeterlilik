@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makine Öğrenmesi Doktora Yeterlilik Sınavı V12 (50 Soru)</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #ffffff; color: #000000; }
+        .header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; border-bottom: 1.5px solid #000000; padding-bottom: 6px; }
+        .columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #000000; }
+        .q { margin-bottom: 11px; break-inside: avoid; page-break-inside: avoid; }
+        .q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+        ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+        li { margin-bottom: 2.5px; text-align: justify; }
+        table { width: 100%; border-collapse: collapse; margin: 4px 0; font-size: 6.5pt; background-color: #ffffff; color: #000000; }
+        th, td { border: 1px solid #000000; padding: 2.5px; text-align: center; }
+        th { background-color: #efefef; font-weight: bold; }
+        .svg-container { text-align: center; margin: 4px 0; }
+        .answer-key { column-span: all; margin-top: 35px; border-top: 2px solid #000000; padding-top: 10px; page-break-before: always; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        MAKİNE ÖĞRENMESİ DOKTORA YETERLİLİK SINAVI V12 (KAVRAMSAL VE ANALİTİK DEĞERLENDİRME - 50 SORU)<br>
+        Süre: 120 Dakika
+    </div>
+
+    <div class="columns">
+
+        <!-- SORU 1: Cevap C (Olumlu) -->
+        <div class="q">
+            <p>1. Yapay Zeka (AI), Makine Öğrenmesi (ML) ve Derin Öğrenme (DL) hiyerarşisinde, görüntü ve ses gibi yüksek boyutlu karmaşık veriler işlenirken Derin Öğrenmenin klasik Makine Öğrenmesine göre sağladığı en temel avantaj nedir?</p>
+            <ol>
+                <li>Eğitim sürecinde hiçbir veriye ihtiyaç duymadan yalnızca uzmanların önceden tanımladığı mantıksal kurallarla karar vermesidir.</li>
+                <li>Girdi verilerindeki tüm doğrusal olmayan ilişkileri yok sayarak yalnızca tek katmanlı doğrusal denklemler kurmasıdır.</li>
+                <li>Çok katmanlı yapay sinir ağları sayesinde ham verilerden manuel müdahale olmadan otomatik özellik çıkarımı (feature extraction) yapmasıdır.</li>
+                <li>Yalnızca birkaç satırlık çok küçük veri kümelerinde çalışabilmesi ve büyük veri kümelerinde eğitim süresini sıfırlamasıdır.</li>
+                <li>Tüm öğrenme problemlerini etiketsiz kümeleme görevine dönüştürerek hedef değişken kullanımını tamamen ortadan kaldırmasıdır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 2: Cevap A (Olumsuz) -->
+        <div class="q">
+            <p>2. Makine öğrenmesinin dört temel öğrenme paradigması (Gözetimli, Gözetimsiz, Yarı Gözetimli, Pekiştirmeli Öğrenme) hakkında aşağıdakilerden hangisi <u>söylenemez</u>?</p>
+            <ol>
+                <li>Gözetimsiz öğrenmede her veri noktasının gerçek sınıf etiketi bellidir ve model bu etiketleri ezberleyerek hata oranını düşürür.</li>
+                <li>Gözetimli öğrenmede model, bilinen girdi (\(X\)) ve etiketlenmiş çıktı (\(Y\)) arasındaki ilişkiyi öğrenerek sınıflandırma veya regresyon yapar.</li>
+                <li>Yarı gözetimli öğrenme, etiketleme maliyetini düşürmek için az miktarda etiketli veri ile çok miktarda etiketsiz veriyi birlikte kullanır.</li>
+                <li>Pekiştirmeli öğrenmede bir ajan çevre içinde deneme-yanılma yoluyla ödülü maksimize ve cezayı minimize edecek eylemleri öğrenir.</li>
+                <li>K-Means kümeleme ve Temel Bileşenler Analizi (PCA), verideki gizli yapıları etiket olmadan bulmaya çalışan gözetimsiz yöntemlerdir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 3: Cevap E (Olumlu) -->
+        <div class="q">
+            <p>3. Kategorik verilerin iki alt türü olan "Nominal" ve "Ordinal" veriler karşılaştırıldığında, "Eğitim Durumu (İlkokul, Lise, Üniversite)" değişkeninin veri tipi ve yapısal özelliği nedir?</p>
+            <ol>
+                <li>Sınıflar arasında hiçbir mantıksal sıralama veya derece bulunmayan saf Nominal veri tipindedir.</li>
+                <li>Sadece negatif ve pozitif sonsuz arasında kesintisiz değerler alabilen sürekli sayısal veri tipindedir.</li>
+                <li>Kategorileri arasındaki matematiksel farkların her zaman birbirine tam eşit olduğu oransal veri tipindedir.</li>
+                <li>Zaman içinde saniyelik periyotlarla değişen ve yalnızca fark alma işlemiyle durağanlaşan zaman serisi verisidir.</li>
+                <li>Sınıflar arasında hiyerarşik ve mantıksal bir sıralama/derece bulunan ancak aralıkları eşit olmayabilen Ordinal veri tipindedir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 4: Cevap B (Olumlu - Tablo 1) -->
+        <div class="q">
+            <table>
+                <tr><th>Kayıt Kodu</th><th>Ham Özellik Değeri (\(X\))</th><th>Veri Ortalaması (\(\mu\))</th><th>Standart Sapma (\(\sigma\))</th></tr>
+                <tr><td>Kayıt K1</td><td>48</td><td>60</td><td>8</td></tr>
+                <tr><td>Kayıt K2</td><td>60</td><td>60</td><td>8</td></tr>
+                <tr><td>Kayıt K3</td><td>72</td><td>60</td><td>8</td></tr>
+                <tr><td>Kayıt K4</td><td>76</td><td>60</td><td>8</td></tr>
+                <tr><td>Kayıt K5</td><td>84</td><td>60</td><td>8</td></tr>
+            </table>
+            <p>4. Yukarıdaki 5 satırlık tabloda verilen sayısal özellik değerlerine Z-Skoru standardizasyonu \(Z = \frac{X - \mu}{\sigma}\) uygulandığında, **Kayıt K3 (\(X = 72\))** gözleminin standartlaştırılmış Z-Skoru değeri kaçtır?</p>
+            <ol>
+                <li>0.50</li>
+                <li>1.50</li>
+                <li>2.00</li>
+                <li>2.50</li>
+                <li>3.00</li>
+            </ol>
+        </div>
+
+        <!-- SORU 5: Cevap D (Olumsuz) -->
+        <div class="q">
+            <p>5. Veri ölçeklendirme yöntemleri (Min-Max ve Z-Skoru) ile tavsiye sistemlerindeki Soğuk Başlangıç (Cold Start) problemi hakkında aşağıdakilerden hangisi <u>yanlıştır</u>?</p>
+            <ol>
+                <li>Farklı aralıklardaki sayısal özelliklerin mesafe tabanlı modellere eşit ağırlıkta etki etmesi için ölçeklendirme yapılması şarttır.</li>
+                <li>Min-Max normalizasyonu veriyi genellikle \([0, 1]\) aralığına sıkıştırır ancak veri kümesindeki aykırı değerlere karşı çok hassastır.</li>
+                <li>Z-Skoru standardizasyonu verinin ortalamasını 0, standart sapmasını 1 yapar ve dağılım şeklini bozmadığı için uç değerlere daha dirençlidir.</li>
+                <li>Soğuk Başlangıç problemi yalnızca milyonlarca kez puanlanmış en eski ürünlerde görülür ve yeni ürünlerde hiçbir zaman yaşanmaz.</li>
+                <li>Sisteme yeni eklenen kullanıcı veya ürünlerde geçmiş etkileşim verisi olmadığından başlangıçta demografik veriler veya popüler ürünler kullanılır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 6: Cevap A (Olumlu) -->
+        <div class="q">
+            <p>6. Karar ağaçlarında (ID3, CART) kullanılan "Yukarıdan Aşağıya Açgözlü" (Top-Down Greedy) yaklaşımın çalışma prensibi ve yaprak düğümlerdeki tahmin doğası nasıldır?</p>
+            <ol>
+                <li>Kökten başlayıp geriye dönüş (backtracking) yapmadan her adımda o an için en yüksek saflığı sağlayan yerel bölünmeyi seçer; yapraktaki sınıf tahmini ise \(P(c|t) = \frac{N_{c,t}}{N_t}\) ile olasılıksaldır.</li>
+                <li>Yaprak düğümlerden başlayıp yukarı doğru ilerleyerek her düğümde entropiyi maksimize eden en belirsiz özelliği seçer.</li>
+                <li>Her bölünme adımında önceki tüm düğümleri silip baştan kurarak olası bütün ağaç kombinasyonlarını dener ve global optimumu garantiler.</li>
+                <li>Yaprak düğümlerde olasılık hesabı yapamaz; yalnızca yaprağa düşen gözlemlerin özellik değerlerinin geometrik ortalamasını döndürür.</li>
+                <li>Yalnızca sürekli sayısal verileri bölebilir ve kategorik özellikler geldiğinde hiçbir dallanma yapmadan eğitimi kök düğümde sonlandırır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 7: Cevap C (Olumsuz) -->
+        <div class="q">
+            <p>7. Karar ağaçlarında kullanılan ID3 ve CART algoritmaları ile Entropi, Bilgi Kazancı ve Gini Safsızlığı metriklerinin özelliklerine aşağıdakilerden hangisi <u>girmez</u>?</p>
+            <ol>
+                <li>Ross Quinlan tarafından geliştirilen ID3 algoritmasının kategorik özellikleri bölmek için her adımda Bilgi Kazancını maksimize etmesi.</li>
+                <li>Entropi metriğinin sistemdeki belirsizliğin logaritmik ölçüsü olması ve \(H(S) = -\sum p_i \log_2(p_i)\) formülüyle hesaplanması.</li>
+                <li>Tamamen saf (tek bir sınıftan oluşan) bir yaprak düğümde Entropi ve Gini Safsızlığı değerlerinin maksimum olan 1.00 değerini alması.</li>
+                <li>Bilgi Kazancının (Information Gain), bir bölünme sonrasında düğüm entropisinde sağlanan toplam azalma miktarını ifade etmesi.</li>
+                <li>CART algoritmasının kullandığı Gini Safsızlığının (\(1 - \sum p_i^2\)) logaritma içermediği için Entropiye göre daha düşük işlem maliyetine sahip olması.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 8: Cevap D (Olumlu - Tablo 2) -->
+        <div class="q">
+            <table>
+                <tr><th>Karar Ağacı Düğümü</th><th>Sınıf 1 (Pozitif) Sayısı</th><th>Sınıf 2 (Negatif) Sayısı</th><th>Düğüm Toplamı (\(N_t\))</th></tr>
+                <tr><td>Düğüm N1</td><td>25</td><td>25</td><td>50</td></tr>
+                <tr><td>Düğüm N2</td><td>30</td><td>20</td><td>50</td></tr>
+                <tr><td>Düğüm N3</td><td>40</td><td>10</td><td>50</td></tr>
+                <tr><td>Düğüm N4</td><td>45</td><td>5</td><td>50</td></tr>
+                <tr><td>Düğüm N5</td><td>50</td><td>0</td><td>50</td></tr>
+            </table>
+            <p>8. CART algoritmasının bölünme kriteri olan Gini Safsızlığı \(Gini(S) = 1 - \sum_{i=1}^{k} (p_i)^2\) formülüne göre, yukarıdaki tabloda sınıf dağılımı verilen **Düğüm N4** için Gini değeri kaçtır?</p>
+            <ol>
+                <li>0.08</li>
+                <li>0.10</li>
+                <li>0.12</li>
+                <li>0.18</li>
+                <li>0.32</li>
+            </ol>
+        </div>
+
+        <!-- SORU 9: Cevap B (Olumsuz - SVG 1) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="205" height="60" viewBox="0 0 205 60">
+                    <rect x="15" y="4" width="44" height="12" fill="#efefef" stroke="#000"/><text x="37" y="12" font-size="5" text-anchor="middle">Kök Düğüm</text>
+                    <line x1="27" y1="16" x2="15" y2="28" stroke="#000"/><line x1="47" y1="16" x2="59" y2="28" stroke="#000"/>
+                    <rect x="3" y="28" width="26" height="11" fill="#fff" stroke="#000"/><text x="16" y="35" font-size="4.8" text-anchor="middle">Yaprak</text>
+                    <rect x="43" y="28" width="32" height="11" fill="#dcdcdc" stroke="#000"/><text x="59" y="35" font-size="4.8" text-anchor="middle">İç Düğüm</text>
+                    <line x1="52" y1="39" x2="44" y2="50" stroke="#000" stroke-dasharray="2,1"/><line x1="66" y1="39" x2="74" y2="50" stroke="#000" stroke-dasharray="2,1"/>
+                    <text x="59" y="57" font-size="4.8" text-anchor="middle">Gereksiz Alt Dallar</text>
+
+                    <line x1="88" y1="30" x2="114" y2="30" stroke="#000" stroke-width="1.2"/><text x="101" y="25" font-size="4.8" text-anchor="middle">Budama &rarr;</text>
+
+                    <rect x="130" y="4" width="44" height="12" fill="#efefef" stroke="#000"/><text x="152" y="12" font-size="5" text-anchor="middle">Kök Düğüm</text>
+                    <line x1="142" y1="16" x2="130" y2="28" stroke="#000"/><line x1="162" y1="16" x2="174" y2="28" stroke="#000"/>
+                    <rect x="118" y="28" width="26" height="11" fill="#fff" stroke="#000"/><text x="131" y="35" font-size="4.8" text-anchor="middle">Yaprak</text>
+                    <rect x="156" y="28" width="42" height="11" fill="#efefef" stroke="#000"/><text x="177" y="35" font-size="4.8" font-weight="bold" text-anchor="middle">En Yaygın Sınıf</text>
+                    <text x="160" y="57" font-size="4.8" text-anchor="middle">Doğrulama Hatası Artmazsa Kalıcı!</text>
+                </svg>
+            </div>
+            <p>9. Karar ağaçlarında aşırı öğrenmeyi (overfitting) önlemek için uygulanan ve yukarıda şematize edilen Budama (Pruning) yöntemleri hakkında aşağıdakilerden hangisi <u>yansıtmaz</u>?</p>
+            <ol>
+                <li>Ön-budama (Pre-pruning), ağaç oluşturulurken belirli bir derinlikte veya minimum yaprak sayısında büyümeyi erken durdurur.</li>
+                <li>Azaltılmış Hata Budaması, iç düğümü yaprağa dönüştürdüğünde doğrulama hatası iki katına çıksa bile budamayı zorunlu olarak kalıcı yapar.</li>
+                <li>Sonradan budama (Post-pruning), ağaç tamamen büyütüldükten sonra alttan yukarıya doğru gereksiz dalların kesilmesi işlemidir.</li>
+                <li>Azaltılmış Hata Budaması (Reduced Error Pruning) karar vermek için ayrılmış bağımsız bir doğrulama (validation) veri kümesi kullanır.</li>
+                <li>İç düğüm kendi içindeki en yaygın sınıfa ait bir yaprağa dönüştürüldüğünde doğrulama hatası artmıyorsa budama işlemi onaylanır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 10: Cevap E (Olumsuz) -->
+        <div class="q">
+            <p>10. Karar ağaçlarının avantajları (Pros) ve dezavantajları (Cons) değerlendirildiğinde aşağıdaki ifadelerden hangisi <u>yanlıştır</u>?</p>
+            <ol>
+                <li>İnsan mantığına yakın oldukları için yorumlanabilirliği ve açıklanabilirliği en yüksek beyaz kutu (white-box) modellerdendir.</li>
+                <li>Sayısal verilerde standardizasyona veya Min-Max ölçeklendirmesine ihtiyaç duymadan verileri doğrudan işleyebilirler.</li>
+                <li>Eksik veriler (missing values) ile başa çıkabilirler ve hem kategorik hem de sayısal özellikleri aynı anda kullanabilirler.</li>
+                <li>Kısıtlanmadıklarında aşırı öğrenmeye (overfitting) çok meyillidirler ve küçük veri değişimlerinde tamamen farklı bir ağaç üretebilirler.</li>
+                <li>Veri ön işleme aşamasında tüm özelliklerin Z-Skoru ile ölçeklendirilmesi yapılmazsa karar ağaçları hiçbir düğümü bölemez.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 11: Cevap D (Olumlu) -->
+        <div class="q">
+            <p>11. Yapay sinir ağları ve Gradient Boosting modellerinde aşırı öğrenmeyi (overfitting) önlemek amacıyla kullanılan "Erken Durdurma" (Early Stopping) tekniği nasıl çalışır?</p>
+            <ol>
+                <li>Eğitim daha ilk iterasyonda durdurularak modelin ağırlıklarının rastgele başlangıç değerlerinde kalması sağlanır.</li>
+                <li>Doğrulama kümesi hiç kullanılmadan yalnızca eğitim hatasının sıfır olduğu son iterasyona kadar eğitim sürdürülür.</li>
+                <li>Her iterasyonda veri kümesindeki özelliklerin yarısı silinerek modelin eksik öğrenme bölgesine geçmesi zorlanır.</li>
+                <li>Her iterasyonda ayrı bir doğrulama (validation) seti izlenir; eğitim hatası düşmeye devam etse bile doğrulama hatasının artmaya başladığı noktada eğitim durdurulur.</li>
+                <li>Modelin öğrenme oranı her iterasyonda yüz katına çıkarılarak maliyet fonksiyonunun sonsuza ıraksaması sağlanır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 12: Cevap B (Olumsuz) -->
+        <div class="q">
+            <p>12. Bayes Teoremi ve Naive Bayes sınıflandırıcısının matematiksel varsayımları hakkında aşağıdakilerden hangisi <u>söylenemez</u>?</p>
+            <ol>
+                <li>Bayes teoremi bir olayın olasılığını önceden bilinen öncül olasılık (\(P(A)\)) ve yeni kanıtın olabilirliği (\(P(B|A)\)) üzerinden günceller.</li>
+                <li>Naive Bayes algoritması özellikler arasındaki tüm ikili ve üçlü bağımlılık etkileşimlerini eksiksiz hesapladığı için "Naive" adını alır.</li>
+                <li>Çok sayıda özellik bulunduğunda özellikler arasındaki tüm etkileşimleri doğrudan hesaplamak işlem yükü açısından imkansıza yakındır.</li>
+                <li>Algoritma sınıf etiketi (\(C\)) bilindiğinde tüm veri özelliklerinin (\(X_i\)) birbirinden koşullu bağımsız olduğunu varsayar.</li>
+                <li>Koşullu bağımsızlık varsayımı sayesinde sınıfın sonsal olasılığı \(P(C) \prod_{i=1}^{n} P(X_i | C)\) çarpım formülüne indirgenir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 13: Cevap A (Olumlu - Tablo 3) -->
+        <div class="q">
+            <table>
+                <tr><th>Olasılık Bileşeni</th><th>Sembol</th><th>Değer</th></tr>
+                <tr><td>E-postanın Spam Olma Öncül Olasılığı (Prior)</td><td>\(P(\text{Spam})\)</td><td>0.25</td></tr>
+                <tr><td>E-postanın Normal Olma Öncül Olasılığı</td><td>\(P(\text{Normal})\)</td><td>0.75</td></tr>
+                <tr><td>Spam E-postada "Ödül" Kelimesi Geçme Olabilirliği</td><td>\(P(\text{"Ödül"} \mid \text{Spam})\)</td><td>0.80</td></tr>
+                <tr><td>Normal E-postada "Ödül" Kelimesi Geçme Olabilirliği</td><td>\(P(\text{"Ödül"} \mid \text{Normal})\)</td><td>0.266</td></tr>
+                <tr><td>"Ödül" Kelimesinin Genel Geçme Kanıt Olasılığı (Evidence)</td><td>\(P(\text{"Ödül"})\)</td><td>0.40</td></tr>
+            </table>
+            <p>13. Yukarıdaki 5 satırlık tabloda verilen olasılık değerlerine göre, içinde **"Ödül"** kelimesi geçtiği bilinen bir e-postanın gerçekten **Spam** olma sonsal olasılığı \(P(\text{Spam} \mid \text{"Ödül"}) = \frac{P(\text{"Ödül"} \mid \text{Spam}) \cdot P(\text{Spam})}{P(\text{"Ödül"})}\) kaçtır?</p>
+            <ol>
+                <li>0.50</li>
+                <li>0.20</li>
+                <li>0.25</li>
+                <li>0.60</li>
+                <li>0.80</li>
+            </ol>
+        </div>
+
+        <!-- SORU 14: Cevap E (Olumsuz) -->
+        <div class="q">
+            <p>14. "Üretici" (Generative - Naive Bayes) ve "Ayrımcı" (Discriminative - Lojistik Regresyon, Karar Ağaçları) sınıflandırıcılar arasındaki farkları aşağıdakilerden hangisi <u>yansıtmaz</u>?</p>
+            <ol>
+                <li>Üretici modeller verinin nasıl üretildiğini modeller ve ortak olasılık dağılımını \(P(X,Y) = P(X|Y)P(Y)\) üzerinden hesaplar.</li>
+                <li>Üretici sınıflandırıcılar önce her sınıfın veri dağılım profilini öğrenir, ardından yeni verinin hangi profile daha çok uyduğuna bakar.</li>
+                <li>Ayrımcı sınıflandırıcılar doğrudan sınıflar arasındaki karar sınırını (decision boundary) çizmeye ve \(P(Y|X)\) olasılığını öğrenmeye odaklanır.</li>
+                <li>Ayrımcı modeller verinin her sınıf içinde nasıl üretildiğiyle ilgilenmez, yalnızca gözlemin karar sınırının hangi tarafında kaldığına bakar.</li>
+                <li>Naive Bayes doğrudan karar sınırını çizen ayrımcı bir modelken, Karar Ağaçları ortak olasılık dağılımını hesaplayan üretici modellerdir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 15: Cevap C (Olumlu) -->
+        <div class="q">
+            <p>15. Olasılık teorisindeki Monty Hall probleminde (1 araba, 2 keçi bulunan 3 kapı), yarışmacı 1. kapıyı seçip sunucu keçi olan 3. kapıyı bilinçli olarak açtığında, yarışmacının 2. kapıya geçmesi kazanma olasılığını neden iki katına çıkarır?</p>
+            <ol>
+                <li>Sunucunun kapı açması tüm geçmiş olasılıkları sildiği için yarışmacının kazanma şansını %100 kesinliğe ulaştırır.</li>
+                <li>İlk seçilen kapının araba olma olasılığı sunucu başka bir kapıyı açtığında 1/3'ten 0'a düşer.</li>
+                <li>İlk seçimde yanlış kapıyı seçme olasılığı 2/3'tür; neyin nerede olduğunu bilen sunucu yanlış bir kapıyı elediğinde bu 2/3'lük olasılık kütlesi seçilmeyen 2. kapıya geçer.</li>
+                <li>Kapı değiştirmek örneklem uzayındaki toplam kapı sayısını iki katına çıkardığı için olasılığı doğrudan artırır.</li>
+                <li>Sunucu her zaman arabanın olduğu kapıyı açtığı için kapalı kalan diğer kapının olasılığı otomatik olarak yükselir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 16: Cevap D (Olumsuz) -->
+        <div class="q">
+            <p>16. Metin sınıflandırmada (Spam filtreleme, duygu analizi) kullanılan Multinomial Naive Bayes uygulaması hakkında aşağıdakilerden hangisi <u>söylenemez</u>?</p>
+            <ol>
+                <li>Dökümanlar "Kelime Çantası" (Bag of Words) mantığıyla ele alınır ve kelimelerin cümle içindeki sırası önemsiz kabul edilir.</li>
+                <li>Bir e-postanın Spam olma olasılığı, Spam öncül olasılığı ile e-postadaki her kelimenin Spam sınıfındaki koşullu olasılıklarının çarpımıyla bulunur.</li>
+                <li>Hem Spam hem de Normal sınıf için olasılık çarpımı ayrı ayrı hesaplanır ve hangi sınıfın olasılık değeri büyükse metin o sınıfa atanır.</li>
+                <li>Eğitim kümesinde hiç geçmeyen bir kelime test metninde yer aldığında olasılık çarpımı sonsuza gittiği için tüm kelimeler silinir.</li>
+                <li>Kelime frekanslarının sıfır çıkıp tüm çarpımı sıfırlaması durumunda Laplace Yumuşatması (Add-1 Smoothing) uygulanarak sorun çözülür.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 17: Cevap B (Olumlu - SVG 2) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="205" height="60" viewBox="0 0 205 60">
+                    <rect x="8" y="4" width="85" height="46" fill="none" stroke="#000"/>
+                    <line x1="15" y1="42" x2="85" y2="12" stroke="#000" stroke-width="1.4"/>
+                    <circle cx="25" cy="36" r="2" fill="#000"/><circle cx="45" cy="22" r="2" fill="#000"/><circle cx="65" cy="28" r="2" fill="#000"/><circle cx="78" cy="14" r="2" fill="#000"/>
+                    <text x="50" y="47" font-size="4.8" text-anchor="middle">Sabit Parametre: y = w_0 + w_1 x</text>
+                    <text x="50" y="57" font-size="4.8" font-weight="bold" text-anchor="middle">Parametrik (Katı Varsayım)</text>
+
+                    <rect x="112" y="4" width="85" height="46" fill="none" stroke="#000"/>
+                    <path d="M 118 38 Q 135 10 155 32 T 190 14" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="2,1"/>
+                    <circle cx="122" cy="34" r="2" fill="#000"/><circle cx="138" cy="18" r="2" fill="#000"/><circle cx="158" cy="30" r="2" fill="#000"/><circle cx="185" cy="16" r="2" fill="#000"/>
+                    <text x="154" y="47" font-size="4.8" text-anchor="middle">Veriyle Büyüyen Esnek Yapı</text>
+                    <text x="154" y="57" font-size="4.8" font-weight="bold" text-anchor="middle">Non-Parametrik (Esnek Uyum)</text>
+                </svg>
+            </div>
+            <p>17. Yukarıda karşılaştırılan **Parametrik** (Doğrusal/Lojistik Regresyon, Naive Bayes) ve **Parametrik Olmayan** (K-NN, Karar Ağaçları) metotların temel farkı nedir?</p>
+            <ol>
+                <li>Parametrik metotlar hiçbir matematiksel parametre içermezken, parametrik olmayan metotlar yalnızca iki sabit katsayı kullanır.</li>
+                <li>Parametrik metotlar veri dağılımı hakkında katı varsayımlar yapar ve parametre sayısı veriden bağımsız sabittir; parametrik olmayan metotlar ise katı varsayım yapmaz ve karmaşıklığı veri büyüdükçe artar.</li>
+                <li>Parametrik metotların eğitim ve tahmin süreci çok yavaşken, parametrik olmayan K-NN modelinin tahmin süreci anlıktır.</li>
+                <li>Parametrik olmayan metotlar yalnızca doğrusal verileri modelleyebilirken, parametrik metotlar veri büyüdükçe yeni dallar ekler.</li>
+                <li>Her iki metot grubu da eğitim aşamasında veriyi yalnızca hafızaya kaydeder ve hiçbir zaman karar sınırı oluşturmaz.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 18: Cevap A (Olumsuz) -->
+        <div class="q">
+            <p>18. K-En Yakın Komşu (K-NN) algoritmasının özellikleri ve çalışma adımları kapsamına aşağıdakilerden hangisi <u>girmez</u>?</p>
+            <ol>
+                <li>Eğitim aşamasında verileri genelleştirerek karmaşık bir diferansiyel denklem kurması ve eğitim verilerini bellekten tamamen silmesi.</li>
+                <li>Parametrik olmayan (non-parametric) ve Tembel Öğrenme (Lazy Learning) yapan örnek tabanlı bir algoritma olması.</li>
+                <li>Tahmin yapılacağı zaman yeni gelen veri noktasının hafızadaki tüm eğitim verilerine olan uzaklığının hesaplanması.</li>
+                <li>Sınıflandırma için en yakın K komşuda çoğunluk oylaması (majority voting), regresyon için ise K komşunun hedef ortalamasının alınması.</li>
+                <li>Eşitlik (tie) durumunu bozmak için K değerinin genellikle tek sayı seçilmesi ve öncesinde mutlaka veri ölçeklendirme yapılması.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 19: Cevap E (Olumlu - Tablo 4) -->
+        <div class="q">
+            <table>
+                <tr><th>Özellik Kodu</th><th>Bilgi Kazancı Ağırlığı (\(w_i\))</th><th>Gözlem X Değeri (\(x_i\))</th><th>Gözlem Y Değeri (\(y_i\))</th><th>Karesel Fark \((x_i - y_i)^2\)</th></tr>
+                <tr><td>Özellik 1</td><td>2.0</td><td>5</td><td>2</td><td>9</td></tr>
+                <tr><td>Özellik 2</td><td>1.0</td><td>4</td><td>1</td><td>9</td></tr>
+                <tr><td>Özellik 3</td><td>2.0</td><td>6</td><td>3</td><td>9</td></tr>
+                <tr><td>Özellik 4</td><td>4.0</td><td>3</td><td>2</td><td>1</td></tr>
+                <tr><td>Özellik 5 (Gürültü)</td><td>0.0</td><td>9</td><td>1</td><td>64</td></tr>
+            </table>
+            <p>19. K-NN algoritmasında önemsiz özelliklerin gürültü yaratmasını önlemek için kullanılan Özellik Ağırlıklandırma (Feature Weighting) formülü \(D(x,y) = \sqrt{\sum_{i=1}^{5} w_i (x_i - y_i)^2}\) uyarınca, yukarıdaki tabloda verilen X ve Y gözlemleri arasındaki ağırlıklı uzaklık kaçtır?</p>
+            <ol>
+                <li>3.0</li>
+                <li>4.0</li>
+                <li>5.0</li>
+                <li>6.0</li>
+                <li>7.0</li>
+            </ol>
+        </div>
+
+        <!-- SORU 20: Cevap C (Olumsuz) -->
+        <div class="q">
+            <p>20. Örnek tabanlı öğrenmede kullanılan "Edited Instance-Based Learning" ve "Incremental Growth" yaklaşımları hakkında aşağıdakilerden hangisi <u>yanlıştır</u>?</p>
+            <ol>
+                <li>Edited Instance-Based Learning hafızada tutulan eğitim verilerinden aykırı değerlerin (noise) ve gereksiz örneklerin budanması işlemidir.</li>
+                <li>Sınıf sınırında olmayan ve modelin kararına etki etmeyen iç verilerin silinmesi hem hafıza kazandırır hem de tahmin hızını artırır.</li>
+                <li>Edited Instance-Based Learning hafızadaki verileri budadığında modelin tahmin süresi her zaman yüz kat uzar ve doğruluk sıfırlanır.</li>
+                <li>Incremental Growth (Artımlı Büyüme), yeni veriler geldikçe modeli sıfırdan eğitmek yerine yeni verileri mevcut bilgi tabanına ekleyerek büyütür.</li>
+                <li>Artımlı büyüme stratejisi eğitim aşamasında model kurmayan Tembel Öğrenme (Lazy Learning) algoritmaları için son derece uygundur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 21: Cevap A (Olumlu) -->
+        <div class="q">
+            <p>21. Örnek tabanlı öğrenmede arama maliyetini düşüren **K-D Tree** ile karar sınırlarını görselleştiren **Voronoi Diyagramı** nasıl çalışır?</p>
+            <ol>
+                <li>K-D Tree uzayı her düğümde belirli bir eksende ikiye bölerek sorgu süresini \(O(N)\)'den \(O(\log N)\)'e indirirken; Voronoi diyagramı uzayı her noktanın en yakın eğitim verisine (seed) olan yakınlığına göre bölgelere ayırarak 1-NN karar sınırlarını gösterir.</li>
+                <li>K-D Tree sorgu süresini \(O(N^2)\) düzeyine çıkarırken, Voronoi diyagramı yalnızca çok katmanlı sinir ağlarının ağırlıklarını günceller.</li>
+                <li>Voronoi diyagramı verileri ağaç yapısında indekslerken, K-D Tree yalnızca metin dökümanları arasındaki Kosinüs açısını hesaplar.</li>
+                <li>Her iki yöntem de eğitim verilerinin tamamını silerek yalnızca tek bir ortalama vektörü bellekte tutan parametrik modellerdir.</li>
+                <li>K-D Tree yalnızca kategorik verilerde çalışabilirken, Voronoi diyagramında bir bölgedeki noktalar kendi merkezine en uzak olan noktalardır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 22: Cevap E (Olumsuz - SVG 3) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="205" height="60" viewBox="0 0 205 60">
+                    <rect x="6" y="4" width="60" height="44" fill="none" stroke="#000"/>
+                    <line x1="12" y1="36" x2="60" y2="18" stroke="#000" stroke-width="1.2"/>
+                    <circle cx="16" cy="40" r="1.8" fill="#000"/><circle cx="30" cy="14" r="1.8" fill="#000"/><circle cx="45" cy="16" r="1.8" fill="#000"/><circle cx="56" cy="38" r="1.8" fill="#000"/>
+                    <text x="36" y="56" font-size="4.6" text-anchor="middle">Underfitting (Yüksek Bias)</text>
+
+                    <rect x="72" y="4" width="60" height="44" fill="none" stroke="#000"/>
+                    <path d="M 78 40 Q 102 -4 126 38" fill="none" stroke="#000" stroke-width="1.4"/>
+                    <circle cx="78" cy="40" r="1.8" fill="#000"/><circle cx="92" cy="15" r="1.8" fill="#000"/><circle cx="110" cy="16" r="1.8" fill="#000"/><circle cx="126" cy="38" r="1.8" fill="#000"/>
+                    <text x="102" y="56" font-size="4.6" font-weight="bold" text-anchor="middle">Dengeli (Occam Seçimi)</text>
+
+                    <rect x="138" y="4" width="60" height="44" fill="none" stroke="#000"/>
+                    <path d="M 144 40 C 150 5, 155 45, 162 14 C 170 -5, 175 45, 182 16 C 188 5, 190 35, 194 38" fill="none" stroke="#000" stroke-width="1.1"/>
+                    <circle cx="144" cy="40" r="1.8" fill="#000"/><circle cx="162" cy="14" r="1.8" fill="#000"/><circle cx="182" cy="16" r="1.8" fill="#000"/><circle cx="194" cy="38" r="1.8" fill="#000"/>
+                    <text x="168" y="56" font-size="4.6" text-anchor="middle">Overfitting (Yüksek Varyans)</text>
+                </svg>
+            </div>
+            <p>22. Yukarıda şematize edilen Eksik Öğrenme (Underfitting), Aşırı Öğrenme (Overfitting) ve Occam'ın Usturası (Occam's Razor) kavramlarını aşağıdakilerden hangisi <u>yansıtmaz</u>?</p>
+            <ol>
+                <li>Underfitting durumunda model çok basittir ve verideki örüntüyü öğrenemediği için hem eğitim hem de test hatası yüksektir (Yüksek Yanlılık).</li>
+                <li>Overfitting durumunda model çok karmaşıktır; gürültüyü ezberlediği için eğitim hatası çok düşükken test hatası çok yüksektir (Yüksek Varyans).</li>
+                <li>Occam'ın Usturası ilkesine göre her şey eşit olduğunda en basit açıklama en doğrusudur ve gereksiz karmaşıklıktan kaçınılmalıdır.</li>
+                <li>Aynı performansı veren iki model varsa Occam'ın Usturası gereği her zaman daha basit ve daha az parametreli olan seçilmelidir.</li>
+                <li>Eksik öğrenme (Underfitting) yaşayan bir modelde eğitim hatası mutlak sıfırken, aşırı öğrenen modelde eğitim hatası maksimumdur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 23: Cevap B (Olumlu) -->
+        <div class="q">
+            <p>23. Dengeli (Balanced) ve Dengesiz (Unbalanced - Örn: %99 Normal, %1 Fraud) veri kümelerinin model performansı üzerindeki etkisi ve çözüm yöntemleri nelerdir?</p>
+            <ol>
+                <li>Dengesiz verilerde modeller azınlık sınıfını her zaman %100 başarıyla yakalar ve hiçbir örnekleme yöntemine ihtiyaç duyulmaz.</li>
+                <li>Dengesiz veride model sürekli %99'luk çoğunluk sınıfını tahmin ederek yanıltıcı yüksek Accuracy alabilir; bu sorun Oversampling, Undersampling veya SMOTE yöntemleriyle çözülür.</li>
+                <li>Dengeli veri kümelerinde sınıfların oranı %99'a %1 iken, dengesiz veri kümelerinde sınıfların oranı %50'ye %50 birbirine eşittir.</li>
+                <li>SMOTE yöntemi veri kümesindeki tüm azınlık sınıfı örneklerini silerek sınıf dengesizliğini daha da artırmak için kullanılır.</li>
+                <li>Dengesiz veri kümelerinde F1-Skoru ve Recall metrikleri tamamen anlamsızlaşır ve yalnızca genel Accuracy metriği doğru sonuç verir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 24: Cevap D (Olumsuz) -->
+        <div class="q">
+            <p>24. Modelin görmediği veri üzerindeki genelleme yeteneğini ölçen Geçerleme (Validation) yöntemleri hakkında aşağıdakilerden hangisi <u>yanlıştır</u>?</p>
+            <ol>
+                <li>Holdout metodu veri setini rastgele eğitim ve test olarak ikiye böler (%70-%30); hızlıdır ancak bölünme şansı nedeniyle varyansı yüksektir.</li>
+                <li>Random Subsampling yöntemi Holdout metodunun birden fazla kez tekrarlanması ve elde edilen sonuçların ortalamasının alınmasıdır.</li>
+                <li>K-Fold Cross Validation veriyi K eşit parçaya böler; her seferinde K-1 parça eğitim, kalan 1 parça test için kullanılarak K kez tekrarlanır.</li>
+                <li>Stratified K-Fold yöntemi her katlamada sınıf oranlarını rastgele bozar ve özellikle dengesiz veri kümelerinde kullanılması kesinlikle yasaktır.</li>
+                <li>Bootstrap yöntemi yerine koyarak (with replacement) örneklem seçer; orijinal verinin yaklaşık %63.2'si eğitime girerken %36.8'i test seti olarak kullanılır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 25: Cevap C (Olumlu - Tablo 5) -->
+        <div class="q">
+            <table>
+                <tr><th>Gözlem Kodu</th><th>Ham Değer (\(X\))</th><th>Veri Minimumu (\(X_{min}\))</th><th>Veri Maksimumu (\(X_{max}\))</th><th>Hedef Aralık \([\text{newmin}, \text{newmax}]\)</th></tr>
+                <tr><td>Gözlem 1</td><td>20</td><td>20</td><td>100</td><td>\([-1.0, +1.0]\)</td></tr>
+                <tr><td>Gözlem 2</td><td>40</td><td>20</td><td>100</td><td>\([-1.0, +1.0]\)</td></tr>
+                <tr><td>Gözlem 3</td><td>60</td><td>20</td><td>100</td><td>\([-1.0, +1.0]\)</td></tr>
+                <tr><td>Gözlem 4</td><td>80</td><td>20</td><td>100</td><td>\([-1.0, +1.0]\)</td></tr>
+                <tr><td>Gözlem 5</td><td>100</td><td>20</td><td>100</td><td>\([-1.0, +1.0]\)</td></tr>
+            </table>
+            <p>25. Sayısal bir veriyi özel bir \([\text{newmin}, \text{newmax}]\) aralığına sıkıştıran Min-Max formülü \(X' = \frac{X - X_{min}}{X_{max} - X_{min}} \times (\text{newmax} - \text{newmin}) + \text{newmin}\) uyarınca, yukarıdaki tabloda **Gözlem 2 (\(X = 40\))** değerinin \([-1.0, +1.0]\) aralığındaki karşılığı kaçtır?</p>
+            <ol>
+                <li>-0.75</li>
+                <li>-0.25</li>
+                <li>-0.50</li>
+                <li>0.25</li>
+                <li>0.50</li>
+            </ol>
+        </div>
+
+        <!-- SORU 26: Cevap B (Olumsuz) -->
+        <div class="q">
+            <p>26. Mesafe ve benzerlik ölçümlerinden Öklid (Euclidean), Hamming ve Kosinüs (Cosine) metrikleri hakkında aşağıdakilerden hangisi <u>söylenemez</u>?</p>
+            <ol>
+                <li>Öklid mesafesi iki nokta arasındaki doğrusal (kuş uçuşu) mesafeyi ölçer ve L2 Normu olarak da bilinir.</li>
+                <li>Hamming mesafesi yalnızca sürekli ondalıklı sayılar arasındaki açıyı ölçer ve ikili (binary) verilerde hiçbir zaman kullanılamaz.</li>
+                <li>Hamming mesafesi eşit uzunluktaki kategorik veya ikili vektörler arasında birbirine uymayan (farklı olan) özelliklerin sayısıdır.</li>
+                <li>Kosinüs benzerliği iki vektörün büyüklüğü (magnitude) önemli olmadığında, yalnızca yönleri önemli olduğunda kullanılır.</li>
+                <li>Kosinüs benzerliği +1 (aynı yön) ile -1 (zıt yön) arasında değer alırken, Kosinüs mesafesi \(1 - \text{CosineSimilarity}\) ile hesaplanır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 27: Cevap D (Olumlu - Tablo 6) -->
+        <div class="q">
+            <table>
+                <tr><th>Karmaşıklık Matrisi Hücresi</th><th>Sembol</th><th>Gözlem Sayısı</th></tr>
+                <tr><td>Gerçekte Pozitif, Tahmin Pozitif</td><td>TP (True Positive)</td><td>70</td></tr>
+                <tr><td>Gerçekte Negatif, Tahmin Pozitif (Tip 1 Hata)</td><td>FP (False Positive)</td><td>20</td></tr>
+                <tr><td>Gerçekte Pozitif, Tahmin Negatif (Tip 2 Hata)</td><td>FN (False Negative)</td><td>30</td></tr>
+                <tr><td>Gerçekte Negatif, Tahmin Negatif</td><td>TN (True Negative)</td><td>80</td></tr>
+                <tr><td>Toplam Test Gözlemi</td><td>N</td><td>200</td></tr>
+            </table>
+            <p>27. Yukarıdaki 5 satırlık tabloda Karmaşıklık Matrisi (Confusion Matrix) sonuçları verilen bir sınıflandırma modelinin **Yanlış Pozitif Oranı (\(\text{FPR} = \frac{FP}{FP + TN} = 1 - \text{Specificity}\))** değeri kaçtır?</p>
+            <ol>
+                <li>0.10</li>
+                <li>0.15</li>
+                <li>0.25</li>
+                <li>0.20</li>
+                <li>0.80</li>
+            </ol>
+        </div>
+
+        <!-- SORU 28: Cevap A (Olumsuz) -->
+        <div class="q">
+            <p>28. Karmaşıklık Matrisi (Confusion Matrix) ve performans ölçümleri (Accuracy, Recall, Precision, Specificity, F1-Score) hakkında aşağıdakilerden hangisi <u>yanlıştır</u>?</p>
+            <ol>
+                <li>Çok sınıflı (\(N \times N\)) karmaşıklık matrisinde köşegen (diagonal) yanlış sınıflandırmaları, köşegen dışındaki hücreler ise doğru tahminleri gösterir.</li>
+                <li>Gerçekte hasta (pozitif) olan birine sağlıklı (negatif) denmesi False Negative (Tip 2 Hata) olup hastalık tespitinde çok tehlikelidir.</li>
+                <li>Recall (\(\frac{TP}{TP+FN}\)) gerçek pozitiflerin ne kadarının bulunduğunu ölçerken, Precision (\(\frac{TP}{TP+FP}\)) pozitif tahminlerin ne kadarının doğru olduğunu ölçer.</li>
+                <li>Spam filtrelemede önemli bir maili yanlışlıkla spam sanmak (False Positive) istenmediği için Precision metriği kritik önem taşır.</li>
+                <li>F-Ölçütü (F1-Score), Precision ve Recall'un harmonik ortalaması olup dengesiz veri kümelerinde Accuracy yerine kullanılması gereken ana metriktir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 29: Cevap E (Olumlu - SVG 4) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="195" height="62" viewBox="0 0 195 62">
+                    <line x1="25" y1="50" x2="170" y2="50" stroke="#000"/>
+                    <line x1="25" y1="50" x2="25" y2="6" stroke="#000"/>
+                    <line x1="25" y1="50" x2="170" y2="6" stroke="#666" stroke-dasharray="3,2"/>
+                    <path d="M 25 50 Q 28 8 170 6" fill="none" stroke="#000" stroke-width="1.5"/>
+                    <circle cx="25" cy="6" r="2.5" fill="#000"/><text x="65" y="13" font-size="4.8" font-weight="bold">Sol Üst Köşe (İdeal: AUC&rarr;1.0)</text>
+                    <text x="120" y="38" font-size="4.8" fill="#444">Köşegen Çizgi (AUC = 0.5)</text>
+                    <text x="98" y="59" font-size="4.8" text-anchor="middle">X Ekseni: FPR (Yanlış Pozitif Oranı)</text>
+                    <text x="12" y="28" font-size="4.8" text-anchor="middle" transform="rotate(-90 12 28)">Y: TPR</text>
+                </svg>
+            </div>
+            <p>29. Yukarıda gösterilen **ROC (Receiver Operating Characteristic)** eğrisi ve **AUC (Area Under the Curve)** metriğinin özellikleri nasıl yorumlanmalıdır?</p>
+            <ol>
+                <li>ROC eğrisi yalnızca tek bir sabit eşik değerini gösterir ve eğri sağ alt köşeye yaklaştıkça model kusursuz hale gelir.</li>
+                <li>AUC değeri 0.5 olan bir model sınıfları %100 kusursuz ayırırken, AUC değeri 1.0 olan model rastgele tahmin yapmaktadır.</li>
+                <li>ROC eğrisinin Y ekseninde Doğruluk (Accuracy), X ekseninde ise F1-Skoru yer alır.</li>
+                <li>AUC metriği yalnızca çok değişkenli doğrusal regresyon modellerinde karesel hatayı ölçmek için kullanılır.</li>
+                <li>Farklı eşik değerleri için Y ekseninde TPR (Recall) ve X ekseninde FPR çizilir; eğri sol üst köşeye ne kadar yakınsa (\(\text{AUC}=1\) kusursuz, \(\text{AUC}=0.5\) rastgele) modelin sınıfları ayırma kapasitesi o kadar iyidir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 30: Cevap C (Olumsuz) -->
+        <div class="q">
+            <p>30. Tek Değişkenli ve Çok Değişkenli Doğrusal Regresyon modelleri ile Karesel Hata (MSE) ve Hata Oranı (Error Rate) kavramları kapsamına aşağıdakilerden hangisi <u>girmez</u>?</p>
+            <ol>
+                <li>Tek değişkenli doğrusal regresyonun bağımlı değişken \(y\) ile tek bir bağımsız değişken \(x\) arasındaki ilişkiyi \(y = w_0 + w_1 x\) ile modellemesi.</li>
+                <li>Çok değişkenli doğrusal regresyonun birden fazla bağımsız değişken (\(x_1, \dots, x_n\)) kullanarak \(y = W^T X + b\) vektörel formülünü kurması.</li>
+                <li>Karesel Hata (MSE) formülünde farkların karesinin alınmasının pozitif ve negatif hataların birbirini götürmesini teşvik etmesi.</li>
+                <li>MSE fonksiyonunun (\(J(w) = \frac{1}{2N}\sum(\hat{y}_i - y_i)^2\)) tahmin ile gerçek değer arasındaki farkın karesini alarak büyük hataları cezalandırması.</li>
+                <li>Hata Oranının (Error Rate) yanlış tahmin sayısının toplam tahmine oranı olması ve regresyon yerine sınıflandırmada kullanılması.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 31: Cevap B (Olumlu - Tablo 7) -->
+        <div class="q">
+            <table>
+                <tr><th>Model Bileşeni</th><th>Girdi Özelliği Değeri (\(x_i\))</th><th>Öğrenilen Ağırlık (\(w_i\))</th><th>Çarpım Katkısı (\(w_i \cdot x_i\))</th></tr>
+                <tr><td>Özellik 1 (\(x_1\))</td><td>2.0</td><td>3.0</td><td>6.0</td></tr>
+                <tr><td>Özellik 2 (\(x_2\))</td><td>4.0</td><td>-1.5</td><td>-6.0</td></tr>
+                <tr><td>Özellik 3 (\(x_3\))</td><td>5.0</td><td>2.0</td><td>10.0</td></tr>
+                <tr><td>Bias / Kesişim (\(b\))</td><td>1.0 (Sabit)</td><td>1.0</td><td>1.0</td></tr>
+                <tr><td>Vektörel Denklem</td><td colspan="3">\(\hat{y} = W^T X + b = w_1 x_1 + w_2 x_2 + w_3 x_3 + b\)</td></tr>
+            </table>
+            <p>31. Çok değişkenli doğrusal regresyon modelinin (\(y = W^T X + b\)) bir gözlem için girdi değerleri, ağırlıkları ve bias terimi yukarıdaki 5 satırlık tabloda verilmiştir. Buna göre modelin üreteceği tahmin değeri (\(\hat{y}\)) kaçtır?</p>
+            <ol>
+                <li>9.0</li>
+                <li>11.0</li>
+                <li>12.0</li>
+                <li>15.0</li>
+                <li>23.0</li>
+            </ol>
+        </div>
+
+        <!-- SORU 32: Cevap D (Olumsuz) -->
+        <div class="q">
+            <p>32. Gradyan İnişi (Gradient Descent) optimizasyonu, Öğrenme Oranı (\(\alpha\)) ve minimum noktaları hakkında aşağıdakilerden hangisi <u>yanlıştır</u>?</p>
+            <ol>
+                <li>Maliyet fonksiyonunu minimize eden optimal ağırlıkları bulmak için fonksiyonun türevini (eğimini) hesaplayıp eğimin tersi yönünde adım atar.</li>
+                <li>Öğrenme oranı (\(\alpha\)) çok büyük seçilirse minimum noktası atlanıp ıraksanabilir (diverge); çok küçük seçilirse algoritma çok yavaş çalışır.</li>
+                <li>MSE gibi dışbükey (convex) fonksiyonlarda yalnızca tek bir çukur vardır ve bu çukur Global Minimum noktasını oluşturur.</li>
+                <li>Çok katmanlı sinir ağlarında maliyet fonksiyonu tam dışbükey (convex) olduğu için hiçbir zaman Yerel Minimum (Local Minimum) oluşmaz.</li>
+                <li>Yakınsama (Convergence), ağırlık güncellemelerinin çok küçülmesi ve maliyet fonksiyonunun sabit bir minimum değere yerleşmesi durumudur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 33: Cevap A (Olumlu) -->
+        <div class="q">
+            <p>33. Gradyan İnişi varyasyonlarından Batch Gradient Descent, Stochastic Gradient Descent (SGD) ve Mini-Batch Gradient Descent arasındaki temel çalışma farkı nedir?</p>
+            <ol>
+                <li>Batch GD her güncellemede tüm eğitim verisini kullanır (kararlı ama yavaş); SGD rastgele 1 tek örneklem kullanır (hızlı, zikzaklı, yerel minimumdan kaçabilir); Mini-Batch GD ise küçük paketlerle (32, 64) hız ve kararlılığı birleştirir.</li>
+                <li>Batch GD her adımda tek bir örnek kullanırken, SGD tüm veri kümesini aynı anda işleyerek en pürüzsüz yörüngeyi çizer.</li>
+                <li>Mini-Batch GD eğitim verisinin tamamını silerek yalnızca doğrulama kümesi üzerinde ağırlık güncellemesi yapar.</li>
+                <li>SGD algoritması hiçbir zaman yerel minimum çukurlarından çıkamazken, Batch GD gürültülü yapısı sayesinde kolayca kurtulur.</li>
+                <li>Her üç yöntem de ağırlıkları güncellemek için türev almak yerine yalnızca özelliklerin medyan değerlerini birbirinden çıkarır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 34: Cevap E (Olumsuz) -->
+        <div class="q">
+            <p>34. Lojistik Regresyon modeli, doğrusal karar sınırı ile Sigmoid ve Softmax fonksiyonları hakkında aşağıdakilerden hangisi <u>söylenemez</u>?</p>
+            <ol>
+                <li>Adında regresyon geçmesine rağmen doğrusal bir denklemin sonucunu 0 ile 1 arasına sıkıştırarak olasılık üreten bir sınıflandırma algoritmasıdır.</li>
+                <li>Sınıfları birbirinden ayırmak için özellik uzayında \(w_1 x_1 + w_2 x_2 + b = 0\) şeklinde doğrusal bir karar sınırı (çizgi veya düzlem) çizer.</li>
+                <li>Sigmoid fonksiyonu \(\sigma(z) = \frac{1}{1+e^{-z}}\) ikili (binary) sınıflandırmada kullanılır ve çıktıyı \([0, 1]\) aralığına büker.</li>
+                <li>Softmax fonksiyonu çoklu (multi-class) sınıflandırmada çıktı katmanındaki değerleri toplamı 1 olan orantılı olasılıklara dönüştürür.</li>
+                <li>Lojistik regresyon yalnızca etiketsiz verileri kümelemek için kullanılır ve çıktı katmanında her zaman basamak fonksiyonu bulundurur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 35: Cevap C (Olumlu) -->
+        <div class="q">
+            <p>35. Yapay sinir ağlarının temeli olan Perceptron modeli ve Widrow-Hoff (Delta) öğrenme kuralı nasıl çalışır?</p>
+            <ol>
+                <li>Girdileri birbirine bölerek hiçbir ağırlık kullanmadan doğrudan kategorik metin çıktıları üretir.</li>
+                <li>Doğrusal olarak ayrılamayan XOR gibi karmaşık problemleri tek bir nöronla sıfır hatayla çözer.</li>
+                <li>Perceptron girdileri ağırlıklarla çarpıp toplayarak (bias ekleyip) aktivasyondan geçirir ve doğrusal ayrılabilen problemleri çözer; Widrow-Hoff (Delta) kuralı ise \(w_i(\text{yeni}) = w_i(\text{eski}) + \eta(\text{Gerçek}-\text{Tahmin})x_i\) ile hataya dayalı ağırlık günceller.</li>
+                <li>Widrow-Hoff kuralı gerçek etiketleri hiç kullanmadan yalnızca girdi vektörünün normunu büyütmeye odaklanır.</li>
+                <li>Perceptron modeli yalnızca gözetimsiz boyut indirgeme yaparken, Delta kuralı karar ağaçlarını budamak için kullanılır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 36: Cevap B (Olumsuz) -->
+        <div class="q">
+            <p>36. Aktivasyon fonksiyonları (Step, Sign, Linear, Sigmoid) ile mantıksal kapılar (AND, OR, XOR) hakkında aşağıdakilerden hangisi <u>yanlıştır</u>?</p>
+            <ol>
+                <li>Aktivasyon fonksiyonları nörona gelen toplam sinyalin ne şiddetle aktarılacağını belirler ve ağa doğrusal olmayan (non-linear) özellik katar.</li>
+                <li>Tek katmanlı bir Perceptron modeli XOR problemini tek bir düz çizgiyle kolayca çözerken, AND ve OR kapılarını hiçbir şekilde çözemez.</li>
+                <li>Step fonksiyonu eşiği geçerse 1 geçemezse 0 üretir; Sign fonksiyonu +1 veya -1 üretir; Linear fonksiyon ise girdiyi \(f(x)=cx\) olarak aktarır.</li>
+                <li>XOR probleminde bir sınıfa ait noktalar çapraz köşelerde yer aldığı için doğrusal olarak ayrılamaz ve tek bir çizgiyle (Perceptron ile) çözülemez.</li>
+                <li>Minsky ve Papert'in XOR probleminin tek katmanlı Perceptron ile çözülemeyeceğini ispatlaması "AI Kışı"na yol açmış, çözüm Çok Katmanlı Ağlar (MLP) olmuştur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 37: Cevap D (Olumlu - SVG 5) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="205" height="58" viewBox="0 0 205 58">
+                    <rect x="8" y="14" width="38" height="24" fill="#efefef" stroke="#000"/><text x="27" y="28" font-size="4.8" text-anchor="middle">Girdi (X)</text>
+                    <line x1="46" y1="26" x2="68" y2="26" stroke="#000"/><text x="57" y="21" font-size="4.5" text-anchor="middle">X&middot;W+b</text>
+                    <rect x="68" y="10" width="54" height="32" fill="#fff" stroke="#000"/><text x="95" y="24" font-size="4.8" font-weight="bold" text-anchor="middle">Gizli Katmanlar</text><text x="95" y="33" font-size="4.5" text-anchor="middle">Z &rarr; &sigma;(Z)</text>
+                    <line x1="122" y1="26" x2="144" y2="26" stroke="#000"/>
+                    <rect x="144" y="14" width="48" height="24" fill="#dcdcdc" stroke="#000"/><text x="168" y="28" font-size="4.8" text-anchor="middle">Çıktı &amp; Hata (J)</text>
+                    <path d="M 165 40 Q 95 56 30 40" fill="none" stroke="#000" stroke-dasharray="2,1"/>
+                    <text x="98" y="54" font-size="4.8" font-weight="bold" text-anchor="middle">&larr; Geriye Yayılım (Backpropagation): Zincir Kuralı (&part;J / &part;w_i)</text>
+                </svg>
+            </div>
+            <p>37. Çok Katmanlı Algılayıcı (MLP) mimarisinde yukarıda şematize edilen **İleri Yayılım** ve **Geriye Yayılım (Backpropagation)** mekanizması nasıl işler?</p>
+            <ol>
+                <li>İleri yayılımda türevler hesaplanırken, geriye yayılımda hiçbir hata kullanılmadan yalnızca girdiler birbirleriyle toplanır.</li>
+                <li>Geriye yayılım yalnızca çıktı katmanındaki bias terimini günceller ve gizli katman ağırlıklarını başlangıç değerinde sabit tutar.</li>
+                <li>Nokta çarpımı işlemleri GPU üzerinde paralel çalışamadığı için MLP ağlarında her nöron sırayla tek tek eğitilir.</li>
+                <li>İleri yayılımda \(Z = X \cdot W + b\) nokta çarpımı ve aktivasyonla çıktı üretilir; Geriye Yayılımda ise hesaplanan hata Calculus'taki Zincir Kuralı ile geriye yayılarak her ağırlığın hataya katkısı (\(\frac{\partial J}{\partial w_i}\)) bulunur ve Gradient Descent ile ağırlıklar güncellenir.</li>
+                <li>Gizli katmanların tamamı kaldırıldığında MLP ağı doğrusal olmayan problemleri çok daha yüksek doğrulukla çözer.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 38: Cevap C (Olumsuz) -->
+        <div class="q">
+            <p>38. Destek Vektör Makineleri (SVM) algoritmasının karar sınırı ve marj yapısı hakkında aşağıdakilerden hangisi <u>söylenemez</u>?</p>
+            <ol>
+                <li>Hem sınıflandırma hem de regresyon için kullanılabilen güçlü bir gözetimli (denetimli) öğrenme algoritmasıdır.</li>
+                <li>Amacı veri noktalarını ayıran herhangi bir doğruyu değil, iki sınıfın noktalarına da en uzak (Maksimum Marj) olan hiperdüzlemi çizmektir.</li>
+                <li>Karar sınırına en uzak olan noktalar Destek Vektörü seçilirken, sınıra en yakın olan noktalar optimizasyondan tamamen silinir.</li>
+                <li>Karar sınırına (hiperdüzleme) en yakın olan ve marj sınırlarını doğrudan belirleyen kritik veri noktalarına Destek Vektörleri denir.</li>
+                <li>Hard Margin yaklaşımı verilerin doğrusal olarak hiçbir hata olmadan kusursuzca ayrıştırılabildiği varsayımına dayanır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 39: Cevap E (Olumlu - Tablo 8) -->
+        <div class="q">
+            <table>
+                <tr><th>SVM Model Bileşeni</th><th>Sembol / Açıklama</th><th>Değer</th></tr>
+                <tr><td>Ağırlık Vektörü Norm Karesi</td><td>\(\|w\|^2\)</td><td>16.0</td></tr>
+                <tr><td>Ceza (Penalty) Parametresi</td><td>\(C\)</td><td>3.0</td></tr>
+                <tr><td>1. ve 2. Noktaların Gevşeklik Değişkenleri</td><td>\(\xi_1, \; \xi_2\)</td><td>\(0.0, \; 1.0\)</td></tr>
+                <tr><td>3. ve 4. Noktaların Gevşeklik Değişkenleri</td><td>\(\xi_3, \; \xi_4\)</td><td>\(0.5, \; 2.5\)</td></tr>
+                <tr><td>Optimizasyon Maliyet Formülü</td><td colspan="2">\(\text{Maliyet} = \frac{1}{2}\|w\|^2 + C \sum_{i=1}^{4} \xi_i\)</td></tr>
+            </table>
+            <p>39. Soft-Margin Destek Vektör Makineleri (SVM) optimizasyon formülü \(\frac{1}{2}\|w\|^2 + C\sum_{i=1}^{4}\xi_i\) uyarınca, yukarıdaki 5 satırlık tabloda verilen parametre değerleriyle hesaplanan toplam maliyet değeri kaçtır?</p>
+            <ol>
+                <li>10.0</li>
+                <li>12.0</li>
+                <li>14.0</li>
+                <li>16.0</li>
+                <li>20.0</li>
+            </ol>
+        </div>
+
+        <!-- SORU 40: Cevap A (Olumsuz) -->
+        <div class="q">
+            <p>40. SVM algoritmasındaki Soft Margin, Gevşeklik Değişkeni (\(\xi\) - Slack Variable), Ceza Parametresi (\(C\)) ve Çekirdek Hilesi (Kernel Trick) hakkında aşağıdakilerden hangisi <u>yanlıştır</u>?</p>
+            <ol>
+                <li>Ceza parametresi \(C\) yüksek seçilirse model hatalara çok hoşgörülü davranarak marjı genişletir (Soft Margin), düşük seçilirse hiçbir hataya izin vermez.</li>
+                <li>Soft Margin, verilerde gürültü olduğunda aşırı öğrenmeyi (overfitting) önlemek için birkaç noktanın marjı ihlal etmesine izin verilmesidir.</li>
+                <li>Slack Variable (\(\xi\)), marjı ihlal eden bir veri noktasının doğru sınıra olan uzaklığını temsil eden matematiksel esneklik değişkenidir.</li>
+                <li>Verilerin düşük boyutta doğrusal bir çizgiyle ayrılamadığı durumlarda (XOR gibi) SVM algoritması Kernel Trick (Çekirdek Hilesi) kullanır.</li>
+                <li>Polinomsal veya RBF çekirdekleri verileri daha yüksek boyutlu bir uzaya projekte ederek orada düz bir düzlemle doğrusal ayrılabilir hale getirir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 41: Cevap C (Olumlu - Tablo 9) -->
+        <div class="q">
+            <table>
+                <tr><th>Küme Sayısı (\(K\))</th><th>Küme İçi Hata Kareler Toplamı (WCSS)</th><th>Bir Önceki \(K\)'ya Göre Hata Azalışı (\(\Delta \text{WCSS}\))</th></tr>
+                <tr><td>\(K = 1\)</td><td>9500</td><td>—</td></tr>
+                <tr><td>\(K = 2\)</td><td>6200</td><td>-3300 (Büyük Düşüş)</td></tr>
+                <tr><td>\(K = 3\)</td><td>1900</td><td>-4300 (Keskin Kırılma / Dirsek!)</td></tr>
+                <tr><td>\(K = 4\)</td><td>1750</td><td>-150 (Yataylaşma Başladı)</td></tr>
+                <tr><td>\(K = 5\)</td><td>1650</td><td>-100 (Marjinal Azalış)</td></tr>
+            </table>
+            <p>41. K-Means kümeleme algoritmasında farklı \(K\) küme sayıları için hesaplanan WCSS (Within-Cluster Sum of Squares) değerleri yukarıdaki 5 satırlık tabloda verilmiştir. **Dirsek (Elbow) Yöntemi**ne göre bu veri kümesi için en ideal **\(K\)** küme sayısı kaçtır?</p>
+            <ol>
+                <li>1</li>
+                <li>2</li>
+                <li>3</li>
+                <li>4</li>
+                <li>5</li>
+            </ol>
+        </div>
+
+        <!-- SORU 42: Cevap B (Olumsuz) -->
+        <div class="q">
+            <p>42. Gözetimsiz kümeleme algoritması K-Means'in çalışma adımları, mesafe ölçümleri ve kısıtları hakkında aşağıdakilerden hangisi <u>söylenemez</u>?</p>
+            <ol>
+                <li>Rastgele K merkez seçilir, her nokta en yakın merkeze atanır ve yeni kümelerin ağırlık merkezi hesaplanarak merkezler değişmeyene dek tekrarlanır.</li>
+                <li>Manhattan mesafesi dairesel/küresel kümeler oluşturup uç değerlere çok hassasken, Öklid mesafesi eşkenar dörtgen benzeri kümeler oluşturur.</li>
+                <li>Başlangıç noktalarının rastgele seçilmesi sonucunda yerel minimuma (local optima) takılabilir ve aykırı değerlerden (outliers) çok etkilenir.</li>
+                <li>Küme sayısını (K) baştan vermek gerekir ve doğru K değerini bulmak için WCSS grafiğindeki bükülme noktasına (Dirsek Yöntemi) bakılır.</li>
+                <li>K-Means algoritmasının zaman karmaşıklığı veri sayısı (\(n\)), küme sayısı (\(K\)), iterasyon (\(I\)) ve boyut (\(d\)) ile \(O(n \cdot K \cdot I \cdot d)\) şeklindedir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 43: Cevap D (Olumlu) -->
+        <div class="q">
+            <p>43. Hiyerarşik Kümeleme (Hierarchical Clustering) yöntemlerinden **Agglomerative** ve **Divisive** yaklaşımlar ile **Single, Complete ve Average Linkage** kriterleri nasıl çalışır?</p>
+            <ol>
+                <li>Hiyerarşik kümelemede başlangıçta K küme sayısının verilmesi zorunludur ve ağaç yapısı oluşturulamaz.</li>
+                <li>Agglomerative yaklaşım tüm veriyi tek kümeden bölerken, Divisive yaklaşım tekil noktaları birleştirerek yukarı çıkar.</li>
+                <li>Single Linkage en uzak noktaları baz alarak kompakt kümeler kurarken, Complete Linkage en yakın noktaları baz alarak uzun zincirler kurar.</li>
+                <li>Agglomerative aşağıdan yukarıya birleştirirken Divisive yukarıdan aşağıya böler; Single Linkage en yakın komşuyla uzun ince kümeler (zincirleme etkisi), Complete Linkage en uzak komşuyla kompakt kümeler kurar, Average Linkage ise tüm çiftlerin ortalamasıyla gürültüye en dirençli olandır.</li>
+                <li>Average Linkage yalnızca iki kümenin merkezleri arasındaki Manhattan mesafesini ölçer ve aykırı değerlere karşı en kırılgan yöntemdir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 44: Cevap A (Olumsuz - SVG 6) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="205" height="60" viewBox="0 0 205 60">
+                    <rect x="8" y="4" width="85" height="46" fill="none" stroke="#000"/>
+                    <circle cx="50" cy="26" r="4" fill="#000"/>
+                    <circle cx="30" cy="16" r="2.5" fill="#fff" stroke="#000"/><circle cx="70" cy="16" r="2.5" fill="#fff" stroke="#000"/>
+                    <circle cx="30" cy="36" r="2.5" fill="#fff" stroke="#000"/><circle cx="70" cy="36" r="2.5" fill="#fff" stroke="#000"/>
+                    <text x="50" y="47" font-size="4.6" text-anchor="middle">Sadece BMU Güncellenir</text>
+                    <text x="50" y="57" font-size="4.8" font-weight="bold" text-anchor="middle">Hard Competitive (WTA)</text>
+
+                    <rect x="112" y="4" width="85" height="46" fill="none" stroke="#000"/>
+                    <circle cx="154" cy="26" r="18" fill="#efefef" stroke="#000" stroke-dasharray="2,1"/>
+                    <circle cx="154" cy="26" r="4" fill="#000"/>
+                    <circle cx="144" cy="20" r="2.5" fill="#666" stroke="#000"/><circle cx="164" cy="20" r="2.5" fill="#666" stroke="#000"/>
+                    <circle cx="144" cy="32" r="2.5" fill="#666" stroke="#000"/><circle cx="164" cy="32" r="2.5" fill="#666" stroke="#000"/>
+                    <text x="154" y="47" font-size="4.6" text-anchor="middle">BMU + Komşular: &theta;(u,v,t)&middot;&alpha;(t)</text>
+                    <text x="154" y="57" font-size="4.8" font-weight="bold" text-anchor="middle">Soft Competitive (SOM)</text>
+                </svg>
+            </div>
+            <p>44. Yukarıda şematize edilen Kendini Düzenleyen Haritalar (Self-Organizing Maps - SOM / Kohonen Ağları) mimarisi hakkında aşağıdakilerden hangisi <u>yanlıştır</u>?</p>
+            <ol>
+                <li>Hard Competitive Learning yaklaşımında kazanan nörondan uzaklaşıldıkça diğer tüm nöronların ağırlıkları Gauss fonksiyonuyla artırılır.</li>
+                <li>Yüksek boyutlu verileri topolojik özelliklerini (komşuluk ilişkilerini) koruyarak 1 veya 2 boyutlu bir ızgaraya indirgeyen gözetimsiz sinir ağıdır.</li>
+                <li>Hard Competitive Learning (Winner-Takes-All) modelinde yalnızca girdi vektörüne en yakın ağırlığa sahip kazanan nöron (BMU) güncellenir.</li>
+                <li>Soft Competitive Learning modelinde sadece kazanan nöron değil, onun fiziksel komşuları da \(W_v(t+1) = W_v(t) + \theta(u,v,t)\alpha(t)(X(t)-W_v(t))\) ile güncellenir.</li>
+                <li>Komşuluk fonksiyonu \(\theta(u,v,t)\) genellikle Gaussian yapısındadır ve kazanan nörondan (BMU) uzaklaştıkça güncelleme etkisi sıfıra yaklaşır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 45: Cevap B (Olumlu - Tablo 10) -->
+        <div class="q">
+            <table>
+                <tr><th>Q-Learning Güncelleme Bileşeni</th><th>Sembol</th><th>Değer</th></tr>
+                <tr><td>Mevcut Durum-Eylem Kalite Değeri</td><td>\(Q(s, a)\)</td><td>20.0</td></tr>
+                <tr><td>Öğrenme Oranı (Learning Rate)</td><td>\(\alpha\)</td><td>0.50</td></tr>
+                <tr><td>Ortamdan Alınan Anlık Ödül</td><td>\(r\)</td><td>12.0</td></tr>
+                <tr><td>İndirim (Discount) Faktörü</td><td>\(\gamma\)</td><td>0.80</td></tr>
+                <tr><td>Yeni Durumdaki Maksimum Q Değeri</td><td>\(\max_{a'} Q(s', a')\)</td><td>35.0</td></tr>
+            </table>
+            <p>45. Pekiştirmeli öğrenmede kullanılan Q-Learning Bellman denklemi \(Q(s,a) \leftarrow Q(s,a) + \alpha [r + \gamma \max_{a'} Q(s',a') - Q(s,a)]\) uyarınca, yukarıdaki 5 satırlık tabloda verilen değerlerle hesaplanan yeni **\(Q(s,a)\)** değeri kaçtır?</p>
+            <ol>
+                <li>24.0</li>
+                <li>30.0</li>
+                <li>28.0</li>
+                <li>32.0</li>
+                <li>40.0</li>
+            </ol>
+        </div>
+
+        <!-- SORU 46: Cevap E (Olumsuz) -->
+        <div class="q">
+            <p>46. Pekiştirmeli Öğrenme (Reinforcement Learning) ve Markov Karar Süreci (MDP) kavramlarını aşağıdaki ifadelerden hangisi <u>yansıtmaz</u>?</p>
+            <ol>
+                <li>Eğitim verisi yoktur; bir ajan durumlar (states) evreninde eylemler (actions) gerçekleştirerek ortamdan aldığı ödülü maksimize etmeyi öğrenir.</li>
+                <li>Ödül fonksiyonu (Reward Function), ajanın o anki ödül ile gelecekteki potansiyel ödüllerin toplamını (Return) maksimize etme kuralıdır.</li>
+                <li>Markov özelliği, gelecekteki durumun yalnızca şu anki duruma ve seçilen eyleme bağlı olduğunu, geçmişin bir önemi olmadığını varsayar.</li>
+                <li>Q-Learning algoritması her durum-eylem ikilisi için ne kadar kalite puanı alınacağını Q-Tablosunda tutar ve Bellman denklemiyle günceller.</li>
+                <li>Bellman denklemindeki indirim faktörü (\(\gamma\)) yalnızca geçmişte alınan cezaları silmek için kullanılır ve gelecekteki ödüllerle hiçbir ilgisi yoktur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 47: Cevap A (Olumlu) -->
+        <div class="q">
+            <p>47. Veri ön işlemede kullanılan Kategorik Kodlama (Label, One-Hot, Two-Hot Encoding) yöntemleri ile "Özellik Seçimi" ve "Özellik Çıkarımı" arasındaki fark nedir?</p>
+            <ol>
+                <li>Label Encoding tam sayı atar (büyüklük yanılgısı riski taşır), One-Hot her kategoriye ayrı sütun açar (boyutluluğu artırır), Two-Hot ikili bit matrisiyle boyutu daha düşük tutar; ayrıca Özellik Seçimi mevcut sütunlardan alt küme seçerken Özellik Çıkarımı yeni özet özellikler yaratır.</li>
+                <li>One-Hot Encoding kategoriler arasında sahte büyüklük ilişkisi kurarken, Label Encoding sütun sayısını yüz katına çıkarır.</li>
+                <li>Özellik seçimi orijinal değişkenleri yok edip matematiksel izdüşümler yaratırken, özellik çıkarımı orijinal sütunları hiç değiştirmeden tutar.</li>
+                <li>Temel Bileşenler Analizi (PCA) hiçbir matematiksel dönüşüm yapmayan bir özellik seçimi yöntemidir.</li>
+                <li>Two-Hot Encoding yalnızca sürekli sayısal değişkenlerin ortalamasını sıfırlamak için kullanılan bir normalizasyon yöntemidir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 48: Cevap D (Olumsuz) -->
+        <div class="q">
+            <p>48. Özellik Seçimi yöntemlerinden Filtre (Filter), Sarıcı (Wrapper) ve Gömülü (Embedded) metotlar kapsamına aşağıdakilerden hangisi <u>girmez</u>?</p>
+            <ol>
+                <li>Filtre metotlarının modelden bağımsız olması ve Pearson korelasyonu (sürekli doğrusal) veya Ki-Kare testi (kategorik bağımsızlık) ile hızlı seçim yapması.</li>
+                <li>Özellik seçilirken özellik ile hedef arasında yüksek korelasyon istenmesi, ancak iki özelliğin kendi arasında korelasyonunun düşük (bağımsız) olmasının beklenmesi.</li>
+                <li>Sarıcı metotlarda İleri Yönlü Seçimin (SFS) boş kümeyle başlayıp özellik eklemesi, Geriye Yönlü Seçimin (SBS) ise tüm özelliklerle başlayıp en önemsizi atması.</li>
+                <li>Sarıcı (Wrapper) metotların hiçbir makine öğrenmesi modeli kullanmadan en hızlı sonucu vermesi ve aşırı öğrenme riskinin sıfır olması.</li>
+                <li>Plus-L Minus-R yönteminin SFS ve SBS'yi birleştirmesi; Gömülü (Embedded) metotların ise seçimi L1 Lasso veya ağaç önem skorlarıyla algoritmanın içine gömmesi.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 49: Cevap E (Olumlu) -->
+        <div class="q">
+            <p>49. Boyut indirgeme ve temsil öğrenmesi sağlayan **Temel Bileşenler Analizi (PCA)** ile **Otokodlayıcı (Autoencoder)** mimarisinin çalışma mekanizması nasıldır?</p>
+            <ol>
+                <li>PCA yalnızca etiketli verilerde çalışan bir sınıflandırıcıyken, Otokodlayıcılar darboğaz katmanında veri boyutunu genişletir.</li>
+                <li>PCA işleminde en küçük özdeğere sahip özvektör seçilirken, Otokodlayıcılarda Decoder katmanı giriş verisini sıkıştırır.</li>
+                <li>Her iki yöntem de gözetimli öğrenme algoritması olup eğitim sırasında gerçek sınıf etiketlerini çapraz entropi ile optimize eder.</li>
+                <li>PCA eksenleri birbirine her zaman paralel seçilirken, Otokodlayıcılar yalnızca karar ağaçlarının yaprak düğümlerinde çalışır.</li>
+                <li>PCA kovaryans matrisinin en yüksek özdeğerli (varyans miktarı) birbirine dik özvektörleriyle (yön) boyut küçültürken; gözetimsiz Otokodlayıcılar Encoder ile girdiyi dar Bottleneck (\(Z\)) uzayına sıkıştırıp Decoder ile orijinal veriyi (\(X'\)) yeniden oluşturmayı öğrenir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 50: Cevap C (Olumsuz) -->
+        <div class="q">
+            <p>50. Tavsiye Sistemleri (Recommender Systems), Matris Çarpanlarına Ayırma (SVD / PMF) ve Düzenlileştirme (L1 ve L2 Regularization) hakkında aşağıdakilerden hangisi <u>yanlıştır</u>?</p>
+            <ol>
+                <li>İçerik tabanlı filtreleme kullanıcının geçmişte beğendiği ürünlerin özelliklerine bakarken, İşbirlikçi Filtreleme benzer zevkli kullanıcı topluluğunun puanlarına dayanır.</li>
+                <li>Hafıza tabanlı sistemlerde Item-Item filtreleme User-Item'a göre daha stabil ve kolaydır; ancak matrisin boş olması Seyreklik (Sparsity) sorunu yaratır.</li>
+                <li>L1 (Lasso) düzenlileştirmesi ağırlıkların karesini cezalandırıp hiçbir ağırlığı sıfırlamazken, L2 (Ridge) düzenlileştirmesi önemsiz ağırlıkları tam 0 yapar.</li>
+                <li>Model tabanlı sistemlerde kullanılan SVD, seyrek kullanıcı-ürün matrisini (\(R\)) yoğun ve düşük boyutlu iki gizli matrisin çarpımı (\(U \times V^T\)) olarak ifade eder.</li>
+                <li>L1 düzenlileştirmesi mutlak değer cezasıyla (\(+\lambda\sum|w_i|\)) önemsiz ağırlıkları tam 0 yaparak özellik seçerken, L2 (\(+\lambda\sum w_i^2\)) ağırlıkları sıfıra yaklaştırır ama 0 yapmaz.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="answer-key">
+        <h2 style="text-align: center;">CEVAP ANAHTARI</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td>1. C</td><td>11. D</td><td>21. A</td><td>31. B</td><td>41. C</td>
+            </tr>
+            <tr>
+                <td>2. A</td><td>12. B</td><td>22. E</td><td>32. D</td><td>42. B</td>
+            </tr>
+            <tr>
+                <td>3. E</td><td>13. A</td><td>23. B</td><td>33. A</td><td>43. D</td>
+            </tr>
+            <tr>
+                <td>4. B</td><td>14. E</td><td>24. D</td><td>34. E</td><td>44. A</td>
+            </tr>
+            <tr>
+                <td>5. D</td><td>15. C</td><td>25. C</td><td>35. C</td><td>45. B</td>
+            </tr>
+            <tr>
+                <td>6. A</td><td>16. D</td><td>26. B</td><td>36. B</td><td>46. E</td>
+            </tr>
+            <tr>
+                <td>7. C</td><td>17. B</td><td>27. D</td><td>37. D</td><td>47. A</td>
+            </tr>
+            <tr>
+                <td>8. D</td><td>18. A</td><td>28. A</td><td>38. C</td><td>48. D</td>
+            </tr>
+            <tr>
+                <td>9. B</td><td>19. E</td><td>29. E</td><td>39. E</td><td>49. E</td>
+            </tr>
+            <tr>
+                <td>10. E</td><td>20. C</td><td>30. C</td><td>40. A</td><td>50. C</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

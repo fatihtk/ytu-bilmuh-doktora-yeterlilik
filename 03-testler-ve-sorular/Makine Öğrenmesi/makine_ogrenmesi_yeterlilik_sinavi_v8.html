@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İleri Veri Madenciliği Doktora Yeterlilik Sınavı V8 (50 Soru)</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 35px; background-color: #fff; color: #000; }
+        .header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 16px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 8px; }
+        .columns { column-count: 2; column-gap: 28px; column-rule: 1px solid #ccc; }
+        .q { margin-bottom: 11px; break-inside: avoid; page-break-inside: avoid; }
+        .q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+        ol { margin: 0; padding-left: 16px; list-style-type: upper-alpha; }
+        li { margin-bottom: 2.5px; text-align: justify; }
+        table { width: 100%; border-collapse: collapse; margin: 4px 0; font-size: 6.5pt; text-align: center; }
+        th, td { border: 1px solid #000; padding: 2.5px 4px; }
+        th { background-color: #f0f0f0; font-weight: bold; }
+        .svg-container { text-align: center; margin: 5px 0; border: 1px solid #ddd; padding: 4px; background: #fafafa; }
+        .table-title { font-size: 6.5pt; font-weight: bold; text-align: center; margin-top: 4px; background: #e8e8e8; padding: 2px; border: 1px solid #000; border-bottom: none; }
+        .answer-key { column-span: all; margin-top: 30px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        İLERİ VERİ MADENCİLİĞİ VE MAKİNE ÖĞRENMESİ DOKTORA YETERLİLİK SINAVI V8 (50 SORU)<br>
+        Kapsam: VM_all ve VM-Study_Ekstra (Analitik, Tablo ve Diyagram Destekli Değerlendirme) - Süre: 120 Dakika
+    </div>
+
+    <div class="columns">
+
+        <div class="q">
+            <p>1. Bir enerji dağıtım şirketi; abonelerin geçmiş tüketim alışkanlıklarına göre önceden etiketlenmemiş abone profillerini doğal gruplara ayırmak (I), bir trafo merkezinin mevcut yük ve sıcaklık değerlerinden anlık enerji kaybı miktarını (kW) hesaplamak (II), gelen arıza bildirimlerini 'Kritik' veya 'Standart' olarak etiketlemek (III) ve gelecek kış sezonundaki doğalgaz talebini zamana bağlı olarak tahmin etmek (IV) istiyor. Bu dört görev sırasıyla hangi veri madenciliği yaklaşımlarına karşılık gelir?</p>
+            <ol>
+                <li>I: Sınıflandırma, II: Kestirim, III: Kümeleme, IV: Öngörü</li>
+                <li>I: Kümeleme, II: Öngörü, III: Sınıflandırma, IV: Kestirim</li>
+                <li>I: Kümeleme, II: Kestirim, III: Sınıflandırma, IV: Öngörü</li>
+                <li>I: Kestirim, II: Kümeleme, III: Sepet Analizi, IV: Öngörü</li>
+                <li>I: Sepet Analizi, II: Kestirim, III: Öngörü, IV: Sınıflandırma</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 1: Kurumsal Yazılım Aboneliği İptal Veritabanı (\(N=10\)) (Soru 2 ve 3 için)</div>
+            <table>
+                <tr><th>ID</th><th>Firma Ölçeği</th><th>Destek Talebi</th><th>Sözleşme Türü</th><th>İptal (Hedef)</th></tr>
+                <tr><td>1</td><td>KOBİ</td><td>Yüksek</td><td>Aylık</td><td>Evet</td></tr>
+                <tr><td>2</td><td>Kurumsal</td><td>Düşük</td><td>Yıllık</td><td>Hayır</td></tr>
+                <tr><td>3</td><td>KOBİ</td><td>Yüksek</td><td>Aylık</td><td>Evet</td></tr>
+                <tr><td>4</td><td>KOBİ</td><td>Düşük</td><td>Yıllık</td><td>Hayır</td></tr>
+                <tr><td>5</td><td>Kurumsal</td><td>Yüksek</td><td>Aylık</td><td>Evet</td></tr>
+                <tr><td>6</td><td>KOBİ</td><td>Yüksek</td><td>Aylık</td><td>Hayır</td></tr>
+                <tr><td>7</td><td>KOBİ</td><td>Yüksek</td><td>Yıllık</td><td>Hayır</td></tr>
+                <tr><td>8</td><td>Kurumsal</td><td>Düşük</td><td>Yıllık</td><td>Hayır</td></tr>
+                <tr><td>9</td><td>KOBİ</td><td>Yüksek</td><td>Aylık</td><td>Evet</td></tr>
+                <tr><td>10</td><td>KOBİ</td><td>Yüksek</td><td>Aylık</td><td>Evet</td></tr>
+            </table>
+            <p>2. Tablo 1'deki veritabanına göre "IF (Firma Ölçeği = KOBİ) VE (Destek Talebi = Yüksek) VE (Sözleşme Türü = Aylık) THEN (İptal = Evet)" kuralının Kural Kapsamı (Rule Coverage) ve Kural Doğruluğu (Rule Accuracy) değerleri sırasıyla kaçtır?</p>
+            <ol>
+                <li>0.400 ve 0.800</li>
+                <li>0.500 ve 0.750</li>
+                <li>0.600 ve 0.800</li>
+                <li>0.500 ve 0.667</li>
+                <li>0.500 ve 0.800</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>3. Tablo 1'deki veritabanı üzerinde tanımlanan Kural 1: "IF (Destek Talebi = Yüksek) THEN (İptal = Evet)" kuralının Kural Kapsamı (Rule Coverage) değeri ile Kural 2: "IF (Sözleşme Türü = Aylık) THEN (İptal = Evet)" kuralının Kural Doğruluğu (Rule Accuracy) değeri sırasıyla kaçtır?</p>
+            <ol>
+                <li>0.600 ve 0.833</li>
+                <li>0.700 ve 0.833</li>
+                <li>0.700 ve 0.714</li>
+                <li>0.600 ve 0.750</li>
+                <li>0.833 ve 0.700</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 2: Sıralanmış Endüstriyel Basınç Ölçümleri (\(N=12\), \(\mu=80\), \(\sigma=25\)) (Soru 4, 5 ve 6 için)</div>
+            <table>
+                <tr><th>İndeks</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+                <tr><td>Değer (\(v\))</td><td>15</td><td>25</td><td>35</td><td>45</td><td>55</td><td>65</td><td>75</td><td>95</td><td>105</td><td>115</td><td>135</td><td>195</td></tr>
+            </table>
+            <p>4. Tablo 2'deki sıralı veri seti Min-Max normalizasyonu ile \([0, 9]\) aralığına dönüştürüldüğünde \(v = 65\) değerinin yeni karşılığı ve aynı veri setinde \(v = 45\) değerinin Z-Skoru (\(\mu = 80, \sigma = 25\)) sırasıyla kaçtır?</p>
+            <ol>
+                <li>2.50 ve -1.40</li>
+                <li>2.50 ve 1.40</li>
+                <li>2.25 ve -1.40</li>
+                <li>3.00 ve -1.20</li>
+                <li>2.50 ve -1.60</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>5. Tablo 2'deki veri setine Decimal Scaling uygulandığında \(v = 135\) değerinin yeni karşılığı kaç olur ve aynı veri seti \(K = 3\) ile Equal-Width (Eşit Genişlik) yöntemine göre kovalara bölündüğünde üçüncü kovaya (\([135, 195]\)) kaç eleman düşer?</p>
+            <ol>
+                <li>0.135 ve 4</li>
+                <li>1.350 ve 2</li>
+                <li>0.135 ve 6</li>
+                <li>0.135 ve 2</li>
+                <li>0.0135 ve 2</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>6. Tablo 2'deki \(N = 12\) elemanlı veri seti \(K = 3\) ile Equal-Depth (Eşit Derinlik) yöntemiyle kovalara bölünüyor. Birinci kovaya "Smoothing by Mean", ikinci ve üçüncü kovalara "Smoothing by Boundary" uygulandığında; \(v = 35\), \(v = 65\) ve \(v = 135\) elemanlarının düzleştirilmiş yeni değerleri sırasıyla kaçtır?</p>
+            <ol>
+                <li>30, 55 ve 195</li>
+                <li>30, 55 ve 105</li>
+                <li>35, 55 ve 105</li>
+                <li>30, 95 ve 105</li>
+                <li>30, 72.5 ve 137.5</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>7. Veri ön işleme aşamasında kullanılan ölçeklendirme (scaling) ve kovalara bölme (binning) yöntemlerinin matematiksel özellikleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Min-Max normalizasyonu aykırı değerler bulunduğunda verileri her zaman geniş aralıklara dengeli yayar.</li>
+                <li>Z-Score ölçeklendirme yöntemi dönüştürülen tüm değerleri sıfır ile bir aralığına kesin sıkıştırır.</li>
+                <li>Equal-Width kovalara bölme yöntemi aykırı değerler varken her kovaya eşit eleman atar.</li>
+                <li>Smoothing by Mean işleminde kovadaki değerler en yakın uç sınır değerine yuvarlanır.</li>
+                <li>Smoothing by Boundary işleminde kovadaki her değer kendisine yakın uç sınıra çekilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="svg-container">
+                <div style="font-weight:bold; font-size:6.5pt; margin-bottom:3px;">Şekil 1: Sol Panel - Kutu Grafiği (\(N=12\)) | Sağ Panel - 2B Uzaklık Tabanlı Aykırı Değer Uzayı (Soru 8 ve 9 için)</div>
+                <svg width="310" height="105" viewBox="0 0 310 105">
+                    <!-- Left Panel: Box Plot -->
+                    <rect x="4" y="4" width="148" height="96" fill="none" stroke="#aaa" stroke-dasharray="2,2"/>
+                    <text x="6" y="16" font-size="5.3" font-weight="bold">D = [6, 10, 14, 18, 22, 24, 28, 30, 34, 38, 42, 85]</text>
+                    <line x1="15" y1="58" x2="122" y2="58" stroke="#000" stroke-width="1"/>
+                    <line x1="15" y1="48" x2="15" y2="68" stroke="#000" stroke-width="1.5"/>
+                    <rect x="36" y="40" width="52" height="36" fill="#e6effa" stroke="#000" stroke-width="1.2"/>
+                    <line x1="62" y1="40" x2="62" y2="76" stroke="#d00" stroke-width="1.5"/>
+                    <line x1="112" y1="48" x2="112" y2="68" stroke="#000" stroke-width="1.5"/>
+                    <circle cx="140" cy="58" r="3" fill="#d00"/>
+                    <text x="29" y="88" font-size="5.8">Q1=?</text>
+                    <text x="51" y="35" font-size="5.8" fill="#d00">Q2=26</text>
+                    <text x="78" y="88" font-size="5.8">Q3=?</text>
+                    <text x="132" y="73" font-size="5.8" fill="#d00">85</text>
+
+                    <!-- Right Panel: 2D Distance Outlier -->
+                    <rect x="156" y="4" width="150" height="96" fill="none" stroke="#aaa" stroke-dasharray="2,2"/>
+                    <line x1="170" y1="86" x2="298" y2="86" stroke="#000" stroke-width="1"/>
+                    <line x1="170" y1="86" x2="170" y2="12" stroke="#000" stroke-width="1"/>
+                    <circle cx="185" cy="60" r="2.5" fill="#0055cc"/><text x="171" y="54" font-size="5.5">K1(1,2)</text>
+                    <circle cx="204" cy="74" r="2.5" fill="#0055cc"/><text x="196" y="83" font-size="5.5">K2(2,1)</text>
+                    <circle cx="204" cy="60" r="2.5" fill="#0055cc"/><text x="208" y="62" font-size="5.5">K3(2,2)</text>
+                    <circle cx="204" cy="44" r="2.5" fill="#0055cc"/><text x="195" y="38" font-size="5.5">K4(2,3)</text>
+                    <circle cx="262" cy="60" r="2.5" fill="#cc6600"/><text x="252" y="71" font-size="5.5">K5(5,2)</text>
+                    <circle cx="262" cy="22" r="2.5" fill="#d00"/><text x="252" y="32" font-size="5.5">K6(5,6)</text>
+                </svg>
+            </div>
+            <p>8. Şekil 1'in sol panelinde verilen sıralı \(D = [6, 10, 14, 18, 22, 24, 28, 30, 34, 38, 42, 85]\) veri setine ait Kutu Grafiği (Box Plot) analizinde; Birinci Çeyrek (\(Q_1\)), Üçüncü Çeyrek (\(Q_3\)) ve Üst Sınır (Upper Fence) değerleri sırasıyla kaçtır?</p>
+            <ol>
+                <li>16.0, 36.0 ve 66.0</li>
+                <li>14.0, 38.0 ve 74.0</li>
+                <li>16.0, 34.0 ve 61.0</li>
+                <li>18.0, 36.0 ve 63.0</li>
+                <li>16.0, 36.0 ve 56.0</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>9. Şekil 1'in sağ panelindeki 2B uzayda yer alan 6 nokta için Manhattan (\(L_1\)) uzaklığına göre yarıçap \(r = 3\) alındığında; \(K_5(5, 2)\) noktasının \(r \le 3\) komşuluğundaki nokta sayısı (kendisi hariç) kaçtır ve bir noktanın normal sayılması için en az \(k = 2\) komşusu olması gerektiğinde hangi noktalar aykırı değer (outlier) olur?</p>
+            <ol>
+                <li>0; K5 ve K6</li>
+                <li>1; Yalnızca K6</li>
+                <li>1; K5 ve K6</li>
+                <li>2; Yalnızca K6</li>
+                <li>1; K4, K5 ve K6</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>10. Normal (Gauss) dağıldığı varsayılan bir üretim veri setinde ortalama \(\mu = 200\) ve varyans \(\sigma^2 = 256\) olarak hesaplanmıştır. Bu veri setindeki \(x_1 = 144\) gözleminin Z-Skoru kaçtır ve ortalama/varyans tabanlı \(3\sigma\) kuralına göre \(x_1 = 144\) ile \(x_2 = 240\) gözlemlerinden hangisi aykırı değer (outlier) olarak sınıflandırılır?</p>
+            <ol>
+                <li>-3.50; Her ikisi de</li>
+                <li>-2.50; Yalnızca x1</li>
+                <li>-3.50; Yalnızca x2</li>
+                <li>-3.50; Yalnızca x1</li>
+                <li>-0.22; Hiçbiri</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>11. Veri madenciliğinde aykırı değer (outlier) tespitinde kullanılan istatistiksel ve uzaklık tabanlı yöntemlerin özellikleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Uzaklık tabanlı aykırı değer tespiti her zaman normal dağılım varsayımıyla çalışır.</li>
+                <li>Ortalama ve varyans yöntemi aşırı uç değerlerin maskeleme etkisine çok açıktır.</li>
+                <li>Kutu grafiği yöntemi sağa çarpık verilerde hiçbir zaman yanlış alarm üretmez.</li>
+                <li>İndeksleme ağaçları kullanılmadığında uzaklık tabanlı yöntemin karmaşıklığı her zaman doğrusal kalır.</li>
+                <li>Çeyrekler açıklığı veri setindeki en büyük değer ile ortalamanın mutlak farkıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 3: Chi-Merge (\(\chi^2\)) Müşteri Yaşı Ayrıklaştırma Frekans Tablosu (Soru 12, 13 ve 14 için)</div>
+            <table>
+                <tr><th>Aralık Kodu</th><th>Yaş Aralığı</th><th>Satın Alma: Evet (\(C_1\))</th><th>Satın Alma: Hayır (\(C_2\))</th><th>Satır Toplamı</th></tr>
+                <tr><td>\(B_1\)</td><td>\([18 - 25)\)</td><td>6</td><td>14</td><td>20</td></tr>
+                <tr><td>\(B_2\)</td><td>\([25 - 35)\)</td><td>9</td><td>21</td><td>30</td></tr>
+                <tr><td>\(B_3\)</td><td>\([35 - 50)\)</td><td>21</td><td>9</td><td>30</td></tr>
+            </table>
+            <p>12. Tablo 3'te verilen komşu \(B_1\) \([18-25)\) ve \(B_2\) \([25-35)\) aralıkları kendi aralarında \(2 \times 2\)'lik bir alt tablo (toplam 50 kayıt) olarak değerlendirildiğinde; \(E_{11}\) (\(B_1\), Evet) ve \(E_{22}\) (\(B_2\), Hayır) beklenen frekansları ile bu iki aralığın \(\chi^2\) değeri sırasıyla kaçtır?</p>
+            <ol>
+                <li>7.5, 17.5 ve 1.25</li>
+                <li>6.0, 21.0 ve 3.84</li>
+                <li>9.0, 14.0 ve 0.00</li>
+                <li>10.0, 15.0 ve 2.40</li>
+                <li>6.0, 21.0 ve 0.00</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>13. Tablo 3'teki komşu \(B_2\) \([25-35)\) ve \(B_3\) \([35-50)\) aralıkları kendi aralarında \(2 \times 2\)'lik bir alt tablo (toplam 60 kayıt) olarak Chi-Merge testine tabi tutulduğunda; her bir hücrenin beklenen frekansı (\(E_{ij}\)) ile bu iki aralık arasındaki toplam \(\chi^2\) değeri sırasıyla kaçtır?</p>
+            <ol>
+                <li>15.0 ve 9.60</li>
+                <li>15.0 ve 4.80</li>
+                <li>12.0 ve 9.60</li>
+                <li>15.0 ve 8.34</li>
+                <li>30.0 ve 9.60</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>14. Tablo 3'teki aralıklar için serbestlik derecesi 1'de Ki-Kare (\(\chi^2\)) eşik değeri 3.84 alındığında, Chi-Merge algoritmasının ilk iterasyonda alacağı birleştirme (merge) kararı aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>B2 ve B3 aralıkları birleştirilerek [25-50) oluşturulur, B1 aralığı ise ayrı tutulur.</li>
+                <li>Üç aralığın tamamı eşik değerin altında kaldığından [18-50) olarak hemen tekil birleştirilir.</li>
+                <li>B1 ve B2 aralıkları birleştirilerek [18-35) oluşturulur, B3 aralığı ise ayrı tutulur.</li>
+                <li>B1 ve B3 aralıkları doğrudan birleştirilirken ortada bulunan B2 aralığı ayrı bırakılır.</li>
+                <li>Tüm Ki-Kare değerleri eşikten büyük olduğundan hiçbir aralık birleştirilmeden ayrı olarak korunur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 4: Gözetimli Öznitelik Seçimi (Welch's T-İstatistiği) Veri Seti (Soru 15 ve 16 için)</div>
+            <table>
+                <tr><th>Grup (Sınıf)</th><th>Örneklem (\(n\))</th><th>\(F_1\) (Titreşim) Ölçümleri</th><th>\(F_2\) (Akım) Ölçümleri</th></tr>
+                <tr><td>Sınıf A (Sağlam)</td><td>\(n_A = 4\)</td><td>\(24, 24, 36, 36 \quad (\mu_A = 30)\)</td><td>\(28, 28, 52, 52 \quad (\mu_A = 40)\)</td></tr>
+                <tr><td>Sınıf B (Arızalı)</td><td>\(n_B = 4\)</td><td>\(7, 7, 23, 23 \quad (\mu_B = 15)\)</td><td>\(14, 14, 46, 46 \quad (\mu_B = 30)\)</td></tr>
+            </table>
+            <p>15. Tablo 4'teki verilere ve \(Var = \frac{\sum(x-\mu)^2}{n}\) formülüne göre; \(F_1\) özniteliğinin A sınıfındaki varyansı (\(Var_A(F_1)\)), B sınıfındaki varyansı (\(Var_B(F_1)\)) ve \(F_1\) özniteliğinin Standart Hatası (\(SE_{F1} = \sqrt{Var_A/n_A + Var_B/n_B}\)) sırasıyla kaçtır?</p>
+            <ol>
+                <li>12, 16 ve 5.0</li>
+                <li>36, 64 ve 25.0</li>
+                <li>18, 32 ve 5.0</li>
+                <li>36, 64 ve 5.0</li>
+                <li>36, 64 ve 7.0</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>16. Tablo 4'teki verilere göre; \(F_2\) özniteliğinin Standart Hatası (\(SE_{F2}\)) ile Standart Hata T-İstatistiği formülüne (\(Score(F_i) = \frac{|\mu_A - \mu_B|}{SE_{Fi}}\)) göre hesaplanan \(Score(F_1)\) ve \(Score(F_2)\) kalite skorları sırasıyla kaçtır?</p>
+            <ol>
+                <li>10.0, 1.50 ve 1.00</li>
+                <li>10.0, 3.00 ve 1.00</li>
+                <li>20.0, 3.00 ve 0.50</li>
+                <li>10.0, 3.00 ve 2.00</li>
+                <li>100.0, 3.00 ve 1.00</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 5: Etiketsiz Sunucu Log Veri Seti (\(N=8\) Kayıt) (Soru 17 ve 18 için)</div>
+            <table>
+                <tr><th>Kayıt</th><th>\(F_1\) (Protokol)</th><th>\(F_2\) (Şifreleme)</th><th>\(F_3\) (Port Durumu)</th><th>Kayıt</th><th>\(F_1\) (Protokol)</th><th>\(F_2\) (Şifreleme)</th><th>\(F_3\) (Port Durumu)</th></tr>
+                <tr><td>K1</td><td>HTTPS</td><td>TLS</td><td>Açık</td><td>K5</td><td>FTP</td><td>Yok</td><td>Açık</td></tr>
+                <tr><td>K2</td><td>HTTPS</td><td>TLS</td><td>Kısıtlı</td><td>K6</td><td>FTP</td><td>Yok</td><td>Kısıtlı</td></tr>
+                <tr><td>K3</td><td>SSH</td><td>TLS</td><td>Açık</td><td>K7</td><td>SMTP</td><td>Yok</td><td>Açık</td></tr>
+                <tr><td>K4</td><td>SSH</td><td>TLS</td><td>Kısıtlı</td><td>K8</td><td>SMTP</td><td>Yok</td><td>Kısıtlı</td></tr>
+            </table>
+            <p>17. Tablo 5'teki 8 kayıtlık etiketsiz veri setine Entropi tabanlı Gözetimsiz Öznitelik İndirgeme ("Leave-One-Feature-Out") yöntemi uygulandığında; temel entropi (\(E_{\text{Total}}\)), \(F_1\) çıkarıldığında kalan entropi (\(E_{-1}\)) ve \(F_2\) çıkarıldığında kalan entropi (\(E_{-2}\)) değerleri sırasıyla kaç bittir?</p>
+            <ol>
+                <li>3.0, 3.0 ve 2.0</li>
+                <li>3.0, 2.0 ve 2.0</li>
+                <li>3.0, 2.0 ve 3.0</li>
+                <li>2.0, 1.0 ve 2.0</li>
+                <li>3.0, 1.5 ve 3.0</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>18. Tablo 5'teki veri seti üzerinde gerçekleştirilen "Leave-One-Feature-Out" entropi analizinin sonucuna göre hangi öznitelik gereksizdir (redundant) ve veri setinden silinmelidir?</p>
+            <ol>
+                <li>F2 özniteliği silinmelidir çünkü çıkarıldığında sistemin toplam entropisi üç bitte sabit kalmaktadır.</li>
+                <li>F1 özniteliği silinmelidir çünkü dört farklı protokol içerdiğinden entropiyi gereksiz yere artırmaktadır.</li>
+                <li>F3 özniteliği silinmelidir çünkü çıkarıldığında eşsiz kayıt sayısı dörde düşerek entropiyi azaltmaktadır.</li>
+                <li>F1 ve F3 birlikte silinmelidir çünkü ikisi çıkarıldığında kalan entropiler birbirine eşittir.</li>
+                <li>Hiçbir öznitelik silinmemelidir çünkü başlangıç durumunda sekiz kaydın tamamı birbirinden tamamen farklıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="svg-container">
+                <div style="font-weight:bold; font-size:6.5pt; margin-bottom:2px;">Şekil 2: 5 Boyutlu Veri Setinin PCA Özdeğer (Eigenvalue) Spektrumu (Soru 19 için)</div>
+                <svg width="295" height="75" viewBox="0 0 295 75">
+                    <line x1="25" y1="60" x2="185" y2="60" stroke="#000" stroke-width="1"/>
+                    <line x1="25" y1="60" x2="25" y2="10" stroke="#000" stroke-width="1"/>
+                    <rect x="33" y="13" width="20" height="47" fill="#0055cc" stroke="#000"/>
+                    <text x="31" y="10" font-size="5.6" font-weight="bold">λ1=11.0</text><text x="36" y="69" font-size="5.8">PC1</text>
+                    <rect x="63" y="38" width="20" height="22" fill="#3388ff" stroke="#000"/>
+                    <text x="63" y="35" font-size="5.6" font-weight="bold">λ2=5.0</text><text x="66" y="69" font-size="5.8">PC2</text>
+                    <rect x="93" y="48" width="20" height="12" fill="#99c2ff" stroke="#000"/>
+                    <text x="93" y="45" font-size="5.6">λ3=2.5</text><text x="96" y="69" font-size="5.8">PC3</text>
+                    <rect x="123" y="54" width="20" height="6" fill="#cce0ff" stroke="#000"/>
+                    <text x="123" y="51" font-size="5.6">λ4=1.0</text><text x="126" y="69" font-size="5.8">PC4</text>
+                    <rect x="153" y="57" width="20" height="3" fill="#e6f0ff" stroke="#000"/>
+                    <text x="153" y="54" font-size="5.6">λ5=0.5</text><text x="156" y="69" font-size="5.8">PC5</text>
+                    <rect x="192" y="14" width="96" height="46" fill="#fff" stroke="#000"/>
+                    <text x="197" y="26" font-size="5.8" font-weight="bold">PCA Özdeğer Özeti:</text>
+                    <text x="197" y="37" font-size="5.8">• Toplam Varyans = 20.0</text>
+                    <text x="197" y="47" font-size="5.8">• Seçilen: PC1 ve PC2</text>
+                    <text x="197" y="56" font-size="5.8">• Atılan: PC3, PC4, PC5</text>
+                </svg>
+            </div>
+            <p>19. Şekil 2'de 5 boyutlu bir veri setinin standartlaştırıldıktan sonra hesaplanan Kovaryans matrisine ait özdeğerleri (\(\lambda_1 = 11.0, \lambda_2 = 5.0, \lambda_3 = 2.5, \lambda_4 = 1.0, \lambda_5 = 0.5\)) verilmiştir. Yalnızca birinci temel bileşen (\(PC_1\)) seçildiğinde açıklanan varyans yüzdesi ile ilk iki temel bileşen (\(PC_1\) ve \(PC_2\)) seçildiğinde açıklanan kümülatif varyans yüzdesi sırasıyla kaçtır?</p>
+            <ol>
+                <li>50 ve 75</li>
+                <li>55 ve 75</li>
+                <li>60 ve 85</li>
+                <li>55 ve 85</li>
+                <li>55 ve 80</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>20. Bir kredi veri setinde 720 "Düşük Risk", 360 "Orta Risk" ve 120 "Yüksek Risk" (Toplam \(N = 1200\)) müşteri kaydı bulunmaktadır. Bu veri setine %25 oranında Tabakalı Örnekleme (Stratified Sampling) uygulanarak örneklem indirgeme (Sample Reduction) yapıldığında, oluşturulan 300 kayıtlık yeni alt örneklemde yer alacak "Düşük Risk" ve "Orta Risk" kayıt sayıları sırasıyla kaç olur?</p>
+            <ol>
+                <li>180 ve 60</li>
+                <li>150 ve 90</li>
+                <li>100 ve 100</li>
+                <li>180 ve 90</li>
+                <li>200 ve 70</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 6: Karar Ağacı Aday Öznitelik Dallanma Özeti (\(N=16\): 8 Evet, 8 Hayır) (Soru 21 ve 22 için)</div>
+            <table>
+                <tr><th>Aday Öznitelik</th><th>Alt Dal (Değer)</th><th>Kayıt Sayısı (\(|S_v|\))</th><th>Sınıf: Evet (+)</th><th>Sınıf: Hayır (-)</th><th>Alt Düğüm Entropisi</th></tr>
+                <tr><td rowspan="2">Öznitelik K (Üyelik Tipi)</td><td>Standart</td><td>8</td><td>1</td><td>7</td><td>0.544 bit</td></tr>
+                <tr><td>VIP</td><td>8</td><td>7</td><td>1</td><td>0.544 bit</td></tr>
+                <tr><td colspan="6"><b>Sürekli Öznitelik L (Sıralanmış 5 Gözlem Kesiti):</b> \((12: +), \quad (18: +), \quad (26: -), \quad (34: -), \quad (46: +)\)</td></tr>
+            </table>
+            <p>21. Tablo 6'da verilen 16 kayıtlık (Kök düğümde 8 Evet, 8 Hayır) eğitim veri setinde Karar Ağacı oluşturulurken, Öznitelik K (Üyelik Tipi) için hesaplanan Ağırlıklı Entropi ve Bilgi Kazancı (\(Gain(S, K)\)) değerleri sırasıyla kaç bittir?</p>
+            <ol>
+                <li>0.456 ve 0.544</li>
+                <li>0.544 ve 0.544</li>
+                <li>0.544 ve 0.456</li>
+                <li>0.272 ve 0.728</li>
+                <li>0.500 ve 0.456</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>22. Tablo 6'nın alt satırında sıralı değerleri ve hedef sınıfları \((12: +), (18: +), (26: -), (34: -), (46: +)\) şeklinde verilen sürekli (nümerik) Öznitelik L için karar ağacı algoritması sınıf değişim noktalarının orta değerlerinden ikili (binary) aday eşik değerleri (thresholds) belirlediğinde, test edilecek aday eşik değerleri nelerdir?</p>
+            <ol>
+                <li>22 ve 40</li>
+                <li>15 ve 30</li>
+                <li>22 ve 30</li>
+                <li>26 ve 46</li>
+                <li>15 ve 40</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="svg-container">
+                <div style="font-weight:bold; font-size:6.5pt; margin-bottom:2px;">Şekil 3: C4.5 Karar Ağacı Yaprak Dağılımları (\(N=80\)) (Soru 23 ve 24 için)</div>
+                <svg width="305" height="90" viewBox="0 0 305 90">
+                    <rect x="100" y="4" width="105" height="18" fill="#eee" stroke="#000"/>
+                    <text x="108" y="15" font-size="6" font-weight="bold">Kök: Kredi_Skoru &le; 650 (N=80)</text>
+                    <line x1="130" y1="22" x2="70" y2="36" stroke="#000"/>
+                    <line x1="175" y1="22" x2="230" y2="36" stroke="#000"/>
+                    <rect x="30" y="36" width="80" height="16" fill="#eee" stroke="#000"/>
+                    <text x="40" y="46" font-size="5.8" font-weight="bold">Maaş &le; 50K (N=48)</text>
+                    <rect x="190" y="36" width="82" height="16" fill="#eee" stroke="#000"/>
+                    <text x="196" y="46" font-size="5.8" font-weight="bold">Kefil = Var (N=32)</text>
+                    <line x1="50" y1="52" x2="35" y2="64" stroke="#000"/><line x1="90" y1="52" x2="108" y2="64" stroke="#000"/>
+                    <line x1="210" y1="52" x2="190" y2="64" stroke="#000"/><line x1="250" y1="52" x2="268" y2="64" stroke="#000"/>
+                    <!-- 4 Leaves -->
+                    <rect x="3" y="64" width="68" height="22" fill="#f4cccc" stroke="#000"/>
+                    <text x="7" y="73" font-size="5.5" font-weight="bold">Yaprak 1 (-)</text>
+                    <text x="7" y="82" font-size="5.5">N=20 (2+, 18-)</text>
+                    <rect x="76" y="64" width="68" height="22" fill="#d9ead3" stroke="#000"/>
+                    <text x="80" y="73" font-size="5.5" font-weight="bold">Yaprak 2 (+)</text>
+                    <text x="80" y="82" font-size="5.5">N=28 (25+, 3-)</text>
+                    <rect x="154" y="64" width="72" height="22" fill="#d9ead3" stroke="#000"/>
+                    <text x="158" y="73" font-size="5.5" font-weight="bold">Yaprak 3 (+)</text>
+                    <text x="158" y="82" font-size="5.5">N=18 (14+, 4-)</text>
+                    <rect x="232" y="64" width="68" height="22" fill="#f4cccc" stroke="#000"/>
+                    <text x="236" y="73" font-size="5.5" font-weight="bold">Yaprak 4 (-)</text>
+                    <text x="236" y="82" font-size="5.5">N=14 (1+, 13-)</text>
+                </svg>
+            </div>
+            <p>23. Şekil 3'teki karar ağacının 4 yaprak düğümü incelendiğinde; ağacın toplam Eğitim Hatası sayısı (Train Error) ve genel Hata Oranı (Error Rate) sırasıyla kaçtır?</p>
+            <ol>
+                <li>8 ve 0.100</li>
+                <li>10 ve 0.150</li>
+                <li>9 ve 0.113</li>
+                <li>10 ve 0.125</li>
+                <li>12 ve 0.150</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>24. Şekil 3'teki karar ağacında C4.5 algoritmasının Kötümser Hata (Pessimistic Error) budama yaklaşımında kullanılan Laplace Hata formülüne (\(e = \frac{f+1}{N+2}\)) göre; Yaprak 2 ve Yaprak 3 düğümlerinin beklenen hata oranları sırasıyla kaçtır?</p>
+            <ol>
+                <li>0.107 ve 0.222</li>
+                <li>0.133 ve 0.250</li>
+                <li>0.133 ve 0.200</li>
+                <li>0.150 ve 0.250</li>
+                <li>0.250 ve 0.133</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>25. Karar Ağaçları (Decision Tree), Ağaç Karmaşıklığı (Tree Complexity) ve Rastgele Orman (Random Forest) algoritmalarının teorik özellikleri karşılaştırıldığında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Tekil karar ağaçları eğitim verisini ezberlemeye karşı her zaman tamamen dirençlidir.</li>
+                <li>Random Forest sınıflandırma yaparken ağaçların ürettiği sonuçların aritmetik ortalamasını doğrudan alır.</li>
+                <li>Ağaç derinliği ve düğüm sayısı arttıkça modelin varyansı sıfıra doğru düşer.</li>
+                <li>Tekil karar ağaçları kara kutu modeller olduğundan kuralları doğrudan hiç okunamaz.</li>
+                <li>Random Forest her düğümde özniteliklerin rastgele bir alt kümesini seçerek değerlendirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 7: Karışık (Mixed) Veri Seti Naive Bayes Özeti (\(N=50\)) (Soru 26, 27 ve 28 için)</div>
+            <table>
+                <tr><th>Hedef Sınıf (\(C\))</th><th>Kayıt Sayısı</th><th>Şehir = İzmir (\(V=5\) şehir)</th><th>Gelir (Sürekli): Ortalama (\(\mu_C\))</th><th>Gelir (Sürekli): Standart Sapma (\(\sigma_C\))</th></tr>
+                <tr><td>Satın Alma = Evet</td><td>20</td><td>4 kayıt</td><td>\(\mu_{\text{Evet}} = 60\)</td><td>\(\sigma_{\text{Evet}} = 8\)</td></tr>
+                <tr><td>Satın Alma = Hayır</td><td>30</td><td>0 kayıt (Hiç görülmemiş)</td><td>\(\mu_{\text{Hayır}} = 40\)</td><td>\(\sigma_{\text{Hayır}} = 5\)</td></tr>
+            </table>
+            <p>26. Tablo 7'de Şehir özniteliğinin alabileceği \(V = 5\) eşsiz değer vardır. Satın Alma = Hayır sınıfında (30 kayıt) Şehir = İzmir olan hiç kayıt bulunmadığına göre, her iki sınıfa da Laplace Düzeltmesi (Laplace Adjustment) uygulandığında \(P(\text{İzmir} \mid \text{Hayır})\) ve \(P(\text{İzmir} \mid \text{Evet})\) olasılıkları sırasıyla kaç olur?</p>
+            <ol>
+                <li>0.000 ve 0.200</li>
+                <li>0.033 ve 0.200</li>
+                <li>0.029 ve 0.200</li>
+                <li>0.029 ve 0.250</li>
+                <li>0.020 ve 0.160</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>27. Tablo 7'deki verilere göre, geliri \(x = 68\) olan bir müşteri için Satın Alma = Evet sınıfında (\(\mu_{\text{Evet}} = 60, \sigma_{\text{Evet}} = 8\)) Gauss olasılık yoğunluk fonksiyonu \(P(x \mid C) = \frac{1}{\sqrt{2\pi}\sigma_C} e^{-\frac{(x-\mu_C)^2}{2\sigma_C^2}}\) ile hesaplanan \(P(\text{Gelir}=68 \mid \text{Evet})\) değeri kaçtır? (\(\sqrt{2\pi} = 2.5\) ve \(e^{-0.5} = 0.60\) alınız.)</p>
+            <ol>
+                <li>0.030</li>
+                <li>0.050</li>
+                <li>0.024</li>
+                <li>0.060</li>
+                <li>0.015</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>28. Tablo 7'deki verilere göre \(X = [\text{Şehir} = \text{İzmir}, \text{Gelir} = 68]\) gözlemi için Satın Alma = Evet sınıfında Laplace düzeltmeli \(P(\text{İzmir} \mid \text{Evet}) = 0.200\), \(P(\text{Gelir}=68 \mid \text{Evet}) = 0.030\) ve öncül olasılık \(P(\text{Evet}) = 0.400\) alındığında, \(P(X \mid \text{Evet}) \times P(\text{Evet})\) çarpım skoru kaçtır?</p>
+            <ol>
+                <li>0.0060</li>
+                <li>0.0012</li>
+                <li>0.0048</li>
+                <li>0.0240</li>
+                <li>0.0024</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 8: \(Q(3, 3)\) Test Noktasına En Yakın \(K=5\) Komşunun Koordinatları (Soru 29 için)</div>
+            <table>
+                <tr><th>Komşu</th><th>Koordinat \((x_1, x_2)\)</th><th>Sınıf Etiketi</th><th>\(Q(3, 3)\) Noktasına Öklid Uzaklığı (\(d_i\))</th></tr>
+                <tr><td>\(N_1\)</td><td>\((3, 4)\)</td><td>Sınıf A (+)</td><td>\(d_1 = 1\)</td></tr>
+                <tr><td>\(N_2\)</td><td>\((3, 5)\)</td><td>Sınıf A (+)</td><td>\(d_2 = 2\)</td></tr>
+                <tr><td>\(N_3\)</td><td>\((3, 7)\)</td><td>Sınıf B (-)</td><td>\(d_3 = 4\)</td></tr>
+                <tr><td>\(N_4\)</td><td>\((7, 3)\)</td><td>Sınıf B (-)</td><td>\(d_4 = 4\)</td></tr>
+                <tr><td>\(N_5\)</td><td>\((3, -1)\)</td><td>Sınıf B (-)</td><td>\(d_5 = 4\)</td></tr>
+            </table>
+            <p>29. Tablo 8'de verilen \(Q(3, 3)\) test noktası ve \(K = 5\) komşusu için \(w_i = \frac{1}{d(x, x_i)^2}\) formülüyle Uzaklık Ağırlıklı KNN uygulandığında; Sınıf A (+)'nın toplam ağırlığı, Sınıf B (-)'nin toplam ağırlığı ve Ağırlıklı KNN'in tahmin ettiği sınıf sırasıyla nedir?</p>
+            <ol>
+                <li>1.2500, 0.1875 ve Sınıf B (-)</li>
+                <li>1.2500, 0.1875 ve Sınıf A (+)</li>
+                <li>0.7500, 0.7500 ve Sınıf B (-)</li>
+                <li>1.5000, 0.2500 ve Sınıf A (+)</li>
+                <li>1.2500, 0.7500 ve Sınıf B (-)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>30. K-En Yakın Komşu (KNN) algoritması ve uzaklık ağırlıklandırması (Distance Weighting) mekanizması hakkında aşağıdaki ifadelerden hangisi doğrudur?</p>
+            <ol>
+                <li>KNN algoritması eğitim verisinden önceden doğrusal denklemler üreten hızlı bir istekli öğrenendir.</li>
+                <li>Standart eşit oylamalı KNN algoritmasında yakın komşulara her zaman yüksek ağırlık verilir.</li>
+                <li>Komşu sayısı K çok küçüldüğünde uzaktaki gürültü noktaları oylamayı tamamen domine eder.</li>
+                <li>KNN algoritması eğitim aşamasında model kurmaz ve tüm hesaplamaları test anında yapar.</li>
+                <li>Uzaklık ağırlıklı KNN yönteminde komşu ağırlıkları mesafenin karesiyle doğru orantılı olarak artar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 9: Çok Sınıflı (Multiclass) Karmaşıklık Matrisi (\(N=200\)) (Soru 31, 32 ve 33 için)</div>
+            <table>
+                <tr><th>Gerçek \ Tahmin</th><th>Tahmin: Sınıf P</th><th>Tahmin: Sınıf R</th><th>Tahmin: Sınıf S</th><th>Satır Toplamı (Gerçek)</th></tr>
+                <tr><th>Gerçek: Sınıf P</th><td>64</td><td>10</td><td>6</td><td>80</td></tr>
+                <tr><th>Gerçek: Sınıf R</th><td>8</td><td>35</td><td>7</td><td>50</td></tr>
+                <tr><th>Gerçek: Sınıf S</th><td>8</td><td>5</td><td>57</td><td>70</td></tr>
+                <tr><th>Sütun Toplamı (Tahmin)</th><td>80</td><td>50</td><td>70</td><td>200 (Genel)</td></tr>
+            </table>
+            <p>31. Tablo 9'daki çok sınıflı karmaşıklık matrisinde "One-vs-Rest" (Bire Karşı Diğerleri) yaklaşımına göre; "P" sınıfının Doğru Negatif (\(TN_P\)) sayısı, "S" sınıfının Yanlış Pozitif (\(FP_S\)) sayısı ve modelin genel Doğruluk (Accuracy) oranı sırasıyla kaçtır?</p>
+            <ol>
+                <li>92, 13 ve 0.780</li>
+                <li>104, 15 ve 0.780</li>
+                <li>104, 13 ve 0.800</li>
+                <li>120, 13 ve 0.750</li>
+                <li>104, 13 ve 0.780</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>32. Tablo 9'daki karmaşıklık matrisine göre "P" sınıfı için hesaplanan Kesinlik (\(\text{Precision}_P\)), Duyarlılık (\(\text{Recall}_P\)) ve F1-Skoru değerleri sırasıyla kaçtır?</p>
+            <ol>
+                <li>0.800, 0.750 ve 0.774</li>
+                <li>0.750, 0.800 ve 0.774</li>
+                <li>0.800, 0.800 ve 0.800</li>
+                <li>0.850, 0.800 ve 0.824</li>
+                <li>0.780, 0.780 ve 0.780</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>33. Tablo 9'daki karmaşıklık matrisine göre "R" sınıfı baz alındığında (\(TP_R = 35, FP_R = 15, FN_R = 15, TN_R = 135\)), bu sınıf için Özgüllük (\(\text{Specificity}_R\)), Yanlış Pozitif Oranı (\(\text{FPR}_R\)) ve Kaçırma Oranı (\(\text{FNR}_R\)) değerleri sırasıyla kaçtır?</p>
+            <ol>
+                <li>0.900, 0.300 ve 0.100</li>
+                <li>0.900, 0.100 ve 0.300</li>
+                <li>0.700, 0.100 ve 0.300</li>
+                <li>0.900, 0.100 ve 0.100</li>
+                <li>0.850, 0.150 ve 0.300</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>34. Bir kredi kartı sahtekarlığı tespit probleminde \(N = 2000\) işlem üzerinde iki farklı model test edilmiştir. Model A: \(TP = 85, FN = 15, FP = 100, TN = 1800\) ve Model B: \(TP = 95, FN = 5, FP = 300, TN = 1600\) sonuçlarını üretmiştir. Sahtekarlığı kaçırmanın maliyeti \(Cost_{FN} = 800\text{ TL}\) ve yanlış alarm aramasının maliyeti \(Cost_{FP} = 15\text{ TL}\) olduğuna göre; Model A ve Model B'nin Toplam Hata Maliyetleri (Total Cost) sırasıyla kaç TL'dir?</p>
+            <ol>
+                <li>13500 ve 8500</li>
+                <li>12000 ve 4000</li>
+                <li>13500 ve 9500</li>
+                <li>15000 ve 8500</li>
+                <li>81225 ve 240075</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 10: Sıralı Tahmin Olasılıkları (\(N=10\): 5 Pozitif, 5 Negatif) (Soru 35 ve 36 için)</div>
+            <table>
+                <tr><th>Örnek</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+                <tr><td>\(P(+)\)</td><td>0.97</td><td>0.88</td><td>0.79</td><td>0.71</td><td>0.62</td><td>0.54</td><td>0.43</td><td>0.31</td><td>0.19</td><td>0.08</td></tr>
+                <tr><td>Gerçek</td><td>+</td><td>-</td><td>+</td><td>+</td><td>+</td><td>-</td><td>+</td><td>-</td><td>-</td><td>-</td></tr>
+            </table>
+            <div class="svg-container">
+                <div style="font-weight:bold; font-size:6.5pt; margin-bottom:2px;">Şekil 4: ROC Eğrisi ve Karar Eşik Noktaları (Soru 35 ve 36 için)</div>
+                <svg width="240" height="82" viewBox="0 0 240 82">
+                    <line x1="35" y1="68" x2="185" y2="68" stroke="#000" stroke-width="1.2"/>
+                    <line x1="35" y1="68" x2="35" y2="8" stroke="#000" stroke-width="1.2"/>
+                    <line x1="35" y1="68" x2="185" y2="8" stroke="#888" stroke-dasharray="3,2"/>
+                    <path d="M 35 68 L 35 56 L 65 56 L 65 20 L 95 20 L 95 8 L 185 8" fill="none" stroke="#0055cc" stroke-width="1.8"/>
+                    <circle cx="65" cy="32" r="3" fill="#d00"/>
+                    <text x="70" y="34" font-size="5.8" fill="#d00" font-weight="bold">M (Eşik=0.70)</text>
+                    <circle cx="95" cy="8" r="3" fill="#008800"/>
+                    <text x="100" y="16" font-size="5.8" fill="#008800" font-weight="bold">K (Eşik=0.40)</text>
+                    <text x="80" y="79" font-size="5.8">X Ekseni: FPR (1 - Specificity)</text>
+                    <text x="6" y="40" font-size="5.8">TPR</text>
+                </svg>
+            </div>
+            <p>35. Tablo 10'da verilen 10 test örneği ve Şekil 4'teki ROC eğrisine göre; sınıflandırıcının karar eşik değeri \(T_1 = 0.70\) seçildiğinde elde edilen \(M\) noktasının \((FPR, TPR)\) koordinatları ile \(T_3 = 0.40\) seçildiğinde elde edilen \(K\) noktasının \((FPR, TPR)\) koordinatları sırasıyla nedir?</p>
+            <ol>
+                <li>M(0.00, 0.60) ve K(0.40, 1.00)</li>
+                <li>M(0.20, 0.80) ve K(0.40, 1.00)</li>
+                <li>M(0.60, 0.20) ve K(1.00, 0.40)</li>
+                <li>M(0.20, 0.60) ve K(0.40, 1.00)</li>
+                <li>M(0.20, 0.60) ve K(0.40, 0.80)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>36. Tablo 10 ve Şekil 4'te verilen basamaklı ROC eğrisinin altında kalan tam alan (AUC) değeri ile kusursuz (mükemmel) bir sınıflandırıcının teorik maksimum AUC değeri sırasıyla kaçtır?</p>
+            <ol>
+                <li>0.84 ve 1.00</li>
+                <li>0.80 ve 1.00</li>
+                <li>0.80 ve 0.50</li>
+                <li>0.76 ve 1.00</li>
+                <li>0.85 ve 1.00</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="svg-container">
+                <div style="font-weight:bold; font-size:6.5pt; margin-bottom:2px;">Şekil 5: Veri Bölme (Data Splitting) Yöntemleri (\(N=1000\)) (Soru 37 için)</div>
+                <svg width="295" height="65" viewBox="0 0 295 65">
+                    <rect x="6" y="6" width="90" height="52" fill="#f9f9f9" stroke="#666"/>
+                    <text x="12" y="17" font-size="5.8" font-weight="bold">I. 8-Fold CV (K=8)</text>
+                    <rect x="12" y="23" width="12" height="12" fill="#f4cccc" stroke="#000"/><rect x="24" y="23" width="60" height="12" fill="#d9ead3" stroke="#000"/>
+                    <text x="12" y="46" font-size="5.5">1 Test | 7 Eğitim Parçası</text>
+                    <rect x="103" y="6" width="90" height="52" fill="#f9f9f9" stroke="#666"/>
+                    <text x="109" y="17" font-size="5.8" font-weight="bold">II. Bootstrap (İadeli)</text>
+                    <rect x="109" y="23" width="48" height="12" fill="#d9ead3" stroke="#000"/><rect x="157" y="23" width="28" height="12" fill="#f4cccc" stroke="#000"/>
+                    <text x="109" y="46" font-size="5.5">%63.2 Eğitim | %36.8 OOB</text>
+                    <rect x="200" y="6" width="90" height="52" fill="#f9f9f9" stroke="#666"/>
+                    <text x="206" y="17" font-size="5.8" font-weight="bold">III. Leave-One-Out</text>
+                    <rect x="206" y="23" width="6" height="12" fill="#f4cccc" stroke="#000"/><rect x="212" y="23" width="70" height="12" fill="#d9ead3" stroke="#000"/>
+                    <text x="206" y="46" font-size="5.5">1 Test | N-1 Eğitim</text>
+                </svg>
+            </div>
+            <p>37. Şekil 5'te gösterilen veri bölme yöntemleri \(N = 1000\) satırlık bir veri setine uygulandığında; (I) 8-Fold CV yönteminin tek bir iterasyonundaki eğitim verisi sayısı, (II) Bootstrap yönteminde Out-of-Bag (OOB) test kümesine kalan yaklaşık benzersiz kayıt sayısı ve (III) Leave-One-Out (LOO) yönteminin tek bir iterasyonundaki eğitim verisi sayısı sırasıyla kaçtır?</p>
+            <ol>
+                <li>875, 632 ve 999</li>
+                <li>125, 368 ve 1000</li>
+                <li>800, 368 ve 999</li>
+                <li>875, 368 ve 1000</li>
+                <li>875, 368 ve 999</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>38. Model değerlendirmede Yanlılık-Varyans (Bias-Variance) dengesi ve veri bölme (Data Splitting) yöntemleri hakkında aşağıdaki ifadelerden hangisi doğrudur?</p>
+            <ol>
+                <li>Düşük yanlılık ve yüksek varyans durumu modelin eksik öğrendiğini doğrudan gösterir.</li>
+                <li>Resubstitution yönteminde eğitim ve test kümeleri birbirinden tamamen bağımsız olarak seçilir.</li>
+                <li>Yüksek yanlılık ve düşük varyans durumu modelin eksik öğrendiğini doğrudan gösterir.</li>
+                <li>Leave-One-Out yöntemi büyük veri setlerinde en hızlı çalışan veri bölme yöntemidir.</li>
+                <li>Bootstrap yönteminde orijinal verinin yaklaşık yüzde otuz altısı eğitim kümesine girer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 11: Sayısal Vektörler, Kovaryans Matrisi ve İkili (Binary) Diziler (Soru 39, 40 ve 41 için)</div>
+            <table>
+                <tr><th>Veri Grubu</th><th>Matematiksel Tanım ve Eleman Değerleri</th></tr>
+                <tr><td>3B Sayısal Vektörler</td><td>\(P = [1, 6, 3]\) &nbsp;|&nbsp; \(Q = [7, 6, 11]\)</td></tr>
+                <tr><td>Mahalanobis Verileri</td><td>\(X = [11, 19]\), &nbsp;\(Y = [2, 3]\), &nbsp;Kovaryans Matrisi: \(\Sigma = \begin{bmatrix} 9 & 0 \\ 0 & 16 \end{bmatrix} \implies \Sigma^{-1} = \begin{bmatrix} 1/9 & 0 \\ 0 & 1/16 \end{bmatrix}\)</td></tr>
+                <tr><td>10 Bitlik İkili Vektörler</td><td>\(B_1 = [1, 1, 0, 1, 0, 1, 0, 0, 0, 0]\) &nbsp;|&nbsp; \(B_2 = [1, 0, 1, 1, 0, 1, 0, 0, 0, 0]\)</td></tr>
+            </table>
+            <p>39. Tablo 11'deki 3 boyutlu \(P = [1, 6, 3]\) ve \(Q = [7, 6, 11]\) vektörleri arasındaki Manhattan (\(L_1\)), Euclidean (\(L_2\)), Chebyshev (\(L_{\infty}\)) uzaklıkları ve İç Çarpım (\(P \cdot Q\)) değeri sırasıyla kaçtır?</p>
+            <ol>
+                <li>14, 100, 8 ve 76</li>
+                <li>14, 10, 6 ve 76</li>
+                <li>10, 14, 8 ve 76</li>
+                <li>14, 10, 8 ve 76</li>
+                <li>14, 10, 8 ve 66</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>40. Tablo 11'de verilen \(X = [11, 19]\) ve \(Y = [2, 3]\) vektörleri ile \(\Sigma = \begin{bmatrix} 9 & 0 \\ 0 & 16 \end{bmatrix}\) kovaryans matrisi için; iki nokta arasındaki Manhattan (\(L_1\)) uzaklığı ve \(D_M(X, Y) = \sqrt{(X-Y)^T \Sigma^{-1} (X-Y)}\) formülüyle hesaplanan Mahalanobis uzaklığı sırasıyla kaçtır?</p>
+            <ol>
+                <li>25.0 ve 5.0</li>
+                <li>25.0 ve 25.0</li>
+                <li>17.0 ve 5.0</li>
+                <li>25.0 ve 7.0</li>
+                <li>15.0 ve 5.0</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>41. Tablo 11'deki 10 bitlik \(B_1 = [1, 1, 0, 1, 0, 1, 0, 0, 0, 0]\) ve \(B_2 = [1, 0, 1, 1, 0, 1, 0, 0, 0, 0]\) ikili (binary) vektörleri için Hamming Uzaklığı, Simple Matching Coefficient (SMC) ve Jaccard Benzerlik Katsayısı sırasıyla kaçtır?</p>
+            <ol>
+                <li>2, 0.80 ve 0.50</li>
+                <li>2, 0.60 ve 0.80</li>
+                <li>2, 0.80 ve 0.60</li>
+                <li>3, 0.70 ve 0.60</li>
+                <li>2, 0.75 ve 0.60</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 12: Kümeleme Sonuçlarının Gerçek Sınıflarla Karşılaştırılması (\(N=120\)) (Soru 42 için)</div>
+            <table>
+                <tr><th>Küme No</th><th>Gerçek: Sınıf 1</th><th>Gerçek: Sınıf 2</th><th>Gerçek: Sınıf 3</th><th>Küme Toplamı</th></tr>
+                <tr><td>Küme 1</td><td>32</td><td>6</td><td>2</td><td>40</td></tr>
+                <tr><td>Küme 2</td><td>5</td><td>38</td><td>7</td><td>50</td></tr>
+                <tr><td>Küme 3</td><td>1</td><td>3</td><td>26</td><td>30</td></tr>
+            </table>
+            <p>42. Tablo 12'de \(N = 120\) kaydın bir kümeleme algoritması tarafından 3 kümeye atanma sonuçları ve dışarıdan verilmiş gerçek sınıf etiketleri (Ground Truth) yer almaktadır. Üç kümedeki baskın (majority) sınıfların toplam kayıt sayısı ve kümeleme işleminin Saflık (Purity) ölçümü sırasıyla kaçtır?</p>
+            <ol>
+                <li>96 ve 0.750</li>
+                <li>96 ve 0.800</li>
+                <li>90 ve 0.750</li>
+                <li>96 ve 0.850</li>
+                <li>100 ve 0.833</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="svg-container">
+                <div style="font-weight:bold; font-size:6.5pt; margin-bottom:2px;">Şekil 6: 1B Eksen Üzerinde Hiyerarşik Kümeleme Bağlantı (Linkage) Mesafeleri (Soru 43 için)</div>
+                <svg width="295" height="62" viewBox="0 0 295 62">
+                    <line x1="15" y1="38" x2="280" y2="38" stroke="#000" stroke-width="1.2"/>
+                    <ellipse cx="75" cy="38" rx="48" ry="16" fill="#eef4fa" stroke="#0055cc" stroke-dasharray="3,2"/>
+                    <ellipse cx="220" cy="38" rx="42" ry="16" fill="#fdf2e9" stroke="#cc6600" stroke-dasharray="3,2"/>
+                    <circle cx="40" cy="38" r="3" fill="#0055cc"/><text x="33" y="50" font-size="6" font-weight="bold">x=1</text>
+                    <circle cx="75" cy="38" r="3" fill="#000"/><text x="68" y="50" font-size="6" font-weight="bold">x=4</text>
+                    <circle cx="110" cy="38" r="3" fill="#0055cc"/><text x="103" y="50" font-size="6" font-weight="bold">x=7</text>
+                    <circle cx="190" cy="38" r="3" fill="#cc6600"/><text x="180" y="50" font-size="6" font-weight="bold">y=12</text>
+                    <circle cx="250" cy="38" r="3" fill="#cc6600"/><text x="240" y="50" font-size="6" font-weight="bold">y=18</text>
+                    <text x="52" y="16" font-size="6.5" fill="#0055cc" font-weight="bold">Küme C1 = {1, 4, 7}</text>
+                    <text x="185" y="16" font-size="6.5" fill="#cc6600" font-weight="bold">Küme C2 = {12, 18}</text>
+                </svg>
+            </div>
+            <p>43. Şekil 6'da tek boyutlu sayısal eksen üzerinde verilen \(C_1 = \{1, 4, 7\}\) ve \(C_2 = \{12, 18\}\) kümeleri arasındaki Single Linkage (Min), Complete Linkage (Max), Centroid (\(|\mu_1 - \mu_2|\)) ve Average Linkage mesafeleri sırasıyla kaçtır?</p>
+            <ol>
+                <li>5, 17, 10 ve 11</li>
+                <li>5, 16, 11 ve 11</li>
+                <li>7, 17, 11 ve 11</li>
+                <li>5, 17, 11 ve 12</li>
+                <li>5, 17, 11 ve 11</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>44. Bulanık Kümeleme (Fuzzy C-Means) algoritması ile \(C = 4\) kümeye ayrılan bir veri setinde, bir \(Z\) noktasının ilk üç kümeye aitlik (üyelik) dereceleri \(u_{Z1} = 0.42\), \(u_{Z2} = 0.18\) ve \(u_{Z3} = 0.24\) olarak bulunmuştur. Bu noktanın 4. kümeye aitlik derecesi (\(u_{Z4}\)) kaçtır ve hiyerarşik kümelemede en yakın noktaları baz aldığı için "zincirleme etkisine" (chaining effect) açık olan bağlantı yöntemi hangisidir?</p>
+            <ol>
+                <li>0.16 ve Single</li>
+                <li>0.16 ve Complete</li>
+                <li>0.16 ve Ward's</li>
+                <li>0.26 ve Single</li>
+                <li>0.84 ve Centroid</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>45. Hiyerarşik ve bölümlemeli (Partitioning) kümeleme algoritmalarının teorik çalışma prensipleri karşılaştırıldığında aşağıdaki ifadelerden hangisi doğrudur?</p>
+            <ol>
+                <li>Divisive hiyerarşik kümeleme en alttan başlayarak tekil elemanları adım adım birleştirir.</li>
+                <li>Standart K-Means algoritması her veri noktasını kümelere olasılıksal üyelik derecesiyle atar.</li>
+                <li>Complete Linkage yöntemi kümeler arasındaki en yakın iki noktanın mesafesini ölçer.</li>
+                <li>K-Means EM algoritması ortalama yanında varyansı da öğrenerek eliptik kümeleri bulur.</li>
+                <li>Bulanık C-Means yönteminde bir noktanın üyelik dereceleri toplamı her zaman sıfırdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 13: Market Alışveriş İşlemleri Veritabanı (\(N=10\) Fiş) (Soru 46 ve 47 için)</div>
+            <table>
+                <tr><th>Fiş No</th><th>Satın Alınan Ürünler</th><th>Fiş No</th><th>Satın Alınan Ürünler</th></tr>
+                <tr><td>T1</td><td>\(\{X, Y, Z\}\)</td><td>T6</td><td>\(\{X, Y, Z, V\}\)</td></tr>
+                <tr><td>T2</td><td>\(\{X, Y, Z, W\}\)</td><td>T7</td><td>\(\{Y, Z\}\)</td></tr>
+                <tr><td>T3</td><td>\(\{X, Y\}\)</td><td>T8</td><td>\(\{X, W\}\)</td></tr>
+                <tr><td>T4</td><td>\(\{X, Y, Z\}\)</td><td>T9</td><td>\(\{X, Y, Z\}\)</td></tr>
+                <tr><td>T5</td><td>\(\{X, Z\}\)</td><td>T10</td><td>\(\{Y, Z, V\}\)</td></tr>
+            </table>
+            <p>46. Tablo 13'teki \(N = 10\) alışveriş fişinden oluşan işlem veritabanına göre; \(\text{Support}(\{X, Y, Z\})\) destek değeri, \(R_1: \{X, Y\} \rightarrow \{Z\}\) kuralının Güven (\(\text{Confidence}\)) oranı ve \(R_2: \{X\} \rightarrow \{Y, Z\}\) kuralının Güven (\(\text{Confidence}\)) oranı sırasıyla kaçtır?</p>
+            <ol>
+                <li>0.500, 0.625 ve 0.833</li>
+                <li>0.600, 0.833 ve 0.625</li>
+                <li>0.500, 0.833 ve 0.625</li>
+                <li>0.500, 0.750 ve 0.625</li>
+                <li>0.500, 0.833 ve 0.750</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="svg-container">
+                <div style="font-weight:bold; font-size:6.5pt; margin-bottom:2px;">Şekil 7: 4 Ürünlü (\(\{X, Y, Z, W\}\)) Apriori Kafes (Lattice) Budama Diyagramı (Soru 47 için)</div>
+                <svg width="295" height="66" viewBox="0 0 295 66">
+                    <text x="128" y="11" font-size="6" font-weight="bold">Null (Kök)</text>
+                    <rect x="12" y="18" width="42" height="14" fill="#d9ead3" stroke="#000"/><text x="20" y="27" font-size="5.8">X (8)</text>
+                    <rect x="64" y="18" width="42" height="14" fill="#d9ead3" stroke="#000"/><text x="72" y="27" font-size="5.8">Y (8)</text>
+                    <rect x="116" y="18" width="42" height="14" fill="#d9ead3" stroke="#000"/><text x="124" y="27" font-size="5.8">Z (8)</text>
+                    <rect x="172" y="18" width="110" height="14" fill="#f4cccc" stroke="#d00"/><text x="182" y="27" font-size="5.8" fill="#d00" font-weight="bold">W (2) - Elendi (MinSup=4)</text>
+                    <text x="12" y="47" font-size="5.8" fill="#0055cc" font-weight="bold">Sık 2'liler: {XY(6), XZ(6), YZ(7)}</text>
+                    <text x="12" y="59" font-size="5.8" fill="#0055cc" font-weight="bold">Sık 3'lü: {XYZ(5)}</text>
+                    <text x="150" y="47" font-size="5.8" fill="#d00" font-weight="bold">W İçeren 2'liler: {XW, YW, ZW}</text>
+                    <text x="150" y="59" font-size="5.8" fill="#d00" font-weight="bold">W İçeren 3'lüler: (?)</text>
+                </svg>
+            </div>
+            <p>47. Şekil 7'deki 4 ürünlü (\(\{X, Y, Z, W\}\)) Apriori Kafes diyagramında ilk adımda \(\{W\}\) öğesi elendiğinde Apriori prensibi gereği içinde \(W\) barındırdığı için hiç sayılmadan budanan 2-elemanlı ve 3-elemanlı aday küme sayıları kaçtır ve \(\text{Min-Confidence} = \%70\) alındığında Soru 46'daki \(R_1: \{X, Y\} \rightarrow \{Z\}\) ile \(R_2: \{X\} \rightarrow \{Y, Z\}\) kurallarından hangisi geçerli kabul edilir?</p>
+            <ol>
+                <li>3, 3 ve Yalnızca R1</li>
+                <li>3, 3 ve Her ikisi de</li>
+                <li>4, 6 ve Yalnızca R1</li>
+                <li>3, 1 ve Yalnızca R2</li>
+                <li>3, 3 ve Yalnızca R2</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="table-title">Tablo 14: İşbirlikçi Filtreleme Komşu Puanları ve İkili İzleme Vektörleri (Soru 48 ve 49 için)</div>
+            <table>
+                <tr><th>Kullanıcı</th><th>Genel Ortalama (\(\overline{r}\))</th><th>Film-K Puanı (\(r_{v,K}\))</th><th>Seda ile Pearson Benzerliği (\(sim\))</th></tr>
+                <tr><td>Seda (Hedef Kullanıcı)</td><td>\(\overline{r}_S = 3.60\)</td><td>? (Tahmin Edilecek)</td><td>-</td></tr>
+                <tr><td>Komşu 1 (Ozan)</td><td>\(\overline{r}_1 = 3.20\)</td><td>4.20</td><td>0.70</td></tr>
+                <tr><td>Komşu 2 (Pelin)</td><td>\(\overline{r}_2 = 4.10\)</td><td>3.10</td><td>0.50</td></tr>
+                <tr><td>Komşu 3 (Tolga)</td><td>\(\overline{r}_3 = 3.00\)</td><td>4.50</td><td>0.80</td></tr>
+                <tr><td colspan="4"><b>10 Film İçin İkili (Implicit) İzleme Vektörleri:</b> Seda = \([1, 0, 1, 1, 0, 1, 0, 0, 0, 0]\) &nbsp;|&nbsp; Ozan = \([1, 1, 1, 0, 0, 1, 0, 0, 0, 0]\)<br><b>Ortak 2 Film İçin Açık Puan Vektörleri:</b> \(\vec{u}_{\text{Seda}} = [4, 3]\) &nbsp;|&nbsp; \(\vec{v}_{\text{Tolga}} = [4, 0]\)</td></tr>
+            </table>
+            <p>48. Tablo 14'teki verilere göre Centered Cosine (Pearson) puan tahmini formülü (\(r_{ui} = \overline{r}_u + \frac{\sum (r_{vi} - \overline{r}_v) \times sim(u,v)}{\sum |sim(u,v)|}\)) uygulandığında; komşuların ağırlıklı sapma toplamı (pay kısmı) ve Seda'nın Film-K için tahmini puanı (\(r_{S,K}\)) sırasıyla kaçtır?</p>
+            <ol>
+                <li>1.40 ve 4.10</li>
+                <li>1.40 ve 4.30</li>
+                <li>2.40 ve 4.80</li>
+                <li>0.70 ve 4.30</li>
+                <li>1.40 ve 3.95</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>49. Tablo 14'ün alt satırında verilenlere göre; Seda ve Ozan'ın 10 filmlik ikili (izledi/izlemedi) vektörleri arasındaki Jaccard benzerliği ile Seda ve Tolga'nın iki filme verdikleri açık puan vektörleri (\(\vec{u} = [4, 3]\), \(\vec{v} = [4, 0]\)) arasındaki Kosinüs benzerliği (\(\cos(\vec{u}, \vec{v})\)) sırasıyla kaçtır?</p>
+            <ol>
+                <li>0.80 ve 0.60</li>
+                <li>0.50 ve 0.80</li>
+                <li>0.60 ve 0.75</li>
+                <li>0.60 ve 0.80</li>
+                <li>0.30 ve 0.80</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>50. Tavsiye sistemlerinin temel kavramları, veri türleri ve benzerlik ölçütleri hakkında aşağıdaki ifadelerden hangisi doğrudur?</p>
+            <ol>
+                <li>Açık veriler kullanıcının tıklama ve izleme geçmişinden otomatik olarak bolca toplanır.</li>
+                <li>İşbirlikçi filtreleme yönteminde kullanıcı benzerliği yerine sadece ürünlerin içerik özellikleri incelenir.</li>
+                <li>Normal kosinüs benzerliği her kullanıcının puan ortalamasını çıkararak oyları merkeze çeker.</li>
+                <li>Uzun kuyruk fenomeni yalnızca popüler baş ürünlerin yüksek gelir getirdiğini savunur.</li>
+                <li>Gizli faktör modelleri boşluklu puan matrisini çarpanlarına ayırarak gizli özellikleri öğrenir.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="answer-key">
+        <h2 style="text-align: center; font-size: 9pt; margin-bottom: 8px;">CEVAP ANAHTARI</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td>1. C</td><td>6. B</td><td>11. B</td><td>16. B</td><td>21. C</td><td>26. C</td><td>31. E</td><td>36. B</td><td>41. C</td><td>46. C</td>
+            </tr>
+            <tr>
+                <td>2. E</td><td>7. E</td><td>12. E</td><td>17. C</td><td>22. A</td><td>27. A</td><td>32. C</td><td>37. E</td><td>42. B</td><td>47. A</td>
+            </tr>
+            <tr>
+                <td>3. B</td><td>8. A</td><td>13. A</td><td>18. A</td><td>23. D</td><td>28. E</td><td>33. B</td><td>38. C</td><td>43. E</td><td>48. B</td>
+            </tr>
+            <tr>
+                <td>4. A</td><td>9. C</td><td>14. C</td><td>19. E</td><td>24. B</td><td>29. B</td><td>34. A</td><td>39. D</td><td>44. A</td><td>49. D</td>
+            </tr>
+            <tr>
+                <td>5. D</td><td>10. D</td><td>15. D</td><td>20. D</td><td>25. E</td><td>30. D</td><td>35. D</td><td>40. A</td><td>45. D</td><td>50. E</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

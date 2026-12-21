@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makine Öğrenmesi Doktora Yeterlilik Sınavı</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body{font-family:'Times New Roman',Times,serif;font-size:7pt;margin:20px 40px;background-color:#fff;color:#000}
+        .header{text-align:center;font-size:10pt;font-weight:bold;margin-bottom:20px;text-transform:uppercase}
+        .columns{column-count:2;column-gap:30px;column-rule:1px solid #ccc}
+        .q{margin-bottom:12px;break-inside:avoid;page-break-inside:avoid}
+        .q p{margin:0 0 4px 0;font-weight:bold;text-align:justify}
+        ol{margin:0;padding-left:18px;list-style-type:upper-alpha}
+        li{margin-bottom:3px;text-align:justify}
+        table{width:100%;border-collapse:collapse;margin:5px 0}
+        th,td{border:1px solid #000;padding:3px;text-align:center}
+        .svg-c{text-align:center;margin:5px 0}
+        .ans-key{column-span:all;margin-top:40px;border-top:2px solid #000;padding-top:10px;page-break-before:always}
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        MAKİNE ÖĞRENMESİ DOKTORA YETERLİLİK SINAVI (100 SORU TAM KAPSAM)<br>
+        Süre: 150 Dakika
+    </div>
+
+    <div class="columns">
+
+        <div class="q">
+            <p>1. Yapay Zeka (AI), Makine Öğrenmesi (ML) ve Derin Öğrenme (DL) kavramları arasındaki hiyerarşik yapı değerlendirildiğinde, Makine Öğrenmesinin literatürdeki temel tanımı ve konumu aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Yapay zeka sistemleri sadece doğrusal denklemleri çözerek veri setindeki eksik gözlemleri K-Means kümelerine hapsedip varyansını sıfırlar.</li>
+                <li>Makine öğrenmesi açıkça programlanmadan verilerden örüntüler çıkararak sistemlerin istatistiksel olarak öğrenmesini sağlayan spesifik bir alt daldır.</li>
+                <li>Derin öğrenme algoritmaları yalnızca kategorik verileri işleyerek boyutluluk lanetini önlemek için rastgele ormanları otonom olarak kullanır.</li>
+                <li>Pekiştirmeli öğrenme ajanları gözetimli etiketleri kullanarak Markov geçiş matrislerinin determinantını negatif değerlere doğru kalıcı olarak çeker.</li>
+                <li>Gözetimsiz öğrenme mimarileri hedef değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarının derinliğini doğrudan bizzat sınırlandırır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Özellik 1 (Yaş)</th><th>Özellik 2 (Maaş)</th><th>Hedef (Yok)</th></tr>
+                <tr><td>25</td><td>4500</td><td>?</td></tr>
+                <tr><td>42</td><td>8200</td><td>?</td></tr>
+            </table>
+            <p>2. Yukarıdaki tabloda görüldüğü gibi hedef (etiket) değişkeninin bulunmadığı bir veri setinde algoritmaların çalıştırılması gerekmektedir. Bu veri seti hangi öğrenme paradigmasıyla analiz edilmelidir?</p>
+            <ol>
+                <li>Gözetimli öğrenme algoritmaları bu veri setindeki eksik değerleri K-NN ile doldurarak regresyon doğrusunu otonom olarak bizzat çizer.</li>
+                <li>Pekiştirmeli öğrenme ajanı ödül matrisindeki negatif değerleri çaprazlayarak veri setindeki gürültüleri tamamen izole edip modeli dondurur.</li>
+                <li>Yarı gözetimli öğrenme bu verileri Destek Vektör Makinelerindeki marj sınırlarına eşitleyerek hiperdüzlemlerini matematiksel olarak kalıcı oluşturur.</li>
+                <li>Aktif öğrenme yöntemleri özellikleri Z-skoru üzerinden normalize ederek karar ağaçlarının bilgi kazancını mutlak bir şekilde hesaplar.</li>
+                <li>Bu veri setinde önceden tanımlanmış bir etiket bulunmadığı için gözetimsiz öğrenme algoritmaları ile gizli yapılar kümelenmelidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Müşteri ID</th><th>Eğitim Durumu</th></tr>
+                <tr><td>101</td><td>Lise</td></tr>
+                <tr><td>102</td><td>Üniversite</td></tr>
+            </table>
+            <p>3. Makine öğrenmesinde kategorik veriler Nominal ve Ordinal olarak ikiye ayrılır. Yukarıdaki tabloda yer alan "Eğitim Durumu" değişkeninin algoritmik işlenişi nasıl tanımlanmalıdır?</p>
+            <ol>
+                <li>Sınıflar arasında hiyerarşik bir sıralama ve derece bulunduğu için bu değişken kesinlikle Ordinal veri tipi olarak işlenmelidir.</li>
+                <li>Sınıflar arasında matematiksel bir büyüklük bulunmadığı için bu özellik Nominal veri tipi olarak istatistiksel açıdan kabul edilmelidir.</li>
+                <li>Değişken sadece iki farklı durum barındırdığı için İkili (Binary) formatta destek vektörlerine doğrudan kalıcı olarak aktarılmalıdır.</li>
+                <li>Kategorik değerler sürekli aralıklara sahip olduğu için Doğrusal Regresyon denklemlerine doğrudan sayısal matris olarak bizzat verilebilir.</li>
+                <li>Veri tipi zaman serisi özelliğine sahip olduğundan Markov Karar Süreçlerinde durum matrisine otonom bir biçimde dahil edilmelidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>4. Makine öğrenmesinde farklı aralıklardaki sayısal özelliklerin modele eşit ağırlıkta etki etmesi için Min-Max Scaling (Normalizasyon) kullanılır. Bu yöntemin uygulandığı formül \(\frac{X - X_{min}}{X_{max} - X_{min}}\) şeklindedir. Yöntemin en bilinen zayıflığı nedir?</p>
+            <ol>
+                <li>Bu işlem özelliklerin varyansını sonsuza ıraksatarak Jaccard benzerlik katsayısını ezer ve L2 düzenlileştirmesini iptal eder.</li>
+                <li>Veriyi genellikle belirli bir aralığa sıkıştırdığı için veri setindeki devasa aykırı değerlere (outliers) karşı çok hassastır.</li>
+                <li>Hesaplama sonucunda Karar Ağaçlarındaki Entropi değerini maksimize ederek tüm düğümleri rastgele ormanlara doğrudan böler.</li>
+                <li>Otokodlayıcı darboğaz katmanlarındaki aktivasyonları Tanh üzerinden değerlendirerek Kosinüs Benzerliğini sıfıra eşitler ve kilitler.</li>
+                <li>Zaman serilerindeki verilerin geçiş matrislerini eksi değerlere çekerek Epsilon-Açgözlü kararları tamamen rastgele yapar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Veri Noktası</th><th>Z-Skoru Dönüşümü</th></tr>
+                <tr><td>X_1</td><td>-1.2</td></tr>
+                <tr><td>X_2</td><td>0.8</td></tr>
+            </table>
+            <p>5. Yukarıdaki tabloda Z-Skoru (Standardizasyon) uygulanmış veriler görülmektedir. Bu dönüşüm \(\frac{X - \mu}{\sigma}\) formülüyle yapıldığında, veri setinin yeni ortalaması ve standart sapması hangi değerlere eşitlenir?</p>
+            <ol>
+                <li>Verinin medyanı mutlak olarak sıfırlanırken tüm çeyreklik aralıklar standart sapma üzerinden eksi sonsuza bizzat ötelenir.</li>
+                <li>Maksimum değerden minimum çıkarılarak L1 cezası sebebiyle standart sapma birim matrislere otonom olarak kalıcı dönüştürülür.</li>
+                <li>Veriyi ortalaması tam olarak 0, standart sapması ise 1 olacak şekilde dönüştürür ve dağılımın orijinal şeklini bozmaz.</li>
+                <li>Uzaklıkların varyansı alınarak modelin genel ortalaması 1 değerine eşitlenirken standart sapma mutlak olarak sıfırlanır.</li>
+                <li>Değerlerin karesel toplamları sıfır yapılarak ortalama her iterasyonda Z-Skorunun ters logaritmasına eşitlenip dondurulur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>6. Tavsiye Sistemlerinde (Recommendation Systems) sıkça karşılaşılan "Soğuk Başlangıç" (Cold Start) probleminin tanımı ve ortaya çıkış nedeni literatürde nasıl açıklanır?</p>
+            <ol>
+                <li>Ağacın aktivasyon fonksiyonlarını ReLU formundan çıkarıp doğrusal denklemlere dönüştürerek SVM marj ihlallerini maksimize edip dondurmasıdır.</li>
+                <li>L2 düzenlileştirmesiyle ağırlıkları sıfıra indirgeyerek ağın Markov Zinciri geçiş olasılıklarını maksimize edip modeli uzaylara hapsetmesidir.</li>
+                <li>Epsilon-Açgözlü seçimlerle tüm yaprak düğümlerini K-Means kümelerine hapsederek aşırı öğrenmeyi sürekli artırıp gradyan patlamasını tetiklemesidir.</li>
+                <li>Sisteme yeni bir kullanıcı veya ürün eklendiğinde geçmiş etkileşim verisi olmadığı için sistemin doğru öneri üretememesi durumudur.</li>
+                <li>Veri setindeki sınıfları PCA ile birinci özvektöre projekte ederek düğümlerin Kosinüs Benzerliğini sıfıra eşitleyip Entropiyi tanımsız bırakmasıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>7. Karar Ağaçları deterministik gibi görünse de bir yaprak düğümdeki sonuç olasılıksaldır. Bir düğümdeki sınıf olasılığı hesaplanırken izlenen Top-Down Greedy (Yukarıdan Aşağıya Açgözlü) algoritma mantığı ne anlama gelir?</p>
+            <ol>
+                <li>Kök düğümden başlar ve her adımda geriye dönüp bakmaksızın o an için en yüksek bilgi kazancını sağlayan bölünmeyi seçerek ilerler.</li>
+                <li>Ağacın derinliğini matematiksel olarak sınırlandırmak ve aktivasyon fonksiyonlarını Tanh yerine sürekli doğrusal denklemlere mahkum edip köreltmektir.</li>
+                <li>L1 düzenlileştirmesini tersine çevirerek aykırı verilerin ağırlıklarını sonsuza eşitlerken budama işlemini K-Means merkezleri üzerinden bizzat durdurmaktır.</li>
+                <li>Kayıp yüzeyini Temel Bileşenler Analizi ile boyutsuzlaştırıp matris izini sıfırladığı için keskin minimumları Otokodlayıcıların darboğazlarına hapsetmektir.</li>
+                <li>Yaprak düğümlerdeki entropiyi maksimize ederek modelin Kosinüs Benzerliği metriklerini sıfıra indirgeyip ağaçlardaki rastgeleliği eksponansiyel patlatmaktır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Özellik</th><th>Bilgi Kazancı (Information Gain)</th></tr>
+                <tr><td>Yaş</td><td>0.246</td></tr>
+                <tr><td>Maaş</td><td>0.151</td></tr>
+            </table>
+            <p>8. Ross Quinlan tarafından geliştirilen ID3 algoritması, yukarıdaki tabloda olduğu gibi özellikleri bölmek için Bilgi Kazancını maksimize eder. Bilgi Kazancını hesaplamak için öncelikle ölçülen ve sistemdeki belirsizliği logaritmik ifade eden metrik nedir?</p>
+            <ol>
+                <li>Gözlemlenen frekanslar ile beklenen frekanslar arasındaki sapmayı test eden Kategorik Ki-Kare Bağımsızlık Katsayısıdır.</li>
+                <li>Sürekli değişkenler arasındaki doğrusal ilişkiyi mükemmel ölçen ancak doğrusal olmayan ilişkileri kaçıran Pearson Korelasyon Katsayısıdır.</li>
+                <li>Ağırlık katsayılarının mutlak toplamını cezalandırıp sıfıra eşitleyen L1 Lasso Düzenlileştirme Metriği üzerinden türetilen Jaccard Katsayısıdır.</li>
+                <li>Sistemdeki belirsizliğin logaritmik ölçüsüdür ve karar ağaçlarında bilgi kazancını maksimize edecek bölünmeyi bulmak için kullanılan Entropi'dir.</li>
+                <li>Özelliklerin özdeğer büyüklüklerini sıralayarak varyans oranlarını karşılaştıran Temel Bileşenler Analizi Projeksiyon Uzaklık Katsayısıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>9. CART algoritması, ID3'ten farklı olarak bölünmelerde logaritma içermeyen Gini Safsızlığını (Gini Impurity) kullanır. Gini formülü \(1 - \sum(p_i)^2\) olduğuna göre, bu formülün logaritmik Entropi formülüne göre hesapsal avantajı nedir?</p>
+            <ol>
+                <li>Gini safsızlığı aktivasyon fonksiyonlarını Tanh yerine sürekli doğrusal denklemlere dönüştürerek görevlerin Kosinüs Benzerliğini patlattığı için seçilir.</li>
+                <li>Bu metrik özellikleri K-Means algoritmalarındaki ağırlık merkezlerine çekerek ağın Otokodlayıcı darboğaz katmanlarına sıkışmasından doğan maliyeti sıfırlar.</li>
+                <li>Gini indeksi Epsilon-Açgözlü stratejilerin rastgeleliğini kullanarak Karar Ağaçlarındaki Entropi değerini tüm sınıfları karıştırmak için otonom maksimize eder.</li>
+                <li>Algoritma Gini değerini PCA üzerinden birinci özvektörü bularak tüm gürültüyü tek bir çizgiye indirmesi ve Lojistik Regresyon sınıflarına ayırması sebebiyle seçer.</li>
+                <li>Entropi karmaşık logaritmik hesaplamalar içerirken, Gini formülü sadece basit olasılık karelerinin toplamını kullandığı için büyük veri setlerinde çok daha hızlıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>10. Karar Ağaçlarında aşırı öğrenmeyi engellemek için kullanılan "Reduced Error Pruning" (Azaltılmış Hata Budaması) yönteminin, ağacın dallarını kesip kesmemeye karar verme mekanizması nasıl çalışır?</p>
+            <ol>
+                <li>Bu yöntem ağacı kökten yapraklara doğru rastgele keserek Epsilon-Açgözlü seçimlerle Çapraz Entropi kaybını negatif sonsuza ıraksatıp modeli doğrusal bir SVM'ye çevirir.</li>
+                <li>Ağaç oluşturulurken Z-skoru normalizasyonunu iptal edip tüm geçmişi Markov Zinciri geçiş olasılıklarına sıkıştırarak bilgi kazancını otonom olarak sıfıra eşitleyerek dalları keser.</li>
+                <li>Ağaç büyütüldükten sonra doğrulama setindeki hata oranını artırmayan düğümleri yaprağa dönüştürerek aşırı öğrenmeyi otonom bir şekilde istatistiksel olarak engeller.</li>
+                <li>Budama işlemi ağın L2 düzenlileştirmesini kullanarak gradyan kaybolmasını tetiklediğini ve Jacobian determinantını negatif değerlere çekerek modeli dondurduğunu savunur.</li>
+                <li>Algoritma her bir düğümdeki özellikleri L1 düzenlileştirmesiyle sıkıştırarak K-Means kümelerinin ağırlık merkezlerine eşitlediği için Jaccard Benzerlik Matrisini hesaplar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>11. Makine Öğrenmesinde Overfitting (Aşırı Öğrenme) durumu, modelin eğitim verisindeki genel örüntüleri (signal) öğrenmek yerine rastgele gürültüleri (noise) ezberlemesidir. Bu durumun Eğitim Hatası ve Test Hatası üzerindeki matematiksel etkisi nedir?</p>
+            <ol>
+                <li>Modelin K-Means ağırlık merkezlerini kullanarak eğitim hatasını test hatasına bölmesi ve sonucu Kosinüs Benzerliği metrikleriyle eksi yönlere bizzat itmesidir.</li>
+                <li>Eğitim hatasını sabitlerken test hatasını logaritmik olarak düşürdüğü için algoritma PCA ile birinci özvektöre kilitlenerek Düşük Varyans bölgesine doğrudan geçer.</li>
+                <li>Model eğitim hatasını ve test hatasını eşzamanlı olarak sıfıra indirgerken varyansı eksponansiyel olarak küçültüp yüksek yanlılık problemi yaratarak öğrenmeyi durdurur.</li>
+                <li>Her iki hata da sonsuza doğru ıraksadığı için model Destek Vektör Makinelerindeki Slack Variable kuralını iptal ederek Birim Varyans noktasına kilitlenir.</li>
+                <li>Overfit olan modelin eğitim hatası çok düşüktür ancak daha önce hiç görmediği test verisinde hata oranı çok yüksektir ve bu durum Yüksek Varyans problemi yaratır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>İterasyon</th><th>Eğitim Hatası</th><th>Doğrulama Hatası</th></tr>
+                <tr><td>10</td><td>0.15</td><td>0.20</td></tr>
+                <tr><td>20</td><td>0.08</td><td>0.12</td></tr>
+                <tr><td>30</td><td>0.03</td><td>0.18</td></tr>
+            </table>
+            <p>12. Yukarıdaki iterasyon tablosunda Yapay Sinir Ağlarında kullanılan Early Stopping (Erken Durdurma) tekniğinin devreye gireceği nokta gösterilmektedir. Bu tekniğin eğitim sürecini durdurma mantığı nedir?</p>
+            <ol>
+                <li>Bu teknik Markov Zincirlerindeki durum geçiş olasılıklarını sonsuza patlatarak Epsilon-Açgözlü rastgele bir politika izlemeye başladığı an eğitimi bitirir.</li>
+                <li>Algoritma L1 düzenlileştirmesinin matris determinantını sıfıra eşitleyerek ağın özelliklerini PCA ile boyutsuzlaştırdığı anı tespit edip iterasyonları siler.</li>
+                <li>Modelin eğitim hatası test hatasını geçtiğinde ağın aktivasyon fonksiyonlarını Tanh formundan doğrusal denklemlere çevirerek SVM marjlarını böldüğü an durdurur.</li>
+                <li>Eğitim hatası düşse bile doğrulama setindeki hata oranının artmaya başladığı noktada eğitim işlemini kalıcı olarak sonlandırır ve ağırlıkları doğrudan dondurur.</li>
+                <li>Erken durdurma modelin Karar Ağaçlarındaki Entropi değerini maksimize ederek görevlerin Kosinüs Benzerliğini sıfıra indirdiği anı saptayarak işlemi kapatır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>13. Thomas Bayes tarafından 18. yüzyılda ortaya atılan Bayes Teoremi formülünde \(\frac{P(B|A)P(A)}{P(B)}\), olayın önceden bilinen koşullara dayanarak güncellenmesi sağlanır. Formüldeki P(A) literatürde hangi isimle anılır?</p>
+            <ol>
+                <li>Bu terim Sonsal Olasılık olarak bilinir ve modelin aktivasyon fonksiyonlarını Tanh formundan doğrusal denklemlere geçirdiği esneme aşamasını ifade eder.</li>
+                <li>Denklemdeki P(A) Koşullu Hata anlamına gelir ve K-Means algoritmalarındaki ağırlık merkezlerinin ağın Otokodlayıcı darboğazlarına sıkışmasını otonom sağlar.</li>
+                <li>Bu parametre Kosinüs Sönümlemesi olarak anılır statik veri setindeki Epsilon-Açgözlü eylemlerin varyansını sıfıra indirgeyerek RBF çekirdeğini doğrudan patlatır.</li>
+                <li>P(A) terimi Marjinal Olabilirlik olarak adlandırılır ve özellik uzayını PCA ile boyutsuzlaştırıp Z-skoru üzerinden normalize etmeye yarayan sabit sayıdır.</li>
+                <li>Hiçbir yeni kanıt gözlemlenmeden önce olay A'nın kendi başına var olma ihtimalini temsil eden başlangıç noktasıdır ve Öncül Olasılık (Prior) olarak isimlendirilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>14. Naive Bayes Sınıflandırıcısının formülünde yer alan "Naive" (Saf/Basit) kelimesi, modelin özellikleri birbirine çarpabilmesi için uydurduğu hangi gerçek dışı istatistiksel varsayıma dayanır?</p>
+            <ol>
+                <li>Sınıf bilindiğinde veri setindeki tüm özelliklerin birbirinden istatistiksel olarak tamamen bağımsız olduğunu katı biçimde varsayarak olasılıkları çarpar.</li>
+                <li>Naive Bayes özelliklerin birbirine L1 düzenlileştirmesiyle sıkıştırarak K-Means kümelerinin ağırlık merkezlerine eşitlendiğini ve darboğazlarda birleştiğini varsayar.</li>
+                <li>Bu model aktivasyon fonksiyonlarını ReLU yerine tamamen doğrusal denklemlere dönüştürdüğü için Karar Ağaçlarındaki Entropi değerini maksimize ettiğini kabul eder.</li>
+                <li>Algoritma Temel Bileşenler Analizi ile boyutsuzlaştırma yapıp her iterasyonda Destek Vektör Makinelerindeki Slack Variable kuralını işleterek çalıştığını varsayar.</li>
+                <li>Naive Bayes ikinci mertebe türevlerden kaçınmak için görevlerin çapraz entropi kaybını iptal eder ve Epsilon-Açgözlü dağılımla tüm ağın gradyanlarını sıfırlar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>15. Makine öğrenmesi sınıflandırıcıları Discriminative (Ayrımcı) ve Generative (Üretici) olarak ikiye ayrılır. Lojistik Regresyon ve Naive Bayes'in bu sınıflandırmadaki yerleri neresidir?</p>
+            <ol>
+                <li>Lojistik Regresyon üretici bir modeldir ve verinin K-Means kümelerine nasıl dağıldığını bulur Naive Bayes ise ayrımcı bir modeldir ve karar sınırlarını hapseder.</li>
+                <li>Her iki model de ayrımcı olduğu için aktivasyon fonksiyonlarını Tanh yerine Kesikli Adım Fonksiyonlarına dönüştürerek görevlerin Kosinüs Benzerliğini sonsuza patlatır.</li>
+                <li>Her ikisi de PCA ile birinci özvektöre kilitlendiği için L2 düzenlileştirmesini kullanarak gradyan kaybolmasını tetikler ve Jacobian determinantını negatiflere çeker.</li>
+                <li>Lojistik Regresyon ayrımcıdır ve sınıflar arası sınırı çizer Naive Bayes ise üreticidir ve her sınıfın veriyi nasıl oluşturduğunun profilini modelleyerek olasılık dağılır.</li>
+                <li>Naive Bayes doğrudan koşullu olasılığını modellediği için ayrımcı bir ağdır Lojistik Regresyon ise Markov Karar Süreçleri üzerinden rastgele orman oylamaları yapar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>16. Monty Hall probleminde yarışmacı 3 kapıdan birini seçtikten sonra, sunucu keçi olan bir diğer kapıyı açar. Bayes teorisi açısından yarışmacının kapısını değiştirmesi matematiksel olarak kazanma olasılığını nasıl günceller?</p>
+            <ol>
+                <li>Karar değiştirmek Kısıtlı Seçim Prensibi gereği olasılık kütlesini tek bir kapıya yığarak Karar Ağaçlarındaki Entropi değerini otonom sıfıra indirger.</li>
+                <li>Sunucunun eylemi L1 düzenlileştirmesine girdiği için yarışmacının kazanma ihtimali sunucunun açtığı kapı sayısıyla ters orantılı olarak düşecek ve cezalandırılacaktır.</li>
+                <li>Kapı değiştirmek Markov Zincirlerindeki durum geçiş matrislerinin determinantını negatif değerlere çekerek Epsilon-Açgözlü algoritmalarla Kosinüs Benzerliğini iptal eder.</li>
+                <li>İlk seçimde yanlış kapıyı seçme olasılığı yüksek olduğundan sunucu yanlış kapıyı elediğinde olasılık diğer kapıya geçer ve karar değiştirmek kazanma şansını artırır.</li>
+                <li>Bayes teoremi gereği sunucunun kapı açması geçmiş bilgiyi yok sayacağı için geriye kalan kapılar arasında kazanma ihtimali tamamen eşitlenir ve şans sabitlenir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Kelime</th><th>P(Kelime | Spam)</th></tr>
+                <tr><td>Fırsat</td><td>0.00 (Sıfır Frekans)</td></tr>
+            </table>
+            <p>17. Dökümanlar için Naive Bayes algoritması çalıştırıldığında, yukarıdaki gibi eğitim setinde hiç geçmemiş yeni bir kelimenin formülde yaratacağı "Sıfır Frekans" (Zero-Frequency) hatasını önlemek için hangi hile kullanılır?</p>
+            <ol>
+                <li>Sıfır frekansı sorunu veri setindeki tüm metin özelliklerini PCA ile boyut indirgeme işlemi yapılarak çözülür ve Varyans Sönümlemesi adı verilerek kelimeler silinir.</li>
+                <li>Modeli Naive Bayes'ten çıkararak L1 düzenlileştirmesi kullanan bir SVM'ye geçiş yapmaktır bu işlem literatürde Çekirdek Hilesi Yumuşatması olarak adlandırılır.</li>
+                <li>Laplace yumuşatması kullanılarak her kelimenin gözlem frekansına bir eklenir ve paydadaki havuza oranlanarak hiçbir kelimenin mutlak sıfır olasılığı üretmesi engellenir.</li>
+                <li>Algoritmanın sıfıra çarpmasını önlemek için test cümlesindeki her kelimenin olasılığı Lojistik Regresyonun Sigmoid fonksiyonuna beslenir ve Sigmoid Çarpanı kullanılır.</li>
+                <li>Bu problem özellikleri birbirine doğrusal bağlayan Z-skoru normalizasyonunun özellik vektörünü eksponansiyel güçlendirmesiyle çözülür ve Kosinüs Yumuşatması denir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>18. K-En Yakın Komşu (K-NN) algoritmasının "Lazy Learning" (Tembel Öğrenme) yaklaşımının, modelin eğitim (Training) ve test (Inference) süreleri üzerindeki asıl etkisi nedir?</p>
+            <ol>
+                <li>Eğitim aşamasında veriyi genelleştirip bir model oluşturmak yerine eğitim verilerini sadece hafızaya alan otonom yaklaşımdır bu yüzden eğitim hızlı tahmin süreci yavaştır.</li>
+                <li>K-NN algoritması yeni verileri matematiksel bir katsayı olarak eklediği için eğitim süresi çok uzun ancak tahmin anında sadece doğrusal denklemi çözeceği için hızlıdır.</li>
+                <li>Her iki süre de parametrik olmayan yapı nedeniyle eksponansiyel olarak artacak K-NN modellerinin eğitim ve tahmin süreleri veri boyutuyla kilitlenerek Entropiyi patlatacaktır.</li>
+                <li>K-NN Edited Instance Based Learning kullanarak her gün eklenen verilerdeki önemsiz satırları otonom sildiği için eğitim çok pahalıdır ancak destek hiperdüzlemleri hızlandırır.</li>
+                <li>Algoritma Voronoi diyagramları kullanarak veriyi önceden kümelere ayırdığı için eğitim aşamasında tüm uzayı yeniden çizmek zorundadır ve çok yavaşlar test ise anlıktır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>19. Örnek Tabanlı Öğrenmede "Feature Weighting" (Özellik Ağırlıklandırma) tekniği, K-NN'in uzaklık formülüne dahil edildiğinde (w_i * (x_i - y_i)^2) modele kattığı teorik değer nedir?</p>
+            <ol>
+                <li>Ağırlıklar özellik uzayındaki veri noktalarının yerlerini K-Means ile değiştirir ve kayıp fonksiyonunu doğrusal bir SVM marjına bükerek keskin minimumların varyansını sıfırlar.</li>
+                <li>Bu teknik kayıp fonksiyonunun üzerine L1 ve L2 düzenlileştirmelerini asimetrik uygulayarak ağın tüm aktivasyon fonksiyonlarını adım fonksiyonlarına çevirir ve türevleri bozar.</li>
+                <li>Önemsiz özelliklerin mesafe hesaplamasında yaratacağı gürültüyü engellemek için özelliklere bilgi kazancı gibi metriklerle ağırlık atanır ve K-NN'in gürültü direnci mutlak artırılır.</li>
+                <li>Ağırlıklar kayıp yüzeyini PCA ile boyutsuzlaştırıp matris izini sıfırladığı için keskin minimumları Otokodlayıcıların darboğaz katmanlarına hapseder ve çapraz entropiyi kilitler.</li>
+                <li>Özellik ağırlıkları mevcut ağırlıkların etrafındaki ufak bir komşuluk yarıçapı içinde kayıp fonksiyonunu en çok artıran ters bir ağırlık kayması hesaplayıp güncellemeyi oradan yapar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Veri Seti Yönetimi</th><th>Uygulama</th></tr>
+                <tr><td>Edited Instance</td><td>Gereksiz verileri siler</td></tr>
+            </table>
+            <p>20. K-NN'de kullanılan Edited Instance Based Learning tekniğinin hafıza (space) ve tahmin hızı (time) üzerindeki etkisi yukarıdaki tabloda özetlenmiştir. Bu tekniğin çalışma mantığı nedir?</p>
+            <ol>
+                <li>Aykırı değerler veya modelin kararına etki etmeyen gereksiz veriler silinerek hem hafıza kazanılır hem hızlanır ve modelin performansı çoğu zaman istatistiksel iyileşir.</li>
+                <li>Sadece kategorik etiketleri tamsayılara kodlarken karar ağaçlarının derinliğini sınırlandırır ve modelin test seti üzerindeki duyarlılık skorunu her iterasyonda zorunlu ezer.</li>
+                <li>Sisteme sürekli yeni sütunlar ekleyerek her iki yaklaşımı da eğitim verisini parametrik bir doğrusal regresyon denklemine dönüştürüp hafıza ihtiyacını tamamen yok eder.</li>
+                <li>Modelin test seti üzerindeki duyarlılık skorunu her iterasyonda zorunlu olarak sıfıra indirger ve yeni gelen verileri modeli sıfırdan eğitmeden mevcut bilgiye doğrudan bağlar.</li>
+                <li>Tüm geçmiş verileri periyodik olarak silerken sisteme sürekli yeni matrisler ekler ve eğitim verisini parametrik bir doğrusal regresyon denklemine otonom olarak dönüştürür.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>21. Incremental Growth (Artımlı Büyüme) yaklaşımı Lazy Learning için çok uygundur. Sisteme yeni veriler eklendiğinde bu yaklaşımın çalışma felsefesi nasıl şekillenir?</p>
+            <ol>
+                <li>Modelin eğitim verisini parametrik bir doğrusal regresyon denklemine dönüştürerek hafıza ihtiyacını tamamen yok eder ve test seti üzerindeki duyarlılık skorunu iptal eder.</li>
+                <li>Sisteme yeni veriler geldikçe modelin sıfırdan eğitilmek yerine yeni verilerin mevcut bilgi tabanına eklenerek modelin zamanla büyütülmesi ve güncellenmesi yaklaşımıdır.</li>
+                <li>Tüm geçmiş verileri periyodik olarak silerken sisteme sürekli yeni sütunlar ekler ve gürültülü veya sınırdan uzak gereksiz örnekleri budayarak hafızayı optimize eder.</li>
+                <li>Sadece kategorik etiketleri tamsayılara kodlarken karar ağaçlarının derinliğini sınırlandırır ve modelin test seti üzerindeki duyarlılık skorunu her iterasyonda doğrudan ezer.</li>
+                <li>Yeni gelen verileri modeli sıfırdan eğitmeden mevcut bilgiye eklerken sadece kategorik etiketleri tamsayılara kodlayarak karar ağaçlarının derinliğini zorunlu bizzat sınırlar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>22. K-NN algoritmasının tahmin anındaki O(N) olan aşırı yavaş arama maliyetini O(log N) hızına düşürmek için uzayı eksenlere dik olarak bölen veri yapısı aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Ajanın ödül matrisindeki pozitif değerleri tamamen negatif değerlere çevirerek algoritmayı Epsilon-Açgözlü mantığından kurtaran Markov Zinciri Ağacıdır ve otonom çalışır.</li>
+                <li>Sürekli eylem uzaylarındaki Otokodlayıcı darboğazlarını aşmak için kullanılan SVM Ağacıdır karar sınırlarını L2 düzenlileştirmesi ile düzleştirerek modelin ortogonal yüzeyini üretir.</li>
+                <li>Durum geçiş olasılıklarını Naive Bayes yaklaşımıyla bağımsızlaştıran PCA Ağacıdır ajanın tüm politika güncellemelerini birinci özvektöre kitleyerek aşırı öğrenmeyi otonom engeller.</li>
+                <li>Arama maliyetini düşürmek için veriyi boyutlu uzayda ağaç yapısında saklayarak sorgu süresini logaritmik seviyeye indiren K-Dimensional Tree (K-D Tree) veri bizzat yapısıdır.</li>
+                <li>Algoritma Bellman denklemlerindeki indirim faktörünü otonom olarak sıfıra eşitlemek için Otokodlayıcı Ağacı kullanır bu sayede ajan anlık ödülleri maksimize ederek hapsolur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>23. Voronoi Diyagramı, K-NN sınıflandırıcısının (özellikle 1-NN) karar sınırlarını görselleştirmek için kullanılır. Bu diyagram uzayı hücrelere bölerken hangi geometrik mantığı izler?</p>
+            <ol>
+                <li>Voronoi diyagramı uzayı L1 düzenlileştirmesiyle sıkıştırarak K-Means kümelerinin ağırlık merkezlerine eşitler ve Otokodlayıcıların hata paylarını ölçen Jaccard matrisi çizer.</li>
+                <li>Bu çizim ikinci mertebe türevlerden kaçınmak için görevlerin çapraz entropi kaybını iptal eder ve Epsilon-Açgözlü rastgele bir dağılımla tüm hücre sınırlarını sıfırlar.</li>
+                <li>Diyagram aktivasyon fonksiyonlarını Tanh yerine Kesikli Adım Fonksiyonlarına dönüştürerek görevlerin Kosinüs Benzerliğini sonsuza patlatır ve hücreleri Markov Süreçleriyle kurar.</li>
+                <li>Voronoi kuralı özellikleri PCA ile boyutsuzlaştırıp her iterasyonda Destek Vektör Makinelerindeki Slack Variable kuralını işleterek tüm hücreleri Z-skoru üzerinden iter.</li>
+                <li>Uzayın eğitim verilerine olan yakınlığa göre bölgelere ayrılmasıdır ve bir bölgedeki her nokta o hücrenin merkezindeki noktaya diğer tüm merkezlerden fiziksel daha yakındır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>24. Underfitting (Eksik Öğrenme) ve Overfitting (Aşırı Öğrenme) problemleri modelin eğitim ve test hatası üzerinden yorumlandığında, Occam's Razor (Occam'ın Usturası) felsefesi model seçimine nasıl bir yön gösterir?</p>
+            <ol>
+                <li>Bu prensip ağın L2 düzenlileştirmesini kullanarak gradyan kaybolmasını tetiklediğini ve Jacobian determinantını negatif değerlere çekerek modeli tamamen rastgele algoritmalara böldüğünü savunur.</li>
+                <li>Occam felsefesi aktivasyon fonksiyonlarını Tanh formundan doğrusal denklemlere geçirdiği esneme aşamasını kullanır ve SVM'deki marj ihlallerini Karar Ağaçlarının entropi skoruna bizzat doğrudan böler.</li>
+                <li>Aynı performansı veren iki model varsa karmaşık modeller aşırı öğrenmeye meyilli olduğundan daima basit olan seçilir diyerek model karmaşıklığını optimize etmeyi istatistiksel hedefler.</li>
+                <li>Bu kural özellik uzayını PCA ile boyutsuzlaştırıp Z-skoru üzerinden normalize ederken Epsilon-Açgözlü rastgele seçimlerle Otokodlayıcı darboğazlarını parçalayarak ağın varyansını patlatmayı hedefler.</li>
+                <li>Occam'ın usturası L1 düzenlileştirmesiyle sıfıra indirgeyerek Yok Etme aşamasına geçmeyi ve K-Means kümelerinden sentetik veri üreterek Markov Zinciri olasılıklarını otonom eksponansiyel yapar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Sınıf</th><th>Oran</th></tr>
+                <tr><td>Normal (Negatif)</td><td>%99</td></tr>
+                <tr><td>Sahtekarlık (Pozitif)</td><td>%1</td></tr>
+            </table>
+            <p>25. Yukarıdaki tabloda görülen Unbalanced (Dengesiz) veri setinde, modelin her tahmine "Normal" demesi durumunda Accuracy (Doğruluk) %99 çıkacaktır. Bu yanıltıcı durumu çözmek için hangi veri artırma (oversampling) yöntemi kullanılır?</p>
+            <ol>
+                <li>Modelin eğitim verisindeki gürültüleri ezberlemeye başladığı kırılma noktasını tespit ederek ağın ağırlıklarını genelleme yeteneğinin en yüksek olduğu anda kalıcı bizzat dondurur.</li>
+                <li>Uzmanlar tarafından verilerin etiketlenmesi işleminin aşırı pahalı olduğu durumlarda az miktarda etiketli veri ile devasa boyuttaki ucuz etiketsiz veriyi birleştirerek oranı kalıcı eşitler.</li>
+                <li>Özellik sayısını devasa ölçüde artırarak özellik uzayını içi sıfırlarla dolu devasa bir matrise dönüştürmesi ve algoritmaların performansını çökerten laneti tetikleyerek verileri hapseder.</li>
+                <li>Algoritma regresyon doğrusunun etrafına epsilon genişliğinde bir güven tüpü çizer tüpün içinde kalan küçük hataları görmezden gelerek sadece tüpün dışına taşan noktaları otonom bizzat ezer.</li>
+                <li>Azınlık verilerinin özellik uzayındaki K-En Yakın Komşularını bularak doğrusal mesafelere rastgele interpolasyon uygular ve sentetik veriler üreterek sınıfları dengeleyen SMOTE algoritmasıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>26. Geçerleme (Validation) yöntemlerinden Holdout (Ayırma) Metodu ile Random Subsampling arasındaki istatistiksel güvenilirlik farkı nasıl açıklanır?</p>
+            <ol>
+                <li>Random subsampling yöntemi hiçbir zaman tekrar örnekleme yapmadığı için K-Fold yönteminden daha kesin bir asimptotik sınıra ulaşır ve varyansı doğrudan kalıcı sıfırlar.</li>
+                <li>Holdout yöntemi veri setini rastgele tek bir sefer ikiye bölerken Random Subsampling bu işlemi birden fazla kez tekrarlayarak sonuçların ortalamasını alıp varyansı bizzat düşürür.</li>
+                <li>Holdout yöntemi veri setini K defa sıfırdan eğittiği için en yavaş ancak teorik varyansı mutlak sıfır olan tek tekniktir ve K-Means algoritmalarını sonsuz döngüye bizzat iter.</li>
+                <li>Üç yöntem de veri setinin büyüklüğünden bağımsız olarak her zaman matematiksel olarak birbirine özdeş test skorları üretir ve PCA ile birinci özvektöre kilitlenerek gürültüyü siler.</li>
+                <li>Holdout yöntemi K-Fold yöntemine göre daima daha düşük varyanslı ve veri bölünme şansından en az etkilenen yaklaşımdır ve modelin aktivasyon fonksiyonlarını Tanh formuna geçirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>27. K-Fold Cross Validation yönteminin dengesiz veriler için özelleştirilmiş hali olan Stratified K-Fold (Tabakalı), her bir parçadaki veri dağılımını nasıl kontrol eder?</p>
+            <ol>
+                <li>Kayıp fonksiyonundaki karesel hata terimini mutlak hata terimine dönüştürerek aşırı öğrenmeyi engeller ve Stratified K-Fold yönteminin eğitim süresini otonom bizzat hızlandırır.</li>
+                <li>Özelliklerin normalizasyonunu her fold içinde iptal ederek mesafelerin ham değerlerle hesaplanmasını güvenceye alır ve modelin her katlamada sadece azınlık sınıfı verileriyle bizzat eğitir.</li>
+                <li>Modelin her katlamada sadece azınlık sınıfı verileriyle eğitilip çoğunluk sınıfının tamamen çöpe atılması kuralıdır ve Stratified K-Fold yönteminin eğitim süresini otonom doğrudan patlatır.</li>
+                <li>Rastgele bölmelerde sınıfların orantısal dağılımının orijinal veri setiyle aynı olmasını zorunlu kılarak nadir sınıfları korur ve her bir fold içindeki sınıf oranlarını bizzat kalıcı eşitler.</li>
+                <li>Stratified K-Fold yönteminin eğitim süresini veri setindeki fold sayısının karesi oranında hızlandırmasıdır ve Kayıp fonksiyonundaki karesel hata terimini mutlak otonom bizzat değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Yöntem</th><th>Eğitim Kümesi Oluşturma</th></tr>
+                <tr><td>Bootstrap</td><td>Yerine koyarak çekme</td></tr>
+            </table>
+            <p>28. Yukarıdaki tabloda bahsedilen Bootstrap Method, veri setinden yerine koyarak (with replacement) rastgele örneklem seçilerek eğitim seti oluşturulmasıdır. Bu yöntem sonucunda orijinal verinin %36.8'inin (Out-of-bag) test seti olarak kullanılmasının limit mantığı nedir?</p>
+            <ol>
+                <li>Olasılık değeri (1-1/N) formülü üzerinden sıfıra yakınsayarak tüm verilerin torbaya girmesini garantiler ve Kovaryans matrisinin determinantı gereği bu oran tam sabitlenir.</li>
+                <li>Limit hesabı (1/N)^N=0.50 sonucunu vererek verinin tam yarısının dışarıda kaldığını kanıtlar ve Olasılık değeri her iterasyonda iki katına çıkarak dışarıda kalma bizzat üretir.</li>
+                <li>Olasılık değeri her iterasyonda iki katına çıkarak 1-1/e oranında dışarıda kalma üretir ve Limit hesabı verinin tam yarısının dışarıda kaldığını otonom bizzat doğrudan kanıtlar.</li>
+                <li>Kovaryans matrisinin determinantı gereği bu oran her zaman tam olarak %10 seviyesinde sabitlenir ve Olasılık değeri formülü üzerinden sıfıra yakınsayarak torbaya girmeyi sağlar.</li>
+                <li>Veri setinden yerine koyarak rastgele örneklem seçilip eğitim seti oluşturulmasıdır ve N elemanlı seçimde dışarıda kalma ihtimali limit durumunda 1/e yani %36.8'e mutlak yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>29. Sayısal ve sürekli değişkenler için en yaygın kullanılan mesafe metriği olan Euclidean Distance (Öklid Mesafesi), iki nokta arasındaki kuş uçuşu mesafeyi hangi matematiksel norm ile hesaplar?</p>
+            <ol>
+                <li>Kosinüs benzerliği her zaman ikili bit matrislerini doğrusal bir SVM marjına bükerek L1 cezası üretir ve metinlerin Z-skoru normalizasyonuna maruz bırakılarak varyanslarını eşitler.</li>
+                <li>Öklid mesafesi sadece uç noktalar arasındaki varyansı ölçeceğinden belgeleri istatistiksel olarak birbirine eşitleyecekken Kosinüs Benzerliği uzun belgeyi cezalandırarak yönelime otonom odaklanır.</li>
+                <li>Metin madenciliğinde döküman uzunluğu kelime frekanslarından bağımsız olduğu için sadece Öklid mesafesi doğru sonuç verir ve IDF terimi bu mesafeyi Lojistik Regresyon sınıflarına otonom ayırır.</li>
+                <li>İki nokta arasındaki doğrusal kuş uçuşu mesafedir ve sayısal değişkenlerde karesel farkların toplamının kareköküyle hesaplanarak literatürde L2 Normu olarak bizzat kalıcı adlandırılır.</li>
+                <li>Üç metrik de kategorik verileri Z-skoru normalizasyonuna maruz bırakarak varyanslarını zorunlu olarak eşitler ve Kosinüs benzerliği mutlak frekans değerlerine odaklanacak şekilde otonom tasarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Vektör 1</th><th>0101</th></tr>
+                <tr><th>Vektör 2</th><th>0110</th></tr>
+            </table>
+            <p>30. Yukarıdaki tabloda görülen eşit uzunluktaki ikili (binary) veriler için kullanılan Hamming Distance metriği, iki vektör arasındaki mesafeyi "2" olarak bulmuştur. Bu hesaplamanın mantığı nedir?</p>
+            <ol>
+                <li>Kosinüs benzerliği her zaman ikili bit matrislerini doğrusal bir SVM marjına bükerek L1 cezası üretir ve metinlerin Z-skoru normalizasyonuna maruz bırakılarak varyanslarını eşitler.</li>
+                <li>Öklid mesafesi açısal sapmalara karşı tamamen duyarsızken Hamming mesafesi sadece sürekli reel sayılarda tanımlıdır ve Üç metrik de kategorik verileri Z-skoru üzerinden otonom eşitler.</li>
+                <li>Metin madenciliğinde döküman uzunluğu kelime frekanslarından bağımsız olduğu için sadece Öklid mesafesi doğru sonuç verir ve IDF terimi bu mesafeyi Z-skoru üzerinden doğrudan hesaplar.</li>
+                <li>Hamming mesafesi sadece farklı bitlerin sayısını sayarken Kosinüs Benzerliği vektör büyüklüğünü yok sayıp sadece yönelim açısına odaklanır Öklid ise mutlak koordinat otonom ölçer.</li>
+                <li>Eşit uzunluktaki kategorik veya ikili veriler arasında birbirine uymayan özelliklerin sayısını doğrudan matematiksel olarak hesaplar ve iki vektör arasındaki farklı bitleri sayarak bizzat bulur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>31. Metin madenciliğinde döküman benzerliğini ölçmek için kullanılan Cosine Similarity (Kosinüs Benzerliği), vektörlerin büyüklüğü (magnitude) yerine hangi geometrik özelliğine odaklanarak çalışır?</p>
+            <ol>
+                <li>Hamming mesafesi sadece farklı bitlerin sayısını sayarken Kosinüs Benzerliği vektör büyüklüğünü yok sayıp sadece yönelim açısına odaklanır Öklid ise mutlak koordinat farklarını ölçer.</li>
+                <li>Vektörlerin büyüklüğü önemli olmadığında sadece aralarındaki açının kosinüs değerini ölçerek yönelimsel benzerliği istatistiksel olarak bulur ve 1 ile -1 arasında bir değer bizzat otonom üretir.</li>
+                <li>Kosinüs benzerliği her zaman ikili bit matrislerini doğrusal bir SVM marjına bükerek L1 cezası üretir ve metinlerin Z-skoru normalizasyonuna maruz bırakılarak varyanslarını bizzat kalıcı eşitler.</li>
+                <li>Metin madenciliğinde döküman uzunluğu kelime frekanslarından bağımsız olduğu için sadece Öklid mesafesi doğru sonuç verir ve IDF terimi bu mesafeyi Z-skoru üzerinden Lojistik Regresyona otonom ayırır.</li>
+                <li>Üç metrik de kategorik verileri Z-skoru normalizasyonuna maruz bırakarak varyanslarını zorunlu olarak eşitler ve Kosinüs benzerliği mutlak frekans değerlerine odaklanacak şekilde otonom doğrudan tasarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Veri (X)</th><th>Min (10)</th><th>Max (50)</th></tr>
+                <tr><td>30</td><td>Hedef Min (0)</td><td>Hedef Max (100)</td></tr>
+            </table>
+            <p>32. Min-Max normalizasyon formülüne bir hedef aralık eklendiğinde \((X' = \frac{X - X_{min}}{X_{max} - X_{min}} \times (newmax - newmin) + newmin)\), tablodaki 30 değeri [0, 100] aralığına çekilmek istendiğinde yeni değer kaç olur?</p>
+            <ol>
+                <li>Özellik değerinin medyana oranı hesaplandığında çıktı 0.50 olarak bulunur ve bu değer birim varyans kuralıyla ölçeklenir ve Dönüşüm sonrasında değer 0.50 seviyesine bizzat otonom geriler.</li>
+                <li>Aralık genişliği 200 birim kabul edildiği için yeni değer 0.25 çıkar ve modelin karar sınırını doğrusal olarak öteler ve Özellik doğrudan standartlaştırıldığı için Z-skoru bizzat değişir.</li>
+                <li>Özellik doğrudan standartlaştırıldığı için Z-skoru tablosundaki karşılığı olan +1.00 değerini alır ve dağılım bozulur ve Aralık genişliği 200 birim kabul edildiği için yeni değer otonom çıkar.</li>
+                <li>Dönüşüm sonrasında değer 0.50 seviyesine geriler ve verinin standart sapması doğal olarak sıfırlanır ve Özellik değerinin medyana oranı hesaplandığında çıktı 0.50 olarak bizzat otonom bulunur.</li>
+                <li>Veriyi önceden belirlenmiş özel bir aralığa sıkıştırmak için minimum ve maksimum değerler üzerinden orantısal dönüşümdür ve 30 değeri tam orta nokta olduğu için formülle 50.0 olarak hesaplanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th></th><th>Tahmin: Hasta (1)</th><th>Tahmin: Sağlıklı (0)</th></tr>
+                <tr><th>Gerçek: Hasta (1)</th><td>True Positive (TP)</td><td>False Negative (FN)</td></tr>
+                <tr><th>Gerçek: Sağlıklı (0)</th><td>False Positive (FP)</td><td>True Negative (TN)</td></tr>
+            </table>
+            <p>33. İkili sınıflandırma için oluşturulan yukarıdaki Confusion Matrix (Karmaşıklık Matrisi) tablosunda, tıp alanında "Tip 2 Hata" olarak adlandırılan ve en tehlikeli kabul edilen durum hangisidir?</p>
+            <ol>
+                <li>Tip 1 hata gerçek hastaların gözden kaçmasına yol açarak tedaviyi geciktirirken Tip 2 hata sadece sağlıklı kişiye gereksiz test yaptırır ve modelin F1-skorunu tamamen aynı otonom oranda etkiler.</li>
+                <li>Her iki hata türü de modelin F1-skorunu tamamen aynı oranda etkilediği için pratik uygulamalarda aralarında hiçbir maliyet farkı yoktur ve Tip 1 hata doğrudan modelin öğrenme oranını otonom sıfırlar.</li>
+                <li>Gerçekte Hasta (Pozitif) olan bir kişinin model tarafından yanlışlıkla Sağlıklı (Negatif) olarak etiketlenip sistemden kaçması anlamına gelir ve telafisi imkansız riskler doğurur (False Negative).</li>
+                <li>Tip 1 hata doğrudan modelin öğrenme oranını sıfırlarken Tip 2 hata karar ağaçlarının dallanmasını tamamen durdurur ve Tip 2 hata durumunda özgüllük metriği 1.0 değerini bizzat kalıcı alır.</li>
+                <li>Tip 2 hata durumunda özgüllük metriği 1.0 değerini alarak modelin karmaşıklık matrisini tekil hale getirir ve Tip 1 hata gerçek hastaların gözden kaçmasına yol açarak tedaviyi otonom geciktirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>34. Model değerlendirme metriklerinden olan Accuracy (Doğruluk) \( \frac{TP+TN}{TP+TN+FP+FN} \) ile Recall (Duyarlılık) \( \frac{TP}{TP+FN} \) karşılaştırıldığında, Dengesiz (Unbalanced) veri setlerinde Accuracy metriğinin yanıltıcı olmasının sebebi nedir?</p>
+            <ol>
+                <li>Accuracy sadece tek bir varsayılan eşik değere ve dengeli veri setlerine bağımlıyken ROC eğrisi modeli tüm olası eşik değerlerinde test ederek TPR ve FPR üzerinden genel bir otonom ayrım sunar.</li>
+                <li>Sınıflar arasındaki marj ihlallerini maksimize eden ve destek vektörlerinin Kosinüs Benzerliği açısını eksi sonsuza doğru büken Karesel Hata metrik formülasyonunun rastgele ormanlara bölünmüş yeni halidir.</li>
+                <li>Otokodlayıcı darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp matris determinantını otonom olarak negatiflere çeken Epsilon-Açgözlü Keşif Katsayısı Accuracy değerini tamamen kalıcı bizzat bozar.</li>
+                <li>Accuracy metriğinin yüksek görünmesi modelin çok başarılı olduğu algısı yaratır ancak model asıl hedef olan azınlık sınıfını tamamen ıskalamış ve çoğunluk sınıfını ezberleyerek işlevsiz kalmıştır.</li>
+                <li>Algoritmanın PCA eksenlerindeki varyans dağılımını ölçerek K-Means kümelerindeki Jaccard benzerlik katsayısını sıfıra indirmeyi hedefleyen L1 Düzenlileştirme Skoru fonksiyonudur ve Accuracy'yi doğrudan ezer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Metrik</th><th>Formül</th></tr>
+                <tr><td>Precision</td><td>TP / (TP + FP)</td></tr>
+                <tr><td>Specificity</td><td>TN / (TN + FP)</td></tr>
+            </table>
+            <p>35. Yukarıdaki tabloda formülleri verilen Precision (Kesinlik) ve Specificity (Özgüllük) metriklerinin odaklandıkları hatalar incelendiğinde, Spam filtreleme sistemlerinde neden Precision metriğinin daha kritik olduğu söylenebilir?</p>
+            <ol>
+                <li>Precision formülü TN / (TN+FP) = 80/100 = %80 çıkarken Recall formülü TP / (TP+FP) = 60/80 = %75 olarak otonom hesaplanır ve Kesinlik değerleri formül ile birleştirilerek bizzat bulunur.</li>
+                <li>Precision FP / (TP+FP) = 20/80 = %25 Recall FN / (TP+FN) = 40/100 = %40 değerlerini vererek modelin varyansını ezer ve Precision değeri TP / (TP+TN) = 60/140 = %42 bizzat çıkar.</li>
+                <li>Pozitif olarak tahmin ettiklerimizin gerçekten ne kadarının pozitif olduğunu ölçerek yanlış pozitif hatalarını cezalandıran metriktir ve patronun önemli mailinin spam sanılıp çöpe gitmesini önler.</li>
+                <li>Precision TP / (TP+FP) = 60/80 = %75 Recall TP / (TP+FN) = 60/100 = %60 olarak matematiksel formüllerle kesin bulunur ve Precision değeri TN / (TN+FN) = 80/120 otonom hesaplanır.</li>
+                <li>Kesinlik ve Duyarlılık değerleri (TP+TN)/200 formülü ile birleştirilerek %70 olarak bulunur ve modelin Accuracy değeri ile eşitlenir ve Precision formülü TN / (TN+FP) = 80/100 bizzat çıkar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Precision</th><th>Recall</th><th>F-Measure (F1-Score)</th></tr>
+                <tr><td>1.00</td><td>0.01</td><td>0.0198</td></tr>
+            </table>
+            <p>36. F-Measure (F1-Score) metriği Precision ve Recall değerlerinin Harmonik Ortalaması \((2 \times \frac{P \times R}{P + R})\) olarak hesaplanır. Tablodaki gibi aşırı uç (biri çok yüksek, biri çok düşük) durumlarda Harmonik Ortalamanın Aritmetik Ortalamaya (0.505) göre model değerlendirmesindeki matematiksel avantajı nedir?</p>
+            <ol>
+                <li>Ll düzenlileştirmesini tersine çevirerek tüm ayrık verilerin ağırlıklarını sonsuza eşitler ve darboğaz katmanındaki aktivasyonları tamamen kapatarak sistemin PCA yapmasını engeller ve skorları kalıcı sıfırlar.</li>
+                <li>Harmonik ortalama doğası gereği aşırı uç noktalara ve düşük değerlere karşı çok daha hassastır bu yüzden bir metrik çöktüğünde F1-Skorunu da anında dibe çekerek her ikisini de yüksek tutmayı zorunlu kılar.</li>
+                <li>Bu hesaplama doğrudan Geçiş Tahmincisi olarak adlandırılır ileri yayılımda türevlenemez argmin kuralıyla en yakın ayrık vektör seçilse de geri yayılımda bu kesinti yok sayılarak gradyan doğrudan kopyalanır.</li>
+                <li>Markov Zincirlerindeki durum geçiş olasılıkları matrisinin determinantını negatif değerlere düşürerek Epsilon-Açgözlü algoritmalarla anomali tespiti yapan Kosinüs Benzerliğine başvurarak ortalamayı tamamen kalıcı olarak iptal eder.</li>
+                <li>Normal verilerin varyansını Sigmoid fonksiyonuyla %100'e sabitleyip dışarıdan gelen her veriyi K-Means kümesine atan Çekirdek Yumuşatması hilesiyle aşılır ve model SVM'nin Slack Variable kuralını devre dışı bırakır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Eşik (Threshold)</th><th>TPR (Recall)</th><th>FPR (1 - Specificity)</th></tr>
+                <tr><td>0.5</td><td>0.85</td><td>0.15</td></tr>
+            </table>
+            <p>37. ROC eğrisinin X ekseninde yer alan False Positive Rate (FPR) metriği, formülü \(\frac{FP}{FP+TN}\) olan ve gerçekte negatif olanların ne kadarının yanlışlıkla pozitif tahmin edildiğini ölçen değerdir. Bu metrik hangi diğer metriğin 1'den çıkarılmasıyla (1 - X) elde edilir?</p>
+            <ol>
+                <li>Specificity ve FPR birbirine doğrudan bölünerek ROC eğrisinin altındaki alanı (AUC) oluşturur ve FPR metriği Gerçek Pozitiflerin toplam pozitiflere oranı olup Specificity ile hiçbir cebirsel bağıntı içermez.</li>
+                <li>Specificity arttıkça modelin Duyarlılık (Recall) değeri de zorunlu olarak logaritmik şekilde bire yaklaşır ve Her iki metrik de daima birbirine eşit olmak zorundadır aksi halde matris tanımsız kabul bizzat edilir.</li>
+                <li>FPR gerçekte negatif olanların ne kadarının hatalı pozitif tahmin edildiğini gösterir ve formülsel olarak Specificity (True Negative Rate) metriğinin 1'den çıkarılması eşitliğine tam olarak oturur.</li>
+                <li>Her iki metrik de daima birbirine eşit olmak zorundadır aksi halde karmaşıklık matrisi tanımsız kabul edilir ve Specificity arttıkça modelin Duyarlılık değeri de zorunlu olarak logaritmik şekilde bizzat yaklaşır.</li>
+                <li>FPR metriği Gerçek Pozitiflerin toplam pozitiflere oranı olup Specificity ile hiçbir cebirsel bağıntı içermez ve Specificity ve FPR birbirine doğrudan bölünerek ROC eğrisinin altındaki alanı otonom oluşturur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>38. ROC Eğrisi (Receiver Operating Characteristic) ve Eğri Altında Kalan Alan (AUC) değerleri incelendiğinde, AUC değerinin 1.0 olması ile 0.5 olması modeli nasıl tanımlar?</p>
+            <ol>
+                <li>Modelin tüm sınıfları birbirinden %100 kusursuz bir doğrulukla ayırdığını ve karar sınırının mükemmel olduğunu gösterir ve Modelin pozitif sınıf ile negatif sınıfı ayırt etme yeteneğinin tamamen tersine bizzat döndüğünü belirtir.</li>
+                <li>Modelin pozitif sınıf ile negatif sınıfı ayırt etme yeteneğinin tamamen tersine döndüğünü ve tüm tahminlerin ters çevrilmesi gerektiğini belirtir ve Modelin maliyet fonksiyonunun global minimum noktasına otonom ulaştığını doğrular.</li>
+                <li>Farklı sınıflandırma eşik değerleri için duyarlılık ve yanlış pozitif oranlarının çizilmesiyle oluşturulan eğrinin altındaki alandır AUC=1.0 kusursuz modeli AUC=0.5 ise rastgele tahmin yapan başarısız modeli bizzat tanımlar.</li>
+                <li>Modelin maliyet fonksiyonunun global minimum noktasına ulaştığını ve doğrusal regresyon eğiminin sıfır olduğunu doğrular ve Veri setinde hiçbir eksik gözlem bulunmadığını ve tüm özelliklerin standart normal otonom dağılıma sahip olduğunu belgeler.</li>
+                <li>Veri setinde hiçbir eksik gözlem bulunmadığını ve tüm özelliklerin standart normal dağılıma sahip olduğunu belgeler ve Modelin tüm sınıfları birbirinden %100 kusursuz bir doğrulukla ayırdığını ve karar bizzat mükemmel olduğunu gösterir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>39. One-line Linear Regression (Tek Değişkenli Doğrusal Regresyon) formülü \(y = w_0 + w_1 x\) iken, Multivariate Linear Regression (Çok Değişkenli Doğrusal Regresyon) formülü \(y = W^T X + b\) şeklindedir. Çok değişkenli modelin gerçek dünya problemlerindeki matematiksel avantajı nedir?</p>
+            <ol>
+                <li>Tek değişkenli model birden fazla hedef değişkeni tahmin ederken çok değişkenli model sadece tek bir ikili sınıfı tahmin eder ve Tek değişkenli model sadece düz bir çizgi çizerken çok değişkenli model bizzat çalışır.</li>
+                <li>Çok değişkenli model aktivasyon fonksiyonu olarak her zaman Sigmoid kullanmak zorundadır tek değişkenli model ise doğrusal kalır ve Tek değişkenli modelde ağırlıklar gradyan inişi ile optimize bizzat otonom edilirken güncellenir.</li>
+                <li>Gerçek dünya problemlerinde sonuçlar tek bir değişkene bağlı olmadığından birden fazla bağımsız değişken kullanarak modellenir ve bağımsız değişken uzayında hiperdüzlemler kurarak tahmin üretir.</li>
+                <li>Tek değişkenli modelde ağırlıklar gradyan inişi ile optimize edilirken çok değişkenli model sadece K-Means merkezleriyle güncellenir ve Çok değişkenli model sadece kategorik girdileri işleyebilirken sayısalları sınırlar.</li>
+                <li>Çok değişkenli model sadece kategorik girdileri işleyebilirken tek değişkenli model sürekli sayısal değişkenleri sınırlar ve Tek değişkenli model birden fazla hedef değişkeni tahmin ederken tek bir bizzat ikili sınıfı otonom tahmin eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>40. Lojistik Regresyon formülünde \(y = W^T X + b\) ifadesi yer almasına rağmen bu model neden bir regresyon değil de Sınıflandırma (Classification) algoritması olarak kabul edilir?</p>
+            <ol>
+                <li>Doğrusal çıktının doğrudan K-Means kümelerine atanarak en yakın merkez üzerinden etiketlenmesi ve Net girdinin kovaryans matrisine bölünerek sadece pozitif tam sayılara otonom doğrudan kalıcı mutlak bizzat yuvarlanması.</li>
+                <li>Net girdinin kovaryans matrisine bölünerek sadece pozitif tam sayılara yuvarlanması ve Doğrusal ifadenin her adımda bir karar ağacının entropi formülüne beslenerek yapraklara doğrudan otonom bizzat kalıcı ayrılması.</li>
+                <li>Doğrusal ifadenin her adımda bir karar ağacının entropi formülüne beslenerek yapraklara ayrılması ve Modelin ağırlık katsayılarını her adımda sıfıra eşitleyen bir Hard Margin otonom doğrudan hiperdüzleminin bizzat kurulması.</li>
+                <li>Gerçek dünya problemlerinde sonuçlar tek bir değişkene bağlı olmadığından doğrusal bir denklemin sonucunu Sigmoid fonksiyonuyla 0 ile 1 arasına sıkıştırarak olasılık üretir ve ikili sınıflandırmada kullanılır.</li>
+                <li>Modelin ağırlık katsayılarını her adımda sıfıra eşitleyen bir Hard Margin hiperdüzlemi kurulması ve Doğrusal çıktının doğrudan K-Means kümelerine atanarak en yakın merkez otonom doğrudan üzerinden bizzat etiketlenmesi.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Tahmin (y_hat)</th><th>Gerçek (y)</th><th>Karesi</th></tr>
+                <tr><td>10</td><td>15</td><td>25</td></tr>
+            </table>
+            <p>41. Regresyon modellerinde Squared Error (Karesel Hata - MSE) formülü \(J(w) = \frac{1}{2N} \sum (\hat{y}_i - y_i)^2\) olarak verilir. Bu formülde hataların sadece mutlak farkını almak yerine karesinin (ikinci kuvvetinin) alınmasının optimizasyon eğriliğine katkısı nedir?</p>
+            <ol>
+                <li>MSE formülü hataların mutlak değerini aldığı için uzak noktaların türevini sıfıra çekerek modeli kilitler ve MAE formülü hataların karesini alarak büyük sapmaları eksponansiyel otonom bizzat cezalandırır.</li>
+                <li>MAE formülü hataların karesini alarak büyük sapmaları eksponansiyel olarak cezalandırıp regresyon doğrusunu bozar ve MSE fonksiyonu her yerde türevlenemezken MAE fonksiyonu pürüzsüz yüzey bizzat sağlar.</li>
+                <li>Hataların negatif ve pozitif olarak birbirini götürmesini engeller büyük hataları karesel olarak aşırı cezalandırır ve her yerde türevlenebilir pürüzsüz dışbükey (convex) bir parabol yüzeyi yaratarak işlemi kolaylaştırır.</li>
+                <li>MSE fonksiyonu her yerde türevlenemezken MAE fonksiyonu pürüzsüz ve kesin dışbükey bir yüzey sağlar ve MSE formülü sadece ikili sınıflandırma çıktılarında olasılık otonom doğrudan hesaplarken kullanılır.</li>
+                <li>MSE formülü sadece ikili sınıflandırma çıktılarında olasılık hesaplarken kullanıldığı için regresyonda tanımsızdır ve MSE formülü hataların mutlak değerini aldığı için uzak noktaların otonom doğrudan türevini bizzat çeker.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>42. Gradient Descent (Dereceli Azalma) algoritmasında Öğrenme Oranı (Learning Rate - \(\alpha\)) ağırlıkların güncellenmesinde \(w_{yeni} = w_{eski} - \alpha \nabla J(w)\) adımının büyüklüğünü belirler. \(\alpha\) çok büyük seçildiğinde algoritma hangi krize girer?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları doğrudan otonom bizzat büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise otonom bizzat dönüştürür.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen otonom bizzat doğrudan yakınsar.</li>
+                <li>Her iterasyonda atılan devasa adımlar sebebiyle maliyet çukurunun dibi ıskalanır (overshooting), karşı yamaçlara sıçrar ve kayıp değeri minimuma inmek yerine sürekli büyüyerek sonsuza ıraksar (divergence).</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda doğrudan bizzat tutmayı başarır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>43. Dışbükey (Convex) fonksiyonlar ile Dışbükey Olmayan (Non-convex) fonksiyonların Gradient Descent algoritması açısından Global ve Yerel Minimum (Local Minima) davranışları arasındaki asıl fark nedir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom doğrudan bizzat sıfırdır.</li>
+                <li>Dışbükey (Convex) bir maliyet fonksiyonunda sadece tek bir çukur vardır ve bu çukur kesin Global Minimum'dur, ancak Çok Katmanlı Sinir Ağları gibi non-convex yüzeylerde algoritma suboptimal bir yerel çukura sıkışabilir.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom doğrudan bizzat modellerinde görülür.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom doğrudan bizzat kalıcı kaçmak zorundadır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel otonom doğrudan bizzat çukur varken diğeri sabittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>44. Derin Öğrenme algoritmalarında Eğitim Dinamikleri (Training Dynamics) açıklanırken, "Epoch" ve "İterasyon (Iteration)" kavramları arasındaki yapısal fark nasıl tanımlanır?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom doğrudan bizzat sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan bizzat olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom doğrudan bizzat test edilmesidir.</li>
+                <li>Epoch tüm eğitim veri setinin algoritma üzerinden (ileri ve geri yönde) bir kez tam olarak geçmesidir; İterasyon ise veri yığınının (batch) işlenip ağırlıkların bir kez güncellenmesi işlemidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Yöntem</th><th>Güncelleme Boyutu</th></tr>
+                <tr><td>Batch GD</td><td>Tüm Veri Seti</td></tr>
+                <tr><td>Stochastic GD</td><td>Tek Bir Rastgele Örneklem</td></tr>
+                <tr><td>Mini-Batch GD</td><td>Küçük Paketler (Örn: 32, 64)</td></tr>
+            </table>
+            <p>45. Tabloda verilen Gradient Descent türleri incelendiğinde, Stochastic Gradient Descent (SGD) yönteminin Batch GD yöntemine kıyasla yörüngesinin çok daha zikzaklı (gürültülü) olmasının optimizasyon avantajı nedir?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kalıcı kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Her iterasyonda rastgele tek bir örneklem kullandığı için atılan bu gürültülü (noise) ve sarsıntılı adımlar, algoritmanın sığ (kötü) yerel minimum (local minima) çukurlarından dışarı fırlamasını ve kurtulmasını sağlar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi bizzat işler farkları aktivasyondadır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom bizzat tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>46. Logistic Regression modelinin adında "Regresyon" geçmesine rağmen Sınıflandırma (Classification) algoritması olarak kategorize edilmesinin ve 0 ile 1 arasında olasılık üretmesinin sebebi nedir?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Doğrusal bir denklemin sonucunu alarak Sigmoid aktivasyon fonksiyonundan geçirir, bu fonksiyon girdiyi 0 ile 1 arasına sıkıştırıp pürüzsüz bir olasılık üreterek ikili sınıflandırmada (Binary) karar sınırı çizer.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>47. Yapay Sinir Ağlarında (YSA) çıktı katmanında kullanılan Sigmoid ve Softmax aktivasyon fonksiyonları arasındaki kullanım senaryosu farkı nedir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Sigmoid fonksiyonu sadece İkili (Binary) sınıflandırmada kullanılır ve çıktıyı [0, 1] aralığına bükerken; Softmax fonksiyonu Çoklu (Multi-class) sınıflandırmada kullanılır ve ağın çıktılarının birbirleriyle orantılı toplamının 1 olmasını sağlar.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Yöntem</th><th>Ağırlık Güncelleme Kuralı</th></tr>
+                <tr><td>Delta Rule</td><td>\(w_i = w_i + \eta(Y_{gercek} - Y_{tahmin})x_i\)</td></tr>
+            </table>
+            <p>48. Perceptron ve ADALINE modellerinde kullanılan Widrow-Hoff (Delta Rule) öğrenme kuralı, ağırlıkları güncellerken yukarıdaki tabloda yer alan formülde "Hata" sinyalini hangi iki değerin farkı (Delta) üzerinden hesaplar?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Perceptron modelinin çıktı ile gerçek değer arasındaki "fark" (Delta) alınır, yani ağın ürettiği Tahmin Değeri (\(Y_{tahmin}\)) ile olması gereken Gerçek Değer (\(Y_{gercek}\)) arasındaki hatayı öğrenme katsayısıyla çarparak bulur.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>49. Yapay Sinir Ağlarında kullanılan Step (Adım/Eşik), Sign (İşaret) ve Linear (Doğrusal) aktivasyon fonksiyonları kıyaslandığında, Linear aktivasyon fonksiyonunun genellikle regresyon ağlarının çıktı katmanında kullanılmasının sebebi nedir?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Doğrusal (Linear) fonksiyonlar gelen girdiyi hiçbir değişikliğe uğratmadan (veya sabit bir katsayıyla çarparak) doğrudan dışarı aktarır, bu nedenle çıktının sınırlanmadığı sürekli (continuous) değer üreten regresyon hedeflerine tam uyar.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Girdi (X1, X2)</th><th>Çıktı (XOR)</th></tr>
+                <tr><td>0, 0</td><td>0</td></tr>
+                <tr><td>1, 1</td><td>0</td></tr>
+                <tr><td>0, 1</td><td>1</td></tr>
+                <tr><td>1, 0</td><td>1</td></tr>
+            </table>
+            <p>50. Minsky ve Papert'in 1969 yılında ispatladığı ve Yapay Zeka Kışına (AI Winter) sebep olan "XOR (Özel VEYA)" probleminin, Tek Katmanlı Algılayıcı (Perceptron) tarafından çözülememesinin geometrik ve matematiksel nedeni nedir?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Tek katmanlı perceptron sadece düz tek bir çizgi (doğrusal hiperdüzlem) çizebilir, XOR verileri ise iki boyutlu uzayda çapraz konumlarda yer aldıkları için tek bir doğrusal çizgiyle matematiksel olarak ayrılamazlar (linearly non-separable).</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom bizzat yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>51. Çok Katmanlı Algılayıcı (MLP - Multilayered Perceptron) mimarisinin, tek katmanlı perceptron modellerinin çözemediği doğrusal olmayan problemleri çözmesini sağlayan mimari eklemesi nedir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve MLP doğrudan eşler.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür MLP ile çizilir.</li>
+                <li>Girdi (Input) ve Çıktı (Output) katmanları arasına Gizli Katmanların (Hidden Layers) eklenmesidir; bu sayede her katman bir önceki katmandaki bilgileri kullanarak daha soyut özellikler çıkarır ve birden fazla doğrusal olmayan sınır çizebilir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp MLP kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken MLP bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Vektör</th><th>Değerler</th></tr>
+                <tr><td>Girdi X</td><td>[x1, x2]</td></tr>
+                <tr><td>Ağırlık W</td><td>[w1, w2]</td></tr>
+                <tr><td>Bias b</td><td>Sabit</td></tr>
+            </table>
+            <p>52. MLP'de bir katmandan diğerine veri akışı İleri Yayılım (Forward Propagation) ile sağlanır. Bir nöronun net aktivasyon çıktısı, yukarıdaki tablodaki vektörlerle \(Z = X \cdot W + b\) Nokta Çarpımı (Dot Product) yapılarak nasıl hesaplanır?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Girdi vektörü ile ağırlık matrisi iç çarpıma sokularak \((x_1 \cdot w_1 + x_2 \cdot w_2)\) hesaplanır, üzerine bias (b) eklenir ve elde edilen net sonuç genellikle doğrusal olmayan bir aktivasyon fonksiyonundan geçirilerek çıktı üretilir.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>53. MLP ağlarını eğitmek için kullanılan Geriye Yayılım (Back Propagation) algoritması, Calculus'taki (Kalkülüs) Zincir Kuralı (Chain Rule) üzerine kuruludur. Zincir Kuralı'nın ağırlık güncellemelerindeki temel matematiksel işlevi nedir?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+                <li>Çıktı katmanındaki hatanın gizli katmanlardaki ağırlıklara olan kısmi türevini hesaplamak için, hata türevlerini aktivasyon ve ağırlık çarpımlarının türeviyle ardışık olarak katman katman geriye doğru çarpıp aktarmaktır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Yöntem</th><th>Ayırma Hedefi</th></tr>
+                <tr><td>Destek Vektör Makineleri</td><td>Maksimum Marj</td></tr>
+            </table>
+            <p>54. Destek Vektör Makineleri (SVM) algoritmasının sınıflandırma yaparken kullandığı "Maximum Margin" (Maksimum Marj) felsefesi, tabloda gösterilen ayırma hedefini sağlamak için karar sınırını nasıl çizer?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>İki sınıfı birbirinden ayıran sadece herhangi bir doğruyu değil, iki sınıfın noktalarına (destek vektörlerine) da en uzak olan ideal (optimum) hiperdüzlemi seçerek aradaki güvenli bölgeyi matematiksel olarak maksimize eder.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>55. Destek Vektör Makinelerinde (SVM) Hard Margin (Katı Marj) ile Soft Margin (Esnek Marj) yaklaşımları verilerin ayrılabilirliği (separability) açısından ne zaman tercih edilir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Hard Margin verilerin doğrusal olarak kusursuzca ayrıştırılabildiği teorik durumlarda kullanılırken; Soft Margin verilerde gürültü olduğunda veya sınıflar hafifçe iç içe geçtiğinde Overfitting'i önlemek için esneklik sağlayan gerçek dünya yaklaşımıdır.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Optimizasyon Parametresi</th><th>Görev</th></tr>
+                <tr><td>Slack Variable (\(\xi\))</td><td>Marj İhlali Toleransı</td></tr>
+                <tr><td>C (Penalty)</td><td>Ceza Katsayısı</td></tr>
+            </table>
+            <p>56. SVM'de Soft Margin yaklaşımını sağlayan Gevşeklik Değişkeni (Slack Variable - \(\xi\)), modele C (Ceza/Penalty) parametresi ile eklenir. C değeri çok YÜKSEK seçildiğinde modelin marj esnekliği ve aşırı öğrenme (Overfitting) riski nasıl değişir?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>C değeri yüksekse model hataya çok tahammülsüz olur, marjı daraltarak Hard Margin'e yaklaşır; esnekliğini kaybederek veri setini aşırı ezberlediği için Overfitting (Aşırı Öğrenme) riski istatistiksel olarak maksimuma çıkar.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>57. Doğrusal olarak ayrılamayan (nonlinear) verilerde SVM tarafından kullanılan Kernel Trick (Çekirdek Hilesi), verileri yüksek boyutlu bir uzaya taşırken hesaplama maliyetini düşürmek için hangi kısa yolu kullanır?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Verileri fiziksel olarak devasa yüksek boyutlu matrislere genişletip hesaplamak yerine, orijinal düşük boyutlu uzayda verilen iki noktanın sanki o yüksek boyuta çıkarılmışlar gibi sahip olacakları "İç Çarpım" değerini formülle doğrudan hesaplar.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>58. SVM'nin Kernel Trick ile doğrusal olmayan verileri yüksek boyutlu bir uzaya projeksiyon (mapping) yapmasındaki asıl geometrik beklenti aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+                <li>Düşük boyutta doğrusal olmayan ve karmaşık görünen ayrılamaz veriler, yüksek boyuta (3D vb.) taşındıklarında aralarına düz bir kağıt (hiperdüzlem) sokularak doğrusal olarak kolayca ayrılabilecekleri bir konuma gelirler.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Kümeleme Adımı</th><th>Açıklama</th></tr>
+                <tr><td>1. Başlangıç</td><td>K Adet Rastgele Merkez Seç</td></tr>
+            </table>
+            <p>59. K-Means Clustering (K-Ortalamalar Kümeleme) algoritmasının başlangıç adımında merkezlerin (centroids) tamamen rastgele seçilmesinin, algoritmanın nihai kümeleme kalitesi üzerindeki potansiyel riski nedir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Rastgele başlatma, küme merkezlerinin kötü noktalara düşmesine sebep olarak algoritmayı sığ bir "Yerel Minimuma" (Local Optima) hapsedebilir ve verilerin birbirine karışarak hatalı ve verimsiz kümeler oluşturmasına yol açar.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>60. K-Means algoritmasında mesafeler hesaplanırken Euclidean (Öklid) veya Manhattan mesafesi kullanılır. Manhattan mesafesi kullanıldığında kümelerin şekli Öklid'e göre nasıl bir geometrik fark yaratır ve hangi duruma daha dirençlidir?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Öklid mesafesi dairesel (küresel) kümeler oluştururken, Manhattan mesafesi şehir blokları gibi dik açılı hareketleri baz aldığı için eşkenar dörtgen benzeri kümeler oluşturur ve aykırı değerlere (outliers) karşı daha dirençlidir.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Küme Sayısı (K)</th><th>WCSS (Hata Kareler Toplamı)</th></tr>
+                <tr><td>2</td><td>8500</td></tr>
+                <tr><td>3</td><td>3200</td></tr>
+                <tr><td>4</td><td>3000</td></tr>
+            </table>
+            <p>61. Yukarıdaki tabloda K-Means için hesaplanan WCSS değerleri verilmiştir. Elbow Method (Dirsek Yöntemi) grafiğine döküldüğünde, doğru K değerini (optimum küme sayısını) bulmak için grafikteki hangi nokta referans alınır?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>WCSS (Küme İçi Hata Kareler Toplamı) değerindeki devasa düşüşlerin hız kestiği, marjinalleştiği ve grafiğin bükülmeye başladığı dirsek noktası (örnekte K=3) veri seti için en ideal K değeri olarak seçilir.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>62. Hiyerarşik Kümeleme (Hierarchical Clustering) algoritmalarından "Agglomerative" (Aşağıdan Yukarı) yöntemi, başlangıç durumunda veri setini nasıl kurgular?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Başlangıçta K sayısı verilmesine gerek yoktur; her bir veri noktası tek başına bağımsız bir küme olarak kabul edilir ve en yakın iki küme adım adım birleştirilerek tek bir kök kümeye ulaşılır.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Bağlantı Türü</th><th>Mesafe Hesaplama Kriteri</th></tr>
+                <tr><td>Single Linkage</td><td>En Yakın İki Eleman</td></tr>
+                <tr><td>Complete Linkage</td><td>En Uzak İki Eleman</td></tr>
+            </table>
+            <p>63. Hiyerarşik Kümelemede kullanılan yukarıdaki bağlantı türlerinden Single Linkage (En Yakın Komşu) yaklaşımının, oluşturduğu kümelerin şekli üzerindeki "Chaining Effect" (Zincirleme Etkisi) nasıl gözlemlenir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>İki küme arasındaki mesafeyi en yakın noktalarıyla ölçtüğü için, verileri sürekli uçlarından birbirine ekleyerek uzun, ince ve sosis benzeri (zincirleme) kümeler oluşturmaya meyillidir, kompaktlık sağlamaz.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>64. Average/Mean Linkage (Ortalama Bağlantı) yaklaşımı, Single ve Complete Linkage metotlarına kıyasla gürültüye (noise) karşı neden en dirençli olandır?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>İki kümedeki uç (en yakın veya en uzak) tek bir noktayı baz almak yerine, tüm eleman çiftleri arasındaki mesafelerin ortalamasını kullandığı için aykırı değerlerin mesafeyi aniden saptırmasını otonom engeller.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>65. Divisive (Yukarıdan Aşağı - Bölücü) Hiyerarşik Kümeleme algoritmasının, Agglomerative (Aşağıdan Yukarı) yönteme kıyasla başlangıç durumu ve iteratif süreci nasıl çalışır?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Başlangıçta tüm veri seti tek bir devasa küme olarak kabul edilir ve ağaç dallanır gibi iteratif olarak en uyumsuz (en uzak) alt kümeler ikiye bölünerek her veri tek başına kalana kadar parçalanır.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>66. Kendini Düzenleyen Haritalar (Self Organizing Maps - SOM) ağlarında "Hard Competitive Learning" (Kazanan Hepsini Alır) yöntemi çalıştırıldığında, ağırlık güncellemeleri ağdaki hangi nöronlara uygulanır?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Girdi vektörüne en yakın ağırlık vektörüne sahip olan tek bir kazanan nöron (Best Matching Unit) tüm ödülü alır ve yalnızca bu kazanan nöronun ağırlıkları güncellenir, diğer nöronlara kesinlikle dokunulmaz.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Güncelleme Fonksiyonu</th><th>Açıklama</th></tr>
+                <tr><td>\(\theta(u, v, t)\)</td><td>Komşuluk Fonksiyonu</td></tr>
+            </table>
+            <p>67. SOM ağlarında kullanılan Soft Competitive Learning yönteminin formülündeki Komşuluk Fonksiyonu (Gaussian dağılımı), kazanan nöronun etrafındaki komşu nöronları nasıl günceller?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Sadece kazanan nöron değil, onun fiziksel komşuları da güncellenir; ancak güncelleme şiddeti, komşuluk fonksiyonu sayesinde kazanan nörondan uzaklaştıkça sıfıra yaklaşacak şekilde oransal olarak yumuşak biçimde azaltılır.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>68. Pekiştirmeli Öğrenme (Reinforcement Learning) teorisinde, Ajan (Agent), Durum (State), Eylem (Action) ve Ödül (Reward) kavramları arasındaki dinamik etkileşim döngüsü nasıl çalışır?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+                <li>Ajan mevcut durumda çevreyi gözlemler, bir eylem gerçekleştirir ve bu eylem sonucunda çevre ajanı yeni bir duruma geçirerek ona anlık bir geri bildirim olarak pozitif veya negatif ödül (ceza) verir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>69. Pekiştirmeli öğrenmenin matematiksel temeli olan Markov Karar Süreci (MDP) içindeki "Markov Özelliği" varsayımı, ajanın gelecekteki duruma geçişini hesaplarken geçmişi nasıl değerlendirir?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>Gelecekteki durum, sadece ajanın şu anki bulunduğu duruma ve o an seçtiği eyleme bağlıdır; geçmişteki tüm durum ve eylem zincirinin bir önemi olmadığını (geçmişin unutulduğunu) matematiksel varsayar.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>70. Q-Learning algoritmasında Bellman denklemi \(Q(s,a) = Q(s,a) + \alpha [r + \gamma \max Q(s',a') - Q(s,a)]\) kullanılarak Q-Tablosu güncellenir. Ajanın her durum-eylem (State-Action) ikilisi için öğrendiği Q (Kalite) değeri neyi ifade eder?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>O spesifik durumda bulunup o spesifik eylemi gerçekleştirmenin ajan için uzun vadede ne kadar iyi olduğunu, yani alınacak anlık ödül ile gelecekteki maksimum ödüllerin toplam kalitesini bizzat ifade eder.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Durum</th><th>Eylem</th><th>Ödül (r)</th><th>Max Q(s')</th></tr>
+                <tr><td>S_0</td><td>A_1</td><td>10</td><td>0</td></tr>
+            </table>
+            <p>71. Başlangıçta tüm Q değerleri 0 olan bir tabloda, \(\alpha=0.5\) ve \(\gamma=0.8\) ile ajan \(S_0\)'da \(A_1\) eylemini seçip \(r=10\) ödülünü aldığında yeni \(Q(S_0,A_1)\) değeri formüle göre kaç olarak güncellenir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Formülde yerine koyulduğunda \(0 + 0.5 \times [10 + 0.8 \times (0) - 0]\) işlemi yapılarak \(0.5 \times 10 = 5\) bulunur ve Q değeri 5 olarak doğrudan tabloya güncellenir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>72. Makine öğrenmesinde Kategorik verilerin kodlanmasında Integer/Label Encoding yöntemi (Örn: Elma=0, Armut=1, Çilek=2) kullanıldığında, mesafe tabanlı algoritmaların bu dönüşüm üzerinden yaşayacağı istatistiksel yanılgı nedir?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Sayılar arasında var olan büyüklük-küçüklük ilişkisini (Örn: 2 > 0 yani Çilek > Elma) hiyerarşisi olmayan kategorilere sahte bir biçimde uygulayarak modelin karar sınırlarını tamamen yanlış yönlendirir.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>73. One-Hot Encoding yöntemi, Integer Encoding'in yarattığı hiyerarşi sorununu her kategori için yeni bir sütun açıp ilgili olana 1 diğerlerine 0 atayarak çözer. Ancak çok fazla kategori (örn: 1000 şehir) varsa ortaya çıkacak krizin adı nedir?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Özellik uzayına binlerce yeni sütun ekleneceği için matris içi tamamen sıfırlarla dolu seyrek (sparse) devasa bir yapıya dönüşür ve algoritmaların hesaplamasını felç eden Boyutluluk Laneti (Curse of Dimensionality) krizi çıkar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>74. Veri Ön İşlemede kullanılan Özellik Seçimi (Feature Selection) ile Özellik Çıkarımı (Feature Extraction) arasındaki verinin orijinal yapısını koruma açısından en temel fark nasıl açıklanır?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Özellik seçimi mevcut özellikler içinden en önemlilerini orijinal formunu (örneğin "Yaş") bozmadan ayıklarken; özellik çıkarımı mevcut özellikleri matematiksel izdüşümlerle birleştirip yepyeni ve isimsiz (PC1 gibi) özet değişkenler türetir.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Yöntem Tipi</th><th>İstatistiksel Test</th></tr>
+                <tr><td>Filter Methods</td><td>Pearson Korelasyonu, Ki-Kare</td></tr>
+            </table>
+            <p>75. Tabloda özellikleri verilen Filter Methods (Filtre Yöntemleri) özellik seçimi yaparken, sürekli bir özellik ile sürekli bir hedef arasındaki ilişkiyi ölçmek için Pearson Korelasyonunu (-1 ile +1) kullanır. Model başarısı için özelliklerin birbirleriyle ve hedefle olan korelasyonu nasıl olmalıdır?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Her bir özelliğin hedef değişken ile yüksek korelasyonlu (güçlü ilişkili) olması istenirken, özelliklerin kendi aralarında (birbirleriyle) düşük korelasyonlu (bağımsız) olması beklenir ki aynı bilgi tekrarlanmasın.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>76. Wrapper (Sarıcı) özellik seçimi algoritmalarından olan SFS (Sequential Forward Selection) ve SBS (Sequential Backward Selection) yöntemlerinin arama uzayına başlama yönleri arasındaki fark nedir?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>SFS boş küme ile başlayıp her adımda modeli en çok iyileştiren tek bir özelliği eklerken; SBS tüm özelliklerin bulunduğu kümeyle başlayıp performansı en az düşüren önemsiz özelliği her adımda atarak eler.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>77. Embedded Methods (Gömülü Yöntemler), özellik seçimini öğrenme algoritmasının içine (örneğin L1 Lasso Regresyonuna) yerleştirerek çalışır. Bu yöntemin Filter ve Wrapper yöntemlerine kıyasla işlem süresi ve performansı nasıldır?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+                <li>Filter yöntemleri kadar son derece hızlı işlem yaparken, aynı zamanda Wrapper yöntemleri kadar model odaklı ve yüksek performanslı sonuçlar üreterek overfitting riskini doğal yolla düşüren hibrit bir avantaj sağlar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>İstatistiksel Terim</th><th>Açıklaması</th></tr>
+                <tr><td>Covariance (Kovaryans)</td><td>İki değişkenin birlikte değişimi</td></tr>
+            </table>
+            <p>78. Yukarıdaki tabloda yer alan Covariance (Kovaryans) kavramı, Mean (Ortalama) ve Variance (Varyans) ile birlikte veriyi tanımlar. İki değişken arasındaki kovaryans değerinin pozitif çıkması, grafikte nasıl bir yönelimi ispatlar?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>İki değişkenin de aynı yönde birlikte hareket ettiğini (biri artarken diğerinin de arttığını) ve aralarında pozitif güçlü bir ilişkinin bulunduğunu istatistiksel olarak çizilen regresyon çizgisiyle bizzat kanıtlar.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>79. PCA (Temel Bileşenler Analizi) algoritması Kovaryans matrisinin Eigenvalue (Özdeğer) ve Eigenvector (Özvektör) değerlerini hesaplar. PC1, PC2 gibi yeni temel bileşenler oluşturulurken en önemli eksen (PC1) neye göre seçilir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Kovaryans matrisinin hesaplanması sonucu elde edilen özdeğerler (eigenvalues) varyans miktarını belirttiği için, en yüksek özdeğere sahip olan özvektör (en çok bilgiyi taşıyan yön) birinci temel bileşen (PC1) olarak seçilir.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Otokodlayıcı Bölümü</th><th>Görev</th></tr>
+                <tr><td>Encoder</td><td>Veriyi Sıkıştırır</td></tr>
+                <tr><td>Bottleneck</td><td>Gizli Temsil (Latent)</td></tr>
+                <tr><td>Decoder</td><td>Veriyi Yeniden İnşa Eder</td></tr>
+            </table>
+            <p>80. Tabloda mimarisi özetlenen Autoencoder (Otokodlayıcılar), Gözetimsiz Sinir Ağlarıdır ve eğitimleri esnasında etiket (label) kullanmazlar. Decoder (Çözücü) katmanının ağırlıkları güncellenirken Hedef (Target) veri olarak ne kullanılır?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Otokodlayıcılar giriş verisinin kendisini hedef olarak kullanır; yani ağın tek amacı Bottleneck'ten çıkan sıkıştırılmış koddan orijinal girdi verisini tıpatıp aynı kopyalamayı (reconstruct) başarmaktır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>81. Tavsiye Sistemlerinde kullanılan Content-Based (İçerik Tabanlı) filtreleme yaklaşımı, kullanıcıya bir filmi veya kitabı önerirken hangi iki spesifik veriyi eşleştirmeye (matching) çalışır?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Kullanıcının geçmişte beğendiği, izlediği ürünlerin içerik özelliklerini (metadata: aksiyon, komedi) profilleyip, bu özelliklere tam olarak benzeyen yeni ürünlerin içerik özellikleriyle eşleştirerek doğrudan tavsiye sunar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>82. Collaborative Filtering (İşbirlikçi Filtreleme) yönteminin Content-Based sistemlerden felsefi olarak ayrıldığı ve "Topluluğun Gücünü" kullandığı çalışma mantığı nedir?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Ürünün içeriğine (metadata) tamamen kördür; sadece kullanıcıların puanlama davranışlarına bakarak "seninle aynı zevklere sahip benzer puanlar veren diğer komşu kullanıcılar şu ürünleri de beğendi" diyerek öneri yapar.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Yöntem</th><th>Benzerlik Odak Noktası</th></tr>
+                <tr><td>User-Item</td><td>Kullanıcılar arası benzerlik</td></tr>
+            </table>
+            <p>83. Memory-Based (Hafıza Tabanlı) İşbirlikçi Filtrelemede yer alan User-Item yöntemi tabloda belirtilmiştir. Amazon gibi büyük platformların bunun yerine Item-Item (Ürün-Ürün) modelini tercih etmesinin hesaplama (stability) sebebi nedir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Kullanıcı zevkleri ve profilleri çok hızlı değişirken, platformdaki on binlerce ürünün birbirleriyle olan benzerlik profilleri istatistiksel olarak çok daha durağan, sabit ve önceden hesaplanabilir (stabil) olduğu içindir.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>84. Tavsiye sistemlerinde User-Item Filtering (Kullanıcı-Kullanıcı) hesaplaması yapılırken, hedef kullanıcıya benzeyen kişileri (komşuları) bulmak için genellikle Kosinüs Benzerliği veya hangi klasik korelasyon katsayısı kullanılır?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Puanları kendi ortalamalarından çıkarıp merkezleyerek zor beğenen ile cömert puanlayan kullanıcıları adil bir ölçekte kıyaslayan Pearson Korelasyonu (Centered Cosine Similarity) uzaklık formülünü bizzat doğrudan kullanır.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>85. Hafıza Tabanlı Tavsiye Sistemlerinde Kullanıcı-Ürün matrisinin hesaplamayı felç eden "Sparsity" (Seyreklik) problemine yol açan gerçek dünya müşteri davranışı nedir?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Platformda milyonlarca ürün bulunmasına rağmen, bir kullanıcının bu ürünlerin belki de sadece %1'ine bile puan vermemiş olması ve devasa matrisin %99'unun tamamen boşluklardan (sıfırlardan) bizzat oluşmasıdır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Matris (R)</th><th>Çarpanlar</th></tr>
+                <tr><td>Kullanıcı x Ürün</td><td>\(U \times V^T\)</td></tr>
+            </table>
+            <p>86. Model Tabanlı Tavsiye Sistemleri, yukarıdaki tabloda gösterildiği gibi seyrek R matrisini (Matrix Factorization) kullanarak U (Kullanıcı) ve V (Ürün) gibi daha yoğun ve düşük boyutlu iki gizli matrisin çarpımı şeklinde ayırır. Bu işlem için Netflix ödülünü de kazanan güçlü matematiksel altyapının adı nedir?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+                <li>Seyrek puan matrisini çok boyutlu uzayda SVD (Singular Value Decomposition - Tekil Değer Ayrışımı) algoritması ile işleyerek matrisin içindeki saklı (latent) özellikleri çarpanlarına bizzat ayırmaktır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>87. Matrix Factorization ailesinden olan Probabilistic Matrix Factorization (PMF) modeli, SVD'den farklı olarak eksik (boşluklu) kullanıcı oylarını tahmin ederken istatistiksel olarak neyi varsayar?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Puanların belirli bir olasılık dağılımından (özellikle Gaussian/Normal Dağılım) geldiğini varsayarak matris çarpanlarına ayırma işlemini tamamen istatistiksel bir Bayes çıkarımı modeliyle otonom olarak gerçekleştirir.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>88. Tavsiye Sistemlerinde Matrix Factorization modeli eğitilirken Aşırı Öğrenmeyi (Overfitting) engellemek için kayıp fonksiyonuna L1 Regularization (Lasso) eklendiğinde, \((+\lambda \sum |w_i|)\) mutlak cezasının ağırlık katsayıları üzerindeki geometrik etkisi ne olur?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Ağırlıkların mutlak değerlerini cezalandırdığı için önemsiz gizli özelliklerin ağırlık katsayılarını tam olarak "0" (sıfır) yaparak denklemden çıkarır ve dahili bir Feature Selection uygulayıp seyrek modeller üretir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>89. Yine Matrix Factorization modeline L2 Regularization (Ridge) eklendiğinde, \((+\lambda \sum w_i^2)\) karesel cezası ağırlıkları 0 yapmak yerine neyi hedefler?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Ağırlıkların karelerini cezalandırarak patlayan katsayıları küçültür, onları tam sıfıra düşürmek yerine birbirine doğru homojen ve dengeli bir şekilde büzerek (shrinkage) modelin genel kararlılığını bizzat artırır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>90. K-NN algoritmasında "Time Complexity" (Zaman Karmaşıklığı) eğitim aşamasında O(1) düzeyindeyken, yeni bir verinin test edilmesi anındaki hesaplama karmaşıklığı neden O(N * D) seviyesine fırlar? (N=Veri Sayısı, D=Boyut)</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Tahmin anında yeni gelen noktanın uzaklığını bellekteki N adet verinin tümüyle D boyut üzerinden tek tek hesaplamak zorunda olduğu için arama maliyeti doğrusal olarak devasa artar.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>91. Dengesiz veri setlerinde kullanılan SMOTE (Synthetic Minority Over-sampling Technique) algoritması, azınlık sınıfının sayısını artırırken basit bir kopyalama yapmak yerine nasıl sentetik veri üretir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Azınlık sınıfındaki mevcut veri noktalarının K-En Yakın Komşularını (K-NN) uzayda bularak, bu komşular arasındaki doğrusal mesafelere rastgele interpolasyon uygular ve çizgiler üzerinde yepyeni sentetik noktalar yaratır.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>92. Metin madenciliğinde döküman sınıflandırılırken neden her zaman TF-IDF vektörizasyonu Bag of Words (BoW) frekans sayımına tercih edilir?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>BoW kelimelerin sadece geçiş frekansını sayarken, TF-IDF çok fazla dökümanda geçen bağlaç gibi sıradan kelimelerin ağırlığını Inverse Document Frequency (IDF) ile düşürerek sadece ayırt edici kelimeleri güçlendirir.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>93. SVM'de kullanılan RBF (Gaussian) Kernel fonksiyonunun Gama (\(\gamma\)) hiperparametresi çok yüksek seçilirse modelin karar sınırındaki davranışı Overfitting'e nasıl yol açar?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+                <li>Yüksek Gama değeri her bir eğitim noktasının etki alanını (yarıçapını) çok dar tutacağı için, karar sınırı esneyerek her noktanın etrafından tek tek kıvrılarak dolanır ve veriyi ezberler.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Eksen</th><th>Korelasyon Skoru</th></tr>
+                <tr><td>PC1 vs PC2</td><td>0.0</td></tr>
+            </table>
+            <p>94. PCA (Temel Bileşenler Analizi) algoritmasının ürettiği yeni temel bileşenlerin (PC1, PC2) kendi aralarındaki Pearson Korelasyon skorunun tablodaki gibi tam olarak 0.0 çıkmasının istatistiksel sebebi nedir?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>PCA algoritmasının çalışma tasarımının temelinde, kovaryans matrisinin özvektörleri hesaplanırken yeni eksenlerin birbirine matematiksel olarak tam dik (Orthogonal) yani bağımsız çıkma zorunluluğunun bulunmasıdır.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>95. Autoencoder (Otokodlayıcı) mimarisinde, ağı aşırı öğrenmeden kurtarmak ve sadece girdi verisini kopyalamasını engellemek için kullanılan "Denoising Autoencoder" varyantı nasıl eğitilir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Ağın girdi katmanına orijinal temiz verinin üzerine kasten rastgele gürültü (noise) eklenerek bozuk bir versiyon verilir ve ağın çıkışta o bozuklukları düzelterek temiz veriyi inşa etmesi zorlanır.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>96. Q-Learning algoritmasında Bellman denklemi formülünde yer alan İndirim Faktörü (Discount Factor - \(\gamma\)) tam olarak 0.0 ayarlandığında ajanın geleceği planlama kapasitesi nasıl etkilenir?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Ajan gelecekte alacağı yüzlerce ödülü sıfırla çarptığı için tamamen yok sayar ve miyop bir hale bürünerek uzun vadeli stratejiyi kaybedip sadece bir sonraki anlık ödüle odaklanır.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>97. Karar Ağaçları eğitiminde, bir düğümün Gini Safsızlığı (Gini Impurity) veya Entropisi hesaplanırken, eğer tüm veri noktaları tek bir sınıfa (örn: hepsi Hasta) aitse, iki formül de hangi değeri üretir?</p>
+            <ol>
+                <li>Batch GD rastgele tek bir örneklemi Mini-Batch GD tüm veri setini SGD ise küçük bir veri paketini kullanır ve SGD tüm veri setini aynı anda işlerken Batch GD sadece bizzat otonom doğrulanmış örnekleri kullanır.</li>
+                <li>SGD tüm veri setini aynı anda işlerken Batch GD sadece doğrulanmış örnekleri kullanır ve Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek otonom sadece birinci parça üzerinden güncelleme yapar.</li>
+                <li>Her iki formülasyonda da sınıfın bulunma olasılığı 1.0 (saf) olduğundan matematiksel olarak 0.0 (Sıfır) sonucunu üreterek sistemde belirsizlik olmadığını kanıtlar ve bölünmeyi doğrudan durdururlar.</li>
+                <li>Mini-Batch GD her epoch başında veri setini iki eşit parçaya bölerek sadece birinci parça üzerinden güncelleme yapar ve Üç algoritma da her adımda tam olarak otonom aynı miktarda veriyi işler farkları aktivasyondadır.</li>
+                <li>Üç algoritma da her adımda tam olarak aynı miktarda veriyi işler farkları sadece aktivasyon fonksiyonlarındadır ve Batch GD rastgele tek bir örneklemi Mini-Batch GD otonom tüm veri setini SGD ise paket kullanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:80%; margin:0 auto; font-size:6.5pt;">
+                <tr><th>Tahmin\Gerçek</th><th>Sınıf A</th><th>Sınıf B</th><th>Sınıf C</th></tr>
+                <tr><th>Tahmin A</th><td>50</td><td>2</td><td>3</td></tr>
+                <tr><th>Tahmin B</th><td>4</td><td>60</td><td>1</td></tr>
+                <tr><th>Tahmin C</th><td>1</td><td>5</td><td>70</td></tr>
+            </table>
+            <p>98. Çok Sınıflı (Multi-Class) Karmaşıklık Matrisinde (Confusion Matrix), tablodaki ana köşegen (diagonal) üzerinde yer alan (50, 60, 70) sayıları modelin genel değerlendirmesi açısından ne anlama gelir?</p>
+            <ol>
+                <li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsar ve Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları otonom büzer.</li>
+                <li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür.</li>
+                <li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı bizzat başarır.</li>
+                <li>Bu hücreler modelin sınıfları tam olarak doğru tahmin ettiği True Positive / True Negative eşleşmelerini gösterir; ana köşegendeki sayılar ne kadar büyükse modelin Accuracy'si o kadar yüksektir.</li>
+                <li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma otonom yakınsar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>99. Tavsiye sistemlerinde Kullanıcı Benzerliği ölçülürken normal Cosine Similarity yerine neden Pearson Korelasyonu (Centered Cosine Similarity) uzaklık formülü daha çok tercih edilir?</p>
+            <ol>
+                <li>Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken dışbükey olmayan fonksiyonlarda tek bir global çukur bulunur ve Dışbükey fonksiyonların birinci türevi her zaman otonom sıfırdır ve Sigmoid doğrudan eşler.</li>
+                <li>Pearson her kullanıcının verdiği oylardan kendi genel puan ortalamasını çıkararak merkezleme yapar; böylece zor beğenen, düşük puan veren ile her şeye bol puan veren cömertleri adil ve aynı ölçekte kıyaslar.</li>
+                <li>Dışbükey fonksiyonların birinci türevi her zaman sıfırken dışbükey olmayan fonksiyonların türevi hesaplanamaz ve Non-convex fonksiyonlar sadece tek katmanlı Perceptron otonom modellerinde görülür Softmax ile beraber çizilir.</li>
+                <li>Non-convex fonksiyonlar sadece tek katmanlı Perceptron modellerinde görülür derin sinir ağları ise kesinlikle convex kalır ve Dışbükey fonksiyonlar yerel minimumdan otonom kaçmak zorunda kalıp Sigmoid kullanır.</li>
+                <li>Dışbükey fonksiyonlar yerel minimumdan kaçmak için her iterasyonda öğrenme oranını eksponansiyel olarak artırmak zorundadır ve Dışbükey fonksiyonlarda sonsuz sayıda yerel çukur varken Sigmoid Softmax ile bizzat yer değiştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>100. Makine Öğrenmesinde Regularization (Düzenlileştirme) teknikleri kullanılırken, modelin Overfitting olmasını engelleyen L1 (Lasso) ile L2 (Ridge) arasındaki ağırlık katsayısı törpüleme farkı nasıldır?</p>
+            <ol>
+                <li>Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch her bir nörondaki aktivasyon sayısıdır ve Epoch sadece regresyon modellerinde kullanılırken iterasyon otonom sınıflandırma ağaçlarında tanımlıdır.</li>
+                <li>L1 düzenlileştirmesi önemsiz özelliklerin katsayısını tam 0 yaparak o değişkenleri silip özellik seçimi yapar; L2 düzenlileştirmesi ise ağırlıkları çok küçültür ancak 0'a eşitlemeyip homojen olarak dağıtarak kararlı bırakır.</li>
+                <li>Epoch sadece regresyon modellerinde kullanılırken iterasyon sadece sınıflandırma ağaçlarında tanımlıdır ve Bir modelde iterasyon sayısı her zaman epoch sayısından küçük otonom doğrudan olmak zorundadır.</li>
+                <li>Bir modelde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır ve Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin otonom bizzat test edilmesidir.</li>
+                <li>Epoch ağırlıkların rastgele sıfırlanmasını belirtirken iterasyon doğrulama setinin test edilmesidir ve Iterasyon tüm veri setinin tamamlanması anlamına gelirken epoch otonom bizzat her nörondaki sayıdır.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="ans-key">
+        <h2 style="text-align: center;">CEVAP ANAHTARI</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr><td>1. B</td><td>11. E</td><td>21. B</td><td>31. E</td><td>41. C</td><td>51. C</td><td>61. D</td><td>71. C</td><td>81. C</td><td>91. C</td></tr>
+            <tr><td>2. E</td><td>12. D</td><td>22. D</td><td>32. E</td><td>42. D</td><td>52. B</td><td>62. C</td><td>72. B</td><td>82. C</td><td>92. B</td></tr>
+            <tr><td>3. A</td><td>13. E</td><td>23. E</td><td>33. C</td><td>43. B</td><td>53. E</td><td>63. B</td><td>73. C</td><td>83. D</td><td>93. E</td></tr>
+            <tr><td>4. B</td><td>14. A</td><td>24. C</td><td>34. D</td><td>44. D</td><td>54. D</td><td>64. D</td><td>74. B</td><td>84. B</td><td>94. C</td></tr>
+            <tr><td>5. C</td><td>15. D</td><td>25. E</td><td>35. C</td><td>45. C</td><td>55. B</td><td>65. C</td><td>75. D</td><td>85. D</td><td>95. B</td></tr>
+            <tr><td>6. D</td><td>16. D</td><td>26. B</td><td>36. B</td><td>46. D</td><td>56. C</td><td>66. D</td><td>76. B</td><td>86. E</td><td>96. D</td></tr>
+            <tr><td>7. A</td><td>17. C</td><td>27. C</td><td>37. C</td><td>47. C</td><td>57. D</td><td>67. B</td><td>77. E</td><td>87. B</td><td>97. C</td></tr>
+            <tr><td>8. D</td><td>18. A</td><td>28. E</td><td>38. C</td><td>48. D</td><td>58. E</td><td>68. E</td><td>78. B</td><td>88. D</td><td>98. D</td></tr>
+            <tr><td>9. E</td><td>19. C</td><td>29. A</td><td>39. C</td><td>49. D</td><td>59. C</td><td>69. B</td><td>79. B</td><td>89. D</td><td>99. B</td></tr>
+            <tr><td>10. C</td><td>20. A</td><td>30. E</td><td>40. D</td><td>50. C</td><td>60. B</td><td>70. D</td><td>80. C</td><td>90. D</td><td>100. B</td></tr>
+        </table>
+    </div>
+
+</body>
+</html>

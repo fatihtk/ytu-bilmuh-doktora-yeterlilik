@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stanford CS231n: Deep Learning for Computer Vision Sınavı</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+        .header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 18px; text-transform: uppercase; border-bottom: 1.5px solid #000; padding-bottom: 6px; }
+        .columns { column-count: 2; column-gap: 28px; column-rule: 1px solid #ccc; }
+        .q { margin-bottom: 11px; break-inside: avoid; page-break-inside: avoid; }
+        .q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+        ol { margin: 0; padding-left: 16px; list-style-type: upper-alpha; }
+        li { margin-bottom: 2px; text-align: justify; }
+        table { width: 100%; border-collapse: collapse; margin: 4px 0; font-size: 6.5pt; }
+        th, td { border: 1px solid #000; padding: 2px 3px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        .matrix-wrap { display: flex; justify-content: space-around; align-items: center; gap: 8px; margin: 4px 0; }
+        .matrix-box { flex: 1; }
+        .matrix-title { text-align: center; font-weight: bold; font-size: 6.5pt; margin-bottom: 2px; }
+        .svg-container { text-align: center; margin: 4px 0; }
+        .answer-key { column-span: all; margin-top: 30px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        STANFORD UNIVERSITY CS231n: DEEP LEARNING FOR COMPUTER VISION KAPSAMLI DEĞERLENDİRME SINAVI<br>
+        (Evrişimli Ağlar, Filtreleme, Kuantalama, Frekans Analizi, Histogram Eşitleme ve Gama Düzeltmesi) - Süre: 120 Dakika
+    </div>
+
+    <div class="columns">
+
+        <!-- SORU 1 (C) -->
+        <div class="q">
+            <div class="matrix-wrap">
+                <div class="matrix-box">
+                    <div class="matrix-title">Girdi Görüntüsü $I$ ($3 \times 4$)</div>
+                    <table>
+                        <tr><td>10</td><td>25</td><td>40</td><td>15</td></tr>
+                        <tr><td>20</td><td>30</td><td>50</td><td>10</td></tr>
+                        <tr><td>5</td><td>15</td><td>25</td><td>35</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-title">Yatay Filtre $K$ ($1 \times 3$)</div>
+                    <table>
+                        <tr><td>-1</td><td>0</td><td>1</td></tr>
+                    </table>
+                </div>
+            </div>
+            <p>1. Yukarıda verilen $3 \times 4$ boyutundaki gri seviye görüntü matrisi üzerinde $1 \times 3$ boyutundaki yatay türev filtresi $K$, dolgu $P=0$ ve adım $S=1$ parametreleriyle (çapraz korelasyon olarak) gezdirildiğinde elde edilen çıktı özellik haritasının boyutu ve ilk satır elemanları aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Çıktı matrisi $2 \times 3$ boyutunda olup ilk satır elemanları $[15, -25, 30]$ değerlerinden oluşmaktadır.</li>
+                <li>Çıktı matrisi $3 \times 3$ boyutunda olup ilk satır elemanları $[-30, 10, 15]$ değerlerinden oluşmaktadır.</li>
+                <li>Çıktı matrisi $3 \times 2$ boyutunda olup ilk satır elemanları $[30, -10]$ değerlerinden oluşmaktadır.</li>
+                <li>Çıktı matrisi $1 \times 2$ boyutunda olup ilk satır elemanları $[-30, 10]$ değerlerinden oluşmaktadır.</li>
+                <li>Çıktı matrisi $3 \times 2$ boyutunda olup ilk satır elemanları $[15, 25]$ değerlerinden oluşmaktadır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 2 (A) -->
+        <div class="q">
+            <div class="matrix-wrap">
+                <div class="matrix-box">
+                    <div class="matrix-title">$4 \times 4$ Görüntü Yaması</div>
+                    <table>
+                        <tr><td>10</td><td>20</td><td>30</td><td>40</td></tr>
+                        <tr><td>15</td><td>25</td><td>35</td><td>45</td></tr>
+                        <tr><td>20</td><td>30</td><td>40</td><td>50</td></tr>
+                        <tr><td>25</td><td>35</td><td>45</td><td>55</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-title">1. Filtre ($3 \times 1$)</div>
+                    <table>
+                        <tr><td>1</td></tr>
+                        <tr><td>2</td></tr>
+                        <tr><td>1</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-title">2. Filtre ($1 \times 3$)</div>
+                    <table>
+                        <tr><td>1</td><td>0</td><td>-1</td></tr>
+                    </table>
+                </div>
+            </div>
+            <p>2. Yukarıdaki $4 \times 4$ görüntü yamasına sırasıyla önce $3 \times 1$ dikey filtre ($P=0, S=1$), ardından çıkan sonuca $1 \times 3$ yatay filtre ($P=0, S=1$) ardışık olarak uygulanmaktadır. Nihai çıktının boyutu ve sol üst $(1,1)$ pikselinin sayısal değeri kaçtır?</p>
+            <ol>
+                <li>Nihai çıktı boyutu $2 \times 2$ olup sol üst $(1,1)$ piksel değeri $-80$ olarak hesaplanır.</li>
+                <li>Nihai çıktı boyutu $2 \times 2$ olup sol üst $(1,1)$ piksel değeri $80$ olarak hesaplanır.</li>
+                <li>Nihai çıktı boyutu $3 \times 3$ olup sol üst $(1,1)$ piksel değeri $-40$ olarak hesaplanır.</li>
+                <li>Nihai çıktı boyutu $2 \times 4$ olup sol üst $(1,1)$ piksel değeri $-60$ olarak hesaplanır.</li>
+                <li>Nihai çıktı boyutu $1 \times 1$ olup tekil piksel değeri $-120$ olarak hesaplanır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 3 (E) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="260" height="65" viewBox="0 0 260 65">
+                    <rect x="10" y="10" width="45" height="45" fill="#e8f0fe" stroke="#000" stroke-width="1"/>
+                    <text x="32" y="30" font-size="6.5" text-anchor="middle">Girdi</text>
+                    <text x="32" y="40" font-size="6" text-anchor="middle">64x64x3</text>
+                    <line x1="55" y1="32" x2="90" y2="32" stroke="#000" stroke-width="1" marker-end="url(#arrow)"/>
+                    <rect x="90" y="14" width="85" height="36" fill="#fef7e0" stroke="#000" stroke-width="1"/>
+                    <text x="132" y="28" font-size="6.5" text-anchor="middle">Conv Katmanı</text>
+                    <text x="132" y="38" font-size="6" text-anchor="middle">K=32, F=5x5, S=2, P=2</text>
+                    <line x1="175" y1="32" x2="205" y2="32" stroke="#000" stroke-width="1"/>
+                    <rect x="205" y="16" width="45" height="32" fill="#e6f4ea" stroke="#000" stroke-width="1"/>
+                    <text x="227" y="30" font-size="6.5" text-anchor="middle">Çıktı</text>
+                    <text x="227" y="40" font-size="6" text-anchor="middle">? x ? x ?</text>
+                </svg>
+            </div>
+            <p>3. Şekildeki evrişim katmanına $64 \times 64 \times 3$ boyutlarında RGB bir görüntü uygulanmaktadır. Katmanda $F=5 \times 5$ boyutlu $K=32$ adet filtre, adım $S=2$, sıfır dolgusu $P=2$ ve sapma (bias) terimleri kullanıldığına göre, çıktı hacminin boyutu ve bu katmandaki toplam öğrenilebilir parametre sayısı kaçtır?</p>
+            <ol>
+                <li>Çıktı hacmi $32 \times 32 \times 32$ ve öğrenilebilir toplam parametre sayısı $2400$ adettir.</li>
+                <li>Çıktı hacmi $31 \times 31 \times 32$ ve öğrenilebilir toplam parametre sayısı $2432$ adettir.</li>
+                <li>Çıktı hacmi $64 \times 64 \times 32$ ve öğrenilebilir toplam parametre sayısı $832$ adettir.</li>
+                <li>Çıktı hacmi $33 \times 33 \times 32$ ve öğrenilebilir toplam parametre sayısı $2400$ adettir.</li>
+                <li>Çıktı hacmi $32 \times 32 \times 32$ ve öğrenilebilir toplam parametre sayısı $2432$ adettir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 4 (B) -->
+        <div class="q">
+            <table>
+                <tr><th colspan="4">3-Bit ($L=8$, $[0,7]$ Aralığında) $4 \times 4$ Görüntü Matrisi ($N=16$)</th></tr>
+                <tr><td>1</td><td>1</td><td>2</td><td>3</td></tr>
+                <tr><td>0</td><td>1</td><td>2</td><td>4</td></tr>
+                <tr><td>1</td><td>2</td><td>2</td><td>5</td></tr>
+                <tr><td>0</td><td>2</td><td>3</td><td>5</td></tr>
+            </table>
+            <p>4. Yukarıda piksel değerleri verilen 3-bitlik ($L=8$) $4 \times 4$ boyutundaki görüntüye standart Histogram Eşitleme (Histogram Equalization) formülü $s_k = \text{round}\left((L-1) \cdot \frac{\text{CDF}(k)}{N}\right)$ uygulandığında, orijinal değeri $2$ ve $3$ olan piksellerin yeni değerleri sırasıyla kaç olur?</p>
+            <ol>
+                <li>Orijinal değeri $2$ olan pikseller $4$ değerine, $3$ olan pikseller ise $5$ değerine dönüşür.</li>
+                <li>Orijinal değeri $2$ olan pikseller $5$ değerine, $3$ olan pikseller ise $6$ değerine dönüşür.</li>
+                <li>Orijinal değeri $2$ olan pikseller $5$ değerine, $3$ olan pikseller ise $5$ değerine dönüşür.</li>
+                <li>Orijinal değeri $2$ olan pikseller $3$ değerine, $3$ olan pikseller ise $6$ değerine dönüşür.</li>
+                <li>Orijinal değeri $2$ olan pikseller $6$ değerine, $3$ olan pikseller ise $7$ değerine dönüşür.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 5 (D) -->
+        <div class="q">
+            <table>
+                <tr><th colspan="2">Girdi Piksel Matrisi $I_{in}$ ($I_{max}=256$ Ölçekli)</th></tr>
+                <tr><td>16</td><td>64</td></tr>
+                <tr><td>36</td><td>144</td></tr>
+            </table>
+            <p>5. Karanlık bir görüntüyü aydınlatmak amacıyla yukarıdaki $2 \times 2$ görüntü matrisine $I_{out} = 256 \cdot \left(\frac{I_{in}}{256}\right)^{\gamma}$ bağıntısıyla $\gamma = 0.5$ parametresi kullanılarak Gama Düzeltmesi (Gamma Correction) uygulandığında elde edilecek yeni matris aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>$\begin{bmatrix} 32 & 128 \\ 72 & 216 \end{bmatrix}$ matrisi elde edilir.</li>
+                <li>$\begin{bmatrix} 4 & 8 \\ 6 & 12 \end{bmatrix}$ matrisi elde edilir.</li>
+                <li>$\begin{bmatrix} 64 & 160 \\ 96 & 224 \end{bmatrix}$ matrisi elde edilir.</li>
+                <li>$\begin{bmatrix} 64 & 128 \\ 96 & 192 \end{bmatrix}$ matrisi elde edilir.</li>
+                <li>$\begin{bmatrix} 48 & 128 \\ 80 & 192 \end{bmatrix}$ matrisi elde edilir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 6 (B) -->
+        <div class="q">
+            <table>
+                <tr><th colspan="3">Analog Sensör Gerilim Matrisi ($[0, 16]\text{ V}$ Aralığında)</th></tr>
+                <tr><td>1.5 V</td><td>4.2 V</td><td>7.9 V</td></tr>
+                <tr><td>8.1 V</td><td>11.4 V</td><td>15.6 V</td></tr>
+                <tr><td>0.4 V</td><td>6.0 V</td><td>12.8 V</td></tr>
+            </table>
+            <p>6. $[0, 16]\text{ V}$ dinamik aralığında çalışan bir görüntü sensöründen alınan yukarıdaki $3 \times 3$ analog gerilim değerleri, $q = \lfloor V / \Delta \rfloor$ tekdüze kuantalama kuralı ile **3-bitlik** ($L=2^3=8$ seviye, $\{0,1,\dots,7\}$) dijital görüntüye dönüştürülmektedir. Kuantalama adım aralığı $\Delta$ ve ikinci satırın kuantalanmış dijital piksel değerleri nedir?</p>
+            <ol>
+                <li>Kuantalama adım aralığı $\Delta = 4\text{ V}$ olup ikinci satırın kuantalanmış seviyeleri $[2, 2, 3]$ şeklindedir.</li>
+                <li>Kuantalama adım aralığı $\Delta = 2\text{ V}$ olup ikinci satırın kuantalanmış seviyeleri $[4, 5, 7]$ şeklindedir.</li>
+                <li>Kuantalama adım aralığı $\Delta = 2\text{ V}$ olup ikinci satırın kuantalanmış seviyeleri $[4, 6, 8]$ şeklindedir.</li>
+                <li>Kuantalama adım aralığı $\Delta = 1.6\text{ V}$ olup ikinci satırın kuantalanmış seviyeleri $[5, 7, 7]$ şeklindedir.</li>
+                <li>Kuantalama adım aralığı $\Delta = 2\text{ V}$ olup ikinci satırın kuantalanmış seviyeleri $[3, 5, 7]$ şeklindedir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 7 (E) -->
+        <div class="q">
+            <p>7. CS231n kapsamında incelenen VGGNet mimarisinde, $C$ kanallı bir özellik haritası üzerinde tek bir $7 \times 7$ evrişim katmanı ($S=1$) kullanmak yerine, ardışık üç adet $3 \times 3$ evrişim katmanı ($S=1$, her biri $C$ kanallı) kullanılmasının sağladığı temel avantaj aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Etkin alıcı alanı (effective receptive field) $9 \times 9$ boyutuna çıkarırken parametre sayısını $49C^2$'den $9C^2$'ye düşürmesidir.</li>
+                <li>Etkin alıcı alanı $5 \times 5$ boyutuna daraltarak yüksek frekanslı gürültüleri tamamen sıfırlamasıdır.</li>
+                <li>Aralardaki ReLU katmanlarını kaldırarak gradyanların doğrusal biçimde sönümlenmeden akmasını sağlamasıdır.</li>
+                <li>Uzamsal çözünürlüğü her katmanda yarıya indirerek bellek tüketimini sekiz kat azaltmasıdır.</li>
+                <li>Aynı $7 \times 7$ etkin alıcı alanı sağlarken ağırlık parametresi sayısını $49C^2$ yerine $27C^2$ seviyesine düşürmesi ve modele daha fazla doğrusal olmayan (ReLU) aktivasyon eklemesidir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 8 (A) -->
+        <div class="q">
+            <div class="matrix-wrap">
+                <div class="matrix-box">
+                    <div class="matrix-title">Filtre $K_1$</div>
+                    <table>
+                        <tr><td>1/9</td><td>1/9</td><td>1/9</td></tr>
+                        <tr><td>1/9</td><td>1/9</td><td>1/9</td></tr>
+                        <tr><td>1/9</td><td>1/9</td><td>1/9</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-title">Filtre $K_2$</div>
+                    <table>
+                        <tr><td>0</td><td>-1</td><td>0</td></tr>
+                        <tr><td>-1</td><td>4</td><td>-1</td></tr>
+                        <tr><td>0</td><td>-1</td><td>0</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-title">Filtre $K_3$</div>
+                    <table>
+                        <tr><td>0</td><td>-1</td><td>0</td></tr>
+                        <tr><td>-1</td><td>5</td><td>-1</td></tr>
+                        <tr><td>0</td><td>-1</td><td>0</td></tr>
+                    </table>
+                </div>
+            </div>
+            <p>8. Görüntü işlemede uzamsal frekans analizi bağlamında yukarıda verilen $K_1, K_2$ ve $K_3$ evrişim çekirdeklerinin (kernel) görüntü frekans bileşenleri üzerindeki işlevleri sırasıyla aşağıdakilerden hangisinde doğru tanımlanmıştır?</p>
+            <ol>
+                <li>$K_1$ alçak geçiren (bulanıklaştırma) filtresi, $K_2$ yüksek geçiren Laplacian kenar filtresi ve $K_3$ yüksek frekansları güçlendiren keskinleştirme filtresidir.</li>
+                <li>$K_1$ yüksek geçiren kenar filtresi, $K_2$ alçak geçiren gürültü filtresi ve $K_3$ bant durduran türev filtresidir.</li>
+                <li>$K_1$ keskinleştirme filtresi, $K_2$ alçak geçiren ortalama filtresi ve $K_3$ yüksek geçiren Sobel filtresidir.</li>
+                <li>$K_1$ ve $K_2$ alçak geçiren yumuşatma filtreleri iken, $K_3$ görüntünün ortalama parlaklığını sıfırlayan yüksek geçiren filtredir.</li>
+                <li>$K_1$ yönlü gradyan filtresi, $K_2$ keskinleştirme filtresi ve $K_3$ alçak geçiren Gauss filtresidir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 9 (D) -->
+        <div class="q">
+            <table>
+                <tr><th>Veri / Katman Bileşeni</th><th>Uzamsal Boyut</th><th>Kanal Sayısı</th><th>Sayısal Temsil / Bit Derinliği</th></tr>
+                <tr><td>Girdi Uydu Görüntüsü</td><td>$512 \times 512$</td><td>$4$ (R, G, B, NIR)</td><td>12-bit İmzası Olmayan Tam Sayı</td></tr>
+                <tr><td>1. Evrişim Katmanı Çıktısı ($F=3\times 3, S=2, P=1$)</td><td>$H_{out} \times W_{out}$</td><td>$64$ Filtre</td><td>32-bit Kayan Nokta (FP32)</td></tr>
+            </table>
+            <p>9. Tabloda özellikleri verilen çok bantlı (4 kanallı) ve kanal başına 12-bit derinliğe sahip tek bir uydu görüntüsünün sıkıştırılmamış ham bellek boyutu ile 1. evrişim katmanı sonucunda oluşan FP32 formatındaki çıktı özellik haritasının (feature map) bellekte kapladığı alan ($1\text{ MB} = 2^{20}\text{ Byte}$ ve $1\text{ Byte} = 8\text{ bit}$) sırasıyla nedir?</p>
+            <ol>
+                <li>Tek bir ham girdi görüntüsü $1.0\text{ MB}$ yer kaplarken, üretilen çıktı özellik haritası bellekte $32\text{ MB}$ yer kaplar.</li>
+                <li>Tek bir ham girdi görüntüsü $1.5\text{ MB}$ yer kaplarken, üretilen çıktı özellik haritası bellekte $64\text{ MB}$ yer kaplar.</li>
+                <li>Tek bir ham girdi görüntüsü $3.0\text{ MB}$ yer kaplarken, üretilen çıktı özellik haritası bellekte $16\text{ MB}$ yer kaplar.</li>
+                <li>Tek bir ham girdi görüntüsü $1.5\text{ MB}$ ($12\text{ Mbit}$) yer kaplarken, üretilen çıktı özellik haritası bellekte $16\text{ MB}$ yer kaplar.</li>
+                <li>Tek bir ham girdi görüntüsü $2.0\text{ MB}$ yer kaplarken, üretilen çıktı özellik haritası bellekte $8\text{ MB}$ yer kaplar.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 10 (C) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="150" height="80" viewBox="0 0 150 80">
+                    <g transform="translate(35, 5)">
+                        <rect x="0" y="0" width="70" height="70" fill="none" stroke="#000" stroke-width="1"/>
+                        <!-- 7x7 Grid -->
+                        <line x1="10" y1="0" x2="10" y2="70" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="20" y1="0" x2="20" y2="70" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="30" y1="0" x2="30" y2="70" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="40" y1="0" x2="40" y2="70" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="50" y1="0" x2="50" y2="70" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="60" y1="0" x2="60" y2="70" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="0" y1="10" x2="70" y2="10" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="0" y1="20" x2="70" y2="20" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="0" y1="30" x2="70" y2="30" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="0" y1="40" x2="70" y2="40" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="0" y1="50" x2="70" y2="50" stroke="#ccc" stroke-width="0.5"/>
+                        <line x1="0" y1="60" x2="70" y2="60" stroke="#ccc" stroke-width="0.5"/>
+                        <!-- Dilated 3x3 points (d=2) -->
+                        <rect x="0" y="0" width="10" height="10" fill="#d93025" opacity="0.7"/>
+                        <rect x="20" y="0" width="10" height="10" fill="#d93025" opacity="0.7"/>
+                        <rect x="40" y="0" width="10" height="10" fill="#d93025" opacity="0.7"/>
+                        <rect x="0" y="20" width="10" height="10" fill="#d93025" opacity="0.7"/>
+                        <rect x="20" y="20" width="10" height="10" fill="#d93025" opacity="0.7"/>
+                        <rect x="40" y="20" width="10" height="10" fill="#d93025" opacity="0.7"/>
+                        <rect x="0" y="40" width="10" height="10" fill="#d93025" opacity="0.7"/>
+                        <rect x="20" y="40" width="10" height="10" fill="#d93025" opacity="0.7"/>
+                        <rect x="40" y="40" width="10" height="10" fill="#d93025" opacity="0.7"/>
+                    </g>
+                </svg>
+            </div>
+            <p>10. Yukarıdaki diyagramda $7 \times 7$ boyutundaki bir girdi üzerinde genişleme oranı (dilation rate) $d=2$, adım $S=1$ ve dolgu $P=0$ olan $3 \times 3$ boyutlu bir Genişletilmiş Evrişim (Dilated Convolution) filtresi gösterilmiştir. Bu filtrenin etkin alıcı alanı ($F_{eff}$), çıktı matrisi boyutu ve kanal başına öğrenilebilir ağırlık sayısı nedir?</p>
+            <ol>
+                <li>Filtrenin etkin alıcı alanı $5 \times 5$, çıktı boyutu $5 \times 5$ ve kanal başına aktif ağırlık sayısı $25$'tir.</li>
+                <li>Filtrenin etkin alıcı alanı $6 \times 6$, çıktı boyutu $2 \times 2$ ve kanal başına aktif ağırlık sayısı $9$'dur.</li>
+                <li>Filtrenin etkin alıcı alanı $5 \times 5$, çıktı boyutu $3 \times 3$ ve kanal başına aktif ağırlık sayısı $9$'dur.</li>
+                <li>Filtrenin etkin alıcı alanı $7 \times 7$, çıktı boyutu $1 \times 1$ ve kanal başına aktif ağırlık sayısı $9$'dur.</li>
+                <li>Filtrenin etkin alıcı alanı $5 \times 5$, çıktı boyutu $3 \times 3$ ve kanal başına aktif ağırlık sayısı $25$'tir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 11 (D) -->
+        <div class="q">
+            <table>
+                <tr><th>Sınıf Etiketi</th><th>Model Ham Skoru ($s_j$)</th><th>Gerçek Sınıf Durumu</th></tr>
+                <tr><td>Sınıf 1 (Kedi)</td><td>$4.0$</td><td>Yanlış Sınıf ($j=1$)</td></tr>
+                <tr><td>Sınıf 2 (Otomobil)</td><td>$2.0$</td><td>Doğru Sınıf ($y_i=2$)</td></tr>
+                <tr><td>Sınıf 3 (Kurbağa)</td><td>$1.5$</td><td>Yanlış Sınıf ($j=3$)</td></tr>
+            </table>
+            <p>11. CS231n doğrusal sınıflandırma konusunda kullanılan Çok Sınıflı DVM (Multiclass SVM) Hinge Kayıp fonksiyonu $L_i = \sum_{j \neq y_i} \max(0, s_j - s_{y_i} + \Delta)$ ile tanımlanmaktadır. Güvenlik marjı $\Delta = 1.0$ alındığında, tablodaki eğitim örneği için hesaplanan $L_i$ kayıp değeri kaçtır?</p>
+            <ol>
+                <li>İlgili örnek için çok sınıflı SVM Hinge kayıp değeri tam olarak $2.0$ olarak hesaplanır.</li>
+                <li>İlgili örnek için çok sınıflı SVM Hinge kayıp değeri tam olarak $2.5$ olarak hesaplanır.</li>
+                <li>İlgili örnek için çok sınıflı SVM Hinge kayıp değeri tam olarak $3.0$ olarak hesaplanır.</li>
+                <li>İlgili örnek için çok sınıflı SVM Hinge kayıp değeri tam olarak $3.5$ olarak hesaplanır.</li>
+                <li>İlgili örnek için çok sınıflı SVM Hinge kayıp değeri tam olarak $4.5$ olarak hesaplanır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 12 (B) -->
+        <div class="q">
+            <table>
+                <tr><th>Sınıflar</th><th>Sınıf 1 (Doğru Sınıf $y_i=1$)</th><th>Sınıf 2</th><th>Sınıf 3</th></tr>
+                <tr><td>Ham Logit Skorları ($s_j$)</td><td>$\ln(2)$</td><td>$\ln(3)$</td><td>$\ln(5)$</td></tr>
+            </table>
+            <p>12. Üç sınıflı bir görüntü sınıflandırma probleminde ağın son katmanından çıkan normalize edilmemiş logit skorları tabloda verilmiştir. Gerçek etiket Sınıf 1 olduğuna göre, Softmax fonksiyonunun Sınıf 1'e atadığı olasılık ($P_1$) ve Çapraz Entropi Kaybı ($L_i = -\ln P_{y_i}$) kaçtır?</p>
+            <ol>
+                <li>Doğru sınıfın Softmax olasılığı $0.10$ ve çapraz entropi kaybı $\ln(10) \approx 2.30$ değeridir.</li>
+                <li>Doğru sınıfın Softmax olasılığı $0.20$ ve çapraz entropi kaybı $\ln(5) \approx 1.61$ değeridir.</li>
+                <li>Doğru sınıfın Softmax olasılığı $0.30$ ve çapraz entropi kaybı $\ln(3) \approx 1.10$ değeridir.</li>
+                <li>Doğru sınıfın Softmax olasılığı $0.20$ ve çapraz entropi kaybı $\ln(2) \approx 0.69$ değeridir.</li>
+                <li>Doğru sınıfın Softmax olasılığı $0.50$ ve çapraz entropi kaybı $\ln(2) \approx 0.69$ değeridir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 13 (A) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="260" height="75" viewBox="0 0 260 75">
+                    <rect x="5" y="22" width="55" height="30" fill="#eee" stroke="#000"/>
+                    <text x="32" y="36" font-size="6" text-anchor="middle">Girdi Hacmi</text>
+                    <text x="32" y="45" font-size="5.5" text-anchor="middle">28x28x192</text>
+                    <!-- Path A -->
+                    <line x1="60" y1="30" x2="115" y2="16" stroke="#000"/>
+                    <rect x="115" y="4" width="110" height="24" fill="#fce8e6" stroke="#000"/>
+                    <text x="170" y="15" font-size="6" text-anchor="middle">Yol A: Doğrudan 32 adet 5x5 Conv</text>
+                    <text x="170" y="23" font-size="5.5" text-anchor="middle">(P=2, S=1)</text>
+                    <!-- Path B -->
+                    <line x1="60" y1="44" x2="90" y2="55" stroke="#000"/>
+                    <rect x="90" y="43" width="68" height="24" fill="#e6f4ea" stroke="#000"/>
+                    <text x="124" y="54" font-size="5.8" text-anchor="middle">Yol B: 16 adet 1x1</text>
+                    <text x="124" y="62" font-size="5.5" text-anchor="middle">Darboğaz (S=1)</text>
+                    <line x1="158" y1="55" x2="175" y2="55" stroke="#000"/>
+                    <rect x="175" y="43" width="75" height="24" fill="#e8f0fe" stroke="#000"/>
+                    <text x="212" y="54" font-size="5.8" text-anchor="middle">32 adet 5x5 Conv</text>
+                    <text x="212" y="62" font-size="5.5" text-anchor="middle">(P=2, S=1)</text>
+                </svg>
+            </div>
+            <p>13. GoogLeNet (Inception) mimarisinde hesaplama maliyetini düşürmek için kullanılan $1 \times 1$ darboğaz (bottleneck) yapısı yukarıda gösterilmiştir. $28 \times 28 \times 192$ boyutlu girdi için sapma (bias) terimleri ihmal edildiğinde, Yol A ve Yol B'deki toplam öğrenilebilir ağırlık sayıları sırasıyla kaçtır?</p>
+            <ol>
+                <li>Doğrudan kullanımda (Yol A) $153,600$ ağırlık gerekirken, $1 \times 1$ darboğaz katmanı (Yol B) ile bu sayı $15,872$ ağırlığa düşürülür.</li>
+                <li>Doğrudan kullanımda (Yol A) $153,600$ ağırlık gerekirken, $1 \times 1$ darboğaz katmanı (Yol B) ile bu sayı $12,800$ ağırlığa düşürülür.</li>
+                <li>Doğrudan kullanımda (Yol A) $76,800$ ağırlık gerekirken, $1 \times 1$ darboğaz katmanı (Yol B) ile bu sayı $15,872$ ağırlığa düşürülür.</li>
+                <li>Doğrudan kullanımda (Yol A) $153,600$ ağırlık gerekirken, $1 \times 1$ darboğaz katmanı (Yol B) ile bu sayı $30,720$ ağırlığa düşürülür.</li>
+                <li>Doğrudan kullanımda (Yol A) $61,440$ ağırlık gerekirken, $1 \times 1$ darboğaz katmanı (Yol B) ile bu sayı $6,144$ ağırlığa düşürülür.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 14 (E) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="260" height="72" viewBox="0 0 260 72">
+                    <text x="22" y="42" font-size="6" text-anchor="middle">56x56x64</text>
+                    <line x1="42" y1="40" x2="65" y2="40" stroke="#000"/>
+                    <rect x="65" y="26" width="60" height="26" fill="#fef7e0" stroke="#000"/>
+                    <text x="95" y="37" font-size="5.5" text-anchor="middle">3x3 Conv, K=128</text>
+                    <text x="95" y="46" font-size="5.5" text-anchor="middle">S=2, P=1</text>
+                    <line x1="125" y1="40" x2="142" y2="40" stroke="#000"/>
+                    <rect x="142" y="26" width="60" height="26" fill="#fef7e0" stroke="#000"/>
+                    <text x="172" y="37" font-size="5.5" text-anchor="middle">3x3 Conv, K=128</text>
+                    <text x="172" y="46" font-size="5.5" text-anchor="middle">S=1, P=1</text>
+                    <line x1="202" y1="40" x2="220" y2="40" stroke="#000"/>
+                    <circle cx="228" cy="40" r="8" fill="#e6f4ea" stroke="#000"/>
+                    <text x="228" y="43" font-size="8" text-anchor="middle">+</text>
+                    <!-- Shortcut -->
+                    <line x1="52" y1="40" x2="52" y2="12" stroke="#000"/>
+                    <line x1="52" y1="12" x2="105" y2="12" stroke="#000"/>
+                    <rect x="105" y="2" width="65" height="19" fill="#e8f0fe" stroke="#000"/>
+                    <text x="137" y="13" font-size="5.5" text-anchor="middle">1x1 Proj. Conv (K=128, S=2)</text>
+                    <line x1="170" y1="12" x2="228" y2="12" stroke="#000"/>
+                    <line x1="228" y1="12" x2="228" y2="32" stroke="#000"/>
+                </svg>
+            </div>
+            <p>14. Yukarıdaki ResNet artık bloğuna (residual block) $56 \times 56 \times 64$ boyutlu tensör girmektedir. Boyut eşitlemek için kestirme (shortcut) dalında $1 \times 1$ projeksiyon evrişimi ($K=128, S=2$) kullanılmıştır. Sapmalar (bias) ihmal edildiğinde, bloğun çıktı boyutu, yalnızca kestirme dalındaki ağırlık sayısı ve tüm bloğun toplam ağırlık sayısı nedir?</p>
+            <ol>
+                <li>Çıktı boyutu $28 \times 28 \times 128$, kestirme bağlantı ağırlık sayısı $4,096$ ve bloğun toplam ağırlık sayısı $225,280$'dir.</li>
+                <li>Çıktı boyutu $56 \times 56 \times 128$, kestirme bağlantı ağırlık sayısı $8,192$ ve bloğun toplam ağırlık sayısı $155,648$'dir.</li>
+                <li>Çıktı boyutu $28 \times 28 \times 128$, kestirme bağlantı ağırlık sayısı $8,192$ ve bloğun toplam ağırlık sayısı $221,184$'tür.</li>
+                <li>Çıktı boyutu $28 \times 28 \times 64$, kestirme bağlantı ağırlık sayısı $16,384$ ve bloğun toplam ağırlık sayısı $237,568$'dir.</li>
+                <li>Çıktı boyutu $28 \times 28 \times 128$, kestirme bağlantı ağırlık sayısı $8,192$ ve bloğun toplam ağırlık sayısı $229,376$'dır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 15 (C) -->
+        <div class="q">
+            <table>
+                <tr><th colspan="4">$4 \times 4$ Aktivasyon Haritası</th></tr>
+                <tr><td>12</td><td>8</td><td>4</td><td>6</td></tr>
+                <tr><td>4</td><td>20</td><td>2</td><td>10</td></tr>
+                <tr><td>6</td><td>14</td><td>16</td><td>4</td></tr>
+                <tr><td>2</td><td>6</td><td>8</td><td>12</td></tr>
+            </table>
+            <p>15. Yukarıdaki $4 \times 4$ aktivasyon haritasına pencere boyutu $F=2 \times 2$ ve adım $S=2$ olacak şekilde ayrı ayrı **Max Pooling** ve **Average Pooling** işlemleri uygulanmaktadır. Elde edilen $2 \times 2$'lik Max Pooling çıktı matrisinin elemanları toplamı ile Average Pooling çıktı matrisinin elemanları toplamı arasındaki fark kaçtır?</p>
+            <ol>
+                <li>Max Pooling çıktı elemanları toplamı $56$, Average Pooling toplamı $33.5$ ve aralarındaki fark $22.5$'tir.</li>
+                <li>Max Pooling çıktı elemanları toplamı $60$, Average Pooling toplamı $36.0$ ve aralarındaki fark $24.0$'tür.</li>
+                <li>Max Pooling çıktı elemanları toplamı $60$, Average Pooling toplamı $33.5$ ve aralarındaki fark $26.5$'tir.</li>
+                <li>Max Pooling çıktı elemanları toplamı $64$, Average Pooling toplamı $33.5$ ve aralarındaki fark $30.5$'tir.</li>
+                <li>Max Pooling çıktı elemanları toplamı $58$, Average Pooling toplamı $34.0$ ve aralarındaki fark $24.0$'tür.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 16 (A) -->
+        <div class="q">
+            <div class="matrix-wrap">
+                <div class="matrix-box">
+                    <div class="matrix-title">Girdi Yaması $X$ ($2 \times 2$)</div>
+                    <table>
+                        <tr><td>-3</td><td>4</td></tr>
+                        <tr><td>7</td><td>2</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-title">Üst Akış Gradyanı</div>
+                    <table>
+                        <tr><td>$\text{ReLU} \rightarrow 2\times 2\text{ MaxPool}$</td></tr>
+                        <tr><td>$\frac{\partial L}{\partial y} = 5$</td></tr>
+                    </table>
+                </div>
+            </div>
+            <p>16. Yukarıdaki $2 \times 2$ boyutlu $X$ girdi yaması önce ReLU aktivasyonundan, ardından $2 \times 2$ Max Pooling katmanından geçirilerek tekil $y$ çıktısını üretmektedir. Geri yayılım (backpropagation) sırasında MaxPool çıktısına ulaşan üst akış gradyanı $\frac{\partial L}{\partial y} = 5$ olduğuna göre, $\frac{\partial L}{\partial X}$ gradyan matrisi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Gradyan sadece maksimum aktivasyonu üreten $(2,1)$ konumuna aktarılır ve $\begin{bmatrix} 0 & 0 \\ 5 & 0 \end{bmatrix}$ matrisi oluşur.</li>
+                <li>Pozitif olan tüm elemanlara eşit dağılır ve $\begin{bmatrix} 0 & 5/3 \\ 5/3 & 5/3 \end{bmatrix}$ matrisi oluşur.</li>
+                <li>Aktif elemanların büyüklükleriyle orantılı dağılır ve $\begin{bmatrix} 0 & 20 \\ 35 & 10 \end{bmatrix}$ matrisi oluşur.</li>
+                <li>ReLU'yu geçen tüm konumlara doğrudan kopyalanır ve $\begin{bmatrix} 0 & 5 \\ 5 & 5 \end{bmatrix}$ matrisi oluşur.</li>
+                <li>Maksimum değer $7$ ile çarpılarak $\begin{bmatrix} 0 & 0 \\ 35 & 0 \end{bmatrix}$ matrisi oluşur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 17 (D) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="240" height="65" viewBox="0 0 240 65">
+                    <text x="15" y="15" font-size="6.5">x = -2</text>
+                    <text x="15" y="38" font-size="6.5">y = 5</text>
+                    <text x="15" y="58" font-size="6.5">z</text>
+                    <line x1="40" y1="13" x2="75" y2="23" stroke="#000"/>
+                    <line x1="40" y1="35" x2="75" y2="27" stroke="#000"/>
+                    <circle cx="85" cy="25" r="9" fill="#fef7e0" stroke="#000"/>
+                    <text x="85" y="28" font-size="7" text-anchor="middle">+</text>
+                    <text x="108" y="20" font-size="6">q=3</text>
+                    <line x1="40" y1="55" x2="75" y2="55" stroke="#000"/>
+                    <circle cx="85" cy="55" r="9" fill="#e8f0fe" stroke="#000"/>
+                    <text x="85" y="58" font-size="7" text-anchor="middle">$\sigma$</text>
+                    <text x="115" y="62" font-size="6">$\sigma(z)=0.8$</text>
+                    <line x1="94" y1="25" x2="152" y2="37" stroke="#000"/>
+                    <line x1="94" y1="55" x2="152" y2="43" stroke="#000"/>
+                    <circle cx="160" cy="40" r="9" fill="#e6f4ea" stroke="#000"/>
+                    <text x="160" y="43" font-size="7" text-anchor="middle">*</text>
+                    <line x1="169" y1="40" x2="205" y2="40" stroke="#000"/>
+                    <text x="220" y="42" font-size="6.5">f = 2.4</text>
+                </svg>
+            </div>
+            <p>17. Şekildeki hesaplama çizgesinde (computational graph) $f(x,y,z) = (x+y)\cdot\sigma(z)$ fonksiyonu tanımlanmıştır. İleri yayılımda $x=-2, y=5$ ve sigmoid kapısının çıktısı $\sigma(z)=0.8$ olarak ölçülmüştür. Geri yayılım sonucunda $\frac{\partial f}{\partial x}$ ve $\frac{\partial f}{\partial z}$ kısmi türevlerinin sayısal değerleri nedir?</p>
+            <ol>
+                <li>Geri yayılım sonucunda $\frac{\partial f}{\partial x} = 3.00$ ve $\frac{\partial f}{\partial z} = 0.16$ olarak elde edilir.</li>
+                <li>Geri yayılım sonucunda $\frac{\partial f}{\partial x} = 0.80$ ve $\frac{\partial f}{\partial z} = 0.64$ olarak elde edilir.</li>
+                <li>Geri yayılım sonucunda $\frac{\partial f}{\partial x} = -1.60$ ve $\frac{\partial f}{\partial z} = 0.48$ olarak elde edilir.</li>
+                <li>Geri yayılım sonucunda $\frac{\partial f}{\partial x} = 0.80$ ve $\frac{\partial f}{\partial z} = 0.48$ olarak elde edilir.</li>
+                <li>Geri yayılım sonucunda $\frac{\partial f}{\partial x} = 2.40$ ve $\frac{\partial f}{\partial z} = 0.16$ olarak elde edilir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 18 (C) -->
+        <div class="q">
+            <div class="matrix-wrap">
+                <div class="matrix-box">
+                    <div class="matrix-title">Girdi $X$ ($2 \times 2$)</div>
+                    <table>
+                        <tr><td>1</td><td>2</td></tr>
+                        <tr><td>3</td><td>0</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-title">Evrişim Çekirdeği $K$ ($2 \times 2$)</div>
+                    <table>
+                        <tr><td>2</td><td>1</td></tr>
+                        <tr><td>0</td><td>3</td></tr>
+                    </table>
+                </div>
+            </div>
+            <p>18. Anlamsal bölütleme ağlarında uzamsal çözünürlüğü artırmak için kullanılan **Transposed Convolution** (Evrişim Devriği) işleminde, yukarıdaki $2 \times 2$ boyutlu $X$ girdisine $2 \times 2$ boyutlu $K$ filtresi adım $S=1$ ve dolgu $P=0$ ile uygulandığında, çıktı matrisinin boyutu ve tam merkezdeki $(2,2)$ elemanının değeri kaç olur?</p>
+            <ol>
+                <li>Çıktı matrisi $4 \times 4$ boyutunda olup merkezdeki $(2,2)$ elemanı $8$ değerine eşittir.</li>
+                <li>Çıktı matrisi $3 \times 3$ boyutunda olup merkezdeki $(2,2)$ elemanı $9$ değerine eşittir.</li>
+                <li>Çıktı matrisi $3 \times 3$ boyutunda olup tam merkezdeki $(2,2)$ elemanı $6$ değerine eşittir.</li>
+                <li>Çıktı matrisi $2 \times 2$ boyutunda olup $(2,2)$ elemanı $6$ değerine eşittir.</li>
+                <li>Çıktı matrisi $3 \times 3$ boyutunda olup tam merkezdeki $(2,2)$ elemanı $5$ değerine eşittir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 19 (B) -->
+        <div class="q">
+            <table>
+                <tr><th>Katman Sırası</th><th>Katman Türü</th><th>Filtre / Pencere Boyutu ($F_l$)</th><th>Adım Değeri ($S_l$)</th></tr>
+                <tr><td>Katman 1</td><td>Conv1</td><td>$3 \times 3$</td><td>$S_1 = 1$</td></tr>
+                <tr><td>Katman 2</td><td>MaxPool1</td><td>$2 \times 2$</td><td>$S_2 = 2$</td></tr>
+                <tr><td>Katman 3</td><td>Conv2</td><td>$3 \times 3$</td><td>$S_3 = 1$</td></tr>
+                <tr><td>Katman 4</td><td>Conv3</td><td>$3 \times 3$</td><td>$S_4 = 2$</td></tr>
+            </table>
+            <p>19. Tabloda katman parametreleri verilen 4 katmanlı bir CNN mimarisinde, Katman 2, Katman 3 ve Katman 4'ün çıktısındaki bir nöronun orijinal girdi görüntüsü üzerinde gördüğü **Etkin Alıcı Alan (Receptive Field)** boyutları sırasıyla aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Katman 2 sonunda $4 \times 4$, Katman 3 sonunda $6 \times 6$ ve Katman 4 sonunda $10 \times 10$ pikseldir.</li>
+                <li>Katman 2 sonunda $4 \times 4$, Katman 3 sonunda $8 \times 8$ ve Katman 4 sonunda $12 \times 12$ pikseldir.</li>
+                <li>Katman 2 sonunda $5 \times 5$, Katman 3 sonunda $9 \times 9$ ve Katman 4 sonunda $15 \times 15$ pikseldir.</li>
+                <li>Katman 2 sonunda $4 \times 4$, Katman 3 sonunda $8 \times 8$ ve Katman 4 sonunda $16 \times 16$ pikseldir.</li>
+                <li>Katman 2 sonunda $6 \times 6$, Katman 3 sonunda $10 \times 10$ ve Katman 4 sonunda $14 \times 14$ pikseldir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 20 (E) -->
+        <div class="q">
+            <table>
+                <tr><th>Mini-Batch Örnekleri ($N=4$)</th><th>$x_1$</th><th>$x_2$</th><th>$x_3$</th><th>$x_4$</th><th>Ölçek ($\gamma$)</th><th>Kaydırma ($\beta$)</th></tr>
+                <tr><td>Aktivasyon Değerleri</td><td>$3$</td><td>$9$</td><td>$11$</td><td>$17$</td><td>$\gamma = 5$</td><td>$\beta = 2$</td></tr>
+            </table>
+            <p>20. Bir katmandaki tek bir özelliğe ait $N=4$ örnekli mini-batch aktivasyon değerleri tabloda verilmiştir. Yığın Normalleştirme (Batch Normalization) işleminde $\epsilon = 0$ alındığında $x_1 = 3$ girdisinin normalize edilip ölçeklenmiş çıktısı $y_1 = \gamma \hat{x}_1 + \beta$ kaçtır ve $C=64$ kanallı bir evrişim katmanı sonrasındaki BatchNorm katmanında kaç adet **öğrenilebilir** parametre bulunur?</p>
+            <ol>
+                <li>$x_1=3$ için çıktı değeri $-7$ olup, $64$ kanallı katmanda öğrenilebilir BatchNorm parametre sayısı $256$'dır.</li>
+                <li>$x_1=3$ için çıktı değeri $-1.4$ olup, $64$ kanallı katmanda öğrenilebilir BatchNorm parametre sayısı $64$'tür.</li>
+                <li>$x_1=3$ için çıktı değeri $-5$ olup, $64$ kanallı katmanda öğrenilebilir BatchNorm parametre sayısı $256$'dır.</li>
+                <li>$x_1=3$ için çıktı değeri $3.4$ olup, $64$ kanallı katmanda öğrenilebilir BatchNorm parametre sayısı $128$'dir.</li>
+                <li>$x_1=3$ için çıktı değeri $-5$ olup, $64$ kanallı katmanda öğrenilebilir BatchNorm parametre sayısı $128$'dir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 21 (B) -->
+        <div class="q">
+            <table>
+                <tr><th>Mimari Yapı</th><th>Uygulanan Filtre Dizisi ($C_{in}=C, C_{out}=C$)</th><th>Etkin Alan</th></tr>
+                <tr><td>Standart Evrişim</td><td>Tek katman $5 \times 5$ filtre ($P=2, S=1$)</td><td>$5 \times 5$</td></tr>
+                <tr><td>Asimetrik Çarpanlara Ayrılmış (Inception-v3)</td><td>Önce $1 \times 5$ filtre ($P=(0,2)$), ardından $5 \times 1$ filtre ($P=(2,0)$)</td><td>$5 \times 5$</td></tr>
+            </table>
+            <p>21. CS231n kapsamında incelenen Inception-v3 mimarisinde, $C$ girdi ve $C$ çıktı kanalına sahip bir $5 \times 5$ evrişim katmanı, tabloda gösterildiği gibi ardışık $1 \times 5$ ve $5 \times 1$ asimetrik filtrelere ayrıştırılmaktadır. Sapma (bias) terimleri ihmal edildiğinde bu ayrıştırma işlemi ağırlık parametresi sayısında yüzde kaç tasarruf sağlar?</p>
+            <ol>
+                <li>Ağırlık matrisi parametre sayısında tam $\%50$ tasarruf sağlanır ve toplam ağırlık çarpanı $25C^2$'den $12.5C^2$'ye düşer.</li>
+                <li>Ağırlık matrisi parametre sayısında tam $\%60$ tasarruf sağlanır ve toplam ağırlık çarpanı $25C^2$'den $10C^2$'ye düşer.</li>
+                <li>Ağırlık matrisi parametre sayısında tam $\%80$ tasarruf sağlanır ve toplam ağırlık çarpanı $25C^2$'den $5C^2$'ye düşer.</li>
+                <li>Ağırlık matrisi parametre sayısında tam $\%40$ tasarruf sağlanır ve toplam ağırlık çarpanı $25C^2$'den $15C^2$'ye düşer.</li>
+                <li>Ağırlık matrisi parametre sayısında tam $\%64$ tasarruf sağlanır ve toplam ağırlık çarpanı $25C^2$'den $9C^2$'ye düşer.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 22 (E) -->
+        <div class="q">
+            <div class="matrix-wrap">
+                <div class="matrix-box">
+                    <div class="matrix-title">Kanal $R$ ve $W_R$</div>
+                    <table>
+                        <tr><td>1</td><td>2</td><td>2</td><td>0</td></tr>
+                        <tr><td>0</td><td>3</td><td>-1</td><td>1</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-title">Kanal $G$ ve $W_G$</div>
+                    <table>
+                        <tr><td>4</td><td>1</td><td>1</td><td>-2</td></tr>
+                        <tr><td>2</td><td>2</td><td>0</td><td>1</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-box">
+                        <div class="matrix-title">Kanal $B$ ve $W_B$</div>
+                        <table>
+                            <tr><td>0</td><td>5</td><td>3</td><td>1</td></tr>
+                            <tr><td>3</td><td>1</td><td>-2</td><td>0</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <p>22. Yukarıdaki üç tabloda $2 \times 2 \times 3$ boyutlu bir RGB görüntü yamasının her bir kanalı (sol $2\times 2$ sütunlar) ve ilgili kanala uygulanacak $2 \times 2 \times 3$ boyutlu evrişim filtresinin ağırlıkları (sağ $2\times 2$ sütunlar) verilmiştir. Filtrenin sapma değeri $b = 2$ olduğuna göre, bu 3 kanallı evrişim adımının üreteceği skaler çıktı değeri kaçtır?</p>
+            <ol>
+                <li>Kanalların iç çarpım sonuçları sırasıyla $5, 6, -1$ olup, sapma ($b=2$) eklendiğinde nihai çıktı $12$ olur.</li>
+                <li>Kanalların iç çarpım sonuçları sırasıyla $4, 4, 1$ olup, sapma ($b=2$) eklendiğinde nihai çıktı $11$ olur.</li>
+                <li>Kanalların iç çarpım sonuçları sırasıyla $5, 4, -1$ olup, sapma ($b=2$) ihmal edilerek nihai çıktı $8$ olur.</li>
+                <li>Kanalların iç çarpım sonuçları sırasıyla $3, 4, -1$ olup, sapma ($b=2$) eklendiğinde nihai çıktı $8$ olur.</li>
+                <li>Kanalların iç çarpım sonuçları sırasıyla $5, 4, -1$ olup, sapma ($b=2$) eklendiğinde nihai çıktı $10$ olur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 23 (C) -->
+        <div class="q">
+            <table>
+                <tr><th>Evrişim Türü</th><th>Girdi Boyutu</th><th>Çıktı Boyutu</th><th>Filtre Yapısı (Bias Yok)</th></tr>
+                <tr><td>Standart Evrişim</td><td>$H \times W \times 32$</td><td>$H \times W \times 64$</td><td>$64$ adet $3 \times 3 \times 32$ filtre</td></tr>
+                <tr><td>Derinliğine Ayrılabilir Evrişim (MobileNet)</td><td>$H \times W \times 32$</td><td>$H \times W \times 64$</td><td>$32$ adet $3 \times 3 \times 1$ Depthwise + $64$ adet $1 \times 1 \times 32$ Pointwise</td></tr>
+            </table>
+            <p>23. MobileNet ve Xception mimarilerinin temelini oluşturan Derinliğine Ayrılabilir Evrişim (Depthwise Separable Convolution) ile Standart Evrişim tabloda karşılaştırılmıştır. Sapma (bias) kullanılmadığında her iki yapının gerektirdiği toplam öğrenilebilir parametre sayıları sırasıyla kaçtır?</p>
+            <ol>
+                <li>Standart evrişim $18,432$ parametre gerektirirken, derinliğine ayrılabilir evrişim $2,048$ parametre kullanır.</li>
+                <li>Standart evrişim $9,216$ parametre gerektirirken, derinliğine ayrılabilir evrişim $2,336$ parametre kullanır.</li>
+                <li>Standart evrişim $18,432$ parametre gerektirirken, derinliğine ayrılabilir evrişim sadece $2,336$ parametre kullanır.</li>
+                <li>Standart evrişim $18,432$ parametre gerektirirken, derinliğine ayrılabilir evrişim $4,672$ parametre kullanır.</li>
+                <li>Standart evrişim $36,864$ parametre gerektirirken, derinliğine ayrılabilir evrişim $2,336$ parametre kullanır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 24 (A) -->
+        <div class="q">
+            <table>
+                <tr><th>Katman Adı</th><th>İşlem ve Hiperparametreler</th><th>Bias Durumu</th></tr>
+                <tr><td>Girdi</td><td>$28 \times 28 \times 1$ Gri Seviye Görüntü</td><td>-</td></tr>
+                <tr><td>Conv1</td><td>$10$ adet $5 \times 5$ filtre, $S=1, P=0$</td><td>Var</td></tr>
+                <tr><td>Pool1</td><td>$2 \times 2$ Max Pooling, $S=2, P=0$</td><td>Yok</td></tr>
+                <tr><td>Conv2</td><td>$20$ adet $5 \times 5$ filtre, $S=1, P=0$</td><td>Var</td></tr>
+                <tr><td>Pool2</td><td>$2 \times 2$ Max Pooling, $S=2, P=0$</td><td>Yok</td></tr>
+                <tr><td>FC1 (Tam Bağlantılı)</td><td>Düzleştirilmiş (Flattened) Girdi $\rightarrow 50$ Nöron</td><td>Var</td></tr>
+            </table>
+            <p>24. Yukarıdaki tabloda katmanları tanımlanan LeNet benzeri bir evrişimli sinir ağında, `Pool2` katmanından çıkıp `FC1` tam bağlantılı katmanına giren düzleştirilmiş vektörün eleman sayısı ve yalnızca `FC1` katmanında bulunan toplam öğrenilebilir parametre sayısı (ağırlıklar + bias) kaçtır?</p>
+            <ol>
+                <li>Düzleştirilmiş vektör boyutu $320$ ve `FC1` katmanındaki toplam öğrenilebilir parametre sayısı $16,050$'dir.</li>
+                <li>Düzleştirilmiş vektör boyutu $320$ ve `FC1` katmanındaki toplam öğrenilebilir parametre sayısı $16,000$'dir.</li>
+                <li>Düzleştirilmiş vektör boyutu $500$ ve `FC1` katmanındaki toplam öğrenilebilir parametre sayısı $25,050$'dir.</li>
+                <li>Düzleştirilmiş vektör boyutu $160$ ve `FC1` katmanındaki toplam öğrenilebilir parametre sayısı $8,050$'dir.</li>
+                <li>Düzleştirilmiş vektör boyutu $320$ ve `FC1` katmanındaki toplam öğrenilebilir parametre sayısı $21,330$'dur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 25 (D) -->
+        <div class="q">
+            <div class="matrix-wrap">
+                <div class="matrix-box">
+                    <div class="matrix-title">1. Yatay Filtre $h_1$ ($1 \times 3$)</div>
+                    <table>
+                        <tr><td>1</td><td>2</td><td>1</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-title">2. Yatay Filtre $h_2$ ($1 \times 3$)</div>
+                    <table>
+                        <tr><td>1</td><td>0</td><td>-1</td></tr>
+                    </table>
+                </div>
+            </div>
+            <p>25. Bir görüntü satırına önce $1 \times 3$ boyutlu $h_1 = [1, 2, 1]$ yumuşatma filtresi, ardından elde edilen çıktıya yine $1 \times 3$ boyutlu $h_2 = [1, 0, -1]$ türev filtresi tam evrişim (full convolution) olarak uygulanmaktadır. Evrişimin birleşme özelliği $(I * h_1) * h_2 = I * (h_1 * h_2)$ gereğince, bu iki ardışık işlemin yerine geçebilecek tekil eşdeğer filtre $h_{eq}$ aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>$1 \times 3$ boyutunda $[1, 0, -1]$ filtresidir.</li>
+                <li>$1 \times 5$ boyutunda $[1, 2, 2, -2, -1]$ filtresidir.</li>
+                <li>$1 \times 6$ boyutunda $[1, 2, 1, 1, 0, -1]$ filtresidir.</li>
+                <li>$1 \times 5$ boyutunda $[1, 2, 0, -2, -1]$ filtresidir.</li>
+                <li>$3 \times 3$ boyutunda Sobel yatay kenar filtresidir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 26 (E) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="160" height="80" viewBox="0 0 160 80">
+                    <!-- Box A: (10,10) to (50,50) scaled -->
+                    <rect x="30" y="10" width="40" height="40" fill="#e8f0fe" fill-opacity="0.6" stroke="#1967d2" stroke-width="1.2"/>
+                    <text x="42" y="22" font-size="5.5" fill="#1967d2">Kutu A (GT)</text>
+                    <!-- Box B: (30,30) to (70,70) scaled -->
+                    <rect x="50" y="30" width="40" height="40" fill="#fce8e6" fill-opacity="0.6" stroke="#c5221f" stroke-width="1.2"/>
+                    <text x="66" y="64" font-size="5.5" fill="#c5221f">Kutu B (Tahmin)</text>
+                    <!-- Intersection highlight -->
+                    <rect x="50" y="30" width="20" height="20" fill="#fbbc04" fill-opacity="0.5" stroke="#000" stroke-dasharray="2,1"/>
+                </svg>
+            </div>
+            <p>26. CS231n nesne tespiti (Object Detection) konusunda değerlendirme metriği olarak kullanılan IoU (Intersection over Union) hesabında, gerçek sınırlayıcı kutu $A$'nın köşe koordinatları $(x_1=10, y_1=10, x_2=50, y_2=50)$ ve tahmin edilen kutu $B$'nin koordinatları $(x_1=30, y_1=30, x_2=70, y_2=70)$ olarak verilmiştir. Bu iki kutunun IoU skoru kaçtır?</p>
+            <ol>
+                <li>Kesişim alanı $400$, birleşim alanı $3200$ olup $\text{IoU}$ skoru $1/8 = 0.125$ olarak bulunur.</li>
+                <li>Kesişim alanı $900$, birleşim alanı $2300$ olup $\text{IoU}$ skoru $9/23 \approx 0.391$ olarak bulunur.</li>
+                <li>Kesişim alanı $400$, birleşim alanı $1600$ olup $\text{IoU}$ skoru $1/4 = 0.250$ olarak bulunur.</li>
+                <li>Kesişim alanı $200$, birleşim alanı $3000$ olup $\text{IoU}$ skoru $1/15 \approx 0.067$ olarak bulunur.</li>
+                <li>Kesişim alanı $400$, birleşim alanı $2800$ olup $\text{IoU}$ skoru $1/7 \approx 0.143$ olarak bulunur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 27 (A) -->
+        <div class="q">
+            <table>
+                <tr><th>Sınıflandırma Başlığı Mimarisi</th><th>Son Evrişim Çıktısı</th><th>Ara İşlem</th><th>Çıktı Sınıf Sayısı</th></tr>
+                <tr><td>Mimari 1 (Klasik VGG Tarzı)</td><td>$7 \times 7 \times 512$</td><td>Düzleştirme (Flatten: $25,088$) $\rightarrow$ Doğrudan FC</td><td>$1000$ Sınıf (Bias Yok)</td></tr>
+                <tr><td>Mimari 2 (Modern ResNet Tarzı)</td><td>$7 \times 7 \times 512$</td><td>Global Average Pooling ($1 \times 1 \times 512$) $\rightarrow$ FC</td><td>$1000$ Sınıf (Bias Yok)</td></tr>
+            </table>
+            <p>27. Bir CNN ağının $7 \times 7 \times 512$ boyutundaki son evrişim haritasını $1000$ sınıflı çıktıya bağlamak için tabloda verilen iki farklı sınıflandırma başlığı karşılaştırılmaktadır. Sapmalar (bias) ihmal edildiğinde Mimari 1 ve Mimari 2'nin bu son sınıflandırma katmanında kullandığı parametre sayıları nedir?</p>
+            <ol>
+                <li>Tam bağlantılı Mimari 1'de $25,088,000$ parametre gerekirken, Global Average Pooling kullanan Mimari 2 bunu $49$ kat azaltarak $512,000$ parametreye indirir.</li>
+                <li>Tam bağlantılı Mimari 1'de $25,088,000$ parametre gerekirken, Global Average Pooling kullanan Mimari 2 bunu $7$ kat azaltarak $3,584,000$ parametreye indirir.</li>
+                <li>Tam bağlantılı Mimari 1'de $12,544,000$ parametre gerekirken, Global Average Pooling kullanan Mimari 2 bunu $512,000$ parametreye indirir.</li>
+                <li>Tam bağlantılı Mimari 1'de $25,088,000$ parametre gerekirken, Global Average Pooling kullanan Mimari 2 hiçbir öğrenilebilir parametre ($0$) kullanmaz.</li>
+                <li>Tam bağlantılı Mimari 1'de $4,096,000$ parametre gerekirken, Global Average Pooling kullanan Mimari 2 bunu $512,000$ parametreye indirir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 28 (B) -->
+        <div class="q">
+            <table>
+                <tr><th>Parametre Türü</th><th>Dikey Boyut / Yön (Height)</th><th>Yatay Boyut / Yön (Width)</th><th>Kanal / Filtre</th></tr>
+                <tr><td>Girdi Tensörü</td><td>$H_{in} = 125$</td><td>$W_{in} = 83$</td><td>$C_{in} = 16$</td></tr>
+                <tr><td>Asimetrik Evrişim Katmanı</td><td>$F_h = 1,\; S_h = 2,\; P_h = 0$</td><td>$F_w = 5,\; S_w = 3,\; P_w = 1$</td><td>$K = 24$ Filtre</td></tr>
+            </table>
+            <p>28. Kare olmayan $125 \times 83 \times 16$ boyutlu bir girdi tensörüne tabloda hiperparametreleri verilen dikdörtgen $1 \times 5$ filtreli ve asimetrik adımlı ($S_h=2, S_w=3$) evrişim katmanı uygulandığında, üretilen çıktı tensörünün boyutları ($H_{out} \times W_{out} \times K$) aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Çıktı tensörünün uzamsal ve kanal boyutları $62 \times 26 \times 24$ olarak elde edilir.</li>
+                <li>Çıktı tensörünün uzamsal ve kanal boyutları $63 \times 27 \times 24$ olarak elde edilir.</li>
+                <li>Çıktı tensörünün uzamsal ve kanal boyutları $63 \times 28 \times 16$ olarak elde edilir.</li>
+                <li>Çıktı tensörünün uzamsal ve kanal boyutları $62 \times 27 \times 24$ olarak elde edilir.</li>
+                <li>Çıktı tensörünün uzamsal ve kanal boyutları $125 \times 27 \times 24$ olarak elde edilir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 29 (D) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="230" height="75" viewBox="0 0 230 75">
+                    <!-- Mask 1 -->
+                    <rect x="20" y="8" width="60" height="60" fill="#222" stroke="#000"/>
+                    <circle cx="50" cy="38" r="14" fill="#fff"/>
+                    <text x="50" y="40" font-size="5.5" text-anchor="middle" fill="#000">Geçir (1)</text>
+                    <text x="50" y="74" font-size="6" text-anchor="middle">Maske 1 (Merkez $R_0$)</text>
+                    <!-- Mask 2 -->
+                    <rect x="140" y="8" width="60" height="60" fill="#fff" stroke="#000"/>
+                    <circle cx="170" cy="38" r="14" fill="#222"/>
+                    <text x="170" y="40" font-size="5.5" text-anchor="middle" fill="#fff">Bastır (0)</text>
+                    <text x="170" y="74" font-size="6" text-anchor="middle">Maske 2 (Dış Bölge)</text>
+                </svg>
+            </div>
+            <p>29. Görüntünün 2B Ayrık Fourier Dönüşümü (DFT) alınmış ve sıfır frekanslı DC bileşeni $(u=0, v=0)$ spektrumun tam merkezine kaydırılmıştır. Yukarıda gösterilen Maske 1 ve Maske 2 frekans uzayında ayrı ayrı uygulanıp Ters Fourier Dönüşümü alındığında, uzamsal görüntüde oluşacak etkiler nelerdir?</p>
+            <ol>
+                <li>Maske 1 sadece dikey kenarları korurken, Maske 2 sadece yatay kenarları korur.</li>
+                <li>Maske 1 yüksek frekanslı keskin kenarları korurken, Maske 2 görüntüyü bulanıklaştırarak düşük frekansları geçirir.</li>
+                <li>Maske 1 görüntünün kontrastını eşitlerken, Maske 2 görüntünün bit derinliğini iki katına çıkarır.</li>
+                <li>Maske 1 ideal alçak geçiren filtre olarak görüntüyü bulanıklaştırıp yumuşatırken, Maske 2 ideal yüksek geçiren filtre olarak arka plan ortalamasını sıfırlayıp yalnızca keskin kenar ve detayları bırakır.</li>
+                <li>Her iki maske de yalnızca faz açısını değiştirdiği için uzamsal görüntünün parlaklık değerlerinde hiçbir değişiklik olmaz.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 30 (C) -->
+        <div class="q">
+            <table>
+                <tr><th>Katman Türü</th><th>Girdi Boyutu</th><th>Çıktı Boyutu</th><th>Filtre Boyutu</th><th>Grup Sayısı ($G$)</th></tr>
+                <tr><td>Gruplu Evrişim (Group Conv)</td><td>$32 \times 32 \times 128$</td><td>$32 \times 32 \times 256$</td><td>$3 \times 3$ ($P=1, S=1$, Bias Yok)</td><td>$G = 8$ Grup</td></tr>
+            </table>
+            <p>30. AlexNet ve ResNeXt mimarilerinde kullanılan Gruplu Evrişim (Grouped Convolution) katmanının parametreleri tabloda verilmiştir. $G=8$ grup kullanıldığında her bir gruba düşen girdi/çıktı kanal sayıları ve bu katmandaki toplam öğrenilebilir ağırlık sayısı kaçtır?</p>
+            <ol>
+                <li>Her grupta $16$ girdi ve $32$ çıktı kanalı bulunur; toplam ağırlık sayısı $294,912$ adettir.</li>
+                <li>Her grupta $8$ girdi ve $16$ çıktı kanalı bulunur; toplam ağırlık sayısı $36,864$ adettir.</li>
+                <li>Her grupta $16$ girdi ve $32$ çıktı kanalı bulunur; toplam ağırlık sayısı standart evrişimin $8$'de biri olan $36,864$ adettir.</li>
+                <li>Her grupta $16$ girdi ve $32$ çıktı kanalı bulunur; toplam ağırlık sayısı $4,608$ adettir.</li>
+                <li>Her grupta $32$ girdi ve $64$ çıktı kanalı bulunur; toplam ağırlık sayısı $73,728$ adettir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 31 (A) -->
+        <div class="q">
+            <table>
+                <tr><th>Görüntü Formatı</th><th>Bit Derinliği ($B$)</th><th>Toplam Gri Seviyesi ($L = 2^B$)</th><th>Dinamik Aralık</th></tr>
+                <tr><td>Medikal Ham X-Ray Görüntüsü</td><td>14-bit</td><td>$16,384$ Seviye</td><td>$[0, I_{max}]$</td></tr>
+                <tr><td>Sıkıştırılmış Mobil Görüntü</td><td>6-bit</td><td>$64$ Seviye</td><td>$[0, I_{max}]$</td></tr>
+            </table>
+            <p>31. Medikal bir X-Ray sensöründen alınan 14-bitlik gri seviye görüntü, aynı dinamik aralıkta 6-bitlik görüntüye doğrusal olarak yeniden kuantalanmaktadır (re-quantization). Her bir yeni 6-bitlik kuantalama seviyesinde kaç adet orijinal 14-bitlik seviye birleşir ve bu işlem sonucunda düşük frekanslı yumuşak geçiş bölgelerinde hangi görsel bozulma ortaya çıkar?</p>
+            <ol>
+                <li>Her bir yeni kuantalama seviyesinde $256$ orijinal gri seviyesi birleşir ve düşük frekanslı yumuşak geçiş bölgelerinde sahte konturlanma (false contouring / posterization) oluşur.</li>
+                <li>Her bir yeni kuantalama seviyesinde $8$ orijinal gri seviyesi birleşir ve yüksek frekanslı kenar bölgelerinde dama tahtası (checkerboard) bozulması oluşur.</li>
+                <li>Her bir yeni kuantalama seviyesinde $128$ orijinal gri seviyesi birleşir ve görüntüde mercek bükülmesi (barrel distortion) oluşur.</li>
+                <li>Her bir yeni kuantalama seviyesinde $256$ orijinal gri seviyesi birleşir ve sadece yüksek frekanslı tuz-biber gürültüsü oluşur.</li>
+                <li>Her bir yeni kuantalama seviyesinde $64$ orijinal gri seviyesi birleşir ve düşük frekanslı bölgelerde örtüşme (aliasing) halkaları oluşur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 32 (C) -->
+        <div class="q">
+            <table>
+                <tr><th>MobileNetV2 Ters Çevrilmiş Artık Blok (Inverted Residual) Aşamaları</th><th>Filtre ve Kanal Geçişi (Bias Yok, $t=6$)</th></tr>
+                <tr><td>1. Aşama: $1 \times 1$ Pointwise Genişletme (Expansion) Evrişimi</td><td>$28 \times 28 \times 24 \rightarrow 28 \times 28 \times 144$</td></tr>
+                <tr><td>2. Aşama: $3 \times 3$ Depthwise (Derinliğine) Evrişim ($S=1, P=1$)</td><td>$28 \times 28 \times 144 \rightarrow 28 \times 28 \times 144$</td></tr>
+                <tr><td>3. Aşama: $1 \times 1$ Pointwise Doğrusal Projeksiyon (Daraltma)</td><td>$28 \times 28 \times 144 \rightarrow 28 \times 28 \times 24$</td></tr>
+            </table>
+            <p>32. Klasik darboğaz yapısının aksine kanalları önce genişletip ($t=6$) sonra daraltan MobileNetV2 bloğunun aşamaları tabloda verilmiştir. Sapma (bias) kullanılmadığına göre, bu üç aşamanın her birindeki ağırlık sayıları ve bloğun toplam ağırlık sayısı kaçtır?</p>
+            <ol>
+                <li>Genişletme katmanı $3,456$, derinliğine evrişim $31,104$ ve daraltma katmanı $3,456$ olmak üzere toplam $38,016$ ağırlık bulunur.</li>
+                <li>Genişletme katmanı $1,728$, derinliğine evrişim $1,296$ ve daraltma katmanı $1,728$ olmak üzere toplam $4,752$ ağırlık bulunur.</li>
+                <li>Genişletme katmanı $3,456$, derinliğine evrişim $1,296$ ve daraltma katmanı $3,456$ olmak üzere toplam $8,208$ ağırlık bulunur.</li>
+                <li>Genişletme katmanı $3,456$, derinliğine evrişim $216$ ve daraltma katmanı $3,456$ olmak üzere toplam $7,128$ ağırlık bulunur.</li>
+                <li>Genişletme katmanı $2,304$, derinliğine evrişim $1,296$ ve daraltma katmanı $2,304$ olmak üzere toplam $5,904$ ağırlık bulunur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 33 (D) -->
+        <div class="q">
+            <div class="matrix-wrap">
+                <div class="matrix-box">
+                    <div class="matrix-title">$3 \times 3$ Görüntü Yaması</div>
+                    <table>
+                        <tr><td>10</td><td>20</td><td>10</td></tr>
+                        <tr><td>30</td><td>50</td><td>60</td></tr>
+                        <tr><td>10</td><td>60</td><td>10</td></tr>
+                    </table>
+                </div>
+                <div class="matrix-box">
+                    <div class="matrix-title">Merkezi Türev Filtreleri</div>
+                    <table>
+                        <tr><td>$h_x = [-1, 0, 1]$</td></tr>
+                        <tr><td>$h_y = [-1, 0, 1]^T$</td></tr>
+                    </table>
+                </div>
+            </div>
+            <p>33. Yukarıdaki $3 \times 3$ görüntü yamasının tam merkezindeki $(2,2)$ pikseli (değeri $50$ olan piksel) üzerinde $1 \times 3$ boyutlu yatay türev filtresi $h_x = [-1, 0, 1]$ ve $3 \times 1$ boyutlu dikey türev filtresi $h_y = [-1, 0, 1]^T$ uygulanmaktadır. Merkez pikselin yatay gradyanı $G_x$, dikey gradyanı $G_y$ ve L2 Öklid gradyan büyüklüğü $\|\nabla I\|_2 = \sqrt{G_x^2 + G_y^2}$ kaçtır?</p>
+            <ol>
+                <li>Merkez pikselde yatay türev $G_x = 40$, dikey türev $G_y = 30$ ve Öklid gradyan büyüklüğü $\|\nabla I\|_2 = 70$ olarak bulunur.</li>
+                <li>Merkez pikselde yatay türev $G_x = -30$, dikey türev $G_y = -40$ ve Öklid gradyan büyüklüğü $\|\nabla I\|_2 = 25$ olarak bulunur.</li>
+                <li>Merkez pikselde yatay türev $G_x = 15$, dikey türev $G_y = 20$ ve Öklid gradyan büyüklüğü $\|\nabla I\|_2 = 25$ olarak bulunur.</li>
+                <li>Merkez pikselde yatay türev $G_x = 30$, dikey türev $G_y = 40$ ve Öklid gradyan büyüklüğü $\|\nabla I\|_2 = 50$ olarak bulunur.</li>
+                <li>Merkez pikselde yatay türev $G_x = 30$, dikey türev $G_y = 40$ ve Öklid gradyan büyüklüğü $\|\nabla I\|_2 = 35$ olarak bulunur.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 34 (E) -->
+        <div class="q">
+            <table>
+                <tr><th>Nöron İndisi</th><th>Nöron 1</th><th>Nöron 2</th><th>Nöron 3</th><th>Nöron 4</th></tr>
+                <tr><td>Aktivasyon Vektörü ($h$)</td><td>$1.6$</td><td>$4.0$</td><td>$2.4$</td><td>$0.8$</td></tr>
+                <tr><td>Bernoulli Maskesi ($m$, $p=0.8$)</td><td>$1$</td><td>$0$</td><td>$1$</td><td>$1$</td></tr>
+            </table>
+            <p>34. CS231n kapsamında aşırı öğrenmeyi önlemek için kullanılan **Inverted Dropout** (Ters Çevrilmiş Seyreltme) yönteminde nöronların aktif kalma olasılığı $p = 0.8$ olarak belirlenmiştir. Eğitim adımında üretilen rastgele maske $m$ ve girdi aktivasyonu $h$ tabloda verildiğine göre, eğitim anındaki çıktı vektörü $\tilde{h}$ ve test (inference) aşamasında aktivasyonların çarpılacağı ölçek katsayısı nedir?</p>
+            <ol>
+                <li>Eğitim anındaki çıktı vektörü $[1.28, 0.0, 1.92, 0.64]$ olur ve test aşamasında aktivasyonlar $0.8$ katsayısıyla çarpılır.</li>
+                <li>Eğitim anındaki çıktı vektörü $[1.6, 0.0, 2.4, 0.8]$ olur ve test aşamasında aktivasyonlar $1.25$ katsayısıyla çarpılır.</li>
+                <li>Eğitim anındaki çıktı vektörü $[2.0, 5.0, 3.0, 1.0]$ olur ve test aşamasında aktivasyonlar $0.8$ katsayısıyla çarpılır.</li>
+                <li>Eğitim anındaki çıktı vektörü $[1.6, 0.0, 2.4, 0.8]$ olur ve test aşamasında aktivasyonlar $1.0$ katsayısıyla çarpılır.</li>
+                <li>Eğitim anındaki çıktı vektörü $[2.0, 0.0, 3.0, 1.0]$ olur ve test aşamasında aktivasyonlar herhangi bir katsayıyla çarpılmadan ($1.0$) doğrudan kullanılır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 35 (B) -->
+        <div class="q">
+            <table>
+                <tr><th>Orijinal Sınıflandırma Ağı ($7 \times 7 \times 512$ Özellik Haritası)</th><th>Tam Evrişimli (FCN) Eşdeğer Dönüşümü ($14 \times 14 \times 512$ Girdi İçin)</th></tr>
+                <tr><td>`FC1`: $25,088 \rightarrow 4096$ Nöron</td><td>`Conv-FC1`: $K_1=4096$ filtre, Boyut $F_1 = ?$, $S=1, P=0$</td></tr>
+                <tr><td>`FC2`: $4096 \rightarrow 1000$ Sınıf</td><td>`Conv-FC2`: $K_2=1000$ filtre, Boyut $F_2 = ?$, $S=1, P=0$</td></tr>
+            </table>
+            <p>35. CS231n dersinde anlatıldığı üzere, tam bağlantılı (FC) katmanları evrişim katmanlarına dönüştürmek, ağın daha büyük görüntüler üzerinde kayan pencere (sliding window) mantığıyla tek seferde verimli çalışmasını sağlar. Orijinalde $7 \times 7 \times 512$ girdiyi işleyen `FC1` ve `FC2` katmanları evrişim katmanlarına dönüştürülüp $14 \times 14 \times 512$ boyutlu bir özellik haritasına uygulandığında, $F_1, F_2$ filtre boyutları ve nihai çıktı hacmi ne olur?</p>
+            <ol>
+                <li>İlk dönüştürülmüş evrişim katmanı $1 \times 1$, ikincisi $1 \times 1$ filtre boyutuna sahip olur ve nihai çıktı hacmi $14 \times 14 \times 1000$ boyutunda üretilir.</li>
+                <li>İlk dönüştürülmüş evrişim katmanı $7 \times 7$, ikincisi $1 \times 1$ filtre boyutuna sahip olur ve nihai çıktı hacmi $8 \times 8 \times 1000$ boyutunda üretilir.</li>
+                <li>İlk dönüştürülmüş evrişim katmanı $7 \times 7$, ikincisi $7 \times 7$ filtre boyutuna sahip olur ve nihai çıktı hacmi $2 \times 2 \times 1000$ boyutunda üretilir.</li>
+                <li>İlk dönüştürülmüş evrişim katmanı $3 \times 3$, ikincisi $1 \times 1$ filtre boyutuna sahip olur ve nihai çıktı hacmi $12 \times 12 \times 1000$ boyutunda üretilir.</li>
+                <li>İlk dönüştürülmüş evrişim katmanı $7 \times 7$, ikincisi $1 \times 1$ filtre boyutuna sahip olur ve nihai çıktı hacmi $2 \times 2 \times 1000$ boyutunda üretilir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 36 (C) -->
+        <div class="q">
+            <table>
+                <tr><th>Girdi Özellik Haritası</th><th>Filtre Boyutu ($F_h \times F_w$)</th><th>Filtre Sayısı ($K$)</th><th>Adım ($S$)</th><th>Dolgu ($P_h, P_w$)</th></tr>
+                <tr><td>$20 \times 30 \times 8$ ($H=20, W=30, C_{in}=8$)</td><td>$1 \times 3$ Yatay Filtre</td><td>$16$ Adet</td><td>$S = 1$</td><td>$P_h = 0,\; P_w = 1$</td></tr>
+            </table>
+            <p>36. Tabloda verilen $20 \times 30 \times 8$ boyutundaki çok kanallı özellik haritasına $16$ adet $1 \times 3$ boyutlu yatay filtre uygulanmaktadır. Bu katmanın üreteceği çıktı tensörünün boyutu ve ileri yayılımda gerçekleştirilen toplam Çarpma-Biriktirme (MAC / Multiply-Accumulate) işlemi sayısı kaçtır?</p>
+            <ol>
+                <li>Çıktı boyutu $20 \times 28 \times 16$ olup toplam $215,040$ çarpma-biriktirme (MAC) işlemi gerçekleştirilir.</li>
+                <li>Çıktı boyutu $20 \times 30 \times 16$ olup toplam $28,800$ çarpma-biriktirme (MAC) işlemi gerçekleştirilir.</li>
+                <li>Çıktı boyutu $20 \times 30 \times 16$ olup toplam $230,400$ çarpma-biriktirme (MAC) işlemi gerçekleştirilir.</li>
+                <li>Çıktı boyutu $18 \times 30 \times 16$ olup toplam $207,360$ çarpma-biriktirme (MAC) işlemi gerçekleştirilir.</li>
+                <li>Çıktı boyutu $20 \times 30 \times 8$ olup toplam $115,200$ çarpma-biriktirme (MAC) işlemi gerçekleştirilir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 37 (B) -->
+        <div class="q">
+            <table>
+                <tr><th colspan="3">4-Bit ($L=16$, $[0,15]$ Aralığında) Düşük Kontrastlı Görüntü ($r_{min}=4, r_{max}=9$)</th></tr>
+                <tr><td>4</td><td>5</td><td>6</td></tr>
+                <tr><td>6</td><td>7</td><td>7</td></tr>
+                <tr><td>8</td><td>8</td><td>9</td></tr>
+            </table>
+            <p>37. Piksel değerleri $[4, 9]$ aralığına sıkışmış olan yukarıdaki 4-bitlik ($[0, 15]$) düşük kontrastlı görüntüye, $s = (r - r_{min}) \cdot \frac{L - 1}{r_{max} - r_{min}}$ bağıntısı ile tam dinamik aralığa $[0, 15]$ Doğrusal Kontrast Germe (Contrast Stretching) işlemi uygulanmaktadır. Bu işlem sonucunda ikinci satırdaki $[6, 7, 7]$ piksellerinin yeni değerleri ne olur?</p>
+            <ol>
+                <li>Doğrusal kontrast germe çarpanı $2.5$ olup ikinci satır elemanları $[5, 7, 7]$ değerlerine dönüşür.</li>
+                <li>Doğrusal kontrast germe çarpanı $3$ olup ikinci satır elemanları $[6, 9, 9]$ değerlerine dönüşür.</li>
+                <li>Doğrusal kontrast germe çarpanı $3$ olup ikinci satır elemanları $[9, 12, 12]$ değerlerine dönüşür.</li>
+                <li>Doğrusal kontrast germe çarpanı $2$ olup ikinci satır elemanları $[4, 6, 6]$ değerlerine dönüşür.</li>
+                <li>Doğrusal kontrast germe çarpanı $3.2$ olup ikinci satır elemanları $[6, 10, 10]$ değerlerine dönüşür.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 38 (E) -->
+        <div class="q">
+            <table>
+                <tr><th colspan="2">4-Bitlik ($b_3 b_2 b_1 b_0$) $2 \times 2$ Görüntü Yaması</th></tr>
+                <tr><td>13</td><td>6</td></tr>
+                <tr><td>9</td><td>3</td></tr>
+            </table>
+            <p>38. Yukarıda onluk tabanda piksel değerleri verilen 4-bitlik ($b_3 b_2 b_1 b_0$, burada $b_3$ ağırlığı $2^3=8$ olan En Anlamlı Bit - MSB ve $b_0$ ağırlığı $2^0=1$ olan En Az Anlamlı Bit - LSB'dir) görüntüye Bit Düzlemi Dilimleme (Bit-Plane Slicing) uygulandığında, $b_3$ (MSB) ve $b_2$ bit düzlemlerinin $2 \times 2$ ikili (binary) matrisleri aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>En anlamlı bit düzlemi ($b_3$) matrisi $\begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}$ ve $b_2$ bit düzlemi matrisi $\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$ şeklindedir.</li>
+                <li>En anlamlı bit düzlemi ($b_3$) matrisi $\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$ ve $b_2$ bit düzlemi matrisi $\begin{bmatrix} 0 & 1 \\ 1 & 1 \end{bmatrix}$ şeklindedir.</li>
+                <li>En anlamlı bit düzlemi ($b_3$) matrisi $\begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}$ ve $b_2$ bit düzlemi matrisi $\begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$ şeklindedir.</li>
+                <li>En anlamlı bit düzlemi ($b_3$) matrisi $\begin{bmatrix} 1 & 0 \\ 1 & 0 \end{bmatrix}$ ve $b_2$ bit düzlemi matrisi $\begin{bmatrix} 0 & 1 \\ 0 & 1 \end{bmatrix}$ şeklindedir.</li>
+                <li>En anlamlı bit düzlemi ($b_3$) matrisi $\begin{bmatrix} 1 & 0 \\ 1 & 0 \end{bmatrix}$ ve $b_2$ bit düzlemi matrisi $\begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$ şeklindedir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 39 (A) - KAVRAM 2 -->
+        <div class="q">
+            <p>39. CS231n derin ağların eğitimi kapsamında, aktivasyon fonksiyonu olarak **ReLU** kullanan çok derin sinir ağlarında standart Xavier (Glorot) ağırlık başlatması ($\text{Var}(W) = 1/D_{in}$) yerine **He (Kaiming) başlatmasının** ($\text{Var}(W) = 2/D_{in}$) tercih edilmesinin matematiksel nedeni aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>ReLU negatif bölgedeki aktivasyonların yarısını sıfırlayarak sinyal varyansını her katmanda yarıya düşürdüğü için, He başlatması ağırlık varyansını $\text{Var}(W) = 2/D_{in}$ olarak iki katına çıkararak varyans sönümlenmesini dengeler.</li>
+                <li>ReLU fonksiyonunun pozitif bölgedeki türevi $2$ olduğu için gradyan patlamasını önlemek amacıyla varyans ikiye katlanır.</li>
+                <li>Xavier başlatması yalnızca evrişim katmanlarında çalışırken, He başlatması yalnızca tam bağlantılı katmanlarda çalışır.</li>
+                <li>He başlatması tüm ağırlıkları pozitif değerlerle başlatarak ölü ReLU oluşumunu ilk iterasyonda tamamen engeller.</li>
+                <li>ReLU çıktıları $[-1, 1]$ aralığında sınırlandığı için standart sapmanın karekök iki kat artırılması gerekir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 40 (D) - KAVRAM 3 -->
+        <div class="q">
+            <p>40. Derin sinir ağlarında karşılaşılan **"Dying ReLU" (Ölü ReLU)** probleminin geri yayılım (backpropagation) sırasındaki temel oluşum mekanizması ve **Leaky ReLU** ($f(x) = \max(\alpha x, x)$) fonksiyonunun bu sorunu çözme biçimi aşağıdakilerden hangisinde doğru açıklanmıştır?</p>
+            <ol>
+                <li>Aktivasyon değerleri çok büyüdüğünde türev sonsuza gider; Leaky ReLU pozitif bölgeyi $\alpha$ katsayısıyla kırparak doygunluğu önler.</li>
+                <li>ReLU sıfır noktasında türevlenemediği için eğitim durur; Leaky ReLU sıfır noktasını üstel fonksiyonla yumuşatır.</li>
+                <li>Ağırlıklar sıfırlandığında aktivasyonlar sabitlenir; Leaky ReLU her katmana rastgele Gauss gürültüsü ekleyerek simetriyi kırar.</li>
+                <li>Yüksek öğrenme oranı veya büyük negatif sapma (bias) güncellemeleri sonucu tüm veri seti için negatif bölgede kalan nöronun yerel türevi $0$ olduğundan ağırlıkları bir daha güncellenemez; Leaky ReLU negatif bölgede $\alpha$ gibi küçük bir eğim bırakarak gradyan akışını korur.</li>
+                <li>Ölü ReLU problemi yalnızca test aşamasında ortaya çıkar; Leaky ReLU test anında Batch Normalization istatistiklerini sıfırlayarak bunu çözer.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 41 (E) - KAVRAM 4 -->
+        <div class="q">
+            <p>41. CS231n optimizasyon algoritmaları içerisinde yer alan **Adam** (Adaptive Moment Estimation) algoritmasında, birinci ve ikinci moment tahminleri için eğitimin özellikle ilk iterasyonlarında $\hat{m}_t = \frac{m_t}{1 - \beta_1^t}$ ve $\hat{v}_t = \frac{v_t}{1 - \beta_2^t}$ **sapma düzeltmesi (bias correction)** adımlarının uygulanma amacı nedir?</p>
+            <ol>
+                <li>Öğrenme oranını her adımda kosinüs eğrisine göre düşürerek yerel minimumlardan kaçmayı sağlamaktır.</li>
+                <li>L2 ağırlık çürümesi (weight decay) terimini gradyan karesiyle çarparak parametre sayısını azaltmaktır.</li>
+                <li>Yığın boyutu (batch size) küçük olduğunda oluşan varyansı artırmak için momentleri sıfıra yaklaştırmaktır.</li>
+                <li>İkinci türev (Hessian) matrisinin tersini tam olarak hesaplayıp Newton adımı atmaktır.</li>
+                <li>Moment vektörleri başlangıçta sıfır ($0$) ile ilklendirildiği ve $\beta_1, \beta_2$ üstel bozunum katsayıları $1$'e çok yakın olduğu için, ilk adımlarda hareketli ortalamaların sıfıra doğru aşırı yanlı (biased) kalmasını önlemektir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 42 (D) - KAVRAM 5 -->
+        <div class="q">
+            <p>42. Düşük pozlanmış (karanlık) bir dijital görüntüye, normalize edilmiş piksel yoğunlukları $r \in [0, 1]$ üzerinde $s = r^{\gamma}$ kuvvet yasası bağıntısıyla $\gamma = 0.4$ ($\gamma < 1$) seçilerek **Gama Düzeltmesi** uygulandığında, dönüşüm eğrisinin geometrisi ve görüntü histogramının değişimi nasıl olur?</p>
+            <ol>
+                <li>Dönüşüm eğrisi birim doğrunun ($s=r$) altında kalarak karanlık pikselleri sıfıra bastırır ve histogramı sola kaydırır.</li>
+                <li>Dönüşüm eğrisi basamak fonksiyonuna dönüşerek bit derinliğini yarıya indirir ve histogramı tek bir tepe noktasına toplar.</li>
+                <li>Dönüşüm eğrisi sadece yüksek frekanslı pikselleri değiştirirken görüntü histogramının genel konumunu hiç değiştirmez.</li>
+                <li>Dönüşüm eğrisi birim doğrunun ($s=r$) üzerinde içbükey kalarak dar karanlık girdi seviyelerini daha geniş bir parlak aralığa yayar ve görüntü histogramını sağa (yüksek parlaklık değerlerine) doğru kaydırır.</li>
+                <li>Dönüşüm eğrisi parlak bölgeleri genişletip karanlık bölgeleri sıkıştırarak görüntünün genel kontrastını düşürür.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 43 (B) - KAVRAM 6 -->
+        <div class="q">
+            <p>43. Sık çizgili gömlek veya tuğla duvar gibi yüksek uzamsal frekanslı dokular içeren bir görüntü üzerinde doğrudan adımlı evrişim ($S > 1$) veya alt örnekleme (downsampling) yapıldığında oluşan **Örtüşme (Aliasing / Moiré deseni)** bozulmasının nedeni ve sinyal işleme kurallarına göre çözümü nedir?</p>
+            <ol>
+                <li>Düşük frekanslı bileşenlerin sıfırlanmasıdır; çözümü alt örnekleme öncesinde Laplacian yüksek geçiren filtre uygulamaktır.</li>
+                <li>Nyquist örnekleme sınırını aşan yüksek uzamsal frekansların alt örnekleme sırasında düşük frekans bölgesine katlanmasıdır; çözümü alt örnekleme öncesinde Gauss gibi bir alçak geçiren (anti-aliasing) filtre uygulamaktır.</li>
+                <li>Kuantalama bit derinliğinin yetersiz kalmasıdır; çözümü alt örnekleme öncesinde histogram eşitleme yapmaktır.</li>
+                <li>Filtre ağırlıklarının simetrik olmamasıdır; çözümü $1 \times 1$ noktasal evrişim ile kanal sayısını artırmaktır.</li>
+                <li>Gama değerinin $1$'den büyük olmasıdır; çözümü görüntüye medyan filtresi yerine maksimum havuzlama uygulamaktır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 44 (C) - KAVRAM 7 -->
+        <div class="q">
+            <p>44. Network-in-Network, GoogLeNet ve ResNet mimarilerinde yoğun biçimde kullanılan **$1 \times 1$ Evrişim (Pointwise Convolution)** katmanının $H \times W \times C_{in}$ boyutlu bir girdi hacmi üzerindeki matematiksel işlemi aşağıdakilerden hangisinde tam olarak ifade edilmiştir?</p>
+            <ol>
+                <li>Uzamsal boyutları ($H$ ve $W$) yarıya indirirken kanal sayısını ($C_{in}$) sabit tutan parametresiz bir alt örnekleme işlemidir.</li>
+                <li>Her bir kanalı diğer kanallardan tamamen bağımsız olarak $3 \times 3$ komşuluğunda bulanıklaştıran uzamsal bir filtredir.</li>
+                <li>Komşu pikselleri uzamsal olarak karıştırmadan her $(x,y)$ piksel konumunda $C_{in}$ elemanlı derinlik vektörü üzerinde bağımsız iç çarpımlar (doğrusal kombinasyonlar) hesaplayarak kanal boyutunu değiştiren ve kanallar arası bilgi kaynaşması sağlayan işlemdir.</li>
+                <li>Görüntünün 2 boyutlu Fourier dönüşümünü alarak yüksek frekanslı bileşenleri doğrudan budayan spektral bir katmandır.</li>
+                <li>Yalnızca girdi kanallarının sırasını rastgele değiştiren (channel shuffle) ve öğrenilebilir ağırlık içermeyen bir birim işlemdir.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 45 (A) - KAVRAM 8 -->
+        <div class="q">
+            <p>45. CS231n kapsamında eğitilmiş bir CNN modelinin kararlarını görselleştirmek için kullanılan **Belirginlik Haritası (Saliency Map)** yönteminde, bir $I$ girdi görüntüsündeki hangi piksellerin hedef $c$ sınıfı skoru $S_c(I)$ üzerinde en etkili olduğu matematiksel olarak nasıl hesaplanır?</p>
+            <ol>
+                <li>Model ağırlıkları sabit tutularak hedef sınıf skorunun doğrudan girdi görüntüsü piksellerine göre kısmi türevi ($\frac{\partial S_c}{\partial I}$) tek bir geri yayılım adımıyla hesaplanır ve renk kanalları üzerindeki mutlak maksimumları alınır.</li>
+                <li>Görüntüye sırasıyla farklı frekanslarda Gauss filtreleri uygulanarak son katmandaki Softmax entropisinin ortalaması alınır.</li>
+                <li>İlk evrişim katmanındaki filtre ağırlıklarının özdeğerleri hesaplanıp girdi görüntüsüyle doğrudan toplanır.</li>
+                <li>Tam bağlantılı katmanlar silinerek girdi görüntüsünün histogramı ile hedef sınıf etiketi arasındaki çapraz korelasyon bulunur.</li>
+                <li>Girdi pikselleri kuantalanarak bit düzlemlerinin varyansı büyükten küçüğe doğru sıralanır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 46 (D) - KAVRAM 9 -->
+        <div class="q">
+            <p>46. Bilgisayarlı görmede temel görevlerden olan **Anlamsal Bölütleme (Semantic Segmentation)** ile **Örnek Bölütleme (Instance Segmentation)** arasındaki yapısal fark, yan yana park etmiş 5 adet otomobil içeren bir görüntü örneği üzerinden nasıl açıklanır?</p>
+            <ol>
+                <li>Anlamsal bölütleme sadece sınırlayıcı kutu (bounding box) çizerken, örnek bölütleme tüm görüntüyü tek bir sınıf olarak etiketler.</li>
+                <li>Anlamsal bölütleme yalnızca arka plan piksellerini sınıflandırırken, örnek bölütleme yalnızca ön plan kenar piksellerini bulur.</li>
+                <li>Her iki yöntem de 5 aracı birbirinden ayırır ancak anlamsal bölütleme piksel yerine süperpiksel seviyesinde kuantalama yapar.</li>
+                <li>Anlamsal bölütleme görüntüsündeki tüm araç piksellerine ayrım yapmaksızın tek bir ortak "otomobil" sınıf etiketi atarken, örnek bölütleme hem piksel düzeyinde sınıflandırma yapar hem de 5 aracın her birini ayrı bir nesne kimliği ve maskesiyle birbirinden ayırır.</li>
+                <li>Anlamsal bölütleme gözetimsiz kümeleme kullanırken, örnek bölütleme yalnızca histogram eşitleme eşiklerini kullanır.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 47 (A) - KAVRAM 10 -->
+        <div class="q">
+            <p>47. CS231n **Transfer Öğrenme (Transfer Learning)** ilkelerine göre, elimizdeki hedef veri seti **çok az sayıda görüntüden oluşuyorsa** ve içerik olarak önceden eğitilmiş büyük veri setine (ImageNet) **çok benziyorsa**, izlenmesi gereken en doğru eğitim stratejisi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Aşırı öğrenmeyi (overfitting) önlemek için önceden eğitilmiş ağın tüm evrişim (özellik çıkarıcı) katmanlarının ağırlıkları dondurulur ve çıkarılan üst düzey özellikler üzerinde yalnızca son katmandaki doğrusal sınıflandırıcı eğitilir.</li>
+                <li>Önceden eğitilmiş ağırlıklar tamamen silinerek tüm ağ çok yüksek bir öğrenme oranıyla sıfırdan eğitilir.</li>
+                <li>Yalnızca ilk evrişim katmanı yeniden eğitilir, son sınıflandırma katmanı ise ImageNet ağırlıklarıyla sabit bırakılır.</li>
+                <li>Ağın tüm katmanlarına yüksek oranlı geri yayılım uygulanarak evrişim filtrelerinin boyutu $3 \times 3$'ten $7 \times 7$'ye genişletilir.</li>
+                <li>Veri sayısı az olduğu için tüm aktivasyon fonksiyonları kaldırılarak ağ doğrusal bir regresyon modeline dönüştürülür.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 48 (C) - KAVRAM 11 -->
+        <div class="q">
+            <p>48. Görüntü keskinleştirmede kullanılan **Keskin Olmayan Maskeleme (Unsharp Masking)** yöntemi $I_{keskin}(x,y) = I(x,y) + k \cdot \left(I(x,y) - I_{bulanik}(x,y)\right)$ formülüyle uygulanır. Bu bağıntıdaki $M(x,y) = I(x,y) - I_{bulanik}(x,y)$ fark terimi uzamsal frekanslar açısından neyi temsil etmektedir?</p>
+            <ol>
+                <li>Görüntünün sıfır frekanslı ortalama parlaklık (DC) bileşenini temsil eder.</li>
+                <li>Görüntünün yalnızca düşük frekanslı yumuşak arka plan geçişlerini temsil eder.</li>
+                <li>Bulanıklaştırılmış görüntü ($I_{bulanik}$) yalnızca alçak frekansları barındırdığından, orijinal görüntüden çıkarılmasıyla elde edilen fark sinyali görüntünün yüksek frekanslı kenar ve ince detay bileşenlerini temsil eder.</li>
+                <li>Kuantalama sırasında kaybolan en az anlamlı bit düzleminin (LSB) karesel hatasını temsil eder.</li>
+                <li>Gama düzeltmesi sonucunda oluşan logaritmik sıkıştırma eğrisini temsil eder.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 49 (E) - KAVRAM 12 -->
+        <div class="q">
+            <p>49. CS231n kapsamında eğitim sırasında görüntülere uygulanan rastgele kırpma (random crop), yatay çevirme (horizontal flip) ve renk titreşimi (color jittering) gibi **Veri Çoğaltma (Data Augmentation)** işlemlerinin model başarımına etkisi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Modelin öğrenilebilir ağırlık sayısını iki katına çıkararak eğitim hatasını sıfıra indirir.</li>
+                <li>İleri yayılım sırasındaki çarpma-biriktirme (MAC) sayısını azaltarak çıkarım (inference) hızını artırır.</li>
+                <li>Görüntüdeki tüm yüksek frekanslı kenarları silerek ağı yalnızca renk ortalamasına odaklanmaya zorlar.</li>
+                <li>Yığın normalleştirme (BatchNorm) katmanlarına olan ihtiyacı ortadan kaldırarak gradyanları sabitler.</li>
+                <li>Modelin parametre sayısını artırmadan ağı öteleme, yansıma ve aydınlatma değişimlerine karşı değişmez (invariant) olmaya zorlayarak eğitim verisinin ezberlenmesini önleyen örtük bir düzenlileştirici (regularizer) görevi görür.</li>
+            </ol>
+        </div>
+
+        <!-- SORU 50 (B) -->
+        <div class="q">
+            <table>
+                <tr><th>Alt Ağ Katmanları</th><th>Filtre Boyutu</th><th>Girdi Kanalı ($C_{in}$)</th><th>Çıktı Kanalı ($C_{out}$)</th><th>Bias</th></tr>
+                <tr><td>Katman 1 (Pointwise Conv)</td><td>$1 \times 1$</td><td>$32$</td><td>$64$</td><td>Yok</td></tr>
+                <tr><td>Katman 2 (Yatay Conv)</td><td>$1 \times 3$</td><td>$64$</td><td>$64$</td><td>Yok</td></tr>
+                <tr><td>Katman 3 (Dikey Conv)</td><td>$3 \times 1$</td><td>$64$</td><td>$64$</td><td>Yok</td></tr>
+            </table>
+            <p>50. Uç bir yapay zeka (Edge AI) işlemcisine gömülecek olan 3 katmanlı ardışık evrişim bloğunun yapısı tabloda verilmiştir. Bu 3 katmandaki toplam ağırlık sayısı kaçtır ve model ağırlıkları **32-bit kayan nokta (FP32, 4 Byte)** yerine **8-bit tam sayıya (INT8, 1 Byte)** kuantalandığında bellekte kaç Kilobyte ($1\text{ KB} = 1024\text{ Byte}$) tasarruf sağlanır?</p>
+            <ol>
+                <li>Toplam ağırlık sayısı $24,576$ olup modelin FP32 yerine INT8 ile kuantalanması bellek boyutunu $96\text{ KB}$'tan $24\text{ KB}$'a düşürerek tam $72\text{ KB}$ tasarruf sağlar.</li>
+                <li>Toplam ağırlık sayısı $26,624$ olup modelin FP32 yerine INT8 ile kuantalanması bellek boyutunu $104\text{ KB}$'tan $26\text{ KB}$'a düşürerek tam $78\text{ KB}$ tasarruf sağlar.</li>
+                <li>Toplam ağırlık sayısı $26,624$ olup modelin FP32 yerine INT8 ile kuantalanması bellek boyutunu $104\text{ KB}$'tan $52\text{ KB}$'a düşürerek tam $52\text{ KB}$ tasarruf sağlar.</li>
+                <li>Toplam ağırlık sayısı $38,912$ olup modelin FP32 yerine INT8 ile kuantalanması bellek boyutunu $152\text{ KB}$'tan $38\text{ KB}$'a düşürerek tam $114\text{ KB}$ tasarruf sağlar.</li>
+                <li>Toplam ağırlık sayısı $14,336$ olup modelin FP32 yerine INT8 ile kuantalanması bellek boyutunu $56\text{ KB}$'tan $14\text{ KB}$'a düşürerek tam $42\text{ KB}$ tasarruf sağlar.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="answer-key">
+        <h2 style="text-align: center; font-size: 9pt; margin-bottom: 6px;">CEVAP ANAHTARI (HER ŞIK EŞİT VE RASTGELE DAĞILIMLI: 10 A, 10 B, 10 C, 10 D, 10 E)</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td><b>1.</b> C</td><td><b>6.</b> B</td><td><b>11.</b> D</td><td><b>16.</b> A</td><td><b>21.</b> B</td><td><b>26.</b> E</td><td><b>31.</b> A</td><td><b>36.</b> C</td><td><b>41.</b> E</td><td><b>46.</b> D</td>
+            </tr>
+            <tr>
+                <td><b>2.</b> A</td><td><b>7.</b> E</td><td><b>12.</b> B</td><td><b>17.</b> D</td><td><b>22.</b> E</td><td><b>27.</b> A</td><td><b>32.</b> C</td><td><b>37.</b> B</td><td><b>42.</b> D</td><td><b>47.</b> A</td>
+            </tr>
+            <tr>
+                <td><b>3.</b> E</td><td><b>8.</b> A</td><td><b>13.</b> A</td><td><b>18.</b> C</td><td><b>23.</b> C</td><td><b>28.</b> B</td><td><b>33.</b> D</td><td><b>38.</b> E</td><td><b>43.</b> B</td><td><b>48.</b> C</td>
+            </tr>
+            <tr>
+                <td><b>4.</b> B</td><td><b>9.</b> D</td><td><b>14.</b> E</td><td><b>19.</b> B</td><td><b>24.</b> A</td><td><b>29.</b> D</td><td><b>34.</b> E</td><td><b>39.</b> A</td><td><b>44.</b> C</td><td><b>49.</b> E</td>
+            </tr>
+            <tr>
+                <td><b>5.</b> D</td><td><b>10.</b> C</td><td><b>15.</b> C</td><td><b>20.</b> E</td><td><b>25.</b> D</td><td><b>30.</b> C</td><td><b>35.</b> B</td><td><b>40.</b> D</td><td><b>45.</b> A</td><td><b>50.</b> B</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

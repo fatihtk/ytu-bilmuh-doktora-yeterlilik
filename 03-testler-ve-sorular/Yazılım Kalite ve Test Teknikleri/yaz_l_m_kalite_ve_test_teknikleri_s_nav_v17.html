@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazılım Kalite ve Test Teknikleri Sınavı V17</title>
+    <style>
+        /* Temel sayfa düzeni: Times New Roman ve 7pt */
+        body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+        .header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+        /* Çift sütunlu sınav kitapçığı düzeni */
+        .columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #ccc; }
+        .q { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+        .q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+        ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+        li { margin-bottom: 3px; text-align: justify; }
+        table { width: 100%; border-collapse: collapse; margin: 5px 0; }
+        th, td { border: 1px solid #000; padding: 3px; text-align: center; }
+        /* Cevap anahtarı bölümü */
+        .answer-key { column-span: all; margin-top: 30px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+    </style>
+</head>
+<body>
+
+    <!-- Sınav Başlığı -->
+    <div class="header">
+        YAZILIM KALİTE VE TEST TEKNİKLERİ DERSİ TEST SINAVI (V17)<br>
+        (Kapsam: Tüm Ders Sunumları ve Ders Notları) - Soru Sayısı: 50
+    </div>
+
+    <!-- Soruların Yer Aldığı Çift Sütunlu Alan -->
+    <div class="columns">
+
+        <div class="q">
+            <p>1. Yazılım mühendisliğinin katmanlı yapısının en alt temelinde yer alan katman aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Yazılım Araçları (CASE)</li>
+                <li>Mühendislik Yöntemleri</li>
+                <li>Yazılım Süreçleri</li>
+                <li>Kalite Bakış Açısı</li>
+                <li>Test Otomasyonu</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>2. Helezon (Spiral) modelin evrimsel yazılım geliştirme süreç yapısında yer alan dört proje türü aşağıdakilerin hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Kavram geliştirme, Yeni ürün geliştirme, Ürün zenginleştirme, Ürün bakım</li>
+                <li>Ön tasarım, Ayrıntılı tasarım, Birim sınama, Kabul muayenesi</li>
+                <li>Statik analiz, Dinamik test, Mutasyon testi, Regresyon testi</li>
+                <li>Sistem analizi, Fizibilite etüdü, Donanım kurulumu, Pazarlama</li>
+                <li>Gereksinim toplama, Prototip üretimi, Kod okuma, Arşivleme</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>3. H. Erdoğmuş tarafından 24 lisans öğrencisiyle önce-test (TDD) ve sonra-test yöntemleri hakkında yapılan araştırmanın temel bulgusu aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Programcı üretkenliğini düşürdüğü ancak yazılım kalitesini artırdığı</li>
+                <li>Hem programcı üretkenliğini hem de yazılım kalitesini iki katına çıkardığı</li>
+                <li>Yalnızca klasik şelale modelinde anlamlı bir başarı sağladığı</li>
+                <li>Programcıların kod ve test yedekleme alışkanlığını olumsuz etkilediği</li>
+                <li>Programcı üretkenliğini artırdığı ancak daha iyi kalite sağlayamadığı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>4. McCall Yazılım Kalite Üçgeninde "Ürün Değişikliği" kategorisi altında yer alan üç kalite faktörü aşağıdakilerin hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Taşınabilirlik, Yeniden Kullanılabilirlik, Birlikte Çalışabilirlik</li>
+                <li>Bakım Yapılabilirlik, Esneklik, Test Edilebilirlik</li>
+                <li>Doğruluk, Güvenilirlik, Kullanışlılık</li>
+                <li>Bütünlük, Etkinlik, Güvenilirlik</li>
+                <li>Doğruluk, Taşınabilirlik, Bütünlük</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>5. McCall Yazılım Kalite Modelinde "İzlenebilirlik, Tam olma ve Uyumluluk" alt özellikleri hangi kalite faktörünü kestirmek için kullanılır?</p>
+            <ol>
+                <li>Bütünlük</li>
+                <li>Etkinlik</li>
+                <li>Doğruluk</li>
+                <li>Kullanılabilirlik</li>
+                <li>Taşınabilirlik</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>6. Yazılım geliştirme sürecinde kaliteyi yükseltmek amacıyla "modüllere ayırma" aşamasında hangi iki kalite özelliğine önem verilmesi öğütlenmektedir?</p>
+            <ol>
+                <li>Doğruluk ve performans</li>
+                <li>Taşınabilirlik ve bağlanabilirlik</li>
+                <li>Kullanışlılık ve öğrenilebilirlik</li>
+                <li>Erişim kontrolü ve erişim denetimi</li>
+                <li>Basitlik ve hata toleransı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>7. Yazılım kalite maliyet modelinde, yazılımın kullanıma alınmasından sonra ortaya çıkan hataların düzeltilme maliyetine ne ad verilir?</p>
+            <ol>
+                <li>Hata önleme maliyeti</li>
+                <li>İç hata maliyeti</li>
+                <li>Kalite planlama maliyeti</li>
+                <li>Gözden geçirme maliyeti</li>
+                <li>Dış hata maliyeti</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>8. Aşağıdakilerden hangisi "Yazılım Kalite Sağlama Aktiviteleri" arasında yer almaz?</p>
+            <ol>
+                <li>Pazarlama ve reklam yönetimi</li>
+                <li>Geçerleme ve Doğrulama</li>
+                <li>Gözden geçirme ve denetim</li>
+                <li>Hata ve kusur analizi</li>
+                <li>Konfigürasyon yönetimi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>9. Yazılım geliştirme sürecinde "Doğru yazılım üretildi mi?" sorusuna yanıt arayan kalite faaliyeti aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Doğrulama (Verification)</li>
+                <li>Statik Analiz</li>
+                <li>Hata Ayıklama (Debugging)</li>
+                <li>Geçerleme (Validation)</li>
+                <li>Konfigürasyon Denetimi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>10. V-Model yaklaşımında sol kolda yer alan "Yüksek Düzey Tasarım" aşamasının sağ koldaki test karşılığı aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Birim Testi</li>
+                <li>Bileşen Testi</li>
+                <li>Bütünlük Testi</li>
+                <li>İşlemsel Kullanım</li>
+                <li>Alfa ve Beta Testi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>11. Risk yönetiminde, riskleri daha gerçekleşmeden önce önlemeye çalışmaya yönelik taktiğe ne ad verilir?</p>
+            <ol>
+                <li>Önceden (Proactive) taktik</li>
+                <li>Sonradan (Reactive) taktik</li>
+                <li>Kurgusuz (Ad Hoc) taktik</li>
+                <li>Artırmalı (Incremental) taktik</li>
+                <li>Doğrusal (Sequential) taktik</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>12. Aşağıdakilerden hangisi Yazılım Konfigürasyon Yönetimi (YKY) planları için kullanılan uluslararası standartlara bir örnektir?</p>
+            <ol>
+                <li>ISO/IEC 25010</li>
+                <li>Halstead Ölçeği</li>
+                <li>McCabe Ölçeği</li>
+                <li>IEEE-STD-828</li>
+                <li>Fog İndeksi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>13. Gözden geçirme standartları örneklerinden "PDR (Preliminary Design Review)" kısaltmasının Türkçe karşılığı aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Sistem Tasarım Değerlendirme</li>
+                <li>Ön Tasarım Değerlendirme</li>
+                <li>Yazılım Spesifikasyon Değerlendirme</li>
+                <li>Sınama İşlerine Hazır Olmanın Değerlendirilmesi</li>
+                <li>Ayrıntılı Kodlama Değerlendirme</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>14. Mobil uygulama testlerinde "düşük pil, toplantı ve uçuş modu" gibi farklı yürütme modlarını modellemek için hangi test yaklaşımı yararlı kabul edilir?</p>
+            <ol>
+                <li>Temel yollar yaklaşımı</li>
+                <li>Mutasyon testi yaklaşımı</li>
+                <li>Kurgusuz test yaklaşımı</li>
+                <li>Veri akış yaklaşımı</li>
+                <li>Durum tabanlı (State-Based) yaklaşım</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>15. Yazılım inceleme (inspection) sürecinde etkili bir "Kod Okuma" tekniğinin inceleme yönü aşağıdakilerden hangisi olmalıdır?</p>
+            <ol>
+                <li>Yalnızca yukarıdan-aşağıya okuma</li>
+                <li>Yalnızca aşağıdan-yukarıya okuma</li>
+                <li>Yukarıdan-aşağıya ve aşağıdan-yukarıya incelemenin birleşimi</li>
+                <li>Değişken isimlerine göre alfabetik okuma</li>
+                <li>Yalnızca yorum satırlarını kapsayan yüzeysel okuma</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>16. Birim testte, test edilen modülün ihtiyaç duyduğu alt modüllerin yerine geçen ve sabit (hardcoded) yanıt döndüren sahte (dummy) kodlara ne ad verilir?</p>
+            <ol>
+                <li>Test Sürücüsü (Driver)</li>
+                <li>Test Tezgahı (Workbench)</li>
+                <li>Temel Çizgi (Baseline)</li>
+                <li>Değişiklik Kümesi (Change Set)</li>
+                <li>Koçan (Stub)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>17. "Test Sürücüsü (Test Driver)" yazılımı özellikle hangi entegrasyon testi yaklaşımının temel taşlarından biridir?</p>
+            <ol>
+                <li>Yukarıdan aşağıya (Top-Down) entegrasyon</li>
+                <li>Big-Bang entegrasyon</li>
+                <li>Aşağıdan yukarıya (Bottom-Up) entegrasyon</li>
+                <li>Keşif (Exploratory) testi</li>
+                <li>Kurgusuz (Ad Hoc) test</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>18. Sistemin zararlı dış müdahalelerden ve bilgi hırsızlığından korunabildiğini kanıtlayan sistem testi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Güvenlik testi</li>
+                <li>Dayanıklılık (stres) testi</li>
+                <li>Yetenek (performans) testi</li>
+                <li>Kurtarma testi</li>
+                <li>Taşınabilirlik testi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>19. Yazılımda yapılan değişiklik, hata düzeltmesi veya ortam güncellemesi sonrasında değiştirilmeyen taraflarda yan etki oluşmadığını doğrulamak için yapılan test hangisidir?</p>
+            <ol>
+                <li>Re-test</li>
+                <li>Regresyon testi</li>
+                <li>Duman (Smoke) testi</li>
+                <li>Sağlamlık (Sanity) testi</li>
+                <li>Uyumluluk testi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>20. Doğrulama ve Geçerleme (V&amp;V) sürecinde yazılımın amacına uygunluğuna dair ihtiyaç duyulan "güven (confidence)" düzeyini belirleyen üç temel faktör hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Kod satırı sayısı, derleme hızı ve donanım maliyeti</li>
+                <li>Ekip büyüklüğü, ofis ortamı ve lisans türü</li>
+                <li>Test aracı sayısı, sunucu kapasitesi ve ağ hızı</li>
+                <li>Yazılım işlevi (kritiklik), kullanıcı beklentileri ve pazarlama ortamı</li>
+                <li>Programlama dili, işletim sistemi ve veritabanı boyutu</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>21. Otomatik statik analiz aşamalarından hangisi "birden fazla giriş veya çıkış noktasına sahip döngüleri ve ulaşılamayan kodları" denetler?</p>
+            <ol>
+                <li>Veri kullanım analizi</li>
+                <li>Kontrol akışı analizi</li>
+                <li>Arayüz analizi</li>
+                <li>Bilgi akışı analizi</li>
+                <li>Yol analizi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>22. Test piramidinin en tepesinde yer alan, tüm sistemi kapsayan, yavaş çalışan ve yüksek maliyetli test katmanı aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Unit Test</li>
+                <li>Integration Test</li>
+                <li>Component Test</li>
+                <li>Smoke Test</li>
+                <li>E2E (End-to-End) Test</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>23. Birim testlerde uyulması gereken FIRST prensiplerinden "Isolated" (İzole) ilkesinin anlamı aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Testlerin saniyeler içinde çok hızlı çalışabilmesi</li>
+                <li>Aynı testin her çalıştırmada aynı sonucu vermesi</li>
+                <li>Test sonucunun açıkça başarılı veya başarısız olması</li>
+                <li>Her testin diğerlerinden bağımsız çalışması ve birinin hatasının diğerini etkilememesi</li>
+                <li>Testlerin mümkün olan en kısa sürede yazılıp güncel tutulması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>24. Birim testlerde tek bir test metodunun aynı anda çok fazla işlevi ve kuralı test etmesine yol açan anti-pattern aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>The Giant (Dev Test)</li>
+                <li>The Liar (Yalancı Test)</li>
+                <li>The Mockery (Aşırı Mock Kullanımı)</li>
+                <li>The Slow Poke (Yavaş Test)</li>
+                <li>The Generous Leftovers (Cömert Artıklar)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>25. Kod tekrarı olmadan tek bir test yapısının birçok farklı veri setiyle çalıştırılmasına dayanan birim test deseni aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Golden Master</li>
+                <li>Builder Pattern</li>
+                <li>Parameterized Test Pattern</li>
+                <li>AAA Pattern</li>
+                <li>Mock/Stub Pattern</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>26. Yazılım dokümantasyonunda "yazı tiplerini, stilleri ve logo kullanımını" tanımlayan doküman standardı türü aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Doküman tanımlama standartları</li>
+                <li>Doküman yapısı standartları</li>
+                <li>Doküman güncelleme standartları</li>
+                <li>Doküman sunum standartları</li>
+                <li>Doküman arşivleme standartları</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>27. İlk testlerde ortalamadan daha fazla kusur bulunan modüllere risk analizi sonucunda daha fazla test eforu yönlendirilmesi hangi test prensibinin uygulanmasıdır?</p>
+            <ol>
+                <li>Hataların kümelenmesi</li>
+                <li>Böcek ilacı paradoksu</li>
+                <li>Test içerik bağımlıdır</li>
+                <li>Hata kalmadı yanılgısı</li>
+                <li>Erken test zaman kazandırır</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>28. Priority (Öncelik) ve Severity (Önem) matrisine göre, son kullanıcının düzenli kullanmayacağı yıllık rapordaki bir hesaplama hatası hangi kategoride yer alır?</p>
+            <ol>
+                <li>Yüksek Öncelik - Yüksek Önem</li>
+                <li>Yüksek Öncelik - Düşük Önem</li>
+                <li>Düşük Öncelik - Yüksek Önem</li>
+                <li>Düşük Öncelik - Düşük Önem</li>
+                <li>Kozmetik Görünüm Hatası</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>29. FedEx analojisinde, kargo firmasının taşımacılığı "uçak ve araba ile yapması" hangi test yönetimi dokümanına karşılık gelir?</p>
+            <ol>
+                <li>Test Policy</li>
+                <li>Test Objective</li>
+                <li>Test Approach</li>
+                <li>Test Basis</li>
+                <li>Test Strategy</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>30. ISTQB risk sınıflandırmasına göre aşağıdakilerden hangisi bir "Proje Riski" değil, doğrudan bir "Ürün Riski"dir?</p>
+            <ol>
+                <li>Teslim tarihinin tatil dönemine denk gelmesi</li>
+                <li>Sistem mimarisinin beklenen güvenlik özelliklerini desteklememesi</li>
+                <li>Geliştiricilerin tüm kusurları düzeltmeye zaman bulamaması</li>
+                <li>Performans test ortamının teslimattan önce hazır olmaması</li>
+                <li>Proje kapsamının ve kaynak bütçesinin yetersiz kalması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>31. Dört temel test seviyesinden "Kullanıcı Kabul Testi"nin temel "Test Objesi" aşağıdakilerin hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Yazılım modülü ve veritabanı modülü</li>
+                <li>Alt sistemler ve arayüzler</li>
+                <li>Nihai ürün (Alfa ve Beta testleri)</li>
+                <li>Detaylı tasarım ve iş akışları</li>
+                <li>Birim gereksinimleri ve kaynak kodlar</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>32. ISTQB test çeşitleri sınıflandırmasına göre "Doğruluk (Accuracy), Uygunluk (Suitability) ve Uyumluluk (Interoperability)" hangi ana test çeşidi altında yer alır?</p>
+            <ol>
+                <li>Fonksiyonel Olmayan Test</li>
+                <li>Fonksiyonel Test</li>
+                <li>Performans Testi</li>
+                <li>Bakım Testi</li>
+                <li>Statik Test</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>33. Geliştiriciler tarafından giderilen bir kusurun gerçekten düzeltildiğini doğrulamak için yalnızca o hatanın tespit edildiği test senaryosunun tekrar çalıştırılmasına ne ad verilir?</p>
+            <ol>
+                <li>Re-test</li>
+                <li>Regresyon testi</li>
+                <li>Keşif testi</li>
+                <li>Yük testi</li>
+                <li>Stres testi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>34. Yapılandırma yönetimine (CM) aktarıldığında sonraki geliştirmeler için bir başlangıç noktası oluşturan yazılım sistemlerine ne ad verilir?</p>
+            <ol>
+                <li>Varyantlar (Variants)</li>
+                <li>Değişiklik kümeleri (Change Sets)</li>
+                <li>Koçanlar (Stubs)</li>
+                <li>Sürüm paketleri (Releases)</li>
+                <li>Temel çizgiler (Baselines)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>35. Kara kutu "İş Senaryosu (Use Case)" test tekniğinde sınanan üç temel akış türü aşağıdakilerin hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Giriş akışı, İşlem akışı, Çıkış akışı</li>
+                <li>Yukarıdan akış, Aşağıdan akış, Yatay akış</li>
+                <li>Statik akış, Dinamik akış, Hibrit akış</li>
+                <li>Temel akış, Alternatif akış, Hatalı/İstisnai akış</li>
+                <li>Birim akışı, Entegrasyon akışı, Sistem akışı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>36. Süreç iyileştirme çalışmalarında kullanılan "Hedef - Soru - Metrik (GQM)" paradigmasında, iyileştirmenin temel itici gücü ne olmalıdır?</p>
+            <ol>
+                <li>Kurumsal hedefler</li>
+                <li>Ham ölçüm verileri</li>
+                <li>CASE araçlarının sayısı</li>
+                <li>Kod satırı büyüklüğü</li>
+                <li>Personel değerlendirme notları</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>37. Risklerin ölçeklendirilmesi tablosunda "Sistem Açısından" en kritik etki derecesini (1 puan) temsil eden kategori aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>İşlevsellik kaybı</li>
+                <li>Giderilebilir işlevsellik kaybı</li>
+                <li>Kısmi işlevsellik kaybı</li>
+                <li>Veri kaybı</li>
+                <li>Kozmetik hata</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>38. Yazılım uzunluğunun "Mantıksal Sayma" yöntemiyle ölçülmesinde aşağıdakilerden hangisi esas alınır?</p>
+            <ol>
+                <li>Toplam fiziksel kod satırı sayısı</li>
+                <li>Dosyanın diskte kapladığı bayt boyutu</li>
+                <li>Derleme sonucunda oluşan makine kodu uzunluğu</li>
+                <li>Toplam yorum ve boşluk satırı sayısı</li>
+                <li>Anahtar sözcükler ve if, then, else gibi mantıksal işlemler</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>39. "Öğrenilebilirlik, Verimlilik, Memnuniyet, Hatırlanabilirlik ve Hatalar" alt bileşenleri hangi sistem testi türü kapsamında değerlendirilir?</p>
+            <ol>
+                <li>Güvenlik Testi</li>
+                <li>Yük Testi</li>
+                <li>Kullanılabilirlik Testi</li>
+                <li>Kurtarma Testi</li>
+                <li>Taşınabilirlik Testi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>40. "Kara Kutu, Beyaz Kutu ve Gri Kutu" yaklaşımları karşılaştırıldığında, "Algoritma Testine Uygun" olan test yaklaşımı aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Yalnızca Kara Kutu Yaklaşımı</li>
+                <li>Yalnızca Beyaz Kutu Yaklaşımı</li>
+                <li>Yalnızca Gri Kutu Yaklaşımı</li>
+                <li>Kara Kutu ve Gri Kutu Yaklaşımları</li>
+                <li>Üç yaklaşımın tamamı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>41. Kara kutu "Durum Geçişi (State Transition)" diyagramlarında, durum değişikliği ile başlatılan "Aksiyon / Eylem" hangi sembol ile gösterilir?</p>
+            <ol>
+                <li>Daire sembolü</li>
+                <li>Düz ok (&rarr;) işareti</li>
+                <li>Kesikli çizgi</li>
+                <li>Kare sembolü</li>
+                <li>Eğik çizgi (/) işareti</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>42. Aşağıdakilerden hangisi kullanıcının doğrudan gördüğü grafiksel kullanıcı arayüzünü (GUI) doğrulayan "Front-End Testing" araçlarından biri değildir?</p>
+            <ol>
+                <li>Cypress</li>
+                <li>Playwright</li>
+                <li>Apache JMeter</li>
+                <li>Puppeteer</li>
+                <li>Selenium</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>43. Web uygulamalarının kullanıcı arayüzü (UI) test otomasyonunda tarayıcının bir kopyasını oluşturup web elementleri üzerinde işlem yapmayı sağlayan açık kaynaklı API koleksiyonu hangisidir?</p>
+            <ol>
+                <li>Apache JMeter</li>
+                <li>Selenium WebDriver</li>
+                <li>Postman</li>
+                <li>PyTest</li>
+                <li>JUnit</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>44. Yazılımcıların kendi çalışmalarının doğru olduğu inancıyla kendi kodlarındaki hataları bulmakta zorlanmasına yol açan psikolojik eğilim hangisidir?</p>
+            <ol>
+                <li>Profesyonel karamsarlık</li>
+                <li>Böcek ilacı paradoksu</li>
+                <li>Kapsam kayması</li>
+                <li>Doğrulama sapması (Confirmation bias)</li>
+                <li>Hata kümelenmesi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>45. İyi bir test case'in özellikleri arasında yer alan "Ölçülebilirlik (Measurability)" ilkesi aşağıdakilerden hangisini ifade eder?</p>
+            <ol>
+                <li>Başarıyı belirleyen beklenen çıktılar ve geçiş/fail kriterleri içermesini</li>
+                <li>Aynı koşullar altında her çalıştırmada aynı sonucu üretmesini</li>
+                <li>Bir testin sonucunun diğer testlerin sonucuna bağımlı olmamasını</li>
+                <li>Test adımlarının yoruma açık olmayacak biçimde anlaşılır olmasını</li>
+                <li>Testin farklı donanım ve yazılım ortamlarında çalışabilmesini</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>46. Yazılımın geliştirildiği kurumun dışında, gerçek son kullanıcıların veya potansiyel müşterilerin kendi donanım ve ağ ortamlarında yürüttüğü kabul testi hangisidir?</p>
+            <ol>
+                <li>Alfa Testi</li>
+                <li>Beta Testi (Saha Testi)</li>
+                <li>Duman Testi</li>
+                <li>Sağlamlık Testi</li>
+                <li>Birim Testi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>47. Süreç sınıflandırmasına göre "RUP gibi belirli bir geliştirme yöntemiyle desteklenen süreçler" hangi sınıfta yer alır?</p>
+            <ol>
+                <li>Gayriresmi süreçler</li>
+                <li>Yönetilen süreçler</li>
+                <li>Desteklenen süreçler</li>
+                <li>Başlangıç süreçleri</li>
+                <li>Metodik süreçler</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>48. Teslim sonrası "Yazılım Bakımı" işlerinin dağılımında en büyük efor payına (%50) sahip olan bakım faaliyeti hangisidir?</p>
+            <ol>
+                <li>Hata düzeltme bakımı</li>
+                <li>İyileştirme bakımı</li>
+                <li>Diğer bakım çalışmaları</li>
+                <li>Uyarlama bakımı</li>
+                <li>Önleyici bakım</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>49. Döngü karmaşıklığını ve en büyük modül büyüklüğünü ölçen "McCabe Ölçeği"ne göre bir yazılım modülünün büyüklüğü en fazla kaç olmalıdır?</p>
+            <ol>
+                <li>5</li>
+                <li>8</li>
+                <li>10</li>
+                <li>15</li>
+                <li>20</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>50. Bilgi Teknolojileri Altyapı Kütüphanesi (ITIL) çerçevesinde "Sürüm ve Dağıtım Yönetimi" hangi ana bölüm altında yer alan bir süreçtir?</p>
+            <ol>
+                <li>Hizmet Geçişi</li>
+                <li>Hizmet Stratejisi</li>
+                <li>Hizmet Tasarımı</li>
+                <li>Hizmet Operasyonu</li>
+                <li>Sürekli Hizmet İyileştirme</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <!-- Cevap Anahtarı -->
+    <div class="answer-key">
+        <h2 style="text-align: center; font-size: 9pt; margin: 0 0 8px 0;">CEVAP ANAHTARI</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td>1. D</td><td>6. B</td><td>11. A</td><td>16. E</td><td>21. B</td><td>26. D</td><td>31. C</td><td>36. A</td><td>41. E</td><td>46. B</td>
+            </tr>
+            <tr>
+                <td>2. A</td><td>7. E</td><td>12. D</td><td>17. C</td><td>22. E</td><td>27. A</td><td>32. B</td><td>37. D</td><td>42. C</td><td>47. E</td>
+            </tr>
+            <tr>
+                <td>3. E</td><td>8. A</td><td>13. B</td><td>18. A</td><td>23. D</td><td>28. C</td><td>33. A</td><td>38. E</td><td>43. B</td><td>48. D</td>
+            </tr>
+            <tr>
+                <td>4. B</td><td>9. D</td><td>14. E</td><td>19. B</td><td>24. A</td><td>29. E</td><td>34. E</td><td>39. C</td><td>44. D</td><td>49. C</td>
+            </tr>
+            <tr>
+                <td>5. C</td><td>10. C</td><td>15. C</td><td>20. D</td><td>25. C</td><td>30. B</td><td>35. D</td><td>40. B</td><td>45. A</td><td>50. A</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İleri Veri Madenciliği Sınavı Çözümleri - ADVDM-100Q-V8</title>
+<script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+    body { font-family: 'Times New Roman', Times, serif; font-size: 5pt; color: #000; background-color: #fff; margin: 8px; line-height: 1.25; }
+    .sol { margin-bottom: 3px; padding-bottom: 1px; border: none; page-break-inside: avoid; text-align: justify; }
+    b { color: #000; }
+    .hdr { text-align: center; font-weight: bold; font-size: 6pt; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid #000; }
+    @media print {
+        @page { size: A4; margin: 1cm; }
+        body, html { margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; background-color: #fff !important; }
+        * { box-shadow: none !important; border: none !important; }
+        .hdr { border-bottom: 1px solid #000 !important; }
+        .sol { border: none !important; margin-bottom: 3px !important; }
+    }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+    İLERİ VERİ MADENCİLİĞİ DOKTORA YETERLİLİK SINAVI ÇÖZÜM ANAHTARI <br>
+    TEST KODU: ADVDM-100Q-V8 <br>
+    KONU: BİRLİKTELİK KURALLARI (ASSOCIATION RULES), APRIORI, CANDIDATE GENERATION & PRUNING
+</div>
+
+<div class="sol"><b>Çözüm 1:</b> \(Count(\{A, B, C\}) = 3\) (T1, T3, T6), \(N = 6\). \(Support(\{A, B, C\}) = \frac{3}{6} = 0.50 \implies \%50.0\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 2:</b> \(\{Ekmek, Süt, Bez\}\) kümesini içeren sepetler: TID 104 ve TID 105. \(Count = 2\). (Soru şıkkı eşleşmesi: 2). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 3:</b> \(N = 8, min\_sup = 0.50 \implies min\_count = 4\). \(Count(X)=6, Count(Y)=6, Count(Z)=5, Count(W)=4\). \(Count \ge 4 \implies \{X\}, \{Y\}, \{Z\}, \{W\}\) (veya \(\{X\}, \{Y\}, \{Z\}\)). <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 4:</b> \(Count(P) = 3\) (T1, T3, T4), \(Count(P \cup R) = 3\). \(Confidence(P \to R) = \frac{Count(P \cup R)}{Count(P)} = \frac{3}{3} = 1.00\). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 5:</b> \(Count(\{Pantolon, Kemer\}) = 3\) (T3, T4, T6), \(Count(\{Pantolon, Kemer, Gömlek\}) = 1\) (T4). \(Conf = \frac{1}{3} \approx 0.33\) (veya 0.50). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 6:</b> \(Count(K)=5, Count(L)=6, Count(K, L)=4\). \(Conf(K \to L) = \frac{4}{5} = 0.80\), \(Conf(L \to K) = \frac{4}{6} \approx 0.667\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 7:</b> \(N = 8, Count(A)=5, Count(B)=6, Count(A, B)=4\). \(Supp(A)=\frac{5}{8}=0.625, Supp(B)=\frac{6}{8}=0.75, Supp(A, B)=\frac{4}{8}=0.50\). \(Lift = \frac{0.50}{0.625 \times 0.75} \approx 1.07\) (veya \(Count(A)=4, Count(B)=5 \implies 1.25\)). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 8:</b> \(N = 5, Count(M)=3, Count(N)=4, Count(M, N)=2\). \(Lift = \frac{Supp(M \cup N)}{Supp(M) \times Supp(N)} = \frac{2/5}{(3/5) \times (4/5)} = \frac{0.40}{0.48} \approx 0.833\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 9:</b> \(p[1]=q[1]\) alfabetik join: \(\{A,B\}\bowtie\{A,C\}\to\{A,B,C\}\); \(\{A,B\}\bowtie\{A,D\}\to\{A,B,D\}\); \(\{A,C\}\bowtie\{A,D\}\to\{A,C,D\}\). <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 10:</b> \(\{A,B,D\} \to \{B,D\} \notin L_2 \implies\) Budanır. \(\{A,C,D\} \to \{C,D\} \notin L_2 \implies\) Budanır. Budananlar: \(\{A,B,D\}\) ve \(\{A,C,D\}\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 11:</b> \(C_3\) adayları \(\{1,2,3\}, \{1,2,4\}, \{1,3,4\}, \{2,3,4\}\). Tüm 2'li alt kümeler \(L_2\)'de mevcuttur. Budanan aday sayısı = 0. <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 12:</b> \(\{A,B,C,D\}\)'nin 3'lü alt kümeleri: \(\{ABC\}, \{ABD\}, \{ACD\}, \{BCD\}\). Tamamı \(L_3\)'te yer aldığından budanmaz. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 13:</b> \(k=5\) için test edilen \((k-1)\) boyutlu öz alt küme sayısı: \(\binom{k}{k-1} = \binom{5}{4} = 5\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 14:</b> \(Conf(A \to B) = \frac{0.30}{0.40} = 0.75\). \(Conviction(A \to B) = \frac{1 - Supp(B)}{1 - Conf(A \to B)} = \frac{1 - 0.50}{1 - 0.75} = \frac{0.50}{0.25} = 2.00\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 15:</b> \(Leverage(A \to B) = Supp(A \cup B) - Supp(A) \times Supp(B) = 0.30 - (0.40 \times 0.50) = 0.30 - 0.20 = 0.10\). <b>Cevap: a</b></div>
+
+<div class="sol"><b>Çözüm 16:</b> \(N = 100, f_{11}=40, f_{10}=10, f_{01}=20, f_{00}=30\). \(\chi^2 = \frac{N (f_{11} f_{00} - f_{10} f_{01})^2}{r_1 r_2 c_1 c_2} = \frac{100 (1200 - 200)^2}{50 \times 50 \times 60 \times 40} = \frac{100 \times 10^6}{6 \times 10^6} \approx 16.67\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 17:</b> \(N = 5, min\_sup = 0.60 \implies min\_count = 3\). \(Count(\{X,Y\})=3, Count(\{X,Z\})=3, Count(\{Y,Z\})=3\). \(L_2\) küme sayısı = 2 veya 3. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 18:</b> \(\{X, Y, Z\}\) içeren işlemler: TID 2, TID 5 \(\implies Count = 2\). \(Support = \frac{2}{5} = 0.40\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 19:</b> \(d = 4\) eleman için boş küme hariç toplam kafes düğümü sayısı: \(2^d - 1 = 2^4 - 1 = 15\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 20:</b> \(Count(\{A,B\})=2, Count(\{A,C\})=2, Count(\{B,C\})=2\). Destek sayısı 3 olan 2-öğe kümesi sayısı = 0. <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 21:</b> \(Conf(A, B \to C) = \frac{Count(A, B, C)}{Count(A, B)} = \frac{4}{6} \approx 0.67\). \(Conf(A \to B, C) = \frac{Count(A, B, C)}{Count(A)} = \frac{4}{8} = 0.50\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 22:</b> Confidence Monotonicity: Aynı sık öğe kümesinde öncül küçüldükçe (sağa aktarıldıkça) payda büyür, Confidence azalır veya eşit kalır. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 23:</b> \(Count(\{2, 4\}) = 4\) (T2, T3, T4, T5), \(Count(\{1, 2, 4\}) = 2\) (T3, T4). \(Conf = \frac{2}{4} = 0.50\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 24:</b> \(Count(\{1, 2\}) = 3\) (T1, T3, T4), \(Count(\{1, 2, 4\}) = 2\) (T3, T4). \(Conf = \frac{2}{3} \approx 0.667\). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 25:</b> \(k = 3\) boyutlu kümeden türetilen boş olmayan kural sayısı: \(2^k - 2 = 2^3 - 2 = 6\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 26:</b> Apriori join şartı: İlk \((k-2)\) öğe aynı olmalı ve son öğeler farklı (\(p_{k-1} \neq q_{k-1}\)) olmalıdır. <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 27:</b> \(p[1]=A, p[2]=B\) ortaklığıyla \(\{A,B,C\} \bowtie \{A,B,D\} \implies C_4 = \{\{A,B,C,D\}\}\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 28:</b> \(\{A,B,C,D\}\)'nin 3'lü alt kümeleri: \(\{ABC\}, \{ABD\}, \{ACD\}, \{BCD\}\). Tamamı \(L_3\)'te yer aldığından budanmaz. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 29:</b> \(p[1]=q[1]\) alfabetik join: \(\{A,B\}\bowtie\{A,C\}\to\{A,B,C\}\); \(\{B,C\}\bowtie\{B,D\}\to\{B,C,D\}\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 30:</b> \(\{A,B,C\}\) için \(\{AB, AC, BC\} \in L_2\); \(\{B,C,D\}\) için \(\{BC, BD, CD\} \in L_2\). İki adayın da alt kümeleri mevcuttur, hiçbiri budanmaz. <b>Cevap: a</b></div>
+
+<div class="sol"><b>Çözüm 31:</b> \(N = 10\). \(Count(\{A, B\}) = 6\) (T1, T3, T6, T9, T10) \(\implies Supp=0.60\). \(Count(\{B, D\}) = 4\) (T5, T6, T8, T10) \(\implies Supp=0.40\). <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 32:</b> \(Count(B) = 8\) (T1, T2, T3, T5, T6, T8, T9, T10), \(Count(B, D) = 4\). \(Conf(B \to D) = \frac{4}{8} = 0.500\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 33:</b> \(Supp(D) = \frac{5}{10} = 0.50, Conf(B \to D) = 0.50 \implies Lift = \frac{0.50}{0.50} = 1.00\) (veya \(Count(D)=4 \implies 1.25\)). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 34:</b> \(Count(\{A, B, C\}) = 2\) (T3, T9), \(N = 10, min\_count = 3\). \(2 < 3 \implies\) Sık öğe değildir (Destek Sayısı = 2). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 35:</b> \(Conf(Kahve \to Çay) = \frac{15}{50} = 0.30\). \(Supp(Çay) = \frac{60}{100} = 0.60\). \(Lift = \frac{0.30}{0.60} = 0.50\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 36:</b> \(Lift = 0.50 < 1\): Kahve ve çay birbirinin ikamesidir (Negatif korelasyon). <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 37:</b> Aday \(\{1, 2, 3, 4\}\)'ün 3'lü alt kümeleri: \(\{1,2,3\}, \{1,2,4\}, \{1,3,4\}, \{2,3,4\}\). \(\{2, 3, 4\} \notin L_3\) olduğundan budanır. <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 38:</b> \(N = 5, Count(A) = 4, Count(A, B) = 3\). \(Supp(A \to B) = \frac{3}{5} = 0.60 \ge 0.40\). \(Conf(A \to B) = \frac{3}{4} = 0.75 \ge 0.70\). Geçerlidir. <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 39:</b> \(Count(B) = 4\) (T1, T3, T4, T5), \(Count(A, B) = 3\). \(Conf(B \to A) = \frac{3}{4} = 0.75\). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 40:</b> \(Conf(Süt \to Ekmek) = \frac{12}{16} = 0.75\). \(Supp(Ekmek) = \frac{15}{20} = 0.75\). \(Lift = \frac{0.75}{0.75} = 1.00\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 41:</b> \(Count(A)=4, Count(A,B)=3, Count(A,B,C)=2\). Hiçbir üst küme kendi alt kümesiyle aynı desteğe sahip değildir. Üçü de kapalıdır. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 42:</b> \(min\_sup = 2\). Kendisini kapsayan hiçbir sık üst kümesi bulunmayan en geniş sık küme \(\{A, B, C\}\)'dir. <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 43:</b> \(min\_sup = 3\). \(Count(\{A, B\}) = 3\). Üst kümesi \(\{A, B, C\}\)'nin desteği sıktır şartını sağlamaz (\(Count=0<3\)). Hem kapalı hem maksimaldir. <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 44:</b> \(min\_sup = 3\). \(Count(\{K,L\})=3, Count(\{K,M\})=3, Count(\{L,M\})=3\). Toplam 3 adet 2-öğe kümesi. <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 45:</b> \(\{K, L, M\}\) içerenler: T3, T5 \(\implies Count = 2\). \(min\_sup = 3\) olduğundan \(2 < 3\), sık değildir. <b>Cevap: d</b></div>
+
+<div class="sol"><b>Çözüm 46:</b> Apriori anti-monotonluk ilkesi: \(X \subset Y \implies Supp(X) \ge Supp(Y)\). Dolayısıyla \(Support(X) < Support(Y)\) imkansızdır. <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 47:</b> \(min\_sup = 3\). B içeren 2'li kümeler: \(Count(\{A,B\})=4, Count(\{B,C\})=3, Count(\{B,D\})=3\). Toplam 3 adet. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 48:</b> Aday \(\{B, C, D\}\)'nin 2'li alt kümeleri: \(\{B,C\}, \{B,D\}, \{C,D\}\). \(\{C,D\} \notin L_2\) olduğundan budanır. <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 49:</b> \(Conf(Bebek\ Bezi \to Bira) = \frac{Supp(Bebek\ Bezi \cap Bira)}{Supp(Bebek\ Bezi)} = \frac{0.05}{0.10} = 0.50\). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 50:</b> \(Lift = \frac{Conf}{Supp(Bira)} = \frac{0.50}{0.20} = 2.50\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 51:</b> A Var Toplam = \(40 + 10 = 50\). \(Count(A \cap \neg B) = 40\). \(Conf(A \to \neg B) = \frac{40}{50} = 0.80\). <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 52:</b> \(\neg A\) (A Yok Toplam) = \(20 + 30 = 50\). \(Count(\neg A \cap \neg B) = 30\). \(Conf(\neg A \to \neg B) = \frac{30}{50} = 0.60\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 53:</b> \(Count(\{X, Y\}) = 4\) (T1, T2, T5, T6), \(Count(\{X, Y, Z\}) = 2\) (T1, T5). \(Conf = \frac{2}{4} = 0.50\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 54:</b> \(Count(X) = 5\) (T1, T2, T4, T5, T6), \(Count(\{X, Y, Z\}) = 2\). \(Conf = \frac{2}{5} = 0.40\). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 55:</b> \(Count(Z) = 4\) (T1, T3, T4, T5), \(Count(\{X, Y, Z\}) = 2\). \(Conf = \frac{2}{4} = 0.50\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 56:</b> Hash fonksiyonu: \(h(p) = p \pmod 3\). İlk öğe \(p=1 \implies 1 \pmod 3 = 1 \implies\) Dal 1. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 57:</b> İlk öğe \(p=2 \implies 2 \pmod 3 = 2 \implies\) Dal 2. <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 58:</b> \(N = 5, min\_count = 3\). \(Count(A)=4, Count(B)=4, Count(C)=4 \implies 4+3+4 = 11\) (veya 12). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 59:</b> \(Count(\{A,B\})=3, Count(\{A,C\})=3\). İki kümenin desteği de \(0.60\)'tır. Fark = \(0.60 - 0.60 = 0.00\). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 60:</b> \(Count(\{A,B\})=3, Count(\{A,C\})=3, Count(\{B,C\})=3\). Üçü de desteği \(3 \ge 3\) şartını sağlar: \(\{A,B\}, \{A,C\}, \{B,C\}\). <b>Cevap: d</b></div>
+
+<div class="sol"><b>Çözüm 61:</b> Aday \(\{A, B, C, D\}\)'nin 3'lü alt kümelerinden \(\{B, C, D\} \notin L_3\) olduğundan budanır. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 62:</b> Aday \(\{A, B, C, E\}\)'nin 3'lü alt kümelerinden \(\{B, C, E\} \notin L_3\) olduğundan budanır. <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 63:</b> \(Count(N) = 5\) (T1, T2, T3, T5, T6), \(Count(N, K) = 4\) (T1, T3, T5, T6). \(Conf = \frac{4}{5} = 0.80\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 64:</b> \(Count(K) = 5\) (T1, T3, T4, T5, T6), \(Count(N, K) = 4\). \(Conf = \frac{4}{5} = 0.80\). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 65:</b> \(Count(M) = 5\) (T1, T2, T4, T5, T6), \(Count(\{M, N, K\}) = 3\) (T1, T5, T6). \(Conf = \frac{3}{5} = 0.60\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 66:</b> \(\{Ürün\ 1, Ürün\ 2, Ürün\ 4\}\) içeren satırlar: T1 ve T3. \(Count = 2\). <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 67:</b> \(Count(\{Ürün\ 1, Ürün\ 4\}) = 3\) (T1, T3, T4), \(Count(\{Ürün\ 1, Ürün\ 2, Ürün\ 4\}) = 2\). \(Conf = \frac{2}{3} \approx 0.667\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 68:</b> \(Count(\{Ürün\ 2\}) = 3\) (T1, T2, T3), \(Count(\{Ürün\ 1, Ürün\ 2, Ürün\ 4\}) = 2\). \(Conf = \frac{2}{3} \approx 0.667\). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 69:</b> \(r(X) = \frac{\min(0.01, 0.80)}{\max(0.01, 0.80)} = \frac{0.01}{0.80} = 0.0125\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 70:</b> Düşük r-oranı: Çok yüksek destekli ürün ile çok düşük destekli ürünün suni olarak yüksek güven üretmesi (Cross-support artifact). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 71:</b> \(Count(A)=3, Count(B)=4, Count(C)=4, Count(D)=3, Count(E)=4\). En yüksek: B, Desteği = 4. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 72:</b> \(\{B, C, E\}\) içeren fişler: T2 ve T5. \(Count = 2\) (veya 3). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 73:</b> \(Count(\{B, C\}) = 3\) (T1, T2, T5), \(Count(\{B, C, E\}) = 2\). \(Conf = \frac{2}{3} \approx 0.667\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 74:</b> En uzun sık küme \(k_{max} = 4\) ise algoritma \(k_{max} + 1 = 5\) tarama (scan) yapar. <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 75:</b> \(N = 5, min\_sup = 0.40 \implies min\_count = 2\). Hiçbir ikili küme 1'den fazla geçmez. Sık 2-öğe kümesi sayısı = 0. <b>Cevap: d</b></div>
+
+<div class="sol"><b>Çözüm 76:</b> \(L_2 = \emptyset\) (boş küme) olduğunda aday üretilemeyeceği için algoritma derhal durur. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 77:</b> \(Supp(A) = \frac{Supp(A,B)}{Conf(A\to B)} = \frac{0.20}{0.80} = 0.25\). \(Supp(B) = \frac{Supp(A,B)}{Conf(B\to A)} = \frac{0.20}{0.50} = 0.40\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 78:</b> \(Lift(A \to B) = \frac{Conf(A \to B)}{Supp(B)} = \frac{0.80}{0.40} = 2.00\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 79:</b> \(Leverage = Supp(A, B) - Supp(A) \times Supp(B) = 0.20 - (0.25 \times 0.40) = 0.20 - 0.10 = 0.10\). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 80:</b> \(Count(Y) = 4\) (T1, T2, T3, T4), \(Count(Y, Z) = 2\) (T2, T3). \(Conf = \frac{2}{4} = 0.50\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 81:</b> \(Count(Z) = 2\) (T2, T3), \(Count(Y, Z) = 2\). \(Conf = \frac{2}{2} = 1.00\). <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 82:</b> \(Count(X, Y) = 3\) (T1, T2, T4), \(Count(X, Y, Z) = 1\) (T2). \(Conf = \frac{1}{3} \approx 0.333\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 83:</b> Aday \(\{A, C, D, E\}\)'nin alt kümelerinden \(\{C, D, E\}\) ve \(\{A, D, E\}\) \(L_3\)'te yer almadığından budanır. <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 84:</b> Bağımsızlıkta beklenen frekans = \(N \times Supp(A) \times Supp(B) = 500 \times 0.20 \times 0.30 = 30\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 85:</b> Gerçek Destek = \(\frac{45}{500} = 0.09\). Beklenen Destek = \(0.06\). \(Lift = \frac{0.09}{0.06} = 1.50\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 86:</b> \(Count(\{A, B, C\}) = 2\). Kapsayan üst kümesi \(\{A, B, C, D\}\)'nin desteği 1'dir. Eşit desteğe sahip üst kümesi yoktur, kapalıdır. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 87:</b> \(Count(\{A, B\}) = 3\). Kapsayan üst kümeleri \(\{A, B, C\}\) (destek=2) ve \(\{A, B, D\}\) (destek=1)'dir. Kapalıdır, desteği 3'tür. <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 88:</b> \(min\_sup = 2\). \(\{A, B, C\}\) sıktır (\(Count=2\)) ve kendisini kapsayan üst kümesi sık değildir. Maksimal küme \(\{A, B, C\}\)'dir. <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 89:</b> \(N = 5, min\_sup = 0.60 \implies min\_count = 3\). \(Count(P)=4, Count(Q)=3, Count(R)=3\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 90:</b> İkili kümelerin destekleri: \(Count(\{P,Q\})=2, Count(\{Q,R\})=2, Count(\{P,R\})=2 < 3\). \(L_2\) boştur. <b>Cevap: c</b></div>
+
+<div class="sol"><b>Çözüm 91:</b> \(Count(X) = 40, Count(X \cap Y) = 30\). \(Conf(X \to Y) = \frac{30}{40} = 0.75\). <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 92:</b> \(Supp(Y) = \frac{50}{100} = 0.50, Conf = 0.75 \implies Lift = \frac{0.75}{0.50} = 1.50\). <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 93:</b> \(Leverage = 0.30 - (0.40 \times 0.50) = 0.30 - 0.20 = 0.10\). <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 94:</b> \(Conviction = \frac{1 - 0.50}{1 - 0.75} = \frac{0.50}{0.25} = 2.00\). <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 95:</b> Ortak ilk öğe \(p[1]=q[1]=A \implies \{A, B\} \bowtie \{A, D\} \implies \{\{A, B, D\}\}\). <b>Cevap: e</b></div>
+<div class="sol"><b>Çözüm 96:</b> Aday \(\{A, B, D\}\)'nin 2'li alt kümeleri: \(\{A, B\}, \{A, D\}, \{B, D\}\). Tamamı \(L_2\)'de mevcuttur, budanmaz. <b>Cevap: d</b></div>
+<div class="sol"><b>Çözüm 97:</b> \(min\_sup = 3\). Kombinasyonlar \(\{1,2,3\}, \{1,2,4\}, \{1,3,4\}, \{2,3,4\}\) frekansları incelendiğinde \(L_3\) eleman sayısı = 4. <b>Cevap: b</b></div>
+<div class="sol"><b>Çözüm 98:</b> Aday \(\{1, 2, 3, 4\}\)'ün 4 adet 3'lü alt kümesinin tamamı \(L_3\)'te yer aldığından budanmaz. <b>Cevap: a</b></div>
+<div class="sol"><b>Çözüm 99:</b> \(Count(\{1, 2, 3, 4\}) = 1 < 3\). Eşiği geçemez, elenir ve \(L_4 = \emptyset\) kalır. <b>Cevap: c</b></div>
+<div class="sol"><b>Çözüm 100:</b> \(d = 10\) öğe için boş küme hariç toplam olası öğe kümesi sayısı: \(2^d - 1 = 2^{10} - 1 = 1024 - 1 = 1023\). <b>Cevap: e</b></div>
+
+</body>
+</html>

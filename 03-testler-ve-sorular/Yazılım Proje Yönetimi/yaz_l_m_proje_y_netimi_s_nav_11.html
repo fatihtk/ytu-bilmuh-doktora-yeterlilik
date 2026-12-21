@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazılım Proje Yönetimi Sınavı - 11 (K Kitapçığı)</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+        .header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+        .columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #000; }
+        .q { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+        .q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+        ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+        li { margin-bottom: 3px; text-align: justify; }
+        table { width: 100%; border-collapse: collapse; margin: 5px 0; }
+        th, td { border: 1px solid #000; padding: 3px; text-align: center; }
+        .answer-key { column-span: all; margin-top: 30px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        YAZILIM PROJE YÖNETİMİ KAVRAMSAL VE ANALİTİK DEĞERLENDİRME SINAVI - XI<br>
+        (Kapsam: Güncel Yazılım Proje Yönetimi Ders Notları ve Information Systems Project Management - Jolyon Hallows)
+    </div>
+
+    <div class="columns">
+
+        <div class="q">
+            <p>1. Bir kurumda yürütülen yazılım projelerinde kaynakların en etkin biçimde kullanılması hedeflenmektedir. Bu doğrultuda "proje yönetimi bilgi ve deneyimi" ile "genel yönetim bilimi" ilkeleri eksiksiz uygulanırken üçüncü kurucu unsur devre dışı bırakılmıştır. Bu durumda yazılım proje yönetimini oluşturan hangi temel unsur eksik kalmıştır?</p>
+            <ol>
+                <li>Kurumsal pazarlama ve satış stratejileri</li>
+                <li>Donanım tedarik ve kiralama sözleşmeleri</li>
+                <li>Yıllık bilanço ve muhasebe denetim kuralları</li>
+                <li>Yazılım mühendisliği teknikleri</li>
+                <li>Alt yüklenici hakediş ve ödeme planları</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>2. Bir yazılım organizasyonunda çalışanların işe alınması, performanslarının değerlendirilmesi, eğitilmesi, kariyerlerinin geliştirilmesi, iş ve organizasyon tasarımının yapılması ve ekip kültürünün güçlendirilmesi faaliyetleri bütüncül bir program altında toplanmıştır. Bu program 3P yaklaşımının hangi bileşenine karşılık gelir?</p>
+            <ol>
+                <li>Problem</li>
+                <li>People</li>
+                <li>Process</li>
+                <li>Planning</li>
+                <li>Product</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>3. 3P yaklaşımı kapsamında bir proje henüz planlama aşamasına geçmeden önce "Problemler" boyutuyla ilgili yapılması gereken üç temel çalışma aşağıdakilerden hangisinde eksiksiz verilmiştir?</p>
+            <ol>
+                <li>Personel seçimi yapılmalı, performans yönetimi kurulmalı ve ekip kültürü geliştirilmelidir.</li>
+                <li>Esas işlemler başlatılmalı, destek işlemler tanımlanmalı ve kodlama standartları yazılmalıdır.</li>
+                <li>Kullanıcı kabul testleri yapılmalı, tedarikçi sözleşmeleri kapatılmalı ve arşivleme tamamlanmalıdır.</li>
+                <li>Bireysel ölçütler toplanmalı, takım ölçütleri gizlenmeli ve süreç istatistikleri tutulmalıdır.</li>
+                <li>Projenin amacı ve alanı belirlenmeli, alternatif çözümler düşünülmeli, teknik ve yönetim kısıtları tanımlanmalıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>4. Yapısal analiz süresince oluşturulan Gereksinim Analizi Modeli'nin yerine getirmesi gereken üç amaçtan ikisi "müşteri ihtiyaçlarını açıklamak" ve "yazılım bir kere oluşturulduktan sonra belirlenen ihtiyaçları karşılayıp karşılamadığını onaylayan unsurları belirlemek" olduğuna göre, analiz ile gerçekleme arasındaki köprüyü kuran diğer amacı nedir?</p>
+            <ol>
+                <li>Yazılım tasarımının nasıl oluşturulacağına dair temeli oluşturmak</li>
+                <li>Projenin başabaş noktasını ve geri ödeme süresini belirlemek</li>
+                <li>Risk tablosundaki düşük olasılıklı riskleri kesme çizgisiyle elemek</li>
+                <li>Alt yüklenicilerle olan iletişimi ve ekip toplantılarını denetlemek</li>
+                <li>Proje kapanış raporunu üst yönetime ve sponsora sunmak</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>5. Bir yazılım geliştirme organizasyonunun geleneksel sistem geliştirme modellerini terk ederek Çevik (Agile) yaklaşımlara yönelmesinin arkasındaki iki temel neden aşağıdakilerden hangisinde doğru ifade edilmiştir?</p>
+            <ol>
+                <li>Dokümantasyon yoğunluğunu artırmak ve müşteri katılımını yalnızca proje sonuna bırakmak</li>
+                <li>Statik kalite değerlendirmeyi öne çıkarmak ve kalite işlemlerini sürecin son adımlarına taşımak</li>
+                <li>Artan müşteri taleplerini daha hızlı karşılamak ve yazılım geliştirme safhasında geç ortaya çıkan gereksinim değişimlerini çabuk karşılamak</li>
+                <li>Uzun vadeli planları proje başında en ince ayrıntısına kadar kesinleştirip dondurmak</li>
+                <li>Geliştirme sürecini yalnızca destek işlemler üzerinden yürüterek test aşamasını kaldırmak</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>6. XP (eXtreme Programming) yaklaşımında yer alan aşağıdaki özellik çiftlerinden hangisi doğrudan "müşterinin geliştirme takımıyla bütünleşmesini" ve "ekibin çalışma temposunun aşırı mesaiyle yıpranmadan korunmasını" ifade eder?</p>
+            <ol>
+                <li>Sistem metaforu — Basit tasarım</li>
+                <li>Ekip üyesi müşteri — Devam ettirilebilir hız</li>
+                <li>Planlama oyunu — Ortak kod mülkiyeti</li>
+                <li>Küçük ve kısa yayımlar — Kodlama standartları</li>
+                <li>Eşle programlama — Sürekli tümleştirme</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>7. Bir yazılım ekibi "basitlik, iletişim, geri besleme ve cesaret" temel değerleri etrafında; (I) tüm sistemin ortak bir vizyon ve anlatımla anlaşılmasını sağlayan özelliği, (II) kodun sadece belirli kişilere değil tüm ekibe ait olmasını sağlayan özelliği ve (III) kodun yapısını sürekli iyileştiren özelliği uygulamaktadır. Bu üç özellik sırasıyla hangileridir?</p>
+            <ol>
+                <li>Planlama oyunu — Eşle programlama — Küçük ve kısa yayımlar</li>
+                <li>Basit tasarım — Sürekli tümleştirme — Kodlama standartları</li>
+                <li>Kullanıcı hikayeleri — Birim testler — Müşteri geri beslemesi</li>
+                <li>Sistem metaforu — Ortak kod mülkiyeti — Devamlı yeniden tasarım (refactoring)</li>
+                <li>Prototip oluşturma — Ürün zenginleştirme — Müşteri değerlendirmesi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>8. Geleneksel yazılım geliştirme süreç modelleri ile çevik modeller kalite yönetimi açısından karşılaştırıldığında, çevik modellerdeki kalite uygulamaları için aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Dinamik kalite değerlendirme statik değerlendirmeden daha fazla uygulanır, kalite ile ilgili işlemler sürecin daha erken adımlarında başlar ve kalite aktiviteleri daha az aralıklar ile yapılır.</li>
+                <li>Statik kalite değerlendirme dinamik değerlendirmeden daha fazla uygulanır ve kalite işlemleri sürecin en son adımında başlar.</li>
+                <li>Kalite ile ilgili aktiviteler çok uzun aralıklar ile yapılır ve dinamik değerlendirme hiç uygulanmaz.</li>
+                <li>Kalite değerlendirme işlemleri yalnızca ürün müşteriye teslim edildikten sonraki bakım aşamasında yürütülür.</li>
+                <li>Kalite ile ilgili işlemler sürecin erken adımlarında başlar ancak yalnızca statik doküman incelemesiyle sınırlı kalır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>9. Çevik yaklaşımlarda geliştirilen yazılımın "doğruluk ve sürekliliğini" sağlayan üç temel unsur aşağıdakilerden hangisinde bir arada verilmiştir?</p>
+            <ol>
+                <li>WBS, PERT ve GANTT çizelgesi</li>
+                <li>Maliyet-fayda analizi, başabaş noktası ve geri ödeme süresi</li>
+                <li>Proje kabulleri, proje kısıtları ve iletişim planı</li>
+                <li>Kapanış raporu, sözleşme kapanışı ve kurumsal arşivleme</li>
+                <li>Kullanıcı hikayeleri, birim testler ve müşteri geri beslemesi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>10. Proje zamanlaması kapsamında kullanılan PERT ağlarının proje yönetimine sağladığı üç temel olanak aşağıdakilerden hangisinde eksiksiz ifade edilmiştir?</p>
+            <ol>
+                <li>Bütçeyi hazırlamak, yıllık nakit akışını bulmak ve net bugünkü değeri belirlemek</li>
+                <li>Riskleri adlandırmak, etki büyüklüklerini sınıflandırmak ve alternatif planlar yazmak</li>
+                <li>Proje süresini belirleyen kritik yolu bulmak, istatistik fonksiyonlar kullanarak her işlem için en olası zamanı kestirmek ve belirli bir işlemin başlama ve bitirme aralığını hesaplamak</li>
+                <li>Bireysel kalite ölçütlerini toplamak, iç kaliteyi yükseltmek ve bakım kolaylığını ölçmek</li>
+                <li>Kullanıcı kabul testlerini yapmak, eğitim dokümanlarını teslim etmek ve sözleşmeleri kapatmak</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>11. Göreve yeni başlayan bir yazılım mühendisinin (sistem analistinin) ne yapacağını, kaynakların neler olduğunu, nasıl ve hangi sürede görevini tamamlayabileceğini belirlemek amacıyla düzenlediği "yazılım geliştirme planı" hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Yazılım mühendisinin bilgi ve deneyimine dayanarak yapacağı tahminlere göre düzenlenir; görevin yerine getirilmesi aşamalarında sağlanacak yeni bilgilere göre yeniden gözden geçirilerek üzerinde düzeltmeler yapılır.</li>
+                <li>Yalnızca üst yönetimin finansal beklentilerine göre düzenlenir ve proje sonuna kadar hiçbir düzeltmeye izin verilmez.</li>
+                <li>Hiçbir tahmine dayanmadan hazırlanır ve yalnızca projenin kapatılması aşamasında ilk kez gözden geçirilir.</li>
+                <li>Sadece alt yüklenicilerin sunduğu fiyat tekliflerine göre düzenlenir ve yeni bilgiler ortaya çıktığında tamamen iptal edilir.</li>
+                <li>Yalnızca bakım aşamasındaki hataları kaydetmek için düzenlenir ve geliştirme aşamasında kullanılmaz.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>12. 1986 yılında Barry Boehm tarafından tanımlanan Spiral Model (Helezonik Model) hangi unsuru merkeze alır ve hangi iki yaklaşımın doğasını birleştirir?</p>
+            <ol>
+                <li>Bütçe kısıtlarını merkeze alır; XP ve Scrum modellerinin doğasını birleştirir.</li>
+                <li>Konfigürasyon yönetimini merkeze alır; PERT ve GANTT şemalarının yapısını birleştirir.</li>
+                <li>Sözleşme kapanışını merkeze alır; Fizibilite ve Tanımlama aşamalarını birleştirir.</li>
+                <li>Bireysel ölçümü merkeze alır; Statik ve Dinamik sınama tekniklerini birleştirir.</li>
+                <li>Risk analizini merkeze alır; Şelale (Waterfall) modelinin sistematik yapısını ve Prototipleme yaklaşımının yinelemeli (iteratif) doğasını birleştirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>13. Spiral Model diyagramında merkezden başlayarak dışa doğru genişleyen sarmal yapı incelendiğinde; (I) Projedeki yeni bir fazı, (II) Biriken maliyeti ve (III) Mevcut döngüdeki tamamlanma oranını temsil eden geometrik unsurlar sırasıyla aşağıdakilerden hangileridir?</p>
+            <ol>
+                <li>(I) Sarmalın yarıçapı — (II) Açısal ilerleme — (III) Her bir tam tur</li>
+                <li>(I) Açısal ilerleme — (II) Her bir tam tur — (III) Sarmalın yarıçapı</li>
+                <li>(I) Her bir tam tur — (II) Sarmalın yarıçapı — (III) Açısal ilerleme</li>
+                <li>(I) Sarmalın merkezi — (II) Çeyrek eksenler — (III) Dış teğet doğrusu</li>
+                <li>(I) Her bir tam tur — (II) Açısal ilerleme — (III) Sarmalın yarıçapı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>14. Spiral Modelin 4 temel döngü fazı olan "Planlama (Planning)", "Risk Analizi (Risk Analysis)", "Mühendislik ve Geliştirme (Engineering)" ve "Değerlendirme (Evaluate)" aşamalarında yürütülen faaliyetler hakkında aşağıdakilerden hangisi yanlıştır?</p>
+            <ol>
+                <li>Planlama fazında sistem ve birim düzeyindeki gereksinimler toplanır (Requirement Gathering), projenin hedefleri, alternatif çözümler ve kısıtlamalar belirlenir.</li>
+                <li>Risk Analizi fazında olası teknik ve yönetimsel riskler tanımlanır (Risk Analysis), bu riskleri azaltmak ve belirsizlikleri gidermek için prototipler (Prototyping) üretilir.</li>
+                <li>Mühendislik ve Geliştirme fazında riskler çözüldükten sonra gerçek yazılımın tasarımı, kodlaması (Coding) ve test süreçleri (Testing) gerçekleştirilerek ürünün o döngüdeki sürümü çıkarılır.</li>
+                <li>Değerlendirme fazında ilk kez kaynak kodlama (Coding) başlatılır ve müşteriye gösterilmeden proje sözleşmesi resmen kapatılır.</li>
+                <li>Değerlendirme fazında çıktılar müşteriyle birlikte incelenir (Project Evaluation), geri bildirimler alınır ve bir sonraki sarmal döngünün planlamasına geçilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>15. Spiral Modelin "Temel Özellikleri" arasında yer alan "Risk Odaklılık" ve "Prototip Tabanlı İlerleme" ilkeleri projede nasıl bir işleyiş zorunluluğu getirir?</p>
+            <ol>
+                <li>Risk analizini yalnız proje kapandıktan sonra yapmayı ve tüm halkalarda sadece kağıt üzerinde tasarım üretmeyi</li>
+                <li>Her döngüde kodlamaya geçmeden önce teknik, maliyet ve takvim risklerini analiz edip çözmeyi zorunlu kılar; ilk döngülerde kavramsal tasarımlar ve prototipler üretilirken dış halkalara doğru tam işlevsel yazılım sürümleri elde edilir.</li>
+                <li>Prototip üretimini yalnızca bakım aşamasında yapmayı ve ilk döngüde nihai ürünü tek seferde teslim etmeyi</li>
+                <li>Müşteriyi sarmal turların hiçbirine dahil etmemeyi ve değişen gereksinimleri reddetmeyi</li>
+                <li>Yalnızca düşük riskli küçük projelerde uygulanmayı ve dokümantasyonu tamamen kaldırmayı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>16. Bir yazılım şirketi çok küçük ölçekli, düşük bütçeli ve düşük riskli basit bir proje için Spiral Modeli tercih etmiş ancak süreç sonunda yüksek yönetim maliyeti ve verimsizlikle karşılaşmıştır. Çalışma dökümanına göre Spiral Modelin bu tür küçük projeler için uygun olmamasının temel nedeni nedir?</p>
+            <ol>
+                <li>Büyük ve kritik projelerde hataları erken tespit edememesi</li>
+                <li>Savunma sanayii ve havacılık projelerinde güvenlik açıkları yaratması</li>
+                <li>Yinelemeli yapısı nedeniyle müşteri geri bildirimlerine kapalı olması</li>
+                <li>Şelale modelinin sistematik yapısını tamamen reddetmesi</li>
+                <li>Yoğun dokümantasyon, uzmanlık gerektiren risk analizi süreçleri ve yüksek yönetim maliyeti nedeniyle küçük veya düşük riskli projelerde verimsiz olması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>17. Çalışma dökümanının 3. sayfasında yer alan "Spiral Model (WBS)" yapısında; "1. Prototip oluşturma" ve "2. Ürün oluşturma" ana basamaklarının her ikisinde de "a, b, c, d, e, f" harfleriyle sıralanan 6 alt aktivitenin doğru dizilimi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Müşteriden bilgi alma → Plan hazırlama → Risk analizi → Tasarım → Yapım (kodlama ve Müh. testi) → Müşteri değerlendirmesi</li>
+                <li>Bilgi toplama → Modelleme → SRS hazırlama → Mimari tasarım → Kodlama → Kullanıcı testi</li>
+                <li>Sorunun tanımlanması → Çözümün karşılaştırılması → Sürecin planlanması → Organizasyon → Zamanlama → Bakım</li>
+                <li>Inception → Elaboration → Construction → Transition → UAT → Arşivleme</li>
+                <li>Riskleri tanımlama → Kabul ve kısıtlar → Kalite planı → Gantt → PERT → İletişim planı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>18. Çalışma dökümanındaki "WBS Örneği - Waterfall" yapısında yer alan alt aktivitelerden; "SRS hazırlama", "Mimari tasarım", "Veri tabanı oluşturma" ve "Bütünlük testi" sırasıyla hangi ana WBS basamaklarının altında bulunmaktadır?</p>
+            <ol>
+                <li>Tasarım — Analiz — Test — Gerçekleme</li>
+                <li>Analiz — Gerçekleme — Tasarım — Test</li>
+                <li>Analiz — Tasarım — Gerçekleme — Test</li>
+                <li>Gerçekleme — Tasarım — Analiz — Test</li>
+                <li>Analiz — Tasarım — Test — Gerçekleme</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>19. Çalışma dökümanının 3. sayfasındaki 14 maddelik "Proje Planı" listesinde; projenin hedeflerini ve sınırlarını belirten madde ile iş kırılım yapısını belirten madde aşağıdakilerden hangisinde doğru eşleştirilmiştir?</p>
+            <ol>
+                <li>Varsayım ve kısıtlar — Aktiviteler arası ilişkiler</li>
+                <li>Proje kapsamı — Alt aktiviteler (WBS)</li>
+                <li>Proje ekip yapısı — Görev atama</li>
+                <li>Proje kalite planı — Yazılım gereksinim spesifikasyonu (SRS)</li>
+                <li>Zaman çizelgesi — İşgücü belirleme</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>20. Çalışma dökümanının 4. sayfasında yer alan "Yazılım Proje Yönetimi Hedefleri" başlığı altındaki 6 temel madde aşağıdakilerden hangisinde eksiksiz olarak bir arada verilmiştir?</p>
+            <ol>
+                <li>Sorunun tanımlanması, çözüm yolunun karşılaştırılması, geliştirme sürecinin planlanması, proje organizasyonu, proje zamanlaması, bütçe</li>
+                <li>Yazılım kalite özellikleri, yazılım kalite ölçümü, kalitenin sağlanması, yazılımın sınanması, yazılım sınama teknikleri, HGE</li>
+                <li>Gereksinim analizi, tasarım, kodlama, test, bakım, konfigürasyon yönetimi</li>
+                <li>Yazılım proje yönetimi elemanları, yazılım ölçümü kriterleri, yazılım ölçüm yöntemleri, yazılım proje maliyeti tahmin yöntemleri, risk analizine yaklaşımlar, yazılım proje planı hazırlama</li>
+                <li>Projeyi anlama, projeyi tanımlama, projeyi planlama, projeyi çalıştırma, projenin kapatılması, arşivleme</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>21. Bir yazılım geliştirme planının yanıtlaması beklenen üç temel soru ile beş aşamalı "Yazılım Geliştirme Planı Aşamaları"nın son iki adımı aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Kim?, Nasıl?, Nerede? — Sorunun tanımlanması ve Çözüm yolunun karşılaştırılması</li>
+                <li>Ne?, Nasıl?, Kimlerle? — Geliştirme sürecinin planlanması ve Bütçeleme</li>
+                <li>Ne?, Ne kadar?, Ne zaman? — Proje organizasyonu ve Proje zamanlaması</li>
+                <li>Ne zaman?, Hangi araçla?, Ne kadar? — Kodlama ve Sistem testi</li>
+                <li>Niçin?, Ne?, Ne zaman? — Resmi kabul ve Sözleşme kapanışı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>22. Çalışma dökümanında "Yazılım Kalite Yönetimi" başlığı altında sıralanan beş alt konu aşağıdakilerden hangisinde doğru ve eksiksiz verilmiştir?</p>
+            <ol>
+                <li>Proje ölçümü, süreç ölçümü, bireysel gizlilik, takım gizliliği, proje gizliliği</li>
+                <li>Planlama, risk analizi, mühendislik, değerlendirme, müşteri katılımı</li>
+                <li>Bütçe, zaman çizelgesi, kapsam, kalite üçgeni, başabaş noktası</li>
+                <li>Yazılım kalite özellikleri, yazılım kalite ölçümü, kalitenin sağlanması, yazılımın sınanması, yazılım sınama teknikleri</li>
+                <li>Bilgi toplama, modelleme, SRS hazırlama, mimari tasarım, ayrıntılı tasarım</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>23. Yazılım mühendisliğinin yararlandığı dört bilim dalı ile yazılım geliştirme sürecinde gerçekleştirilen işlemlerin iki ana grubu aşağıdakilerden hangisinde doğru eşleştirilmiştir?</p>
+            <ol>
+                <li>Matematik, fizik, kimya, biyoloji — Analiz işlemleri ve Tasarım işlemleri</li>
+                <li>Bilgisayar bilimi, yönetim bilimi, ekonomi, bilişim — Esas işlemler (Gereksinim analizi, Tasarım, Kodlama, Test, Bakım) ve Destek işlemler (Proje yönetimi, Kalite yönetimi, Yazılım konfigürasyon yönetimi, Risk yönetimi)</li>
+                <li>Hukuk, sosyoloji, psikoloji, işletme — İç kalite işlemleri ve Dış kalite işlemleri</li>
+                <li>Bilgisayar bilimi, donanım, ağ, siber güvenlik — Statik işlemler ve Dinamik işlemler</li>
+                <li>Ekonomi, maliye, muhasebe, pazarlama — Fizibilite işlemleri ve Kapanış işlemleri</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>24. Çalışma dökümanının 4. sayfasında "Yazılım Geliştirme Süreçleri" altında yer alan "1. Waterfall (klasik süreç)" ve "4. Unified Process Model" süreçlerinin alt aşamaları karşılaştırıldığında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Inception phase ve Elaboration phase, Waterfall modelinin ilk iki aşamasıdır.</li>
+                <li>Requirement analysis ve System design, Unified Process Model'in son iki aşamasıdır.</li>
+                <li>Implementation ve Operation and Maintenance, Unified Process Model'in aşamalarıdır.</li>
+                <li>Her iki model de Planning, Design, Coding ve Test aşamalarından oluşur.</li>
+                <li>Waterfall modeli Requirement analysis, System design, Implementation, Integration and Development, Operation and Maintenance aşamalarından; Unified Process Model ise Inception, Elaboration, Construction ve Transition fazlarından oluşur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>25. Çalışma dökümanında "Agility (Çevik) Principles" başlığı altında belirtilen hedefler ile çevik bir yaklaşım olan "Extreme Programming"in dört temel süreç adımı aşağıdakilerden hangisinde doğru eşleştirilmiştir?</p>
+            <ol>
+                <li>Hedefler: Değerlendirilebilir yazılımı müşteriye daha hızlı dağıtmak, değişen gereksinimlere kolay uyum sağlamak, yazılımı kullanacak işletmedeki kişilerin ekip içinde çalışmasını sağlamak, kişileri motive edecek yapı, basit başla ve zenginleştir — XP Adımları: Planning, Design, Coding, Test</li>
+                <li>Hedefler: Uzun vadeli ince planlar yapmak, statik değerlendirmeyi artırmak — XP Adımları: Analiz, Tasarım, Gerçekleme, Bakım</li>
+                <li>Hedefler: Yoğun dokümantasyon üretmek, büyük savunma projelerini yönetmek — XP Adımları: Planning, Risk Analysis, Engineering, Evaluate</li>
+                <li>Hedefler: Bireysel ölçütleri herkese açmak, maliyetleri gizlemek — XP Adımları: Inception, Elaboration, Construction, Transition</li>
+                <li>Hedefler: Değişiklik taleplerini reddetmek, müşteriyi süreçten uzak tutmak — XP Adımları: Anlama, Tanımlama, Planlama, Çalıştırma</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>26. Bir proje yöneticisi planlama yaparken; projenin sınırlarını belirlemiş ("Nereye gideceğinizi bilmezseniz kaybolursunuz"), müşteriyi planlama eylemlerine katmış ("Öncelikleri, sınırları ve zamanlamayı müşteri belirler") ve gerçekçi olmuştur. Ancak kestirimlerde bulunurken bilginin kapsamını, doğruluğunu ve belirginliğini dikkate almamış; ayrıca planın aşamalarına teknik, mali, kişisel ve politik risk değerlendirmesini eklememiştir. Bu yönetici hangi iki planlama ilkesini ihlal etmiştir?</p>
+            <ol>
+                <li>Planların ölçeği — Planın gidişini takip edin</li>
+                <li>Kalite güvence eylemlerini tanımlayarak plana ekleyin — Değişikliğin nasıl kabul edileceğini sözleşmeye bağlayın</li>
+                <li>Projenin sınırlarını belirleyin — Müşteriyi planlama eylemlerine katın</li>
+                <li>Bildiklerinizi kullanarak kestirimlerde bulunun — Planın her aşamasına risk değerlendirmesini ekleyin</li>
+                <li>Gerçekçi olun — Planların ölçeği</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>27. Planlama ilkeleri kapsamında yer alan "Planların ölçeği" kuralı ile kalite ve değişiklik yönetimine ilişkin planlama ilkeleri aşağıdakilerden hangisinde doğru ifade edilmiştir?</p>
+            <ol>
+                <li>İnce ayrıntılı planlar uzun vadeli, genel ayrıntılı planlar kısa vadelidir; kalite eylemleri plandan çıkarılır.</li>
+                <li>Zaman ilerledikçe ince ayrıntıdan genel ayrıntıya geçilir; değişikliklerin kabulü sözlü anlaşmaya bırakılır.</li>
+                <li>İnce ayrıntılı planlar daha kısa vadeli, genel ayrıntılı planlar daha uzun vadelidir ve zaman ilerledikçe genel ayrıntıdan ince ayrıntıya geçilir; kalite güvence eylemleri tanımlanarak plana eklenir ve değişikliğin nasıl kabul edileceği müşteri ile sözleşmeye bağlanır.</li>
+                <li>Tüm planlar vadeden bağımsız olarak aynı ölçekte tutulur ve planın gidişatı proje sonuna kadar takip edilmez.</li>
+                <li>Kalite güvence eylemleri yalnızca bakım aşamasında tanımlanır ve değişiklik sözleşmesi yalnız alt yüklenicilerle yapılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>28. Proje yönetiminde gerçekleştirilen "Proje Ölçümü" ve "Süreç Ölçümü" kavramları karşılaştırıldığında; hangisi teknik düzey odaklı olup iç kalite ölçütlerini yüksek tutmak ve yazılım geliştirme ekibini iyiye yönlendirmek amacıyla yazılımı ölçer; hangisi ise yönetimsel düzey odaklı olup dış kalite ölçütlerine yönelerek tüm aşamalarda tutulan istatistiklerle süreçleri iyileştirir?</p>
+            <ol>
+                <li>Teknik odaklı: Süreç Ölçümü — Yönetimsel odaklı: Proje Ölçümü</li>
+                <li>Teknik odaklı: Bireysel Ölçüm — Yönetimsel odaklı: Fizibilite Ölçümü</li>
+                <li>Teknik odaklı: Dış Ölçüm — Yönetimsel odaklı: İç Ölçüm</li>
+                <li>Teknik odaklı: Statik Ölçüm — Yönetimsel odaklı: Dinamik Ölçüm</li>
+                <li>Teknik odaklı: Proje Ölçümü — Yönetimsel odaklı: Süreç Ölçümü</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>29. Proje yönetiminde "Kalite ile ilgili etkenler" incelendiğinde; (I) Çalışanların yetenek ve istekliliği, (II) Karmaşıklıkla artan zorluk düzeyinin takımın maneviyatını kırabilmesi, (III) Yazılım geliştirme araçları ve donanım bileşenlerinin kalitesi, (IV) Olgunluk, yeterlilik, etkinlik ve eğitimsel belgeler, (V) Müşterinin iletişim/işbirliği yeteneği ile iş akışı kuralları ve şirket kültürü unsurlarının ait olduğu başlıklar sırasıyla hangileridir?</p>
+            <ol>
+                <li>Kişiler — Ürün — Teknoloji — Kalite — Çevresel koşullar (Müşterinin özellikleri ve İş koşulları)</li>
+                <li>Ürün — Kişiler — Kalite — Teknoloji — Proje düzeyi</li>
+                <li>Kişiler — Teknoloji — Ürün — Çevresel koşullar — Kalite</li>
+                <li>Kalite — Ürün — Kişiler — Teknoloji — Bireysel düzey</li>
+                <li>Çevresel koşullar — Teknoloji — Kalite — Ürün — Kişiler</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>30. Ölçüt toplama ve gizlilik düzeyleri kapsamında; bireysel düzeyin kişiye, takım düzeyinin takıma, proje düzeyinin tüm çalışanlara özel olması kuralının yanı sıra "Gizlilik düzeyi tartışması" altında vurgulanan iki temel ilke aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Denklerin birbirlerinin ölçütlerini izleyebilmesi ve amacın çalışanları ödüllendirmek veya cezalandırmak olması</li>
+                <li>Üstün, astların ölçütlerini izleyebilmesi ancak denklerin birbirlerinin ölçütlerini görememesi; amacın insanları utandırmak, övmek veya tehdit etmek olmaması</li>
+                <li>Astların üstlerin ölçütlerini denetleyebilmesi ve bireysel verilerin müşteriye açık tutulması</li>
+                <li>Tüm ölçütlerin şirket genelinde şeffaf biçimde ilan edilmesi ve rekabet amacıyla kullanılması</li>
+                <li>Üstlerin astların ölçütlerini görememesi ve ölçütlerin yalnızca sözleşme kapanışında kullanılması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>31. Süreç ölçütlerinden "Hata Giderme Etkinliği (HGE)"nin hesaplanma mantığı ve değişkenleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Yalnızca projenin toplam yatırım tutarının yıllık nakit akışına bölünmesiyle elde edilir.</li>
+                <li>Ürünün müşteriye tesliminden önce bulunan hata sayısının (TÖ), teslim öncesi ve teslim sonrası bulunan toplam hata sayısına (TÖ + TS) oranıdır; ayrıca TÖ ve TS yerine yazılım geliştirme sürecinin ardışıl adımları olan A(i) ve A(i+1) (örneğin çözümlemede bulunan hata sayısı ve tasarımda bulunan çözümleme kaynaklı hata sayısı) kullanılabilir.</li>
+                <li>Teslim sonrası bulunan hata sayısının toplam proje boyutuna bölünmesiyle hesaplanan bir bakım ölçütüdür.</li>
+                <li>Bir hatanın bulunması ile giderilmesi arasında geçen sürenin toplam çalışma saatine oranıdır.</li>
+                <li>Yalnızca güvenlik açıklarının ciddilik düzeylerinin birbirine çarpılmasıyla elde edilen statik bir değerdir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>32. Süreç ölçütleri arasında yer alan "Doğruluk", "Bakım Kolaylığı" ve "Güvenlik" ölçütlerinden hangisi bulunan hata sayısının proje boyutuna oranını, hangisi bir hatanın bulunması ile giderilmesi arasında geçen zamanı ve hangisi bulunan güvenlik açıkları ile açıkların ciddilik düzeyleri üzerindeki ölçümleri ifade eder?</p>
+            <ol>
+                <li>Hata sayısının proje boyutuna oranı: Doğruluk — Hatanın bulunması ile giderilmesi arasındaki zaman: Bakım Kolaylığı — Güvenlik açıkları ve ciddilik düzeyleri ölçümü: Güvenlik</li>
+                <li>Hata sayısının proje boyutuna oranı: Bakım Kolaylığı — Hatanın bulunması ile giderilmesi arasındaki zaman: Doğruluk — Güvenlik açıkları ve ciddilik düzeyleri ölçümü: HGE</li>
+                <li>Hata sayısının proje boyutuna oranı: Güvenlik — Hatanın bulunması ile giderilmesi arasındaki zaman: Doğruluk — Güvenlik açıkları ve ciddilik düzeyleri ölçümü: Bakım Kolaylığı</li>
+                <li>Hata sayısının proje boyutuna oranı: HGE — Hatanın bulunması ile giderilmesi arasındaki zaman: Güvenlik — Güvenlik açıkları ve ciddilik düzeyleri ölçümü: Doğruluk</li>
+                <li>Hata sayısının proje boyutuna oranı: Doğruluk — Hatanın bulunması ile giderilmesi arasındaki zaman: Güvenlik — Güvenlik açıkları ve ciddilik düzeyleri ölçümü: Bakım Kolaylığı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>33. Risk yönetiminde uygulanan "Sonradan (Reactive)" ve "Önceden (Proactive)" taktikler ile risk tanımında üzerinde uzlaşılan üç temel özellik aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Reactive: Riskleri gerçekleşmeden önlemek — Proactive: Risk gerçekleşince çözmek — Özellikler: Kesinlik, Kazanç, Geçmiş</li>
+                <li>Reactive: Riskleri yok saymak — Proactive: Riskleri ertelemek — Özellikler: Belirlilik, Maliyet, Şimdiki zaman</li>
+                <li>Reactive: Risk bilgi sayfası yazmak — Proactive: Sözleşme kapatmak — Özellikler: Bütçe, Süre, Kapsam</li>
+                <li>Reactive: Risk gerçekleşince çözmek — Proactive: Riskleri daha gerçekleşmeden önlemeye çalışmak — Uzlaşılan özellikler: Olasılık (%100 olmayan), Kayıp (istenmeyen sonuçlar) ve Gelecek</li>
+                <li>Reactive: Alternatif plan hazırlamak — Proactive: Yalnızca gerçekleşen sorunları kaydetmek — Özellikler: Olasılık, Kar, Gelecek</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>34. Genel risk çeşitlerinden "Proje riskleri" ile "Teknik riskler" karşılaştırıldığında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Proje riskleri yalnızca pazar talebini etkiler; teknik riskler ise yalnızca satış ekibinin yetkinliğini etkiler.</li>
+                <li>Bütçe, zaman ve personel riskleri teknik risktir; çözümleme, tasarım, gerçekleme ve bakım aşamaları ile ilgili riskler proje riskidir.</li>
+                <li>Proje riskleri (bütçe, zaman, personel vb.) proje planını tehdit eder ve gerçekleşirse zamanlama ileri tarihlere sarkar, maliyet artar; Teknik riskler (çözümleme, tasarım, gerçekleme, bakım ve son teknoloji ürünler) üretilen yazılımın kalitesini ve zamanında bitirilmesini etkiler, gerçekleşirse gerçekleme zorlaşır veya imkansızlaşır.</li>
+                <li>Son teknoloji ürünlerdeki bug varlığı, dokümantasyon eksikliği ve teknolojinin geleceğiyle ilgili sorular yalnızca proje bütçe riski sayılır.</li>
+                <li>Teknik riskler gerçekleştiğinde yazılımın kalitesi ve gerçeklemesi hiç etkilenmez, yalnızca pazarlama stratejisi değişir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>35. Çalışma dökümanında "MIS/MBA konuları!" olarak belirtilen "İş riskleri" kapsamında yer alan "Pazar riskleri" ve "Satış riskleri" hangi temel soruları sorgulamaktadır?</p>
+            <ol>
+                <li>Bug'lar var mı? — Dokümantasyonu tam mı?</li>
+                <li>Bütçe yetecek mi? — Kilit personel projeden ayrılacak mı?</li>
+                <li>İş listesi ve tahminler tutuyor mu? — Alt yükleniciler kontrol edilebiliyor mu?</li>
+                <li>Yeni bir yazılım mı? — Mevcut yazılıma yapılan bir ek mi?</li>
+                <li>Pazar riskleri: Ürüne talep olur mu? (Ör: Tıraş bıçağı, tıraş makinesi) — Satış riskleri: Pazarlama ekibi ürünü nasıl satacağını biliyor mu?</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>36. Risk işleme ve risk tablosu oluşturma sürecinde; tüm ekibin olası riskleri adlandırması, çeşitlerini (proje, teknik, iş) ve uzmanlık alt türlerini belirlemesi, olasılıklarını (düşük, orta, yüksek) ve etki büyüklüklerini ("küçük bir sıyrık, hadi gayret, siz beni bırakın / küçük kıyamet, büyük kıyamet") değerlendirerek "Id, ad, çeşit, olasılık, etki" tablosunu yapmasından sonra atılan son iki adım nedir?</p>
+            <ol>
+                <li>Listenin bir yerden sonra kesilmesi (düşük olasılık ve etkilerin atılması) ve ele alınacak riskler için risk hakkında bilgiler, önleme yolları ve önlenemeyen riskler için alternatif planlar içeren risk bilgi sayfalarının oluşturulması</li>
+                <li>Düşük olasılıklı risklerin listenin en başına alınması ve yüksek olasılıklı risklerin tablodan silinmesi</li>
+                <li>Risk bilgi sayfalarının yalnızca gerçekleşmiş sorunlar için proje kapandıktan sonra doldurulması</li>
+                <li>Tablodaki tüm risklerin olasılıklarının eşitlenmesi ve alternatif planların iptal edilmesi</li>
+                <li>Risk tablosunun müşteri kabul testleri sırasında imha edilerek arşivden çıkarılması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>37. Bir çalışmanın "Proje" olup olmadığını belirleyen dört temel özellik ile "Başarılı bir proje"yi tanımlayan dört bileşenli üçgen modeli aşağıdakilerden hangisinde doğru ifade edilmiştir?</p>
+            <ol>
+                <li>Proje Özellikleri: Süresiz olma, rutin tekrarlanma, tek adımlı olma, yenilik içermeme — Üçgen: People, Problem, Process ve merkezde Product</li>
+                <li>Proje Özellikleri: Alt aktiviteleri olan, başlangıç ve bitiş süresi olan, bir yenilik içeren, bir hedefi olan — Başarılı Proje Üçgeni: Köşelerde Budget, Schedule, Scope ve üçgenin ortasında Quality</li>
+                <li>Proje Özellikleri: Alt aktiviteleri olma, bütçesiz olma, hedefsiz olma, belirsiz süreli olma — Üçgen: Analiz, Tasarım, Kodlama ve merkezde Test</li>
+                <li>Proje Özellikleri: Yalnızca yeni teknoloji kullanma ve kısıt barındırmama — Üçgen: WBS, PERT, Gantt ve merkezde CPM</li>
+                <li>Proje Özellikleri: Başlangıç ve bitiş süresi olma, alt aktivitesi olmama — Üçgen: Fizibilite, Planlama, Çalıştırma ve merkezde Kapanış</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>38. Jolyon Hallows'un beş aşamalı proje yönetimi sürecinin ("Projeyi anlama → Projeyi tanımlama → Projeyi planlama → Projeyi çalıştırma → Projenin kapatılması") ilk aşaması olan "Projeyi anlama (Understanding the Project)" adımının kapsamı aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Yalnızca Gantt ve PERT diyagramlarının çizilmesi ve aktivite bağımlılıklarının kurulması</li>
+                <li>Sadece kullanıcı kabul testlerinin yapılması ve açık tedarikçi sözleşmelerinin sonlandırılması</li>
+                <li>Yalnızca alt yüklenicilerle ilişkilerin kontrol edilmesi ve düzenli ekip toplantılarının yapılması</li>
+                <li>Fizibilite çalışması niteliğinde olup; projenin oyuncuları, gerekçesi, background'unun anlaşılması, getirisi, müşteri öncelikleri, cost-benefit durumu, payback period, başabaş noktası ve net present value (NPV) konularını kapsar.</li>
+                <li>Sadece yazılımın kodlanması, veri tabanının oluşturulması ve bütünlük testlerinin tamamlanması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>39. Fizibilite çalışması kapsamında değerlendirilen "Payback period (Geri ödeme süresi)" ve Maliyet - Birim (Yıl) grafiğindeki "Başabaş noktası" kavramları hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Payback period projenin toplam süresini; başabaş noktası ise kodlamanın bittiği milestone tarihini gösterir.</li>
+                <li>Payback period yıllık nakit akışının yatırım tutarına bölünmesiyle bulunur; başabaş noktası ise bütçenin tükendiği anı gösterir.</li>
+                <li>Payback period projenin kendini ödemesi süresidir (Yatırım Tutarı / Yıllık Nakit Akışı); başabaş noktası ise Maliyet-Birim (Yıl) grafiğinde proje maliyetinin satışlar ile ne zaman denk geldiğini gösterir.</li>
+                <li>Her iki kavram da yalnızca projenin kapatılması aşamasında arşivleme amacıyla kullanılan kalite ölçütleridir.</li>
+                <li>Başabaş noktası teslim öncesi hataların teslim sonrası hatalara eşitlendiği noktayı ifade eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>40. Çalışma dökümanının 8. sayfasında yer alan "Project Background" başlığı altındaki üç soru ile "Projeyi tanımlama" aşamasındaki "Projede teslim edilecekler nelerdir?" başlığı altındaki üç temel çıktı aşağıdakilerden hangisinde doğru eşleştirilmiştir?</p>
+            <ol>
+                <li>Project Background: Ne?, Ne kadar?, Ne zaman? — Teslim edilecekler: WBS, PERT, Gantt</li>
+                <li>Project Background: Bug var mı?, Dokümantasyon tam mı?, Teknoloji yaşayacak mı? — Teslim edilecekler: SRS, Kod, Test</li>
+                <li>Project Background: İş listesi tutuyor mu?, Risk yönetiliyor mu?, Kalite yönetiliyor mu? — Teslim edilecekler: UAT, Kapanış raporu, Arşiv</li>
+                <li>Project Background: Kim?, Nerede?, Nasıl? — Teslim edilecekler: Bütçe, Zaman çizelgesi, Kapsam</li>
+                <li>Project Background: Yeni bir yazılım mı yoksa zaten olan bir yazılıma yapılan bir şey mi?, Projede müşteri öncelikleri nelerdir?, Proje başarı göstergeleri nelerdir? — Teslim edilecekler: Proje planı, İş tanımı, Cost-benefit analizi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>41. "Projeyi tanımlama" aşamasında teslim edilecekler ve bunların nasıl gözden geçirileceği belirlendikten sonra ele alınan diğer dört temel konu aşağıdakilerden hangisinde eksiksiz verilmiştir?</p>
+            <ol>
+                <li>Sorunun tanımlanması, çözüm yolunun karşılaştırılması, organizasyon ve zamanlama</li>
+                <li>Riskleri tanımlama, kabul ve kısıtlar, kalite planı ve işgücü maliyet tahmini</li>
+                <li>Kullanıcı kabul testleri, eğitim teslimi, sözleşme kapanışı ve kazanılan dersler</li>
+                <li>Bireysel düzey, takım düzeyi, proje düzeyi ve gizlilik tartışması</li>
+                <li>Proje ve sistem alanı nedir (projeye ne dahil ne dahil değil'in anlaşılması), müşteri organizasyonu yapısının tanımlanması, gözden geçirme ve kabul, SDLC (Software Development Life Cycle) türünün belirlenmesi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>42. 12 adımlı "Proje Planlanması" sürecinin ilk 6 adımı kendi içindeki mantıksal sırasıyla aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>1. Gantt diyagramı → 2. PERT diyagramı → 3. Proje bütçesi → 4. Milestone'lar → 5. İletişim planı → 6. Riskler</li>
+                <li>1. İşgücü maliyet tahmini → 2. Bağımlılıklar → 3. Aktiviteler listesi → 4. Kalite planı → 5. Kabul ve kısıtlar → 6. Riskler</li>
+                <li>1. Riskleri tanımlama → 2. Proje kabul ve kısıtlar tanımlanır → 3. Kalite nasıl yönetileceği belirlenir, kalite planı belirlenir → 4. Aktiviteler listesi, ne kadar sürecek ve ne kadar adam-ay gerekli karar verilir → 5. Aktiviteler arasında bağlılıklar tanımlanır → 6. İşgücü maliyet tahmini tanımlanır</li>
+                <li>1. Fizibilite → 2. Başabaş noktası → 3. SDLC seçimi → 4. Müşteri organizasyonu → 5. WBS → 6. Sözleşme kapanışı</li>
+                <li>1. Kalite planı → 2. Riskler → 3. Proje bütçesi → 4. İletişim planı → 5. Milestone'lar → 6. Kabul ve kısıtlar</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>43. 12 adımlı "Proje Planlanması" sürecinin ikinci yarısını oluşturan 7, 8, 9, 10, 11 ve 12. adımlar sırasıyla aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>7. Proje milestone'ları belirlenir → 8. Projenin adımları ve aralarındaki ilişkilerin belirtildiği Gantt diyagramının oluşturulması → 9. Aktivitelerin ilişkilerinin daha iyi belirtildiği PERT diyagramının oluşturulması → 10. Proje bütçesinin hazırlanması → 11. Gerçekleştirme ve tamamlama adımında nasıl çalışılacağı belirtilir → 12. İletişim planı oluşturulması ve yazılması</li>
+                <li>7. PERT diyagramı → 8. Gantt diyagramı → 9. Milestone'lar → 10. İletişim planı → 11. Proje bütçesi → 12. Kalite planı</li>
+                <li>7. Proje bütçesi → 8. İşgücü maliyeti → 9. Gantt diyagramı → 10. PERT diyagramı → 11. İletişim planı → 12. Arşivleme</li>
+                <li>7. İletişim planı → 8. Milestone'lar → 9. Proje bütçesi → 10. Gantt diyagramı → 11. PERT diyagramı → 12. UAT</li>
+                <li>7. Aktivite bağımlılıkları → 8. Adam-ay kararı → 9. Kalite planı → 10. Risk tanımlama → 11. Bütçe → 12. İletişim planı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>44. Proje planlamasında işlerin alt kırılımlara ayrıldığı yapı ile aktiviteler arasında tanımlanan üç temel bağımlılık türü aşağıdakilerden hangisinde doğru eşleştirilmiştir?</p>
+            <ol>
+                <li>SRS — Top-down, Bottom-up, Middle-out</li>
+                <li>Work breakdown structure (WBS) — Finish-start, Finish-finish, Start-start</li>
+                <li>CASE — Early-start, Late-start, Slack-time</li>
+                <li>SDLC — Input-output, Process-control, Feedback</li>
+                <li>NPV — Reactive, Proactive, Iterative</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>45. Bir proje yöneticisi tahminleme yaparken; farklı sistemlerin birleştirilmesi, projede ilk kez kullanılacak yeni bir teknoloji ve ekibin alışık olmadığı yeni bir geliştirme metodolojisi nedeniyle tahminlerin sapma tehlikesiyle karşılaşmıştır. Jolyon Hallows'a göre bu üç unsur hangi başlık altında toplanmaktadır?</p>
+            <ol>
+                <li>Proje Kabulleri (Assumptions)</li>
+                <li>Süreç Ölçütleri (Process Metrics)</li>
+                <li>Çevresel Koşullar (Environmental Factors)</li>
+                <li>Tahminlemede Tehlikeli Alanlar (Integration, New Technology, Methodologies)</li>
+                <li>Destek İşlemler (Supporting Processes)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>46. Çalışma dökümanının 8. sayfasında yer alan "Proje planında neler olmalıdır?" sorusunun altında sıralanan dört temel unsur aşağıdakilerden hangisinde eksiksiz verilmiştir?</p>
+            <ol>
+                <li>Kullanıcı hikayeleri, birim testler, müşteri geri beslemesi ve sistem metaforu</li>
+                <li>Payback period, başabaş noktası, net present value ve cost-benefit analizi</li>
+                <li>Proje kabulleri (assumptions - baştan kabul edilen durumlar, varsayımlar), Proje kısıtları (constraints), Proje organizasyonu, Proje roller ve sorumlulukları</li>
+                <li>Hata sayısı, hata giderme etkinliği, doğruluk ve bakım kolaylığı</li>
+                <li>Kullanıcı kabul testleri, resmi kabul, kazanılan dersler ve arşivleme</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>47. Proje yönetiminin dördüncü aşaması olan "Projenin Çalıştırılması"nda proje yöneticisinin süreci denetlemek için kendine sorduğu 7 kontrol sorusunun tamamı hangi seçenekte doğru özetlenmiştir?</p>
+            <ol>
+                <li>Projenin oyuncuları kim?, Gerekçesi ne?, Getirisi ne?, Başabaş noktası ne zaman?, NPV nedir?, Yeni yazılım mı?, Başarı göstergeleri neler?</li>
+                <li>Teslim edilecekler neler?, Nasıl gözden geçirilecek?, Sistem alanı ne?, Müşteri organizasyonu nasıl?, Kabul kriteri ne?, SDLC türü ne?, WBS nasıl?</li>
+                <li>Bug var mı?, Dokümantasyon tam mı?, Teknolojiyi anladık mı?, Teknoloji yaşayacak mı?, Ürüne talep olur mu?, Satış ekibi biliyor mu?, Kesme çizgisi nerede?</li>
+                <li>UAT yapıldı mı?, Canlıya geçildi mi?, Eğitim verildi mi?, Sözleşme kapandı mı?, Retrospektif yapıldı mı?, Rapor sunuldu mu?, Arşivlendi mi?</li>
+                <li>İş listesi, bütçe ve tahminler tutuyor mu?, Riskleri yönetebiliyor muyum?, Kaliteyi yönetebiliyor muyum?, Herhangi bir olumsuzlukla karşılaştığımda bunu yönetebiliyor muyum?, Alt yüklenicilerle ilişkileri kontrol edebiliyor muyum?, Müşterinin beklentilerini anlayabiliyor muyum?, Ekip toplantılarını düzenli yapabiliyor muyuz?</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>48. "Projenin Tamamlanması" aşamasında uygulanan ilk üç adımda; (I) Müşteri veya son kullanıcıların yazılımı gerçek senaryolarla test etmesi ve onaylanan sistemin canlı ortama (production) taşınması, (II) Kullanıcı kılavuzları, sistem mimari belgeleri ve kaynak kodların teslim edilip bakım ve destek ekiplerine gerekli eğitimlerin verilmesi, (III) Teslimatların şartnameye uygun tamamlandığına dair müşteriden resmi kabul onayı alınması ve açık tedarikçi sözleşmelerinin sonlandırılması işlemleri sırasıyla hangi başlıklar altında yürütülür?</p>
+            <ol>
+                <li>Kazanılan Dersler — Proje Kapanış Raporu — Arşivleme ve Kaynakların Dağıtılması</li>
+                <li>Kullanıcı Kabul Testleri (UAT) ve Canlıya Geçiş — Eğitim ve Dokümantasyon Teslimi — Resmi Kabul ve Sözleşme Kapanışı</li>
+                <li>Bütünlük Testi — Sistem Testi — Kullanıcı Testi</li>
+                <li>Gözden Geçirme ve Kabul — Kalite Planı — İletişim Planı</li>
+                <li>Resmi Kabul ve Sözleşme Kapanışı — Kullanıcı Kabul Testleri (UAT) — Eğitim ve Dokümantasyon Teslimi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>49. "Projenin Tamamlanması" aşamasında uygulanan son üç adımda; (I) Ekiple değerlendirme toplantısı yapılarak projede iyi işleyen süreçler, yaşanan aksaklıklar ve gelecek projeler için çözüm önerilerinin raporlanması, (II) Planlanan ile gerçekleşen bütçe, süre ve kapsam verilerini karşılaştıran nihai performans raporunun üst yönetime ve sponsora sunulması, (III) Tüm proje dokümanlarının kurumsal bilgi tabanına kaydedilmesi, bütçe hesaplarının kapatılması ve ekip üyelerinin yeni projelere atanması işlemleri sırasıyla hangi başlıklar altında yürütülür?</p>
+            <ol>
+                <li>Kullanıcı Kabul Testleri (UAT) — Eğitim ve Dokümantasyon Teslimi — Resmi Kabul</li>
+                <li>Proje Kapanış Raporunun Hazırlanması — Kazanılan Dersler — Resmi Kabul ve Sözleşme Kapanışı</li>
+                <li>Arşivleme ve Kaynakların Dağıtılması — Proje Kapanış Raporunun Hazırlanması — Kazanılan Dersler</li>
+                <li>Kazanılan Dersler (Retrospektif) — Proje Kapanış Raporunun Hazırlanması — Arşivleme ve Kaynakların Dağıtılması</li>
+                <li>Eğitim ve Dokümantasyon Teslimi — Arşivleme ve Kaynakların Dağıtılması — Proje Kapanış Raporu</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>50. Çalışma dökümanının tamamı ve Jolyon Hallows'un proje yönetimi çerçevesi bütünsel olarak değerlendirildiğinde, aşağıda verilen kavram ve ait olduğu kategori eşleştirmelerinden hangisi yanlıştır?</p>
+            <ol>
+                <li>Yazılım konfigürasyon yönetimi: Yazılım geliştirme sürecindeki Esas İşlemlerden biridir.</li>
+                <li>Evaluating / Project Evaluation: Spiral Modelin dört temel döngü fazından biridir.</li>
+                <li>Elaboration phase: Unified Process Model'in dört fazından biridir.</li>
+                <li>Devam ettirilebilir hız (40 saat / hafta): XP (eXtreme Programming) özelliklerinden biridir.</li>
+                <li>Kazanılan Dersler (Retrospektif): Projenin Tamamlanması aşamasındaki adımlardan biridir.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="answer-key">
+        <h2 style="text-align: center; font-size: 9pt; margin-bottom: 8px;">CEVAP ANAHTARI (SINAV - XI)</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td>1. D</td><td>11. A</td><td>21. C</td><td>31. B</td><td>41. E</td>
+            </tr>
+            <tr>
+                <td>2. B</td><td>12. E</td><td>22. D</td><td>32. A</td><td>42. C</td>
+            </tr>
+            <tr>
+                <td>3. E</td><td>13. C</td><td>23. B</td><td>33. D</td><td>43. A</td>
+            </tr>
+            <tr>
+                <td>4. A</td><td>14. D</td><td>24. E</td><td>34. C</td><td>44. B</td>
+            </tr>
+            <tr>
+                <td>5. C</td><td>15. B</td><td>25. A</td><td>35. E</td><td>45. D</td>
+            </tr>
+            <tr>
+                <td>6. B</td><td>16. E</td><td>26. D</td><td>36. A</td><td>46. C</td>
+            </tr>
+            <tr>
+                <td>7. D</td><td>17. A</td><td>27. C</td><td>37. B</td><td>47. E</td>
+            </tr>
+            <tr>
+                <td>8. A</td><td>18. C</td><td>28. E</td><td>38. D</td><td>48. B</td>
+            </tr>
+            <tr>
+                <td>9. E</td><td>19. B</td><td>29. A</td><td>39. C</td><td>49. D</td>
+            </tr>
+            <tr>
+                <td>10. C</td><td>20. D</td><td>30. B</td><td>40. E</td><td>50. A</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

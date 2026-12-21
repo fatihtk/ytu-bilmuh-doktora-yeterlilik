@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makine Öğrenmesi Doktora Yeterlilik Sınavı V3</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+        .header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+        .columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #ccc; }
+        .q { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+        .q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+        ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+        li { margin-bottom: 3px; text-align: justify; }
+        table { width: 100%; border-collapse: collapse; margin: 5px 0; }
+        th, td { border: 1px solid #000; padding: 3px; text-align: center; }
+        .svg-container { text-align: center; margin: 5px 0; }
+        .answer-key { column-span: all; margin-top: 40px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        İLERİ VERİ MADENCİLİĞİ VE MAKİNE ÖĞRENMESİ DOKTORA YETERLİLİK SINAVI<br>
+        (Resmi Kapsam: VM_all_2 ve VM-Study_Ekstra_2) - Süre: 150 Dakika
+    </div>
+
+    <div class="columns">
+        
+        <div class="q">
+            <p>1. Veri madenciliğinde Kestirim (Estimation) ve Sınıflandırma (Classification) problemlerinin hedef değişken (target variable) açısından temel farkı nedir?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde maksimize etmektedir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak iptal etmektedir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde dondurmaya çalışmaktadır.</li>
+                <li>Sınıflandırma modelleri her zaman kategorik hedefleri tahmin ederken, kestirim algoritmaları sürekli sayısal değerleri bulmayı amaçlamaktadır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak bozmaktadır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>2. Basket Analysis (Sepet Analizi) yönteminin gözetimsiz bir öğrenme türü olmasına rağmen, standart kümeleme algoritmalarından (Clustering) ayırt edici özelliği nedir?</p>
+            <ol>
+                <li>Verileri benzerliklerine göre gruplara ayırmak yerine, işlemler içerisinde birlikte görülen öğeler arası if-then kuralları üretmektir.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı ezmektir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde maksimize etmektir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak iptal etmektir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde dondurmaktır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>3. Gözetimli öğrenme algoritmalarından olan Öngörü (Prediction) işleminin, Kestirim (Estimation) işleminden ayrıldığı en temel veri analitiği boyutu aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak bozmaktadır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı ezmektedir.</li>
+                <li>Öngörü işlemleri sadece zaman boyutunu içerecek şekilde gelecekteki bir durumu veya davranışı doğrudan tahminlemektedir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde maksimize etmektedir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak iptal etmektedir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>4. Sınıflandırma algoritmaları tarafından üretilen kuralların değerlendirilmesinde kullanılan Kural Doğruluğu (Rule Accuracy) metriği tam olarak hangi oranı hesaplar?</p>
+            <ol>
+                <li>Kuralın sonucunu (THEN kısmı) doğru tahmin eden kayıtların, koşulu (IF kısmı) sağlayan kayıtlara olan oranıdır.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde dondurma oranıdır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini bozma oranıdır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri ezme oranıdır.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde maksimize etme oranıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:90%; font-size:6.5pt; margin: 0 auto;">
+                <tr><th>Müşteri ID</th><th>Lokasyon</th><th>Alışveriş Sıklığı</th><th>Premium Üye mi?</th></tr>
+                <tr><td>101</td><td>Merkez</td><td>Yüksek</td><td>Evet</td></tr>
+                <tr><td>102</td><td>Kırsal</td><td>Düşük</td><td>Hayır</td></tr>
+                <tr><td>103</td><td>Merkez</td><td>Yüksek</td><td>Hayır</td></tr>
+                <tr><td>104</td><td>Banliyö</td><td>Yüksek</td><td>Evet</td></tr>
+                <tr><td>105</td><td>Merkez</td><td>Yüksek</td><td>Evet</td></tr>
+            </table>
+            <p>5. Yukarıdaki tabloya göre "IF (Lokasyon=Merkez) VE (Alışveriş Sıklığı=Yüksek) THEN (Premium=Evet)" kuralının Kural Kapsamı (Rule Coverage) matematiksel değeri kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen kural kapsamı mutlak değer oranı tam olarak 0.20 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen kural kapsamı mutlak değer oranı tam olarak 0.40 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen kural kapsamı mutlak değer oranı tam olarak 0.60 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen kural kapsamı mutlak değer oranı tam olarak 0.80 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen kural kapsamı mutlak değer oranı tam olarak 1.00 sayısına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>6. Soru 5'te verilen tabloya ve kurala göre, "IF (Lokasyon=Merkez) VE (Alışveriş Sıklığı=Yüksek) THEN (Premium=Evet)" kuralının Kural Doğruluğu (Rule Accuracy) matematiksel değeri kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen kural doğruluğu mutlak değer oranı tam olarak 0.25 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen kural doğruluğu mutlak değer oranı tam olarak 0.33 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen kural doğruluğu mutlak değer oranı tam olarak 0.50 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen kural doğruluğu mutlak değer oranı tam olarak 0.66 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen kural doğruluğu mutlak değer oranı tam olarak 0.75 sayısına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>7. Veri madenciliğinde uzaklık hesaplamalarını dengelemek için uygulanan Min-Max Scaling (Normalizasyon) yönteminin veri seti içindeki aşırı aykırı değerlere (outliers) karşı davranış karakteristiği nasıldır?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak iptal etmektir.</li>
+                <li>Aykırı değerler formülü domine edeceği için, normal verileri çok dar bir alana sıkıştırarak dağılımı bozmaktadır.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde dondurmaktır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak bozmaktır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı ezmektir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>8. Bir özellik sütunu için minimum değer 20, maksimum değer 120 olarak ölçülmüştür. Veri setindeki 45 değeri, Min-Max formülüyle [0, 1] aralığına çekildiğinde sonuç kaç olur?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen normalize edilmiş mutlak değer tam olarak 0.15 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen normalize edilmiş mutlak değer tam olarak 0.25 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen normalize edilmiş mutlak değer tam olarak 0.35 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen normalize edilmiş mutlak değer tam olarak 0.45 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen normalize edilmiş mutlak değer tam olarak 0.55 oranına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>9. Standard Deviation Scaling (Z-Score Normalizasyonu) uygulandığında, ölçeklendirilen verinin istatistiksel ortalaması ve standart sapması teorik olarak sırasıyla hangi mutlak değerlere dönüşür?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde maksimize eder.</li>
+                <li>Dönüşüm sonucunda verinin genel aritmetik ortalaması tam 0 (sıfır), standart sapması ise tam 1 olur.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak bozar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>10. Bir veri setindeki gelir kolonu için değerler [-150, 45, 9250, -8500] şeklindedir. Decimal Scaling yöntemiyle tüm veriler [-1, 1] aralığına çekilmek istendiğinde veriler kaça bölünmelidir?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen logaritmik bölme işlemi katsayısı mutlak olarak tam 10 değerine eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen logaritmik bölme işlemi katsayısı mutlak olarak tam 100 değerine eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen logaritmik bölme işlemi katsayısı mutlak olarak tam 1000 değerine eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen logaritmik bölme işlemi katsayısı mutlak olarak tam 10000 değerine eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen logaritmik bölme işlemi katsayısı mutlak olarak tam 100000 değerine eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>11. Sürekli verileri kovalara ayırma (Binning) işlemlerinde kullanılan Equal-Depth (Frequency) yaklaşımının, Equal-Width (Distance) yöntemine kıyasla sunduğu temel istatistiksel avantaj nedir?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı ezmesidir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde maksimize etmesidir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak iptal etmesidir.</li>
+                <li>Aykırı değerlere karşı daha dirençli olması ve her kovada yaklaşık eşit sayıda eleman bulundurmasıdır.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde dondurmasıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>12. Veri düzleştirme amacıyla [10, 16, 18, 28] elemanlarını içeren bir ayrıklaştırma kovasına (bin), "Smoothing by Boundary" (Sınırlara Göre Düzleştirme) işlemi uygulandığında çıkacak yeni dizi nedir?</p>
+            <ol>
+                <li>Matematiksel düzleştirme algoritmaları çalıştırıldıktan sonra elde edilen yepyeni pürüzsüz dizi değerleri [10, 10, 10, 28] şeklindedir.</li>
+                <li>Matematiksel düzleştirme algoritmaları çalıştırıldıktan sonra elde edilen yepyeni pürüzsüz dizi değerleri [10, 10, 28, 28] şeklindedir.</li>
+                <li>Matematiksel düzleştirme algoritmaları çalıştırıldıktan sonra elde edilen yepyeni pürüzsüz dizi değerleri [10, 28, 28, 28] şeklindedir.</li>
+                <li>Matematiksel düzleştirme algoritmaları çalıştırıldıktan sonra elde edilen yepyeni pürüzsüz dizi değerleri [18, 18, 18, 18] şeklindedir.</li>
+                <li>Matematiksel düzleştirme algoritmaları çalıştırıldıktan sonra elde edilen yepyeni pürüzsüz dizi değerleri [28, 28, 28, 28] şeklindedir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>13. Box Plot (Kutu Grafiği) analiziyle aykırı değer (Outlier) tespiti yapılırken Üst Sınır (Upper Fence) hesaplaması için kullanılan standart istatistiksel formül aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak bozmaktır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı ezmektir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde maksimize etmektir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak iptal etmektir.</li>
+                <li>Üçüncü Çeyreklik (Q3) değerine, Interquartile Range (IQR) değerinin 1.5 katsayısıyla çarpımının matematiksel olarak doğrudan eklenmesidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>14. Bir veri setinin Box Plot analizinde Birinci Çeyrek (Q1) değeri 15, Üçüncü Çeyrek (Q3) değeri 45 olarak hesaplanmıştır. Bu verideki Interquartile Range (IQR) değeri kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen çeyrekler arası sapma mutlak değeri tam olarak 15 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen çeyrekler arası sapma mutlak değeri tam olarak 20 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen çeyrekler arası sapma mutlak değeri tam olarak 30 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen çeyrekler arası sapma mutlak değeri tam olarak 45 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen çeyrekler arası sapma mutlak değeri tam olarak 60 sayısına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>15. Uzaklık tabanlı (Distance-Based) aykırı değer tespit algoritmalarının, herhangi bir istatistiksel dağılım varsaymamalarına rağmen büyük veri setlerinde kullanılmasını zorlaştıran temel dezavantajı nedir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom dondurmasıdır.</li>
+                <li>Tüm noktaların birbirine uzaklığı hesaplandığı için O(N^2) karesel zaman karmaşıklığına sahip olması ve aşırı yavaşlamasıdır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak bozmasıdır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı ezmesidir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan maksimize etmesidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>16. Ortalama ve Varyans tabanlı (Z-Skoru) aykırı değer tespitinde karşılaşılan "Masking Effect" (Maskeleme Etkisi) problemi hangi istatistiksel durumun sonucunda ortaya çıkmaktadır?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak iptal etmesi sonucudur.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde dondurması otonom sonucudur.</li>
+                <li>Veri setine giren çok büyük bir aykırı değerin genel ortalama ve varyansı şişirerek diğerlerini gizlemesidir.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmasıdır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı tamamen ezmesidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>17. Gözetimli Özellik Seçimi (Supervised Feature Reduction) algoritmaları, veritabanından gereksiz (redundant) sütunları silerken hangi hedef tabanlı metrikleri değerlendirerek karar verirler?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde maksimize etmeye çalışırlar.</li>
+                <li>Hedef değişken (etiket) ile olan Bilgi Kazancı (Information Gain) veya Pearson Korelasyonu en yüksekleri seçerler.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak iptal etmeye odaklanırlar.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde bizzat doğrudan dondururlar.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozarlar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>18. Gözetimsiz boyut indirgeme yöntemi Temel Bileşenler Analizi (PCA) uygulanırken, varyans ölçümünün özelliklerin kendi sayısal büyüklüklerinden etkilenmesini önlemek için ilk atılması gereken adım nedir?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak iptal eder.</li>
+                <li>Tüm özellik sütunlarını ortalaması 0 ve standart sapması 1 olacak şekilde Z-Skoru ile standartlaştırmak gerekir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom dondurmaya çalışır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>19. Temel Bileşenler Analizi (PCA) algoritmasında, verinin varyansının en yüksek olduğu yeni eksenleri (Temel Bileşenleri) bulmak için Kovaryans matrisinin hangi değerleri hesaplanır?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozan matrislerdir.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan maksimize eden vektörlerdir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak iptal eden yapılardır.</li>
+                <li>Kovaryans matrisine ait Özdeğerler (Eigenvalues) ile bu değerlere karşılık gelen ortogonal Özvektörler (Eigenvectors) doğrusal hesaplanarak bulunur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:100%; font-size: 6.5pt;">
+                <tr><th>Maaş Aralığı</th><th>Kredi Onayı (Evet)</th><th>Kredi Onayı (Hayır)</th><th>Satır Toplamı</th></tr>
+                <tr><td>[3000-5000)</td><td>10</td><td>30</td><td>40</td></tr>
+                <tr><td>[5000-7000)</td><td>50</td><td>10</td><td>60</td></tr>
+                <tr><th>Sütun Toplamı</th><th>60</th><th>40</th><th>100</th></tr>
+            </table>
+            <p>20. Ayrıklaştırma için kullanılan Chi-Merge algoritmasında, yukarıdaki tabloya göre ilk hücrenin ([3000-5000), Evet) Beklenen Frekansı (Expected Frequency) formülüyle kaç bulunur?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen hücre beklenen frekansı mutlak değeri tam olarak 12 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen hücre beklenen frekansı mutlak değeri tam olarak 16 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen hücre beklenen frekansı mutlak değeri tam olarak 24 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen hücre beklenen frekansı mutlak değeri tam olarak 36 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen hücre beklenen frekansı mutlak değeri tam olarak 48 sayısına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>21. Chi-Merge yönteminin çalışma felsefesine göre, sürekli bir değişkenin yan yana duran iki komşu sayısal aralığı hangi istatistiksel koşul sağlandığında birleştirilir (merge)?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde bizzat otonom donduruyorsa.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozuyorsa.</li>
+                <li>Ki-Kare (Chi-Square) testi sonucunda iki aralığın sınıf frekans dağılımlarının istatistiksel olarak birbirine çok benzer olduğu kanıtlanıyorsa.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak eziyorsa.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize ediyorsa.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>22. Karar Ağaçlarında düğüm bölünmelerinin kalitesini ölçen Entropi (Entropy) formülü \( -\sum p_i \log_2(p_i) \) kullanılırken, düğümdeki verilerin %50'si A sınıfı, %50'si B sınıfı ise Entropi skoru kaç çıkar?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen entropi safsızlık mutlak değeri tam olarak 0.00 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen entropi safsızlık mutlak değeri tam olarak 0.25 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen entropi safsızlık mutlak değeri tam olarak 0.50 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen entropi safsızlık mutlak değeri tam olarak 0.75 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen entropi safsızlık mutlak değeri tam olarak 1.00 oranına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>23. Karar ağacı algoritmaları, ağacı bölerken düğüm özelliği seçimi için Bilgi Kazancı (Information Gain) metriğini kullanır. Bilgi Kazancı matematiksel olarak nasıl hesaplanmaktadır?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak iptal etmektir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaktır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaktır.</li>
+                <li>Mevcut düğümün entropisinden, özelliğe göre bölündükten sonra ortaya çıkan alt düğümlerin ağırlıklı entropilerinin toplamını doğrudan çıkarmaktır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezmektir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>24. Karar ağaçları (Decision Trees), sınıflandırma işlemi sırasında "Sürekli Sayısal Değişkenleri" (Örn: Yaş, Gelir) alt dallara bölmek (split) için algoritmik olarak nasıl bir yaklaşım sergiler?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Sürekli değerleri sıralayarak tüm olası eşik değerlerini dener ve entropiyi en fazla düşüren noktadan ikiye böler.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>25. Random Forest (Rastgele Orman) algoritması, temel aldığı tekil Karar Ağaçlarının (Decision Trees) en büyük zayıflığı olan Aşırı Öğrenme (Overfitting) riskini hangi iki teknikle otonom olarak çözer?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Veri setinden rastgele alt örneklemler çekme (Bagging) ve her düğümde sadece rastgele seçilmiş özellik kümelerini değerlendirme.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>26. C4.5 Karar Ağacı algoritması budama (Pruning) kararını verirken "Pessimistic Error" (Kötümser Hata) yaklaşımıyla Laplace Error formülü \((f+1)/(N+2)\) kullanır. Bu formülün kullanım amacı nedir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmak içindir.</li>
+                <li>Eğitim verisinde hiç görülmeyen olasılıkların hesaplamayı sıfırlamasını engellemek için hata oranına katı bir ceza payı eklemektir.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezmektir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize etmektir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal etmektir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>27. Karar Ağaçlarının topolojisini analiz ederken hesaplanan "Tree Complexity" (Ağaç Karmaşıklığı) değeri çok yüksek çıkan bir modelin, Bias-Variance (Yanlılık-Varyans) alanındaki istatistiksel konumu nedir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan donduran noktadır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozan eksendir.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Model eğitim verisindeki tüm gürültüyü ezberlediği için Eğitim Hatası (Bias) çok düşük, Varyansı ise çok yüksektir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edenlerdir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>28. Bayes Teoremi formülü \(P(C|X) = [P(X|C) * P(C)] / P(X)\) incelendiğinde, karar sürecinin başında veri setindeki sınıf oranlarına bağlı olarak hesaplanan \(P(C)\) teriminin istatistiksel adı nedir?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal edendir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Hiçbir yeni kanıt gözlemlenmeden önce sınıfın tek başına var olma ihtimalini yansıtan Öncül Olasılık (Prior Probability)'tır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>29. Bayes Teoremi formülü \(P(C|X) = [P(X|C) * P(C)] / P(X)\) incelendiğinde, yeni kanıtlar (X) ışığında sistemin en sonunda hesapladığı hedef çıktı olan \(P(C|X)\) teriminin adı nedir?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal edendir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Tüm olasılık hesaplamaları tamamlandıktan sonra, verinin sınıf olma ihtimalini temsil eden Sonsal Olasılık (Posterior Probability)'tır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>30. Naive Bayes Sınıflandırıcısının yapısındaki "Naive" (Saf) kelimesi, bu algoritmanın tüm özellik vektörleri (X) üzerinde çalışırken yaptığı hangi radikal ve basitleştirici matematiksel varsayıma dayanır?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezmesine.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize etmesine.</li>
+                <li>Hedef sınıf bilindiğinde, veri setindeki tüm özniteliklerin (değişkenlerin) birbirinden istatistiksel olarak tamamen bağımsız hareket ettiğini varsaymasına.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal etmesine.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışmasına.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>31. Bir Naive Bayes modeli karışık verilerle (hem kategorik hem sürekli sayılar) eğitilirken, Sürekli Değişkenlerin (Örn: Sıcaklık, Boy) sınıf içi olasılık hesaplamasını formüle edebilmek için hangi çözümü uygular?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmayı kullanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Sürekli verilerin o sınıf içinde Normal (Gauss) dağılım sergilediğini varsayarak ortalama ve varyans üzerinden olasılık hesaplar.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>32. Naive Bayes olasılık formülündeki Laplace Adjustment (Yumuşatma) işleminde kullanılan \((count + 1) / (count + V)\) formülünün payda kısmında yer alan V parametresi neyi temsil etmektedir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurma katsayısıdır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozma sınırıdır.</li>
+                <li>İlgili özellik sütununun (özniteliğin) veri seti içerisinde alabileceği birbirinden farklı ve eşsiz (unique) toplam değer sayısıdır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezmesidir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize etme oranıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>33. K-En Yakın Komşu (K-NN) algoritmasının bir "Lazy Learner" (Tembel Öğrenen) olarak adlandırılmasının ardında yatan temel mimari ve pratik farklılık aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal etmesidir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışmasıdır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanmasıdır.</li>
+                <li>Eğitim aşamasında matematiksel bir fonksiyon modeli üretmeyip veriyi sadece saklaması ve tüm işlemleri test anında yapmasıdır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezmesidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>34. K-NN algoritmasında uygulanan Uzaklık Ağırlıklı Oylama (Distance-Weighted Voting) yönteminde, komşu bir noktanın oylamaya katacağı istatistiksel ağırlık (w) puanı hangi matematiksel formülle belirlenir?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize etmesidir.</li>
+                <li>Ağırlık puanı, komşu noktanın hedef test noktasına olan uzaklığının karesiyle ters orantılı şekilde (1 / d^2) hesaplanır.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal etmesidir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışmasıdır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanmasıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>35. Sınıf dağılımı aşırı dengesiz (Imbalanced) olan veri kümelerinde (örn: %99 Sağlıklı, %1 Hasta), K-NN algoritmasının tahmin başarısını korumak için "Eşit Oylama" yerine neden "Ağırlıklı Oylama" tercih edilir?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Çoğunluk sınıfının kalabalıklığıyla oylamayı domine etmesini engellemek ve hedefe daha yakın olan azınlık sınıfı noktalarını korumaktır.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>36. K-NN algoritmasında komşu sayısı olan K değeri veri seti içindeki eleman sayısına (N) çok yakın devasa bir sayı seçilirse modelin doğruluğunda nasıl bir eğilim gözlemlenir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Oylamaya test noktasına çok uzak alakasız gürültü noktaları da dahil olacağı için modelin tahmin doğruluğu çöker.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>37. Sınıf Dengesizliği (Imbalanced Class) bulunan bir veri setinde "SMOTE" (Synthetic Minority Over-sampling Technique) algoritması uygulanmasının doğrudan yapısal hedefi nedir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışmaktır.</li>
+                <li>KNN algoritmasını kullanarak azınlık sınıfı elemanları arasında sentetik yeni veri noktaları üreterek sınıfların sayısal dengesini sağlamaktır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanmaktır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezmektir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize etmektir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>38. Karmaşıklık Matrisi (Confusion Matrix) üzerinden hesaplanan "Doğruluk (Accuracy)" metriği, özellikle Kredi Kartı Sahtekarlığı tespiti (%99.9 Normal, %0.1 Sahtekar) gibi durumlarda neden tek başına tamamen yanıltıcıdır?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal etmesidir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışmasıdır.</li>
+                <li>Model sahtekarları hiç bulamayıp herkese normal dese bile %99.9 başarılı görünerek asıl hedefte %100 başarısız kalmasıdır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanmasıdır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezmesidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:100%; font-size: 6.5pt;">
+                <tr><th>Tahmin\Gerçek</th><th>Pozitif</th><th>Negatif</th></tr>
+                <tr><th>Pozitif</th><td>TP = 50</td><td>FP = 25</td></tr>
+                <tr><th>Negatif</th><td>FN = 15</td><td>TN = 110</td></tr>
+            </table>
+            <p>39. Yukarıdaki Karmaşıklık Matrisine (Confusion Matrix) göre sistemin Kesinlik (Precision) metriğinin matematiksel değeri kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen Kesinlik metriği mutlak değeri tam olarak 0.50 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen Kesinlik metriği mutlak değeri tam olarak 0.66 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen Kesinlik metriği mutlak değeri tam olarak 0.77 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen Kesinlik metriği mutlak değeri tam olarak 0.88 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen Kesinlik metriği mutlak değeri tam olarak 0.99 oranına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:100%; font-size: 6.5pt;">
+                <tr><th>Tahmin\Gerçek</th><th>Pozitif</th><th>Negatif</th></tr>
+                <tr><th>Pozitif</th><td>TP = 60</td><td>FP = 30</td></tr>
+                <tr><th>Negatif</th><td>FN = 20</td><td>TN = 90</td></tr>
+            </table>
+            <p>40. Yukarıdaki Karmaşıklık Matrisine (Confusion Matrix) göre sistemin Duyarlılık (Recall / Sensitivity) metriğinin matematiksel değeri kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen Duyarlılık metriği mutlak değeri tam olarak 0.50 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen Duyarlılık metriği mutlak değeri tam olarak 0.60 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen Duyarlılık metriği mutlak değeri tam olarak 0.75 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen Duyarlılık metriği mutlak değeri tam olarak 0.85 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen Duyarlılık metriği mutlak değeri tam olarak 0.95 oranına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>41. F1-Skoru (F1-Score) metriği hesaplanırken Precision ve Recall değerlerinin basit aritmetik ortalaması yerine "Harmonik Ortalamasının" kullanılmasının istatistiksel nedeni nedir?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize etmesidir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal etmesidir.</li>
+                <li>Harmonik ortalamanın düşük olan skora karşı hassas olması sayesinde modelin iki metriği birden yüksek tutmasını zorlamasıdır.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışmasıdır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanmasıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>42. İşletme risk analizinde kullanılan Computing Cost (Hesaplama Maliyeti) formülü \((FP \times Cost_{FP}) + (FN \times Cost_{FN})\) olarak verilir. Kanser teşhisinde bu maliyetlerden hangisinin değeri teorik olarak çok daha yüksektir?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Hastayı kaçırmanın ölümcül sonuçları olacağından, Tip 2 hata maliyetinin (Cost_FN) değeri Yanlış Pozitif maliyetinden çok yüksektir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>43. ROC Eğrisi (Receiver Operating Characteristic) çizilirken grafiğin X ve Y eksenlerine sırasıyla Karmaşıklık Matrisine ait hangi iki oran değeri yerleştirilir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>X eksenine Yanlış Pozitif Oranı (FPR), Y eksenine ise Gerçek Pozitif Oranı (TPR) değerleri işaretlenerek grafiği çizilir.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>44. ROC Eğrisinde hesaplanan Eğri Altında Kalan Alan (AUC - Area Under Curve) değerinin 1.0 olması, test edilen makine öğrenmesi modeli hakkında neyi kanıtlar?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin her iki sınıfı birbirinden tamamen hatasız ayırabilen mükemmel bir ayrımsal (discriminative) güce sahip olduğunu ispatlar.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>45. Bir modelin eğitim hatasının son derece düşük olmasına rağmen, test verilerinde çok yüksek hata oranları vermesi (Overfitting), Bias-Variance bağlamında nasıl bir bölgeyi ifade eder?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Modelin veriyi ezberlemesinden kaynaklanan bu durum Düşük Yanlılık (Low Bias) ve Yüksek Varyans (High Variance) bölgesidir.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>46. Makine Öğrenmesinde Underfitting (Eksik Öğrenme) durumu yaşayan bir modelin, Bias-Variance bağlamında içinde bulunduğu teorik bölge nasıl tanımlanmaktadır?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Modelin ilişkileri öğrenemeyecek kadar basit kalmasından doğan Yüksek Yanlılık (High Bias) ve Düşük Varyans (Low Variance) bölgesidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>47. Model değerlendirme yöntemlerinden olan "Resubstitution Yöntemi"nin test için eğitim verisinin aynısını kullanmasının yol açtığı en büyük analitik zafiyet nedir?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Modelin veriyi ezberleyip ezberlemediği anlaşılamaz, ortaya çıkan düşük hata oranı tamamen sahte ve aşırı iyimser bir tablodur.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>48. Veri bölme işlemlerinde kullanılan Holdout Yönteminin (%70 Eğitim, %30 Test), K-Fold Cross Validation yöntemine kıyasla yarattığı en büyük istatistiksel sorun nedir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Ayrılan %30'luk test kısmının şans eseri çok kolay veya çok zor örneklere denk gelerek istikrarsız varyans yaratmasıdır.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>49. K-Katlamalı Çapraz Geçerleme (K-Fold Cross Validation) yönteminde her bir iterasyonda orijinal veri setinin matematiksel olarak ne kadarlık bir dilimi Test Verisi olarak kullanılır?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Veri setindeki kayıtların 1/K kadarlık parçası test için ayrılırken, kalan K-1 parçası eğitim amacıyla otonom kullanılmaktadır.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>50. Veri sayısının N olduğu bir uzayda Leave-One-Out (LOO) çapraz geçerleme uygulandığında, model eğitim ve test süreçlerini tam olarak kaç kez tekrarlamak zorunda kalır?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen döngü katsayısı mutlak olarak veri sayısının logaritması sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen döngü katsayısı mutlak olarak veri sayısının karesi sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen döngü katsayısı mutlak olarak veri sayısının yarısı sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen döngü katsayısı mutlak olarak tam N iterasyon sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen döngü katsayısı mutlak olarak N eksi 1 sayısına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>51. Eğitim verisi az olduğunda sentetik örneklem üretmek için kullanılan Bootstrap yönteminde, orijinal verinin istatistiksel limit olarak yaklaşık yüzde kaçı dışarıda kalarak (Out-of-Bag) test seti oluşturur?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen torba dışı mutlak veri payı tam olarak %15.5 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen torba dışı mutlak veri payı tam olarak %24.2 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen torba dışı mutlak veri payı tam olarak %36.8 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen torba dışı mutlak veri payı tam olarak %42.0 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen torba dışı mutlak veri payı tam olarak %63.2 oranına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>52. Uzaklık metriklerinden Minkowski formülünde derece parametresi \(p=1\) olarak atandığında elde edilen ve ızgara şeklindeki yollarda uzaklığı hesaplayan metriğin adı nedir?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal edendir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Aykırı değerlere karşı daha dayanıklı olarak bilinen L1 Normu veya Manhattan Distance (City Block) metriğidir.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>53. Minkowski formülünde \(p=2\) olan L2 Norm (Euclidean Distance), karesel bir hesaplama yaptığı için hangi özel duruma karşı aşırı derecede zayıf ve hassastır?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Karesel çarpanı nedeniyle veri setindeki büyük farkların mesafeyi domine etmesine izin vererek aşırı aykırı değerlere (outliers) yenilir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>54. Öklid uzaklığının değişkenlerin bağımsız olduğu varsayımını yıkan ve Kovaryans Matrisi (\(\Sigma\)) yardımıyla değişkenler arasındaki korelasyon (birlikte değişim) etkisini düzelten uzaklık metriği nedir?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Kovaryans matrisinin tersini formülüne dahil ederek varyansı eşitleyen ve korelasyonu yok eden Mahalanobis Uzaklık matrisidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>55. İki vektör arasındaki yönlü iz düşümü ölçen İç Çarpım (Inner Product) formülüne göre \(X = [2, 1, 0]\) ve \(Y = [4, 5, 3]\) vektörlerinin çarpım sonucu kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen iç çarpım iz düşümü mutlak değeri tam olarak 11 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen iç çarpım iz düşümü mutlak değeri tam olarak 13 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen iç çarpım iz düşümü mutlak değeri tam olarak 15 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen iç çarpım iz düşümü mutlak değeri tam olarak 21 sayısına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen iç çarpım iz düşümü mutlak değeri tam olarak 25 sayısına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>56. Sadece ikili (binary) formattaki verilerde kullanılan ve iki vektör arasında birbirine tam olarak eşleşmeyen (farklı) bitlerin miktarını toplayarak mesafe belirleyen metrik nedir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Sadece bit düzeyindeki zıtlıkları mutlak sayısal farklarla toplayarak oransal uzaklığı ifade eden Hamming Uzaklık (Distance) metriğidir.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal edendir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>57. Sepet analizinde müşterilerin binlerce ürünü almamış (0-0) olması verileri "benzer" yapmamalıdır. SMC (Simple Matching Coefficient) yerine, 0-0 negatif eşleşmelerini çıkararak çalışan metrik hangisidir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+                <li>Asimetrik ikili özelliklerde negatif-negatif eşleşmelerini önemsiz kabul ederek formülün paydasından doğrudan çıkaran Jaccard Benzerliği (Coefficient) katsayısıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>58. Kümeleme algoritmalarının kalitesi değerlendirilirken hesaplanan "Purity" (Saflık) metriği, formül olarak değerlendirme sürecine hangi dışsal (external) bilgiyi dahil ederek çalışır?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Model eğitimden bağımsız olarak oluşturulmuş, nesnelerin gerçekte hangi sınıfa ait olduğunu gösteren Ground Truth etiketlerini kullanır.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>59. Hiyerarşik Kümeleme modellerinden Agglomerative (Aşağıdan Yukarıya) yaklaşım, veri noktalarını birleştirmeye çalışırken operasyona tam olarak hangi aşamadan (durumdan) başlar?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Başlangıç anında sistemdeki her bir veri noktasının kendi başına bağımsız tek bir küme olduğu durumdan başlar.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>60. Hiyerarşik kümeleme algoritmalarında uygulanan Linkage metodlarından olan "Single Linkage" (Min Distance) kullanımının, kümelerin geometrik şekli üzerinde bıraktığı en belirgin zayıflık (deformasyon) nedir?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Aykırı noktaları yutarak birbirine bağlandığı için uzun ince şekiller oluşturan "zincirleme etkisine (chaining effect)" yol açmasıdır.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>61. Hiyerarşik kümeleri birleştirirken kullanılan "Complete Linkage" (Max Distance) yöntemi, hangi veriler baz alınarak mesafe hesabı yaptığı için aykırı değerlere (outliers) karşı son derece zayıftır?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>İki küme arasındaki mesafeyi ölçerken birbirine en uzak olan iki uç (aykırı) noktayı referans kabul etmesindendir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>62. Hiyerarşik kümelemede kümeleri birleştirmeye karar verirken, hata kareler toplamındaki artışı (varyansı) en aza indiren iki kümeyi birleştiren güçlü metrik aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>İçsel varyans kayıplarını kontrol ederek en optimize hiyerarşiyi matematiksel olarak otonom inşa eden Ward's Metodu (Varyans)'tır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>63. K-Means algoritmasının standart versiyonu, her iterasyonda mesafe hesabında "Aritmetik Ortalama" ve "Öklid" varsayımı kullandığı için hangi tarz veri setlerinde kesin olarak çuvallar?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Verilerin küresel/yuvarlak olmadığı, hilal şeklinde uzadığı veya karmaşık (non-convex) geometrik dağılımlara sahip olduğu kompleks durumlarda başarısızdır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>64. Standart K-Means bir elemanı kesinlikle sadece tek bir kümeye atarken (Hard Clustering), "K-Means with EM (GMM)" algoritması bu durumu istatistiksel olarak nasıl esnetir?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Bir noktanın her farklı kümeye belirli bir olasılık (örn: %70 A, %30 B) yüzdesiyle ait olmasını sağlar.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>65. Soft Clustering felsefesine dayanan Fuzzy C-Means algoritmalarında, bir noktanın sistemdeki tüm kümelere ait "üyelik derecelerinin (\(u_{ij}\))" matematiksel toplamı kesin olarak kaça eşittir?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen tüm olasılıksal üyelik derecelerinin toplamı mutlak olarak tam 0.50 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen tüm olasılıksal üyelik derecelerinin toplamı mutlak olarak tam 0.75 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen tüm olasılıksal üyelik derecelerinin toplamı mutlak olarak tam 1.00 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen tüm olasılıksal üyelik derecelerinin toplamı mutlak olarak tam 1.50 oranına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen tüm olasılıksal üyelik derecelerinin toplamı mutlak olarak tam 2.00 oranına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>66. SOM (Self Organizing Map) algoritmaları yüksek boyutlu karmaşık verileri 2D ızgaralara çekerken, diğer boyut indirgeme yöntemlerinden farklı olarak ağın hangi topolojik yapısını korur?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Girdi verileri arasındaki orijinal komşuluk ve yakınlık ilişkilerini koruyarak benzer verilerin haritada birbirine yakın düşmesini sağlar.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>67. Birliktelik kurallarında (Association Rules), bir \(X \rightarrow Y\) kuralı için Support (Destek) değeri, \(\frac{count(X \cup Y)}{N}\) formülüyle tam olarak neyi belirtmektedir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>İlgili ürün kombinasyonunun veri setindeki tüm alışveriş fişleri (işlemler) içerisinde yüzde kaç oranında birlikte görüldüğünün (frekansının) oranıdır.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>68. Birliktelik kurallarında "Confidence" (Güven) değeri hesaplanırken, \(\frac{count(X \cup Y)}{count(X)}\) formülünün mantığına göre, bu işlem istatistiksel literatürde hangi kavrama karşılık gelir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Sadece X ürününü almış olan müşterilerin, bu koşul altında sepetlerine Y ürününü de alma yüzdesi olan Koşullu Olasılık'tır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>69. Tüm olası kombinasyonları test etmenin aşırı maliyetli olduğu durumlarda Apriori algoritması ağacı budamak (Pruning) için hangi değişmez "Apriori Prensibini" kullanır?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Eğer küçük bir öğe kümesi sık geçmiyorsa, o öğeyi içeren daha büyük kombinasyonların da kesinlikle sık geçemeyeceği kuralıdır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <div class="svg-container">
+                <svg width="200" height="120" viewBox="0 0 200 120">
+                    <text x="90" y="15" font-size="10">Null</text>
+                    <text x="30" y="45" font-size="10">A</text>
+                    <text x="80" y="45" font-size="10" fill="red">B (Elendi)</text>
+                    <text x="140" y="45" font-size="10">C</text>
+                    <line x1="95" y1="20" x2="40" y2="35" stroke="black"/>
+                    <line x1="95" y1="20" x2="145" y2="35" stroke="black"/>
+                    <line x1="95" y1="20" x2="90" y2="35" stroke="red"/>
+                    <text x="20" y="80" font-size="10" fill="red">AB</text>
+                    <text x="60" y="80" font-size="10" fill="red">BC</text>
+                    <text x="100" y="80" font-size="10">AC</text>
+                    <line x1="90" y1="50" x2="30" y2="70" stroke="red"/>
+                    <line x1="90" y1="50" x2="70" y2="70" stroke="red"/>
+                </svg>
+            </div>
+            <p>70. Yukarıdaki Kafes (Lattice) Diyagramında Apriori algoritması çalıştırılmaktadır. B öğesi minimum support eşiğinin altında kalıp "Elendi" durumuna düştüğünde algoritma kırmızı dallara ne işlem uygular?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Apriori prensibi gereği, B'yi içinde barındıran tüm alt kırmızı dalları (AB, BC) hiç hesaplamadan direkt çöpe atıp budar.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>71. E-ticaret platformlarındaki (Örn: Amazon) "Long Tail Phenomenon" (Uzun Kuyruk Fenomeni), raf sınırı olmayan dijital ortamlarda hangi ürün grubunun devasa bir gelir yaratabileceğini ifade eder?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Çok popüler olmayan ancak sayıca binlerce olan o ufak "niş" ürünlerin toplam ciroda başı çekecek devasa hacimler üretmesidir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>72. Tavsiye sistemlerinde kullanılan "Implicit" (Kapalı) veriler, anket puanları gibi doğrudan alınan "Explicit" (Açık) verilere göre platformlar tarafından neden daha güvenilir bir maden olarak görülür?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Tıklama veya izleme süresi gibi kapalı veriler, kullanıcının eylemlerini yansıttığı için hem sayıca devasadır hem de toplanması tamamen otomatiktir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>73. Sisteme ilk defa giren ve hiçbir alışveriş veya oy geçmişi bulunmayan bir üyeye tavsiye sisteminin öneri üretememesi ve kilitlenmesi problemine ne ad verilir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Geçmiş veri matrisinin tamamen boş olmasından kaynaklı bu kilitlenme olayına literatürde Cold Start (Soğuk Başlangıç) Sorunu denmektedir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>74. Tavsiye sistemlerinden "İçerik Tabanlı Filtreleme" (Content-Based), kullanıcılara yeni ürünler önerirken matematiksel olarak hangi spesifik veri kaynaklarını eşleştirerek karar verir?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Diğer kullanıcılara bakmaksızın, sadece kullanıcının kendi geçmişte beğendiği ürünlerin "meta-data özelliklerini (örn: türü, aktörü)" analiz ederek otonom öneri sunar.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>75. İşbirlikçi Filtreleme (Collaborative Filtering) yönteminin, ürünün kendi özelliklerine (metadata) hiçbir şekilde bakmadan çalışmasını sağlayan temel felsefi çalışma mekanizması nasıldır?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Ürünleri hiç analiz etmeyip, "Seninle aynı zevk geçmişine sahip diğer kullanıcılar (komşuların) bu ürünü de beğendi" mantığıyla istatistiksel çalışır.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>76. Çok büyük boyutlu ve içi devasa boşluklarla dolu (sparse) Kullanıcı-Ürün matrisinin, SVD kullanılarak çok daha küçük ve yoğun matrislere ayrılmasına dayanan tavsiye mimarisi hangisidir?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Gizli faktörleri (Latent Factors) öğrenmeyi amaçlayan ve Netflix ödülünü kazanan efsanevi Matrix Factorization (Matris Çarpanlarına Ayırma) mimarisidir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>77. Tavsiye sistemlerinde kullanıcı benzerliğini ölçerken kullanılan standart Kosinüs (Cosine) formülünün, puanları vektörlere bağlarken görmezden geldiği için yarattığı analitik zafiyet nedir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanmasıdır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezmesidir.</li>
+                <li>Kosinüs açısı sadece eğilim yönüne baktığı için birinin 10, diğerinin 100 filme oy vermesi büyüklüğünü dikkate almayıp puanlama ölçeğini ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize etmesidir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal etmesidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>78. "Cömert" veya "Zor beğenen" oylayıcı (rater) problemini, her kullanıcının puanından kendi puanlama ortalamasını çıkarıp sıfır merkezine çekerek çözen gelişmiş benzerlik formülü hangisidir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Puanları otonom şekilde normalize ederek sapmaları dengeleyen Centered Cosine veya Pearson Correlation (Pearson Korelasyonu) olarak bilinen gelişmiş formülasyondur.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+            </ol>
+        </div>
+
+        <table style="width:100%; font-size:6.5pt;">
+            <tr><th>Kullanıcı</th><th>Ortalaması</th><th>Film-X Puanı</th><th>Benzerlik Skoru (Sim)</th></tr>
+            <tr><td>Kullanıcı A (Test)</td><td>3.0</td><td>? (Hesaplanacak)</td><td>-</td></tr>
+            <tr><td>Kullanıcı B (Komşu 1)</td><td>4.0</td><td>5.0</td><td>0.8</td></tr>
+            <tr><td>Kullanıcı C (Komşu 2)</td><td>2.0</td><td>1.0</td><td>0.6</td></tr>
+        </table>
+        <div class="q">
+            <p>79. Pearson Rating Prediction formülüne (\( r_u = \bar{r}_u + (\dots) \)) göre, yukarıdaki verilere dayanarak Kullanıcı A'nın Film-X'e vereceği tahmini puan matematiksel olarak kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen tahmini puanlama mutlak değeri tam olarak 3.14 puanına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen tahmini puanlama mutlak değeri tam olarak 3.25 puanına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen tahmini puanlama mutlak değeri tam olarak 3.35 puanına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen tahmini puanlama mutlak değeri tam olarak 3.45 puanına eşittir.</li>
+                <li>Matematiksel hesaplamalar sonucunda elde edilen tahmini puanlama mutlak değeri tam olarak 3.55 puanına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>80. Gözetimli Özellik Seçimi algoritmalarında kullanılan Standart Hata T-istatistiği (\( \frac{|\mu_A - \mu_B|}{SE} \)) formülünde, pay kısmında yer alan "Ortalamalar Arası Mutlak Farkın" büyümesi neyi ifade eder?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Ortalamalar arası fark büyüdükçe sınıflar birbirinden uzaklaşıp mükemmelce ayrılacağı için o özelliğin kalitesinin harika olduğunu ispatlar.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>81. T-istatistiği formülünün payda kısmında yer alan sınıfların kendi iç varyanslarının (Intra-class variance) matematiksel olarak sürekli büyümesi model kalitesini nasıl etkiler?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Varyans büyüdükçe aynı sınıfın elemanları kendi içinde çok dağılıp diğer sınıflarla karışacağından özelliğin ayırt edici kalitesini çökertir.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>82. Gözetimsiz Özellik İndirgeme yöntemlerinden Entropi tabanlı "Leave-One-Feature-Out" işleminde, bir özellik sistemden atıldığında genel Entropi değerinin 2.0'dan 2.0'a gelerek "hiç değişmemesi" o özellik hakkında neyi kanıtlar?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Özelliğin çıkarılması sistemdeki belirsizliği hiç etkilemediği için onun diğer özellikleri tekrarlayan tamamen gereksiz (redundant) bir sütun olduğunu ispatlar.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>83. Gözetimsiz Entropi algoritmasında, özellik sistemden dışarı atıldığında genel Entropi skoru aniden çok sert biçimde DÜŞERSE bu durum matematiksel olarak o özellik için ne mesaj verir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Sistemin bilgi miktarının düşmesi bu özelliğin devasa bir eşsiz (unique) bilgi taşıdığını, bu nedenle kesinlikle atılmaması gerektiğini kanıtlar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>84. Hedef değişken (etiket) olan ve etiketli verilerle çalışarak modeli eğiten makine öğrenmesi sınıflarına (Classification, Estimation) akademik literatürde verilen genel şemsiye terimi nedir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Hedefin bilindiği bu modelleme algoritmaları serisi literatürde bizzat "Supervised Learning" (Gözetimli Öğrenme) yöntemleri mimarisi olarak genişçe adlandırılır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>85. Uzaklık hesaplamalarında bir noktanın yarıçapı içindeki komşu sayısına bakarak çalışan "Distance-Based Outlier Detection" (Uzaklık Tabanlı Aykırı Değer Tespiti) mantığı, aykırı değeri nasıl ilan eder?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Eğer hedef noktanın belirlenen r yarıçapı içindeki komşu sayısı minimum eşiğin altında kalıyorsa onu izole bir aykırı ilan eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>86. Unsupervised Feature Selection algoritmaları, veri setindeki iki sütunun (Örn: Yaş ve Doğum Yılı) birbirleriyle aşırı yüksek korelasyonlu (korele) olduğunu tespit ettiğinde otomatik olarak hangi adımı uygular?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Bu iki özellik tamamen aynı bilgiyi taşıdığı için gereksiz işlem hacmini azaltmak adına bu sütunlardan birini sistemden direkt siler.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>87. Örneklem (Sample) İndirgeme işlemlerinde, eğer veri setindeki orijinal sınıf oranlarının (Örn: %80 Erkek, %20 Kadın) oluşturulacak küçük test örneğinde de aynı kalması isteniyorsa hangi örnekleme kullanılır?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Oranları koruyarak istatistiksel homojenliği test verisine olduğu gibi aktaran bu özel algoritmik yaklaşıma Stratified Sampling (Tabakalı Örnekleme) denir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>88. Karar ağaçlarında kök (root) veya düğüm (node) seçilirken kullanılan Greedy (Açgözlü) felsefenin "No Backtracking" (Geriye Dönüş Yok) özelliği ağaçta nasıl bir stratejik sınırlama yaratır?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>O an için anlık lokal optimumu seçtiği için ağaç ilerledikçe yapılan hatadan geri dönemeyerek global optimumu bulmayı garanti edemez.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>89. Random Forest algoritmasının tekil Karar Ağaçlarına göre çıktılar üretirken (Örn: Regression / Sayısal Tahmin yaparken) kullandığı son aşamadaki Ensemble (Topluluk) birleştirme mantığı nedir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Yüzlerce ağacın ürettiği tahmin sonuçlarını bir araya getirerek, sürekli sayısal tahminler için otonom şekilde tüm ağaçların aritmetik ortalamasını kullanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>90. K-NN algoritmasında komşuların oylarının hedefe olan uzaklıklarının karesiyle ters orantılı ($1/d^2$) çarpılmasına dayanan Uzaklık Ağırlıklı (Distance-Weighted) yaklaşım, oylamadaki "Eşitlik (Tie-Breaking)" sorununu istatistiksel olarak nasıl çözer?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Uzaklıklar ondalık uzantılı devasa spesifik ağırlıklara dönüştüğü için oyların puan toplamlarının birbirine tam olarak eşit çıkma şansını sıfırlar.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>91. Kredi Kartı sahtekarlığı tespit sistemlerinde modelin Çok Sınıflı (Multiclass) değerlendirmesi için kullanılan metrik "Özgüllük" (Specificity) ise, bu metriği bulurken kullanılan TN (True Negative) hesaplaması "A Sınıfı" için nasıl bulunur?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>A sınıfının satır ve sütunlarını matrisin dışına çıkarıp geriye kalan tüm diğer çapraz ve doğru hücreleri bizzat toplayarak hesaplar.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>92. ROC Eğrisinde çizilen grafiğin, diyagramı tam ortadan bölen 45 derecelik (diagonal) çizgiye tamamen paralel yapışık (AUC=0.5) ilerlemesi durumunda, sistemin sınıf ayırma (discriminative power) kapasitesi nedir?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Modelin rastgele tahminde (yazı-tura) bulunduğunu, hiçbir ayrım gücünün olmadığını ve algoritmik sürecin matematikte kesin olarak tamamen çöktüğünü kanıtlar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>93. Minkowski mesafesinin formülünde kuvvet p=3 ve sonsuza yaklaşan (\(p \rightarrow \infty\)) durumlarda aldığı özel şekil, formülü sadece en büyük eksen farkına (maksimum) kilitleyerek hangi mesafeye dönüştürür?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Minkowski formülünde sonsuz limitine yaklaşıldığında L-Max normu formuna bürünerek tüm mesafeleri ezip geçenbyshev Uzaklık (Chebyshev Distance) yapısıdır.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal edendir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>94. Mahalanobis Distance (Mahalanobis Uzaklığı) hesaplamasında kullanılan Kovaryans matrisi (\(\Sigma\)), verideki değişkenler arası korelasyon sıfır olduğunda (Birim Matris formuna büründüğünde) Mahalanobis mesafesi kime matematiksel olarak mutlak eşitlenir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+                <li>Bu noktada veriler ortogonal yapıya kavuştuğu için Mahalanobis mesafesi korelasyon etkisini kaybederek L2 Norm olan doğrudan Öklid Uzaklığına dönüşür.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>95. Hiyerarşik Kümeleme algoritmalarından "Divisive" (Yukarıdan Aşağıya) yaklaşım, Agglomerative'in (Aşağıdan Yukarıya) aksine nasıl bir ağaç bölme serüveni başlatarak hiyerarşiyi dondurur?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>En üstten başlar; başlangıç anında sistemdeki tüm elemanlar devasa tek bir kümededir ve yavaşça en uzak elemanlar bölünerek ilerler.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>96. Hiyerarşik Kümeleme metodlarında "Average Linkage" (Ortalama Mesafe) kullanılmasının, Single Linkage veya Complete Linkage metodlarına kıyasla getirdiği en büyük topolojik avantajı nedir?</p>
+            <ol>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize eder.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal eder.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanır.</li>
+                <li>Tüm elemanların uzaklıklarının ortalamasını aldığı için, ekstrem verilerden etkilenmez ve gürültülere, aykırı değerlere (outliers) karşı son derece yüksek direnç sergiler.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>97. K-Means algoritmasında başlangıç merkezlerinin (centroids) birbirine rastgele çok yakın atanmasının yaratacağı lokal minimum (Local Optima) saplanma sorununu çözen akıllı algoritma varyantı hangisidir?</p>
+            <ol>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal edendir.</li>
+                <li>İlk merkezi seçtikten sonra diğer merkezleri otonom şekilde verilerin uzaklıklarının karesiyle orantılı, yani birbirinden olabildiğince uzak başlatan K-Means++ Algoritması'dır.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>98. Tavsiye Sistemlerinde uygulanan İçerik Tabanlı (Content-Based) algoritmalar ile İşbirlikçi Filtreleme (Collaborative Filtering) arasındaki en radikal ve karakteristik veri analiz farkı nedir?</p>
+            <ol>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanmasıdır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezmesidir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize etmesidir.</li>
+                <li>İçerik tabanlı öneriler doğrudan ürünün metadata etiketlerine (örn: aksiyon filmi) bağlı kalırken; işbirlikçi filtrelemenin ürünün içeriğini (türünü) asla umursamamasıdır.</li>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal etmesidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>99. Apriori algoritmasında "Candidate Generation" (Aday Üretimi) aşamasından hemen sonra, veri setinde frekans (Support) eşiğinin altında kalan kombinasyonların atıldığı ve "Frequent" (Sık) listesinin oluşturulduğu son adıma ne ad verilir?</p>
+            <ol>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Ağacın karmaşıklığını sıfırlamak için eşiği geçemeyen tüm kombinasyonları kalıcı silerek kombinasyon listesini daraltan Pruning (Budama) aşaması ve Lk setidir.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Modelin aktivasyon fonksiyonlarını Tanh üzerinden geçirerek Destek Vektör marjlarını otonom bir şekilde doğrudan mutlak maksimize edendir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>100. Gözetimli Özellik İndirgeme yöntemlerinde Standart Hata formülünün payda kısmında kullanılan ve küçüldükçe modelin kalitesini otonom şekilde devasa artıran \(\sqrt{\frac{Var_A}{n_A} + \frac{Var_B}{n_B}}\) ifadesi tam olarak neyi hesaplar?</p>
+            <ol>
+                <li>Kategorik değişkenlerin varyansını L1 düzenlileştirmesiyle sıfırlayarak ağaç yapılarındaki Gini safsızlık skorunu mutlak olarak kalıcı iptal edendir.</li>
+                <li>Darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp K-Means merkezlerinin entropisini kalıcı biçimde otonom doğrudan dondurmaya çalışandır.</li>
+                <li>Algoritmanın çapraz entropi kaybını Jaccard benzerlik matrisiyle çarparak rastgele ormanlardaki oylama dengesini mutlak otonom bozmaya ayarlanandır.</li>
+                <li>Özellik uzayını Temel Bileşenler Analiziyle boyutsuzlaştırıp Z-skoru üzerinden normalize ederek Epsilon-Açgözlü seçimleri kalıcı olarak bizzat ezenlerdir.</li>
+                <li>Bu değer, sınıfların kendi içindeki yayılımlarını oranlayarak her iki grubun ortalamaları arasındaki farkın kalitesini ölçen Standart Hata (Standard Error)'dır.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="answer-key">
+        <h2 style="text-align: center;">CEVAP ANAHTARI</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td>1. D</td><td>11. D</td><td>21. C</td><td>31. C</td><td>41. C</td><td>51. C</td><td>61. C</td><td>71. D</td><td>81. D</td><td>91. C</td>
+            </tr>
+            <tr>
+                <td>2. A</td><td>12. B</td><td>22. E</td><td>32. C</td><td>42. E</td><td>52. C</td><td>62. B</td><td>72. C</td><td>82. D</td><td>92. E</td>
+            </tr>
+            <tr>
+                <td>3. C</td><td>13. E</td><td>23. D</td><td>33. D</td><td>43. B</td><td>53. B</td><td>63. D</td><td>73. D</td><td>83. E</td><td>93. C</td>
+            </tr>
+            <tr>
+                <td>4. A</td><td>14. C</td><td>24. D</td><td>34. B</td><td>44. D</td><td>54. E</td><td>64. B</td><td>74. C</td><td>84. B</td><td>94. E</td>
+            </tr>
+            <tr>
+                <td>5. C</td><td>15. B</td><td>25. C</td><td>35. B</td><td>45. C</td><td>55. A</td><td>65. C</td><td>75. B</td><td>85. E</td><td>95. B</td>
+            </tr>
+            <tr>
+                <td>6. D</td><td>16. C</td><td>26. B</td><td>36. D</td><td>46. E</td><td>56. B</td><td>66. B</td><td>76. D</td><td>86. C</td><td>96. E</td>
+            </tr>
+            <tr>
+                <td>7. B</td><td>17. B</td><td>27. D</td><td>37. B</td><td>47. C</td><td>57. E</td><td>67. D</td><td>77. C</td><td>87. E</td><td>97. D</td>
+            </tr>
+            <tr>
+                <td>8. B</td><td>18. D</td><td>28. C</td><td>38. C</td><td>48. C</td><td>58. B</td><td>68. B</td><td>78. D</td><td>88. B</td><td>98. D</td>
+            </tr>
+            <tr>
+                <td>9. B</td><td>19. E</td><td>29. D</td><td>39. B</td><td>49. D</td><td>59. C</td><td>69. C</td><td>79. A</td><td>89. C</td><td>99. C</td>
+            </tr>
+            <tr>
+                <td>10. D</td><td>20. C</td><td>30. C</td><td>40. C</td><td>50. D</td><td>60. C</td><td>70. C</td><td>80. B</td><td>90. B</td><td>100. E</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

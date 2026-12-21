@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derin Öğrenme ve Yapay Sinir Ağları Doktora Yeterlilik Sınavı</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+.header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+.columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #ccc; }
+.q { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+.q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+li { margin-bottom: 3px; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 6.5pt; }
+th, td { border: 1px solid #000; padding: 3px; text-align: center; }
+.svg-container { text-align: center; margin: 5px 0; }
+.answer-key { column-span: all; margin-top: 40px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    DERİN ÖĞRENME VE YAPAY SİNİR AĞLARI DOKTORA YETERLİLİK SINAVI<br>
+    (Kapsam: İleri Hesaplama, Mimari Analiz ve Optimizasyon) - Süre: 150 Dakika
+</div>
+
+<div class="columns">
+
+<div class="q">
+<table>
+<tr><th>Örneklem (\(i\))</th><th>Girdi (\(x_i\))</th><th>Gerçek Çıktı (\(y_i\))</th></tr>
+<tr><td>1</td><td>\(1.0\)</td><td>\(2.0\)</td></tr>
+<tr><td>2</td><td>\(2.0\)</td><td>\(3.0\)</td></tr>
+<tr><td>3</td><td>\(3.0\)</td><td>\(6.0\)</td></tr>
+</table>
+<p>1. Yukarıdaki tabloda verilen üç eğitim örneği için tek boyutlu doğrusal regresyon modeli \( f[x, \phi] = \phi_0 + \phi_1 x \) olarak tanımlanmıştır. Modelin mevcut parametreleri \( \phi_0 = 0.5 \) (kesişim) ve \( \phi_1 = 1.5 \) (eğim) olduğuna göre, En Küçük Kareler (Least Squares) kayıp fonksiyonu \( L[\phi] = \sum_{i=1}^{3} (f[x_i, \phi] - y_i)^2 \) değeri tam olarak kaçtır?</p>
+<ol>
+<li>Her bir nokta için tahmin hatalarının karesi alınmak yerine mutlak değerleri (\( 0 + 0.5 + 1.0 \)) doğrudan toplandığından toplam kayıp değeri \( 1.50 \) olarak bulunur.</li>
+<li>Tahminler ile gerçek hedefler arasındaki farklar karesi alınmadan işaretleriyle (\( 0 + 0.5 - 1.0 \)) toplandığı için kayıp skoru negatif yönlü \( -0.50 \) değerine düşer.</li>
+<li>Kesişim ve eğim parametrelerinin yerleri formülde (\( 1.5 + 0.5x_i \)) şeklinde ters kullanıldığı için karesel hataların toplamı \( 9.25 \) gibi çok yüksek bir değere ulaşır.</li>
+<li>Üç örneklem için tahminler sırasıyla \( 2.0, 3.5 \) ve \( 5.0 \) olarak hesaplanıp hedef farklarının kareleri (\( 0^2 + 0.5^2 + (-1.0)^2 \)) toplandığında kayıp \( 1.25 \) bulunur.</li>
+<li>Hesaplanan karesel hataların toplamı veri sayısına (\( I = 3 \)) bölünerek ortalama alındığı için toplam en küçük kareler kaybı \( 0.416 \) seviyesinde daraltılmış olur.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="220" height="110" viewBox="0 0 220 110">
+<circle cx="30" cy="55" r="12" fill="#eef" stroke="#000" stroke-width="1.5"/>
+<text x="26" y="59" font-size="9">\(x\)</text>
+<circle cx="110" cy="20" r="12" fill="#fee" stroke="#000" stroke-width="1.5"/>
+<text x="104" y="24" font-size="9">\(h_1\)</text>
+<circle cx="110" cy="55" r="12" fill="#fee" stroke="#000" stroke-width="1.5"/>
+<text x="104" y="59" font-size="9">\(h_2\)</text>
+<circle cx="110" cy="90" r="12" fill="#fee" stroke="#000" stroke-width="1.5"/>
+<text x="104" y="94" font-size="9">\(h_3\)</text>
+<circle cx="190" cy="55" r="12" fill="#efe" stroke="#000" stroke-width="1.5"/>
+<text x="186" y="59" font-size="9">\(y\)</text>
+<line x1="42" y1="50" x2="98" y2="23" stroke="#000" stroke-width="1.2"/>
+<line x1="42" y1="55" x2="98" y2="55" stroke="#000" stroke-width="1.2"/>
+<line x1="42" y1="60" x2="98" y2="87" stroke="#000" stroke-width="1.2"/>
+<line x1="122" y1="23" x2="178" y2="50" stroke="#000" stroke-width="1.2"/>
+<line x1="122" y1="55" x2="178" y2="55" stroke="#000" stroke-width="1.2"/>
+<line x1="122" y1="87" x2="178" y2="60" stroke="#000" stroke-width="1.2"/>
+</svg>
+</div>
+<p>2. Şekildeki sığ sinir ağında gizli birimler ReLU aktivasyonu (\( a[z] = \max[0, z] \)) kullanmakta olup, \( h_1 = a[1.0 + 2.0x] \), \( h_2 = a[-2.0 + 1.0x] \) ve \( h_3 = a[3.0 - 1.0x] \) olarak tanımlanmıştır. Çıktı denklemi \( y = 0.5 + 1.0h_1 - 2.0h_2 + 1.0h_3 \) olduğuna göre, \( x = 1.0 \) girdisi için hangi gizli birimler aktiftir ve çıktı \( y \) kaçtır?</p>
+<ol>
+<li>Yalnızca \( h_1 = 3.0 \) ve \( h_3 = 2.0 \) birimleri aktif olup \( h_2 = 0.0 \) sönümlendiği için, çıktı katmanı denklemi üzerinden \( y = 5.5 \) değeri elde edilir.</li>
+<li>Üç gizli birimin tamamı doğrusal kabul edilip \( h_2 = -1.0 \) değeri kırpılmadan denkleme sokulduğu için tüm birimler aktif sayılarak çıktı \( y = 7.5 \) olarak hesaplanır.</li>
+<li>Negatif pre-aktivasyonlar mutlak değer içine alındığından \( h_1, h_2 \) ve \( h_3 \) birimlerinin tamamı aktifleşir ve ağırlıklı toplam sonucunda çıktı \( y = 3.5 \) seviyesine düşer.</li>
+<li>Çıktı katmanındaki \( 0.5 \) sapma (bias) sabiti unutulup sadece aktif olan \( h_1 \) ve \( h_3 \) birimleri toplandığı için ağın ürettiği nihai çıktı \( y = 5.0 \) bulunur.</li>
+<li>Eşikleme kuralı ters işletilerek sadece negatif pre-aktivasyona sahip olan \( h_2 \) birimi aktif bırakıldığı için çıktı denklemi doğrudan \( y = 2.5 \) değerine kilitlenir.</li>
+</ol></div>
+
+<div class="q"><p>3. Zaslavsky Teoremine (1975) göre, girdi boyutu \( D_i = 3 \) olan bir uzayda \( D = 4 \) adet ReLU gizli birimine sahip sığ bir sinir ağının (Shallow Neural Network) hiperdüzlemleriyle oluşturabileceği maksimum doğrusal bölge (linear regions) sayısı \( \sum_{j=0}^{D_i} \binom{D}{j} \) formülüyle kaçtır?</p>
+<ol>
+<li>Yalnızca girdi boyutunun taban kuvveti (\( 2^{D_i} = 2^3 \)) hesaba katılarak eksendeki temel kesişimler sayıldığı için maksimum doğrusal bölge sayısı \( 8 \) olarak eksik bulunur.</li>
+<li>Üst sınır kısıtlaması olan \( D_i \) boyutu ihmal edilip tüm alt kümelerin toplamı (\( 2^D = 2^4 \)) alındığı için oluşturulabilecek maksimum bölge sayısı \( 16 \) olarak hesaplanır.</li>
+<li>Binom açılımındaki \( j = 0 \) başlangıç terimi (\(\binom{4}{0} = 1\)) toplamaya dahil edilmediği için uzaydaki doğrusal konveks politopların sayısı \( 14 \) olarak tespit edilir.</li>
+<li>Girdi boyutu ile gizli nöron sayısı doğrudan birbiriyle çarpılarak (\( 3 \times 4 \)) doğrusal bir ölçekleme varsayıldığı için maksimum bölge kapasitesi \( 12 \) olarak bulunur.</li>
+<li>Binom katsayılarının \( \binom{4}{0} + \binom{4}{1} + \binom{4}{2} + \binom{4}{3} \) şeklinde açılıp (\( 1 + 4 + 6 + 4 \)) toplanmasıyla maksimum doğrusal bölge sayısı \( 15 \) olarak bulunur.</li>
+</ol></div>
+
+<div class="q"><p>4. İki sığ sinir ağının uç uca eklenmesiyle (Composing Networks) oluşturulan yapıda, birinci ağ \( x \) girdisini alıp \( y_1 = \text{ReLU}[1.0 + 2.0x] - 2\text{ReLU}[x] \) çıktısını üretmekte, ikinci ağ ise bu çıktıyı girdi olarak alıp \( y_2 = \text{ReLU}[-0.5 + y_1] \) değerini hesaplamaktadır. Sisteme \( x = 0.5 \) girdisi verildiğinde \( y_1 \) ve \( y_2 \) değerleri sırasıyla kaçtır?</p>
+<ol>
+<li>Birinci ağın ikinci terimindeki çarpan ihmal edilerek \( y_1 = 1.5 \) hesaplandığı için, ikinci ağın ReLU çıkışından \( y_2 = 1.0 \) değeri hatalı olarak elde edilir.</li>
+<li>Birinci ağda \( \text{ReLU}[2.0] - 2\text{ReLU}[0.5] \) işleminden \( y_1 = 1.0 \) üretilir ve bu değer ikinci ağa aktarıldığında \( \text{ReLU}[-0.5 + 1.0] \) üzerinden \( y_2 = 0.5 \) bulunur.</li>
+<li>Birinci ağdaki çıkarma işlemi toplama olarak yürütülüp \( y_1 = 3.0 \) bulunduğundan, ikinci ağın aktivasyon çıktısı \( y_2 = 2.5 \) değerine doğru doğrusal sapma gösterir.</li>
+<li>İkinci ağdaki \( -0.5 \) sapma değeri pozitif alındığı için \( y_1 = 1.0 \) doğru bulunsa bile nihai çıkış katmanında \( y_2 = 1.5 \) şeklinde yüksek bir değer üretilir.</li>
+<li>Her iki ağdaki ReLU fonksiyonları negatif bölgeleri geçiren sızıntılı formda işletildiği için ara çıktı \( y_1 = 0.0 \) ve son çıktı \( y_2 = 0.0 \) olarak sıfırlanır.</li>
+</ol></div>
+
+<div class="q"><p>5. Matris notasyonu \( h_k = a[\beta_{k-1} + \Omega_{k-1} h_{k-1}] \) ile tanımlanan derin bir sinir ağında; girdi boyutu \( D_i = 5 \), üç gizli katmanın genişlikleri sırasıyla \( D_1 = 10, D_2 = 8, D_3 = 6 \) ve çıktı boyutu \( D_o = 2 \) olarak belirlenmiştir. Bu derin ağdaki toplam öğrenilebilir parametre (tüm ağırlık matrisleri \( \Omega \) ve bias vektörleri \( \beta \)) sayısı kaçtır?</p>
+<ol>
+<li>Dört katmandaki bias vektörlerinin elemanları (\( 10 + 8 + 6 + 2 = 26 \)) hesaba katılmayıp sadece ağırlık matrislerinin boyutları toplandığı için sonuç \( 190 \) olarak bulunur.</li>
+<li>Girdi katmanındaki \( 5 \) özelliğe de fazladan öğrenilebilir bias parametresi atandığı için toplam parametre sayısı normal değerinden beş fazla çıkarak \( 221 \) olarak hesaplanır.</li>
+<li>Katmanlar arası ağırlık çarpımları (\( 50 + 80 + 48 + 12 = 190 \)) ile nöron başına düşen bias sabitleri (\( 10 + 8 + 6 + 2 = 26 \)) toplandığında \( 216 \) parametre bulunur.</li>
+<li>Gizli katmanların boyutları birbiriyle çarpılmak yerine doğrudan toplanarak işlem yapıldığı için ağın toplam öğrenilebilir parametre kapasitesi \( 62 \) olarak çok düşük bulunur.</li>
+<li>Çıktı katmanının ağırlık matrisi (\( 6 \times 2 \)) ve bias vektörü (\( 2 \)) tamamen unutulup sadece gizli katmanlar toplandığı için parametre sayısı \( 202 \) seviyesinde kalır.</li>
+</ol></div>
+
+<div class="q"><p>6. Gürültü varyansının sabit olmadığı Heteroskedastik Regresyon (Heteroscedastic Regression) modelinde ağ; ortalamayı \( \mu = f_1[x, \phi] \) ve standart sapmayı \( \sigma = f_2[x, \phi] \) olmak üzere iki ayrı çıktı ile tahmin eder. Sabit terim ihmal edildiğinde tekil örneklemin negatif log-olabilirlik kaybı \( L = \frac{1}{2}\ln(f_2[x, \phi]^2) + \frac{(y - f_1[x, \phi])^2}{2 f_2[x, \phi]^2} \) olduğuna göre, gerçek hedef \( y = 6 \), ağ çıktıları \( f_1 = 4 \) ve \( f_2 = 2 \) iken kayıp değeri kaçtır?</p>
+<ol>
+<li>Paydadaki varyans terimi (\( f_2^2 = 4 \)) iki ile çarpılmadığı ve logaritma önündeki \( 1/2 \) katsayısı unutulduğu için kayıp değeri \( \ln(4) + 1.0 \) olarak hatalı bulunur.</li>
+<li>Standart sapma çıktısı \( f_2 = 2 \) karesi alınmadan doğrudan varyans yerine kullanıldığı için denklem sonucunda \( \frac{1}{2}\ln(2) + 1.0 \) şeklinde eksik bir maliyet elde edilir.</li>
+<li>Ortalama ve standart sapma çıktılarının yerleri formülde birbiriyle değiştirildiği için karesel hata terimi küçülerek \( \ln(4) + 0.125 \) gibi yanlış bir değere yakınsar.</li>
+<li>Logaritmik varyans cezası denklemden tamamen silinip sadece normalize edilmiş karesel fark hesaplandığı için kayıp değeri doğrudan \( 0.5 \) skaler sayısına eşitlenir.</li>
+<li>Varyans \( f_2^2 = 4 \) olarak yazılıp birinci terim \( \frac{1}{2}\ln(4) = \ln(2) \) ve ikinci terim \( \frac{(6 - 4)^2}{2 \times 4} = 0.5 \) hesaplandığında toplam kayıp \( \ln(2) + 0.5 \) bulunur.</li>
+</ol></div>
+
+<div class="q"><p>7. Bernoulli dağılımı varsayımına dayanan ikili sınıflandırma modelinde, ağın doğrusal pre-aktivasyon çıktısı \( f[x, \phi] = 0.0 \) olarak üretilmiş ve Lojistik Sigmoid fonksiyonundan (\( \lambda = \sigma[f] = \frac{1}{1 + \exp[-f]} \)) geçirilmiştir. Gerçek sınıf etiketi \( y = 0 \) olduğuna göre, İkili Çapraz Entropi (BCE) kaybı \( L = -(1-y)\ln(1-\lambda) - y\ln(\lambda) \) değeri kaçtır?</p>
+<ol>
+<li>Sigmoid çıktısı \( \lambda = \sigma[0] = 0.5 \) olduğundan, \( y = 0 \) için ikinci terim sıfırlanır ve birinci terim üzerinden kayıp değeri \( -\ln(0.5) = \ln(2) \) olarak bulunur.</li>
+<li>Pre-aktivasyon değeri olan \( 0.0 \) doğrudan olasılık parametresi \( \lambda \) yerine konulduğu için \( -\ln(1 - 0) \) işleminden kayıp değeri tam olarak \( 0.0 \) şeklinde hesaplanır.</li>
+<li>Formülün önündeki negatif işaretler unutularak logaritma doğrudan alındığı için maliyet fonksiyonu \( \ln(0.5) = -\ln(2) \) şeklinde negatif bir skaler değer üretir.</li>
+<li>Sigmoid fonksiyonunda \( \exp[0] = 0 \) olduğu yanılgısıyla \( \lambda = 1.0 \) hesaplandığı için \( -\ln(1 - 1) \) ifadesi tanımsızlaşarak kayıp değerini sonsuza (\( \infty \)) götürür.</li>
+<li>Gerçek etiket \( y = 0 \) olmasına rağmen her iki sınıfın logaritmik terimleri birbiriyle toplandığı için toplam çapraz entropi kaybı \( 2\ln(2) \) seviyesine iki kat çıkar.</li>
+</ol></div>
+
+<div class="q"><p>8. Kategorik dağılım kullanan 3 sınıflı bir sınıflandırma ağında, bir örneklem için son katmandaki pre-aktivasyon (logit) vektörü \( z = [0, \ln(2), \ln(5)] \) olarak hesaplanmıştır. Gerçek etiket 3. sınıf (\( y = [0, 0, 1] \)) olduğuna göre, Softmax fonksiyonunun 3. sınıfa atadığı olasılık (\( \lambda_3 \)) ve Çok Sınıflı Çapraz Entropi kaybı (\( L \)) sırasıyla kaçtır?</p>
+<ol>
+<li>Logit değerleri üstel fonksiyondan geçirilmeden doğrudan toplandığı için üçüncü sınıf olasılığı \( \frac{\ln(5)}{\ln(10)} \) ve kayıp değeri \( -\ln(\ln(5)) \) olarak yanlış hesaplanır.</li>
+<li>Paydadaki \( z_1 = 0 \) teriminin üstel karşılığı \( e^0 = 0 \) kabul edildiği için olasılık değeri \( \lambda_3 = \frac{5}{7} \) ve çapraz entropi kaybı \( -\ln(5/7) \) olarak hatalı bulunur.</li>
+<li>Softmax olasılığı doğru şekilde \( \lambda_3 = 0.625 \) bulunsa da, kayıp fonksiyonunda doğal logaritma yerine karesel fark alındığı için kayıp \( (1 - 0.625)^2 = 0.14 \) çıkar.</li>
+<li>Üstel değerler \( [1, 2, 5] \) olup toplamları \( 8 \) ettiğinden, 3. sınıf olasılığı \( \lambda_3 = \frac{5}{8} = 0.625 \) ve çapraz entropi kaybı \( L = -\ln(0.625) \) olarak elde edilir.</li>
+<li>Olasılık hesabı yapılırken gerçek sınıf dışındaki sınıfların toplamı paya yazıldığı için \( \lambda_3 = \frac{3}{8} = 0.375 \) ve kayıp skoru \( -\ln(0.375) \) olarak ters tespit edilir.</li>
+</ol></div>
+
+<div class="q"><p>9. Gerçek veri dağılımı \( p(y) \) ile modelin tahmin ettiği dağılım \( q(y|\theta) \) arasındaki Kullback-Leibler (KL) Iraksaması \( D_{KL}(p \parallel q) = \sum p(y)\log_2 p(y) - \sum p(y)\log_2 q(y) \) formülüyle verilir. İki sınıflı bir problemde gerçek dağılım noktasal kütle (one-hot) olarak \( p = [1, 0] \) ve model tahmini \( q = [0.25, 0.75] \) ise, \( 2 \) tabanında KL Iraksaması ve Çapraz Entropi değeri kaç bittir?</p>
+<ol>
+<li>Modelin tahmin ettiği her iki olasılık değeri de logaritmik toplama dahil edildiği için KL ıraksaması \( -\log_2(0.25) - \log_2(0.75) = 2.415 \) bit olarak yüksek hesaplanır.</li>
+<li>Gerçek dağılımın entropisi \( \sum p \log_2 p = 0 \) olduğundan KL ıraksaması doğrudan Çapraz Entropiye eşitlenir ve \( -1 \cdot \log_2(0.25) = 2.0 \) bit olarak bulunur.</li>
+<li>Dağılımların yerleri formülde ters çevrilip \( D_{KL}(q \parallel p) \) hesaplandığı için sıfır olasılıklı terimin logaritmasından dolayı sonuç sonsuz (\( \infty \)) bit olarak çıkar.</li>
+<li>Logaritma işlemi yerine olasılıkların mutlak farkları (\( |1 - 0.25| + |0 - 0.75| \)) toplandığı için dağılımlar arası bilgi ayrışımı \( 1.50 \) bit olarak hatalı tespit edilir.</li>
+<li>Birinci sınıf yerine ikinci sınıfın tahmin olasılığı (\( 0.75 \)) formülde kullanıldığı için çapraz entropi ve KL ıraksaması \( -\log_2(0.75) \approx 0.415 \) bit olarak düşük bulunur.</li>
+</ol></div>
+
+<div class="q"><p>10. Gradyan İnişinde her adımda en uygun öğrenme oranını (optimal step size \( \alpha^* \)) bulmak için Doğrusal Arama (Line Search: \( \alpha^* = \arg\min_{\alpha} L[\theta^k - \alpha \nabla L(\theta^k)] \)) kullanılmaktadır. Kayıp fonksiyonu \( L(\theta) = \theta^2 - 4\theta + 5 \) ve mevcut parametre \( \theta^0 = 4 \) olduğuna göre, bu noktadaki gradyan \( \nabla L(\theta^0) \) ve fonksiyonu tek adımda minimuma indiren optimal \( \alpha^* \) kaçtır?</p>
+<ol>
+<li>Mevcut noktadaki gradyan \( \nabla L(4) = 8 \) olarak hesaplanıp ikinci türevle oranlandığı için optimal öğrenme adımı \( \alpha^* = 0.25 \) olarak yarım büyüklükte bulunur.</li>
+<li>Türev alınırken sabit terim korunup \( \nabla L(4) = 5 \) bulunduğu için, doğrusallaştırılmış arama denklemi sonucunda optimal adım boyutu \( \alpha^* = 0.40 \) değerine kayar.</li>
+<li>Noktadaki gradyan \( \nabla L(4) = 2(4) - 4 = 4 \) olup, \( L(4 - 4\alpha) \) ifadesini minimize eden denklem çözüldüğünde optimal adım boyutu tam olarak \( \alpha^* = 0.50 \) bulunur.</li>
+<li>Gradyan değeri \( \nabla L(4) = 4 \) doğru bulunmasına rağmen, hedef parametre sıfıra eşitlenmeye çalışıldığı için optimal adım boyutu \( \alpha^* = 1.00 \) olarak aşırı büyük seçilir.</li>
+<li>Türevin işareti ters alınıp \( \nabla L(4) = -4 \) hesaplandığından, arama algoritması minimuma inmek için öğrenme oranını negatif \( \alpha^* = -0.50 \) olarak hatalı belirler.</li>
+</ol></div>
+
+<div class="q"><p>11. Stokastik Gradyan İnişi (SGD) ile eğitilen bir derin öğrenme modelinde, eğitim veri seti toplam \( n = 65,536 \) (\( 2^{16} \)) adet etiketli görüntüden oluşmaktadır. Mini-yığın (minibatch) boyutu hiperparametresi \( m = 128 \) (\( 2^7 \)) olarak seçildiğine ve model toplam \( 10 \) epoch boyunca eğitildiğine göre, tek bir epoch'taki mini-yığın sayısı ve eğitim boyunca yapılan toplam ağırlık güncelleme iterasyonu (\( k \)) sayısı kaçtır?</p>
+<ol>
+<li>Veri seti boyutu mini-yığın boyutuna bölünürken üsler yanlış çıkarıldığı için epoch başına \( 256 \) mini-yığın ve \( 10 \) epoch sonunda toplam \( 2,560 \) iterasyon hesaplanır.</li>
+<li>Tek bir epoch'ta \( 65,536 / 128 = 512 \) adet mini-yığın işlenir ve model \( 10 \) epoch boyunca eğitildiği için ağırlıklar toplamda \( 5,120 \) iterasyon adımıyla güncellenir.</li>
+<li>İterasyon kavramı ile epoch kavramı birbirine karıştırıldığı için her epoch'ta sadece \( 1 \) güncelleme yapıldığı varsayılır ve toplamda \( 10 \) iterasyon adımı olduğu söylenir.</li>
+<li>Mini-yığın boyutu olan \( 128 \) doğrudan epoch sayısıyla çarpıldığı için veri seti büyüklüğünden bağımsız olarak toplam \( 1,280 \) ağırlık güncelleme iterasyonu bulunur.</li>
+<li>Her bir örneklem için ayrı güncelleme yapıldığı (tam stokastik \( m=1 \)) varsayıldığı için tek epoch'ta \( 65,536 \) ve toplamda \( 655,360 \) iterasyon adımı hesaplanır.</li>
+</ol></div>
+
+<div class="q"><p>12. Robbins ve Monro (1951) teoremine göre, dışbükey bir \( F(\theta) \) fonksiyonunda Stokastik Gradyan İnişinin (SGD) minimuma yakınsaması için pozitif adım boyutu dizisi \( \{\alpha_n\} \)'nin \( \sum_{n=1}^{\infty} \alpha_n = \infty \) ve \( \sum_{n=1}^{\infty} \alpha_n^2 < \infty \) şartlarını sağlaması gerekir. Buna göre \( \text{I: } \alpha_n = \frac{1}{n} \) ve \( \text{II: } \alpha_n = \frac{1}{n^2} \) öğrenme oranı dizilerinin bu iki yakınsama şartını sağlama durumu nedir?</p>
+<ol>
+<li>Her iki dizi de sıfıra yakınsadığı için hem birinci hem de ikinci dizi Robbins-Monro teoreminin iki sonsuz seri şartını da eksiksiz olarak sağlar.</li>
+<li>Birinci dizi karesel toplam şartını ihlal edip ıraksarken, ikinci dizi hem doğrusal toplamın sonsuz olması hem de karesel toplamın sonlu olması şartını sağlar.</li>
+<li>Sabit olmayan tüm öğrenme oranı dizileri gürültü varyansını artırdığı için ne birinci dizi ne de ikinci dizi teorik yakınsama koşullarının hiçbirini sağlayamaz.</li>
+<li>Birinci dizi ilk şartı ihlal edip erken dururken, ikinci dizi ikinci şartı ihlal ederek minimum noktası etrafında sonsuza dek sönümlenmeyen salınımlar yapar.</li>
+<li>Harmonik dizi olan \( \alpha_n = \frac{1}{n} \) her iki şartı da sağlarken, \( \alpha_n = \frac{1}{n^2} \) dizisinin doğrusal toplamı sonlu (\( \pi^2 / 6 < \infty \)) kaldığı için ilk şartı ihlal eder.</li>
+</ol></div>
+
+<div class="q"><p>13. Momentumlu Gradyan İnişi algoritmasında güncelleme kuralları \( v^{k+1} = \beta v^k - \alpha \nabla L(\theta^k) \) ve \( \theta^{k+1} = \theta^k + v^{k+1} \) olarak tanımlanmıştır. Başlangıçta \( \theta^0 = 5.0 \), başlangıç hızı \( v^0 = 0.0 \), momentum katsayısı \( \beta = 0.8 \) ve öğrenme oranı \( \alpha = 0.1 \) iken; ilk adımda gradyan \( \nabla L(\theta^0) = 10.0 \) ve ikinci adımda gradyan \( \nabla L(\theta^1) = 5.0 \) olarak ölçüldüğüne göre, ikinci adım sonundaki hız \( v^2 \) ve parametre \( \theta^2 \) kaçtır?</p>
+<ol>
+<li>İlk adımda \( v^1 = -1.0 \) ve \( \theta^1 = 4.0 \) bulunduktan sonra, ikinci adımda \( v^2 = 0.8(-1.0) - 0.1(5.0) = -1.3 \) hesaplanarak yeni parametre \( \theta^2 = 2.7 \) olarak elde edilir.</li>
+<li>İkinci adımda geçmiş hız vektörü \( v^1 \) sıfırlanıp sadece yeni gradyan kullanıldığı için hız \( v^2 = -0.5 \) ve güncellenmiş parametre \( \theta^2 = 3.5 \) olarak hatalı bulunur.</li>
+<li>Hız denkleminde çıkarma yerine toplama yapıldığı için parametreler gradyan yönünde büyüyerek \( v^2 = +1.3 \) ve \( \theta^2 = 7.3 \) şeklinde gradyan tırmanışına geçer.</li>
+<li>Momentum katsayısı \( \beta = 0.8 \) doğrudan parametre \( \theta^1 \) ile çarpıldığı için ikinci adım hızı \( v^2 = -1.3 \) bulunsa da yeni parametre \( \theta^2 = 1.9 \) seviyesine düşer.</li>
+<li>Öğrenme oranı \( \alpha = 0.1 \) geçmiş hız terimine de çarpan olarak dağıtıldığı için birikimli hız etkisi sönümlenerek \( v^2 = -0.58 \) ve \( \theta^2 = 3.42 \) olarak hesaplanır.</li>
+</ol></div>
+
+<div class="q"><p>14. Nesterov İvmeli Momentum (Look-ahead Momentum) yönteminde adımlar; \( \tilde{\theta}^{k+1} = \theta^k + \beta v^k \), \( v^{k+1} = \beta v^k - \alpha \nabla L(\tilde{\theta}^{k+1}) \) ve \( \theta^{k+1} = \theta^k + v^{k+1} \) olarak işletilir. Kayıp fonksiyonu \( L(\theta) = \theta^2 \) (türevi \( 2\theta \)), mevcut konum \( \theta^k = 2.0 \), mevcut hız \( v^k = -1.0 \), \( \beta = 0.5 \) ve \( \alpha = 0.25 \) olduğuna göre; ileri bakış noktası \( \tilde{\theta}^{k+1} \), bu noktadaki gradyan ve güncellenmiş yeni konum \( \theta^{k+1} \) sırasıyla kaçtır?</p>
+<ol>
+<li>Gradyan ileri bakış noktası yerine mevcut konumda (\( \theta^k = 2.0 \)) hesaplandığı için, standart momentum uygulanarak gradyan \( 4.0 \) ve yeni konum \( \theta^{k+1} = 0.50 \) bulunur.</li>
+<li>İleri bakış noktası hesaplanırken hız vektörü toplanmak yerine çıkarıldığı için \( \tilde{\theta}^{k+1} = 2.5 \), gradyan \( 5.0 \) ve güncellenmiş konum \( \theta^{k+1} = 0.25 \) olarak sapar.</li>
+<li>İleri bakış konumu \( \tilde{\theta}^{k+1} = 2.0 + 0.5(-1.0) = 1.5 \) olup, bu noktadaki gradyan \( 2(1.5) = 3.0 \) ve yeni hız \( v^{k+1} = -1.25 \) üzerinden yeni konum \( \theta^{k+1} = 0.75 \) bulunur.</li>
+<li>Yeni hız \( v^{k+1} = -1.25 \) doğru hesaplanmasına rağmen, son adımda bu hız mevcut konum yerine ileri bakış noktası \( \tilde{\theta}^{k+1} = 1.5 \) ile toplandığından \( \theta^{k+1} = 0.25 \) çıkar.</li>
+<li>Momentum çarpanı \( \beta = 0.5 \) ikinci adımda unutulup sadece gradyan terimi kullanıldığı için ileri nokta \( 1.5 \) ve gradyan \( 3.0 \) iken yeni konum \( \theta^{k+1} = 1.25 \) olur.</li>
+</ol></div>
+
+<div class="q"><p>15. RMSProp optimizasyon algoritması, karesel gradyanların üstel hareketli ortalamasını \( s^{k+1} = \beta s^k + (1 - \beta)(\nabla L)^2 \) ile günceller ve parametreyi \( \theta^{k+1} = \theta^k - \alpha \frac{\nabla L}{\sqrt{s^{k+1}} + \epsilon} \) kuralıyla değiştirir. Mevcut ağırlık \( \theta^k = 3.0 \), önceki karesel ortalama \( s^k = 12.0 \), \( \beta = 0.75 \), \( \alpha = 0.5 \), \( \epsilon = 0 \) ve anlık gradyan \( \nabla L = 8.0 \) ise; yeni \( s^{k+1} \) değeri ve güncellenen \( \theta^{k+1} \) ağırlığı kaçtır?</p>
+<ol>
+<li>Formülde gradyanın karesi (\( 64.0 \)) yerine kendisi (\( 8.0 \)) kullanıldığı için hareketli ortalama \( s^{k+1} = 11.0 \) çıkar ve ağırlık \( \theta^{k+1} = 1.79 \) olarak hatalı güncellenir.</li>
+<li>Ağırlık güncelleme adımında \( s^{k+1} = 25.0 \) değerinin karekökü alınmayıb doğrudan kendisine bölme yapıldığı için adım küçülerek \( \theta^{k+1} = 2.84 \) değerinde kalır.</li>
+<li>Katsayılar ters dağıtılıp \( 0.25(12.0) + 0.75(64.0) \) işlemi yapıldığı için \( s^{k+1} = 51.0 \) olarak çok büyük bulunur ve yeni ağırlık \( \theta^{k+1} = 2.44 \) olarak hesaplanır.</li>
+<li>Hareketli ortalama \( s^{k+1} = 0.75(12.0) + 0.25(8.0^2) = 25.0 \) bulunur ve karekökü olan \( 5.0 \)'e bölme yapıldığında \( \theta^{k+1} = 3.0 - 0.5(8.0 / 5.0) = 2.2 \) elde edilir.</li>
+<li>Paydadaki normalizasyon terimi bölmek yerine çarpan olarak uygulandığı için adım boyutu beş kat büyüyerek yeni ağırlığı \( \theta^{k+1} = -17.0 \) değerine fırlatır.</li>
+</ol></div>
+
+<div class="q"><p>16. Adam algoritmasında momentler \( m_0 = 0, v_0 = 0 \) ile başlatılır. İlk iterasyonda (\( t = 1 \)); \( \beta_1 = 0.9 \), \( \beta_2 = 0.99 \), öğrenme oranı \( \alpha = 0.1 \), \( \epsilon = 0 \), başlangıç ağırlığı \( \theta_0 = 1.5 \) ve ilk gradyan \( g_1 = 4.0 \) olarak verilmiştir. Sapma düzeltmesi (bias correction) uygulanmış momentler \( \hat{m}_1 = \frac{m_1}{1-\beta_1^1} \) ve \( \hat{v}_1 = \frac{v_1}{1-\beta_2^1} \) ile güncellenen ilk ağırlık \( \theta_1 = \theta_0 - \alpha \frac{\hat{m}_1}{\sqrt{\hat{v}_1} + \epsilon} \) değerleri sırasıyla kaçtır?</p>
+<ol>
+<li>Sapma düzeltmesi sonrasında \( \hat{m}_1 = 4.0 \) ve \( \hat{v}_1 = 16.0 \) elde edilir; oranları \( 4.0 / \sqrt{16.0} = 1.0 \) verdiği için güncellenen ağırlık \( \theta_1 = 1.5 - 0.1(1.0) = 1.4 \) bulunur.</li>
+<li>Sapma düzeltmesi adımı tamamen atlanıp doğrudan \( m_1 = 0.4 \) ve \( v_1 = 0.16 \) değerleri kullanıldığı için oran \( 1.0 \) yerine \( 2.5 \) çıkar ve ağırlık \( \theta_1 = 1.25 \) olur.</li>
+<li>İkinci moment hesaplanırken gradyanın karesi alınmadığı için \( \hat{v}_1 = 4.0 \) bulunur ve kareköküne bölündüğünde adım büyüyerek ağırlığı \( \theta_1 = 1.30 \) değerine çeker.</li>
+<li>Paydadaki \( \hat{v}_1 = 16.0 \) teriminin karekökü alınmadan doğrudan bölme işlemi yürütüldüğü için güncelleme miktarı dört kat küçülerek \( \theta_1 = 1.475 \) olarak hesaplanır.</li>
+<li>Birinci ve ikinci momentlerin sapma düzeltme paydaları birbirine karıştırıldığı için \( \hat{m}_1 = 40.0 \) ve \( \hat{v}_1 = 1.6 \) çıkarak ağırlığı negatif \( \theta_1 = -1.66 \) değerine iter.</li>
+</ol></div>
+
+<div class="q"><p>17. Çok değişkenli türev yapılarında; \( \mathbb{R}^m \to \mathbb{R}^n \) dönüşümü yapan bir katmanın birinci türevlerini tutan Jacobian matrisi (\( J \)) ile \( P \) adet öğrenilebilir parametreye sahip bir ağın skaler kayıp fonksiyonuna (\( \mathbb{R}^P \to \mathbb{R} \)) göre ikinci kısmi türevlerini tutan Hessian matrisinin (\( H \)) boyutları, \( m = 20, n = 10 \) ve \( P = 50 \) için sırasıyla nedir?</p>
+<ol>
+<li>Jacobian matrisinin girdi ve çıktı boyutları ters yazılarak \( 20 \times 10 \) alınırken, Hessian matrisi sadece tek boyutlu bir vektör sanılarak \( 50 \times 1 \) olarak belirlenir.</li>
+<li>Hem Jacobian hem de Hessian matrislerinin kare matris olmak zorunda olduğu varsayıldığı için boyutları sırasıyla \( 20 \times 20 \) ve \( 50 \times 50 \) olarak hatalı eşleştirilir.</li>
+<li>Jacobian matrisi toplam parametre sayısına bağlanarak \( 50 \times 10 \) boyutunda tanımlanırken, Hessian matrisi katman giriş-çıkışlarına göre \( 20 \times 20 \) olarak bulunur.</li>
+<li>Katmanın her bir çıktısının her bir girdiye göre türevini içeren Jacobian \( 10 \times 20 \) boyutunda, ağın tüm parametre çiftlerinin ikinci türevini içeren Hessian ise \( 50 \times 50 \) boyutundadır.</li>
+<li>Skaler kayıp fonksiyonunun türevi olduğu için Hessian matrisi \( 1 \times 50 \) boyutunda bir satır vektörü, Jacobian ise \( 10 \times 50 \) boyutunda bir dikdörtgen matris olarak tanımlanır.</li>
+</ol></div>
+
+<div class="q"><p>18. İkinci dereceden optimizasyon yapan Newton Metodunda parametre güncelleme kuralı, öğrenme oranına (\(\alpha\)) ihtiyaç duymaksızın \( \theta^* = \theta_0 - H^{-1} \nabla_\theta L(\theta_0) \) şeklinde çalışır. Tek değişkenli kuadratik kayıp fonksiyonu \( L(\theta) = 2\theta^2 - 8\theta + 10 \) için başlangıç noktası \( \theta_0 = 5 \) seçildiğinde, Newton Metodunun tek bir adımda ulaştığı yeni parametre (\( \theta^* \)) kaçtır?</p>
+<ol>
+<li>İkinci türev olan Hessian (\( H = 4 \)) ters çevrilmek yerine doğrudan gradyanla (\( 12 \)) çarpıldığı için yeni parametre değeri \( \theta^* = 5 - 48 = -43 \) olarak ıraksar.</li>
+<li>Başlangıç noktasındaki birinci türev \( \nabla L(5) = 12 \) ve ikinci türev \( H = 4 \) olup, \( \theta^* = 5 - (4)^{-1}(12) = 2 \) işlemiyle kuadratik fonksiyonun tam minimumuna tek adımda ulaşılır.</li>
+<li>Birinci türev hesaplanırken sabit katsayı hatalı alınıp \( \nabla L(5) = 20 \) bulunduğu için, Hessian tersiyle çarpıldığında yeni parametre \( \theta^* = 0 \) noktasına savrulur.</li>
+<li>Newton güncellemesinde eksi işareti yerine artı işareti kullanıldığı için algoritma minimum noktasına inmek yerine ters yöne giderek \( \theta^* = 8 \) değerine yükselir.</li>
+<li>İkinci türev değeri \( H = 2 \) olarak eksik hesaplandığı için atılan adım olması gerekenden iki kat büyük olur ve parametre minimumu aşarak \( \theta^* = -1 \) değerine geçer.</li>
+</ol></div>
+
+<div class="q"><p>19. Doğrusal olmayan en küçük kareler optimizasyonunda kullanılan Levenberg algoritması, Gauss-Newton matrisine Tikhonov düzenlileştirmesi (sönümleme faktörü \( \lambda \)) ekleyerek \( (J_F^T J_F + \lambda I)(x_k - x_{k+1}) = \nabla f(x_k) \) doğrusal sistemini çözer. Bu denklemdeki sönümleme parametresi \( \lambda \)'nın çok küçük (\( \lambda \to 0 \)) ve çok büyük (\( \lambda \to \infty \)) seçilmesi durumlarında algoritma hangi iki temel yönteme dönüşür?</p>
+<ol>
+<li>Parametre \( \lambda \) küçüldükçe algoritma Stokastik Gradyan İnişine (SGD) yakınsarken, \( \lambda \) büyüdükçe tam Hessian kullanan standart Newton Metoduna dönüşür.</li>
+<li>Küçük \( \lambda \) değerlerinde algoritma Nesterov Momentum gibi ileri bakış yaparken, büyük \( \lambda \) değerlerinde karesel gradyanları bölen RMSProp algoritmasına evrilir.</li>
+<li>Her iki uç durumda da birim matris \( I \) denklemi domine ettiği için algoritma eğrilik bilgisini tamamen yitirerek sabit adımlı Doğrusal Arama (Line Search) yöntemine çöker.</li>
+<li>Parametre \( \lambda \to 0 \) iken algoritma birinci dereceden dik iniş (Gradient Descent) yaparken, \( \lambda \to \infty \) iken ikinci dereceden saf Gauss-Newton yöntemine dönüşür.</li>
+<li>Sönümleme faktörü \( \lambda \to 0 \) iken denklem saf Gauss-Newton yöntemine indirgenirken, \( \lambda \to \infty \) iken birim matris baskın hale gelerek küçük adımlı Gradyan İnişine dönüşür.</li>
+</ol></div>
+
+<div class="q"><p>20. Geriye yayılımın (Backpropagation) zincir kuralı mantığını göstermek için kurulan skaler bir ağda; \( f_0 = \beta_0 + \omega_0 x \), \( h_1 = \exp[f_0] \), \( f_1 = \beta_1 + \omega_1 h_1 \) ve kayıp fonksiyonu \( l = (f_1 - y)^2 \) olarak verilmiştir. \( x = 1, \beta_0 = -1, \omega_0 = 1, \beta_1 = 0, \omega_1 = 3 \) ve gerçek etiket \( y = 1 \) olduğuna göre, ileri ve geri yayılım sonucunda kaybın ilk ağırlığa göre kısmi türevi \( \frac{\partial l}{\partial \omega_0} \) kaçtır?</p>
+<ol>
+<li>Üstel fonksiyonun türevi alınırken \( \exp[0] = 0 \) kabul edildiği için zincir kuralındaki ara çarpan sıfırlanır ve ağırlık gradyanı \( \frac{\partial l}{\partial \omega_0} = 0 \) olarak bulunur.</li>
+<li>Kayıp fonksiyonunun türevindeki \( 2 \) katsayısı unutulup \( \frac{\partial l}{\partial f_1} = (f_1 - y) = 2 \) alındığı için, geriye doğru çarpım sonucunda türev \( \frac{\partial l}{\partial \omega_0} = 6 \) olarak yarım hesaplanır.</li>
+<li>İleri yayılımda \( f_0 = 0, h_1 = 1, f_1 = 3 \) bulunur; geri yayılımda ise \( \frac{\partial l}{\partial f_1} = 4 \), \( \frac{\partial l}{\partial h_1} = 12 \) ve \( \frac{\partial l}{\partial f_0} = 12 \) üzerinden \( \frac{\partial l}{\partial \omega_0} = 12 \) elde edilir.</li>
+<li>İkinci katman ağırlığı \( \omega_1 = 3 \) zincir kuralı çarpımına dahil edilmeden doğrudan atlandığı için ilk katman ağırlığının kısmi türevi \( \frac{\partial l}{\partial \omega_0} = 4 \) olarak eksik bulunur.</li>
+<li>İleri yayılımda \( f_0 = -1 + 1 = 0 \) yerine toplama hatasıyla \( f_0 = 2 \) bulunduğu için üstel türev çarpanı büyüyerek gradyanı \( \frac{\partial l}{\partial \omega_0} = 12 e^2 \) değerine taşır.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="260" height="80" viewBox="0 0 260 80">
+<rect x="5" y="25" width="35" height="25" fill="#eef" stroke="#000"/>
+<text x="10" y="41" font-size="8">\(z=wx\)</text>
+<rect x="65" y="25" width="40" height="25" fill="#eef" stroke="#000"/>
+<text x="70" y="41" font-size="8">\(a=z+b\)</text>
+<rect x="130" y="25" width="55" height="25" fill="#fee" stroke="#000"/>
+<text x="133" y="41" font-size="8">\(h=\max(0,a)\)</text>
+<rect x="210" y="25" width="45" height="25" fill="#efe" stroke="#000"/>
+<text x="213" y="41" font-size="8">\(L=\frac{1}{2}(h-y)^2\)</text>
+<line x1="40" y1="37" x2="65" y2="37" stroke="#000" stroke-width="1.5"/>
+<line x1="105" y1="37" x2="130" y2="37" stroke="#000" stroke-width="1.5"/>
+<line x1="185" y1="37" x2="210" y2="37" stroke="#000" stroke-width="1.5"/>
+<path d="M 230 50 Q 130 75 25 50" fill="none" stroke="red" stroke-width="1.2" stroke-dasharray="3,3"/>
+</svg>
+</div>
+<p>21. Yukarıdaki hesaplama grafiğinde (compute graph) girdi \( x = 2 \), ağırlık \( w = 3 \), bias \( b = -2 \) ve hedef etiket \( y = 10 \) olarak verilmiştir. İleri yayılım adımları işletildikten sonra geriye yayılım (backpropagation) yapıldığında, kayıp fonksiyonunun ağırlığa ve biasa göre kısmi türevleri (\( \frac{\partial L}{\partial w} \) ve \( \frac{\partial L}{\partial b} \)) sırasıyla kaçtır?</p>
+<ol>
+<li>Bias değerinin negatif (\( b = -2 \)) olması sebebiyle ReLU kapısının kapandığı zannedilerek her iki parametrenin kısmi türevi de \( 0 \) ve \( 0 \) olarak sıfırlanır.</li>
+<li>Ağırlık türevi alınırken girdi \( x = 2 \) yerine ağırlığın kendisi \( w = 3 \) çarpan olarak kullanıldığı için kısmi türevler sırasıyla \( -18 \) ve \( -6 \) olarak hatalı bulunur.</li>
+<li>Kayıp fonksiyonu türevinde \( (h - y) \) yerine \( (y - h) \) alındığı için gradyanların yönü ters dönerek türevler pozitif işaretli \( +12 \) ve \( +6 \) olarak hesaplanır.</li>
+<li>Zincir kuralında \( \frac{\partial z}{\partial w} = x \) çarpanı unutulup her iki parametreye de aynı yerel türev aktarıldığı için sonuçlar birbirine eşit ve \( -6 \) ile \( -6 \) olarak bulunur.</li>
+<li>İleri yayılımda \( z = 6, a = 4, h = 4 \) olup \( \frac{\partial L}{\partial h} = 4 - 10 = -6 \) bulunduğundan, aktif ReLU üzerinden \( \frac{\partial L}{\partial w} = x(-6) = -12 \) ve \( \frac{\partial L}{\partial b} = -6 \) elde edilir.</li>
+</ol></div>
+
+<div class="q"><p>22. Vektörel geri yayılım algoritmasında, bir katmanın ReLU öncesi pre-aktivasyon vektörü \( f_k = [2.0, -1.5, 4.0]^T \) ve bir üst katmandan bu katmanın aktivasyonlarına (\( h_k \)) gelen kısmi türev vektörü \( \frac{\partial l_i}{\partial h_k} = [3.0, 5.0, -2.0]^T \) olarak hesaplanmıştır. Gösterge fonksiyonu (indicator function) \( \mathbb{I}[f_k > 0] \) kullanılarak hesaplanan \( \frac{\partial l_i}{\partial f_k} = \mathbb{I}[f_k > 0] \odot \frac{\partial l_i}{\partial h_k} \) gradyan vektörü nedir?</p>
+<ol>
+<li>Gösterge fonksiyonu pre-aktivasyon vektörü \( f_k \) yerine gelen türev vektörü \( \frac{\partial l_i}{\partial h_k} \)'nın işaretlerine uygulandığı için üçüncü eleman sıfırlanarak \( [3.0, 5.0, 0.0]^T \) bulunur.</li>
+<li>Pre-aktivasyon değerleri sadece sıfır ve birlerden oluşan ikili maskeye dönüştürülmeyip doğrudan türev vektörüyle çarpıldığı için sonuç \( [6.0, -7.5, -8.0]^T \) olarak çıkar.</li>
+<li>Pre-aktivasyonu negatif olan ikinci bileşen gösterge fonksiyonu \( [1, 0, 1]^T \) tarafından sıfırlanırken diğer bileşenler aynen geçerek \( [3.0, 0.0, -2.0]^T \) vektörü elde edilir.</li>
+<li>ReLU türevi negatif bölgede bir, pozitif bölgede sıfır olarak ters tanımlandığı için aktif nöronlar susturulup ölü nöron geçirilerek \( [0.0, 5.0, 0.0]^T \) vektörü üretilir.</li>
+<li>Üst katmandan gelen türev vektöründeki negatif değerli üçüncü bileşenin de mutlak değeri alındığı için sonuç vektörü tamamen pozitif \( [3.0, 0.0, +2.0]^T \) olarak bulunur.</li>
+</ol></div>
+
+<div class="q"><p>23. Görüntü işleme ağlarında bir dönüşüm operatörü \( t[x] \) (örneğin görüntüyü sağa kaydırma) altında, \( f[x] \) fonksiyonunun Değişmez (Invariant) ve Eşdeğişken (Equivariant) olma şartları ile bu özelliklerin Görüntü Sınıflandırma (Image Classification) ve Semantik Segmentasyon görevlerindeki karşılıkları aşağıdakilerden hangisinde doğru verilmiştir?</p>
+<ol>
+<li>Değişmezlik \( f[t[x]] = t[f[x]] \) olup segmentasyon ağlarında aranırken, eşdeğişkenlik \( f[t[x]] = f[x] \) olup sadece görüntü sınıflandırma ağlarının son katmanında aranır.</li>
+<li>Evrişim katmanları kaydırma işlemine karşı tamamen değişmez (invariant) olduğu için, semantik segmentasyon maskeleri girdi görüntüsü kaydırılsa bile sabit kalır.</li>
+<li>Hem görüntü sınıflandırma hem de semantik segmentasyon modellerinin kaydırma operatörüne karşı uçtan uca değişmez (\( f[t[x]] = f[x] \)) olması matematiksel bir zorunluluktur.</li>
+<li>Değişmezlik \( f[t[x]] = f[x] \) olup sınıflandırmada çıktının sabit kalmasını sağlarken; eşdeğişkenlik \( f[t[x]] = t[f[x]] \) olup evrişim ve segmentasyon çıktısının girdiyle birlikte kaymasını sağlar.</li>
+<li>Maksimum havuzlama (Max-pooling) katmanları yerel eşdeğişkenliği artırırken, tam bağlı (FC) katmanlar görüntünün uzamsal kaydırma değişmezliğini doğrudan korur.</li>
+</ol></div>
+
+<div class="q"><p>24. Bir boyutlu (1D) ayrık evrişim işleminde, girdi sinyali \( f = [6, 3, 0, 9] \) ve \( 3 \) elemanlı kutu filtresi (box filter) çekirdeği \( g = [\frac{1}{3}, \frac{1}{3}, \frac{1}{3}] \) olarak verilmiştir. Sınır bölgelerinde boyut kaybını önlemek için her iki uca birer adet sıfır dolgusu (zero padding, \( P = 1 \)) eklenip Adım \( S = 1 \) ile evrişim uygulandığında elde edilen \( 4 \) elemanlı çıktı dizisi nedir?</p>
+<ol>
+<li>Dolgulu dizi \( [0, 6, 3, 0, 9, 0] \) üzerinde üçlü pencerelerin ortalaması sırasıyla alındığında (\( \frac{9}{3}, \frac{9}{3}, \frac{12}{3}, \frac{9}{3} \)), çıktı dizisi tam olarak \( [3, 3, 4, 3] \) bulunur.</li>
+<li>Sıfır dolgusu uygulanmayıb sadece geçerli (valid) pencereler üzerinden ortalama alındığı için çıktı dizisi iki elemana düşerek \( [3, 4] \) şeklinde eksik boyutlu üretilir.</li>
+<li>Filtre katsayıları olan \( 1/3 \) ile bölme işlemi unutulup sadece pencere içi elemanlar toplandığı için çıktı vektörü üç kat büyük olarak \( [9, 9, 12, 9] \) şeklinde hesaplanır.</li>
+<li>Sıfır dolgusu sinyalin iki ucu yerine sadece sol başına iki adet (\( [0, 0, 6, 3, 0, 9] \)) eklendiği için kaymış pencereler sonucunda çıktı dizisi \( [2, 3, 3, 4] \) olarak bozulur.</li>
+<li>Evrişim sırasında pencere elemanları toplanmak yerine merkez eleman sabit bırakıldığı için kutu filtresinin yumuşatma etkisi kaybolarak orijinal dizi \( [6, 3, 0, 9] \) aynen çıkar.</li>
+</ol></div>
+
+<div class="q"><p>25. Uzunluğu \( D = 4 \) olan bir \( x = [x_1, x_2, x_3, x_4]^T \) girdi vektörüne; çekirdek boyutu \( K = 3 \) (\( \omega = [\omega_1, \omega_2, \omega_3] \)), adım \( S = 1 \), genişletme \( d = 1 \) ve sıfır dolgusu (\( P = 1 \)) ile uygulanan 1D evrişim işlemi, özel bir Tam Bağlı (Fully-Connected) katman matrisi \( \Omega \in \mathbb{R}^{4 \times 4} \) ile \( z = \Omega x \) şeklinde yazılabilir. Bu \( 4 \times 4 \) boyutundaki ağırlık matrisinin birinci ve ikinci satırları sırasıyla nasıldır?</p>
+<ol>
+<li>Birinci satırda sol sıfır dolgusu ihmal edilip filtre doğrudan ilk üç elemana oturtulduğu için her iki satır da aynı şekilde \( [\omega_1, \omega_2, \omega_3, 0] \) olarak yazılır.</li>
+<li>İlk çıktıda \( \omega_1 \) sol sıfır dolgusuyla çarpıldığı için birinci satır \( [\omega_2, \omega_3, 0, 0] \), ikinci çıktıda filtre bir sağa kaydığı için ikinci satır \( [\omega_1, \omega_2, \omega_3, 0] \) olur.</li>
+<li>Ağırlık paylaşımı kuralı ihlal edilip diyagonal dışındaki tüm elemanlara sıfır verildiği için birinci satır \( [\omega_2, 0, 0, 0] \) ve ikinci satır \( [0, \omega_2, 0, 0] \) şeklinde birimleşir.</li>
+<li>Çekirdek ağırlıkları matris satırlarına tersten yerleştirildiği için birinci satır \( [\omega_3, \omega_2, \omega_1, 0] \) ve ikinci satır \( [0, \omega_3, \omega_2, \omega_1] \) olarak simetrisi bozulmuş şekilde bulunur.</li>
+<li>Adım sayısı \( S = 2 \) alınmış gibi ikinci satırda iki sütun birden kaydırma yapıldığı için birinci satır \( [\omega_2, \omega_3, 0, 0] \) iken ikinci satır \( [0, \omega_1, \omega_2, \omega_3] \) olarak yazılır.</li>
+</ol></div>
+
+<div class="q">
+<table>
+<tr><th colspan="3">Görüntü Yaması (\(3 \times 3\))</th><th colspan="3">Keskinleştirme (Sharpen) Çekirdeği</th></tr>
+<tr><td>\(2\)</td><td>\(4\)</td><td>\(1\)</td><td>\(0\)</td><td>\(-1\)</td><td>\(0\)</td></tr>
+<tr><td>\(3\)</td><td>\(6\)</td><td>\(2\)</td><td>\(-1\)</td><td>\(5\)</td><td>\(-1\)</td></tr>
+<tr><td>\(5\)</td><td>\(1\)</td><td>\(4\)</td><td>\(0\)</td><td>\(-1\)</td><td>\(0\)</td></tr>
+</table>
+<p>26. Yukarıdaki tabloda verilen \( 3 \times 3 \) boyutundaki gri seviye görüntü yaması üzerine, yanında gösterilen \( 3 \times 3 \) boyutundaki Keskinleştirme (Sharpen) filtresi (bias olmadan, geçerli/valid modda) uygulandığında üretilecek olan tekil çıktı pikselinin sayısal değeri kaçtır?</p>
+<ol>
+<li>Çekirdekteki sıfır değerli köşeler yerine yatay ve dikey komşular pozitif işaretli (\( +1 \)) toplandığı için çıktı değeri \( 30 + 10 = 40 \) olarak aşırı parlak hesaplanır.</li>
+<li>Merkez pikselin \( 5 \) çarpanı unutulup sadece kendisi (\( 6 \)) alınarak komşuları çıkarıldığı için keskinleştirme çıktısı \( 6 - 10 = -4 \) olarak negatif bölgeye düşer.</li>
+<li>Görüntünün köşelerindeki elemanlar (\( 2, 1, 5, 4 \)) yanlışlıkla \( -1 \) ile çarpılıp merkezdeki \( 30 \) değerinden çıkarıldığı için sonuç \( 30 - 12 = 18 \) olarak bulunur.</li>
+<li>Merkez çarpımı \( 5 \times 6 = 30 \) değerinden dört dikey/yatay komşunun toplamı (\( 4 + 3 + 2 + 1 = 10 \)) çıkarıldığında keskinleştirilmiş piksel değeri tam olarak \( 20 \) bulunur.</li>
+<li>Kenar bulma (edge detection) filtresiyle karıştırılıp merkez ağırlık \( 8 \) ve tüm sekiz komşu \( -1 \) alındığı için hesaplama sonucunda \( 48 - 22 = 26 \) değeri elde edilir.</li>
+</ol></div>
+
+<div class="q"><p>27. Evrişim katmanlarında çıktı uzamsal boyutu \( O = \frac{N + 2P - F}{S} + 1 \) formülüyle belirlenir ve bu bölme işleminin kalanlı (kesirli) çıkması durumunda seçilen Adım (Stride \( S \)) değeri mimari açıdan "geçersiz" (illegal stride) kabul edilir. Girdi görüntüsü \( N = 13 \times 13 \), filtre boyutu \( F = 3 \times 3 \) ve dolgu \( P = 0 \) (Valid) olduğunda, aşağıdaki adım değerlerinden hangisi kesirli sonuç üreterek geçersiz olur?</p>
+<ol>
+<li>Adım \( S = 1 \) seçildiğinde filtre her pikseli tek tek tarayarak tam bölünür ve çıktı boyutu hiçbir kesir kalmadan \( 11 \times 11 \) olarak geçerli bir matris üretir.</li>
+<li>Adım \( S = 2 \) seçildiğinde \( (13 - 3) / 2 + 1 \) işleminden kalan sıfır olur ve özellik haritası tam olarak \( 6 \times 6 \) boyutunda geçerli bir tensöre küçülür.</li>
+<li>Adım \( S = 5 \) seçildiğinde \( 10 / 5 + 1 \) bölmesi tam sayı verdiği için filtre görüntü sınırlarına tam oturur ve \( 3 \times 3 \) boyutunda geçerli bir çıktı oluşturur.</li>
+<li>Adım \( S = 10 \) seçildiğinde filtre sadece sol üst ve sağ alt uçlara tam oturarak \( 10 / 10 + 1 = 2 \times 2 \) boyutunda kalansız ve geçerli bir çıktı haritası verir.</li>
+<li>Adım \( S = 3 \) seçildiğinde \( (13 - 3) / 3 + 1 = 4.33 \) kesirli değerini ürettiği için filtre görüntü sınırına tam oturmaz ve bu adım değeri geçersiz (illegal) olur.</li>
+</ol></div>
+
+<div class="q"><p>28. Dört kanallı bir RGB-D (Renk + Derinlik, \( C_{in} = 4 \)) görüntüsü üzerinde çalışan bir 2D evrişim katmanında; toplam \( C_{out} = 8 \) adet filtre, çekirdek boyutu \( F = 5 \times 5 \), adım \( S = 2 \) ve dolgu \( P = 1 \) olarak tanımlanmıştır. Bu katmanın 4 boyutlu ağırlık tensörünün şekli \( (C_{in}, C_{out}, F, F) \) ve bias sabitleri dahil toplam öğrenilebilir parametre sayısı kaçtır?</p>
+<ol>
+<li>Ağırlık tensörünün şekli \( (4, 8, 5, 5) \) olup, her bir filtrede \( 5 \times 5 \times 4 + 1 = 101 \) parametre bulunduğundan \( 8 \) filtre için toplam \( 808 \) parametre vardır.</li>
+<li>Girdi kanal derinliği ihmal edilip ağırlık tensörü 3 boyutlu \( (8, 5, 5) \) alındığı için toplam öğrenilebilir parametre sayısı biaslarla birlikte \( 208 \) olarak eksik bulunur.</li>
+<li>Her bir filtrenin her kanalı için ayrı bir bias eklendiği (\( +4 \)) yanılgısıyla tensör şekli \( (4, 8, 5, 5) \) iken toplam parametre sayısı \( 832 \) olarak fazla hesaplanır.</li>
+<li>Adım (\( S = 2 \)) ve dolgu (\( P = 1 \)) hiperparametreleri ağırlık tensörünün boyutlarını küçülttüğü düşünülerek tensör şekli \( (4, 8, 3, 3) \) ve parametre sayısı \( 296 \) bulunur.</li>
+<li>Bias sabitleri tamamen unutulup sadece ağırlık matrisinin elemanları (\( 4 \times 8 \times 5 \times 5 \)) çarpıldığı için katmandaki toplam parametre sayısı \( 800 \) olarak tespit edilir.</li>
+</ol></div>
+
+<div class="q">
+<table>
+<tr><td>\(4\)</td><td>\(2\)</td><td>\(8\)</td><td>\(4\)</td></tr>
+<tr><td>\(2\)</td><td>\(8\)</td><td>\(2\)</td><td>\(8\)</td></tr>
+<tr><td>\(1\)</td><td>\(5\)</td><td>\(6\)</td><td>\(2\)</td></tr>
+<tr><td>\(3\)</td><td>\(4\)</td><td>\(2\)</td><td>\(6\)</td></tr>
+</table>
+<p>29. Yukarıdaki tabloda verilen \( 4 \times 4 \) boyutundaki tek kanallı özellik haritasına, filtre boyutu \( F = 2 \times 2 \) ve adım \( S = 2 \) olacak şekilde ayrı ayrı Maksimum Havuzlama (Max Pooling) ve Ortalama Havuzlama (Average Pooling) uygulanmaktadır. Elde edilen \( 2 \times 2 \) boyutlu Maksimum Havuzlama matrisinin elemanları toplamı ile Ortalama Havuzlama matrisinin elemanları toplamı sırasıyla kaçtır?</p>
+<ol>
+<li>Adım \( S = 1 \) alınarak \( 3 \times 3 \) boyutunda örtüşen (overlapping) havuzlama yapıldığı için maksimumlar toplamı \( 61 \) ve ortalamalar toplamı \( 38.25 \) olarak bulunur.</li>
+<li>Ortalama havuzlamada \( 2 \times 2 \) pencere toplamları \( 4 \) yerine \( 2 \)'ye bölündüğü için maksimumlar toplamı \( 27 \) iken ortalamalar toplamı iki kat yüksek çıkarak \( 33.50 \) olur.</li>
+<li>Dört ayrık bloktaki maksimumların (\( 8, 8, 5, 6 \)) toplamı \( 27 \), blok ortalamalarının (\( 4.0, 5.5, 3.25, 4.0 \)) toplamı ise \( 16.75 \) olarak eksiksiz hesaplanır.</li>
+<li>Maksimum havuzlamada her bloğun en küçük (minimum) elemanları (\( 2, 2, 1, 2 \)) seçildiği için birinci toplam \( 7 \), ikinci toplam ise \( 16.75 \) olarak hatalı tespit edilir.</li>
+<li>Sağ üst ve sol alt blokların değerleri hesaplama sırasında birbirine karıştırılıp atlandığı için maksimumlar toplamı \( 24 \) ve ortalamalar toplamı \( 15.00 \) olarak bulunur.</li>
+</ol></div>
+
+<div class="q"><p>30. Üç katmanlı bir 1D evrişim ağında tüm katmanlarda adım \( S = 1 \) olarak sabitlenmiştir. Birinci katmanda çekirdek boyutu \( F_1 = 3 \) ve genişletme (dilation) oranı \( d_1 = 1 \); ikinci katmanda çekirdek boyutu \( F_2 = 3 \) ve genişletme oranı \( d_2 = 2 \); üçüncü katmanda ise çekirdek boyutu \( F_3 = 3 \) ve genişletme oranı \( d_3 = 1 \) kullanılmıştır. Üçüncü katmandaki tek bir çıktı nöronunun en baştaki girdi üzerindeki Bakış Alanı (Receptive Field) genişliği kaçtır?</p>
+<ol>
+<li>İkinci katmandaki genişletme oranı (\( d_2 = 2 \)) tamamen ihmal edilip üç adet standart \( 3 \)'lük filtre ardışık toplandığı için bakış alanı \( 3 + 2 + 2 = 7 \) olarak eksik bulunur.</li>
+<li>İkinci katmanın etkin filtre boyutu \( F_{2,\text{eff}} = 3 + (3-1)(2-1) = 5 \) olduğundan, üç katmanın toplam bakış alanı \( 3 + (5 - 1) + (3 - 1) = 9 \) birim olarak hesaplanır.</li>
+<li>Üç katmanın çekirdek boyutları ve genişletme oranları doğrudan birbiriyle çarpıldığı (\( 3 \times 3 \times 2 \)) için bakış alanı genişliği \( 18 \) birim olarak aşırı yüksek tespit edilir.</li>
+<li>Genişletilmiş evrişimde araya giren sıfırların bakış alanını küçülttüğü yanılgısıyla ikinci katman katkısı \( 1 \) alınarak toplam kapsama alanı \( 3 + 1 + 2 = 6 \) bulunur.</li>
+<li>Her katmanın kendi filtre boyutu doğrudan üst üste toplandığı (\( 3 + 5 + 3 \)) ve örtüşen sınır pikselleri çıkarılmadığı için toplam bakış alanı \( 11 \) birim olarak hesaplanır.</li>
+</ol></div>
+
+<div class="q"><p>31. Semantik segmentasyon için tasarlanan Kodlayıcı-Kod Çözücü (Encoder-Decoder) ağlarında, kodlayıcıda küçültülen uzamsal boyutları kod çözücüde tekrar büyütmek (Upsampling) için kullanılan "Max-Upsampling" (Max-Unpooling) yöntemi pikselleri yüksek çözünürlüklü haritaya nasıl yerleştirir?</p>
+<ol>
+<li>Gelen her bir piksel değerini \( 2 \times 2 \)'lik yeni bloğun dört hücresine de birebir kopyalayarak (duplicate) basamak şeklinde sabit değerli bloklar oluşturur.</li>
+<li>Komşu pikseller arasındaki mesafelere göre doğrusal ağırlıklı ortalamalar hesaplayarak (bilinear interpolation) aradaki boş pikselleri yumuşak geçişlerle doldurur.</li>
+<li>Kodlayıcıdaki Max-Pooling aşamasında maksimum değerlerin seçildiği tam uzamsal indisleri hafızada tutar ve kod çözücüde gelen değerleri yalnızca bu kayıtlı konumlara yerleştirip kalan yerleri sıfırla doldurur.</li>
+<li>Öğrenilebilir ağırlıklara sahip ters evrişim (transposed convolution) çekirdeklerini girdi pikselleri üzerinde kaydırarak örtüşen bölgelerdeki değerleri üst üste toplar.</li>
+<li>Gelen aktivasyon değerlerini yeni açılan \( 2 \times 2 \)'lik pencerelerin her zaman sol üst köşesine sabitleyip geri kalan üç komşu hücreye rastgele Gauss gürültüsü atar.</li>
+</ol></div>
+
+<div class="q"><p>32. Görüntü sınıflandırma mimarilerinden AlexNet (2012) yaklaşık \( 60 \) milyon, VGG-19 (2015) ise \( 144 \) milyon parametreye sahip olup, her iki ağda da parametrelerin büyük çoğunluğu ilk Tam Bağlı (Fully-Connected) katmanda yoğunlaşmıştır. Bir CNN'in son evrişim/havuzlama katmanından çıkan \( 4 \times 4 \times 64 \) boyutundaki tensör düzleştirilip (flatten) \( 1,000 \) nöronlu bir Tam Bağlı katmana bağlandığında, sadece bu katmanda (biaslar dahil) kaç parametre oluşur?</p>
+<ol>
+<li>Düzleştirilen girdi boyutu \( 4 \times 4 \times 64 = 1,024 \) olmasına rağmen, bias vektörü (\( 1,000 \)) eklenmeyi unutulduğu için parametre sayısı \( 1,024,000 \) olarak eksik bulunur.</li>
+<li>Düzleştirilmiş \( 1,024 \) birim ile \( 1,000 \) çıktı nöronunun çarpımına \( 1,000 \) adet bias sabiti eklendiğinde (\( 1,024 \times 1,000 + 1,000 \)), tek katmanda \( 1,025,000 \) parametre oluşur.</li>
+<li>Uzamsal boyutlar (\( 4 \times 4 \)) ağırlık paylaşımına tabi tutulup sadece \( 64 \) kanal \( 1,000 \) nöronla çarpıldığı için toplam parametre sayısı \( 65,000 \) olarak çok düşük hesaplanır.</li>
+<li>Bias sabitleri çıktı nöronları (\( 1,000 \)) yerine girdi birimlerinin sayısına (\( 1,024 \)) göre eklendiği için toplam öğrenilebilir parametre sayısı \( 1,025,024 \) olarak hatalı bulunur.</li>
+<li>Genişlik ve yükseklik değerleri çarpılmak yerine toplanarak (\( (4+4) \times 64 = 512 \)) düzleştirildiği için katmanın toplam parametre kapasitesi \( 513,000 \) seviyesine iner.</li>
+</ol></div>
+
+<div class="q"><p>33. YOLO (You Only Look Once) nesne tespiti mimarisinde, \( 448 \times 448 \) boyutundaki girdi görüntüsü \( S \times S = 7 \times 7 \) boyutunda bir ızgaraya (grid) bölünür. Her bir ızgara hücresi; her biri \( 5 \) parametreden (\( x, y, h, w \) ve güven skoru) oluşan \( B = 2 \) adet sınırlayıcı kutu ve \( C = 20 \) farklı sınıf olasılığı tahmin ettiğine göre, ağın tek bir görüntü için ürettiği 3 boyutlu çıktı tensöründeki toplam skaler değer sayısı kaçtır?</p>
+<ol>
+<li>Sadece tek bir ızgara hücresinin ürettiği değerler (\( 2 \times 5 + 20 \)) hesaplanıp \( 7 \times 7 \) uzamsal ızgara boyutuyla çarpılmadığı için toplam çıktı sayısı \( 30 \) olarak bulunur.</li>
+<li>Her bir sınırlayıcı kutu için \( 20 \) sınıf olasılığının ayrı ayrı çarpılarak (\( 2 \times 5 \times 20 = 200 \)) üretildiği varsayıldığı için tüm ızgarada \( 9,800 \) çıktı değeri hesaplanır.</li>
+<li>Sınırlayıcı kutuların güven (confidence) skorları unutulup kutu başına \( 4 \) koordinat alındığı için \( 7 \times 7 \times (2 \times 4 + 20) \) işleminden toplam \( 1,372 \) değer bulunur.</li>
+<li>Izgara boyutu \( 7 \times 7 = 49 \) yerine sadece \( 7 \) olarak alındığı için tüm görüntü boyunca tahmin edilen toplam regresyon ve sınıf çıktısı \( 210 \) değerinde kalır.</li>
+<li>Her hücrede \( 2 \times 5 + 20 = 30 \) değer üretildiğinden, \( 7 \times 7 = 49 \) hücrelik ızgaranın tamamında toplam \( 49 \times 30 = 1,470 \) adet skaler tahmin değeri üretilir.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="240" height="95" viewBox="0 0 240 95">
+<line x1="10" y1="55" x2="40" y2="55" stroke="#000" stroke-width="1.5"/>
+<text x="12" y="48" font-size="7.5">256 kanal</text>
+<rect x="40" y="40" width="38" height="30" fill="#eef" stroke="#000"/>
+<text x="43" y="53" font-size="7">1x1, 64</text>
+<text x="45" y="63" font-size="6.5">ReLU</text>
+<line x1="78" y1="55" x2="95" y2="55" stroke="#000" stroke-width="1.5"/>
+<rect x="95" y="40" width="38" height="30" fill="#fee" stroke="#000"/>
+<text x="98" y="53" font-size="7">3x3, 64</text>
+<text x="100" y="63" font-size="6.5">ReLU</text>
+<line x1="133" y1="55" x2="150" y2="55" stroke="#000" stroke-width="1.5"/>
+<rect x="150" y="40" width="42" height="30" fill="#eef" stroke="#000"/>
+<text x="152" y="53" font-size="7">1x1, 256</text>
+<text x="156" y="63" font-size="6.5">Linear</text>
+<line x1="192" y1="55" x2="210" y2="55" stroke="#000" stroke-width="1.5"/>
+<circle cx="218" cy="55" r="8" fill="#efe" stroke="#000"/>
+<text x="214" y="58" font-size="10">+</text>
+<path d="M 25 55 L 25 15 L 218 15 L 218 47" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="95" y="12" font-size="7.5">Kimlik (Identity Shortcut)</text>
+<line x1="226" y1="55" x2="238" y2="55" stroke="#000" stroke-width="1.5"/>
+</svg>
+</div>
+<p>34. Şekildeki ResNet darboğaz (bottleneck) bloğunda, \( 256 \) kanallı girdi önce \( 1 \times 1 \) evrişimle \( 64 \) kanala düşürülmekte, ardından \( 3 \times 3 \) evrişimle \( 64 \) kanalda işlenmekte ve son olarak \( 1 \times 1 \) evrişimle tekrar \( 256 \) kanala çıkarılıp kimlik bağlantısıyla toplanmaktadır. Bias sabitleri ihmal edildiğinde, doğrudan tek bir \( 3 \times 3 \) (\( 256 \to 256 \)) evrişim katmanı kullanmak yerine bu üçlü darboğaz bloğunu kullanmak ağırlık sayısını kaçtan kaça düşürür?</p>
+<ol>
+<li>Doğrudan evrişimin \( 589,824 \) ağırlığını, sadece ortadaki \( 3 \times 3 \times 64 \times 64 \) katmanı hesaba katıp \( 1 \times 1 \) katmanları unutarak \( 36,864 \) ağırlığa düşürdüğünü varsayar.</li>
+<li>Darboğazdaki \( 1 \times 1 \) katmanların da \( 3 \times 3 \) boyutunda olduğu zannedildiği için ağırlık sayısının \( 589,824 \)'ten \( 331,776 \) seviyesine sadece hafifçe düştüğü hesaplanır.</li>
+<li>Doğrudan evrişim ağırlıkları \( 3 \times 256 \times 256 = 196,608 \) olarak eksik hesaplanırken, darboğaz bloğunun toplam ağırlık sayısı \( 53,248 \) olarak hatalı tespit edilir.</li>
+<li>Doğrudan \( 3 \times 3 \) evrişimin gerektirdiği \( 3 \times 3 \times 256 \times 256 = 589,824 \) ağırlığı, üç aşamalı (\( 16,384 + 36,864 + 16,384 \)) darboğaz tasarımıyla \( 69,632 \) ağırlığa düşürür.</li>
+<li>Kimlik bağlantısının (shortcut) da \( 256 \times 256 = 65,536 \) adet öğrenilebilir ağırlık içerdiği yanılgısıyla darboğaz bloğunun toplam ağırlığını \( 135,168 \) olarak bulur.</li>
+</ol></div>
+
+<div class="q"><p>35. DenseNet (2017) mimarisinde her katman, kendisinden önceki tüm katmanların özellik haritalarını toplamak yerine kanal boyutunda uç uca birleştirerek (concatenation) girdi olarak alır. Bir DenseNet bloğuna giren ilk tensör \( C_0 = 64 \) kanallıysa ve blok içindeki \( L = 4 \) evrişim katmanının her biri \( k = 32 \) yeni kanal (büyüme oranı / growth rate) üretiyorsa; 4. katmana giren kanal sayısı ve 4. katmanın çıktısı da birleştirildikten sonra bloktan çıkan toplam kanal sayısı sırasıyla kaçtır?</p>
+<ol>
+<li>Önceki üç katmandan gelen \( 3 \times 32 = 96 \) kanal başlangıçtaki \( 64 \) kanala eklendiğinde 4. katmana \( 160 \) kanal girer ve 4. katman sonunda bloktan \( 192 \) kanal çıkar.</li>
+<li>ResNet'te olduğu gibi özellik haritalarının eleman bazında toplandığı varsayıldığı için tüm katmanlarda kanal sayısı sabit kalarak sırasıyla \( 64 \) ve \( 64 \) olarak bulunur.</li>
+<li>Başlangıçtaki \( C_0 = 64 \) kanallı girdi tensörü birleştirmeye dahil edilmeyip sadece yeni üretilen kanallar sayıldığı için değerler sırasıyla \( 96 \) ve \( 128 \) olarak eksik hesaplanır.</li>
+<li>Her katmanın kendisinden önceki toplam kanal sayısını ikiye katladığı (\( 64 \to 128 \to 256 \to 512 \)) zannedildiği için 4. katman girişi \( 512 \) ve blok çıkışı \( 1,024 \) bulunur.</li>
+<li>Dördüncü katmanın girişi doğru olarak \( 160 \) bulunsa da, blok çıkışında sadece son katmanın ürettiği kanalların aktarıldığı düşünülerek çıkış \( 32 \) kanal olarak belirlenir.</li>
+</ol></div>
+
+<div class="q"><p>36. İnsan pozu tahmini (Pose Estimation) ve semantik segmentasyon gibi görevlerde kullanılan Yığılmış Kum Saati Ağları (Stacked Hourglass Networks - 2016), neden tek bir Kodlayıcı-Kod Çözücü (U-Net benzeri) modül kullanmak yerine birden fazla kum saati modülünü uç uca (ardışık) yığarak çalıştırır?</p>
+<ol>
+<li>Her bir kum saati modülünün sonunda görüntü çözünürlüğünü yarıya düşürerek en son modülde sadece tek piksellik bir sınıflandırma vektörü elde etmek için yığma yapılır.</li>
+<li>İlk kum saati modülünde sadece doğrusal aktivasyonlar kullanıldığı için, ağa doğrusal olmama (ReLU) özelliğini ancak ikinci ve üçüncü modüllerde kazandırabilmek amacıyla yığılır.</li>
+<li>Aşağı-yukarı (downsampling-upsampling) ve atlama bağlantılı işlemleri ardışık modüllerde tekrarlayarak, eklemler arası yerel ve küresel uzamsal ilişkileri (tutarsızlıkları) her aşamada yeniden değerlendirip rafine etmek için kullanılır.</li>
+<li>Tek bir kum saati modülünde geri yayılım (backpropagation) gradyanları hesaplanamadığı için, türev zincirini birbirinden bağımsız parçalara bölmek amacıyla ardışık dizilir.</li>
+<li>Görüntüdeki RGB renk kanallarının her birini tamamen ayrı bir kum saati modülünde bağımsız işleyip en sonda gri tonlamalı tek bir derinlik haritası üretmek için tasarlanmıştır.</li>
+</ol></div>
+
+<div class="q"><p>37. Transformer mimarisindeki Nokta Çarpım Öz-Dikkat (Dot-Product Self-Attention) mekanizmasında \( N = 2 \) kelimelik bir dizi işlenmektedir. Birinci kelimenin sorgu vektörü \( q_1 = [1, 2]^T \); dizideki anahtar vektörleri \( k_1 = [2, 0]^T, k_2 = [0, 1]^T \) ve değer vektörleri \( v_1 = [10, 20]^T, v_2 = [30, 40]^T \) olarak verilmiştir. Ölçeklemesiz öz-dikkat formülü \( y_1 = \sum_{j=1}^{2} \text{softmax}_j(q_1^T k_j) v_j \) uygulandığında, birinci kelime için dikkat ağırlıkları \( [a_{11}, a_{12}] \) ve çıktı vektörü \( y_1 \) nedir?</p>
+<ol>
+<li>İç çarpımlar \( q_1^T k_1 = 2 \) ve \( q_1^T k_2 = 2 \) birbirine eşit çıktığından Softmax ağırlıkları \( [0.5, 0.5] \) olur ve değer vektörlerinin ağırlıklı ortalamasından \( y_1 = [20, 30]^T \) bulunur.</li>
+<li>İç çarpım sonuçları olan \( [2, 2] \) Softmax fonksiyonuna sokulmadan doğrudan değer vektörleriyle çarpılıp toplandığı için çıktı vektörü dört kat büyüyerek \( y_1 = [80, 120]^T \) çıkar.</li>
+<li>Sorgu vektörü \( q_1 \) yanlışlıkla anahtar vektörleri yerine doğrudan değer vektörleriyle (\( v_1, v_2 \)) çarpıldığı için dikkat ağırlıkları asimetrikleşerek çıktı \( y_1 = [30, 40]^T \) değerine kayar.</li>
+<li>Birinci iç çarpım \( 2 \) ve ikinci iç çarpım \( 0 \) olarak hatalı hesaplandığı için dikkat ağırlıkları \( [\frac{e^2}{e^2+1}, \frac{1}{e^2+1}] \) şeklinde bozulur ve çıktı \( [10, 20]^T \)'ye yaklaşır.</li>
+<li>Değer vektörleri dikkat ağırlıklarıyla çarpıldıktan sonra birbiriyle toplanmak yerine çıkarıldığı için birinci kelimenin bağlamsal çıktı vektörü \( y_1 = [-10, -10]^T \) olarak bulunur.</li>
+</ol></div>
+
+<div class="q"><p>38. Çok Başlı Öz-Dikkat (Multi-Head Self-Attention) katmanında girdi gömme boyutu \( D = 512 \) ve baş sayısı \( H = 8 \) olarak seçilmiştir. Her bir dikkat başı (\( h \in \{1 \dots 8\} \)), girdiyi \( d_k = d_v = D / H = 64 \) boyutlu alt uzaylara düşüren üç ayrı ağırlık matrisine (\( \Omega_{qh}, \Omega_{kh}, \Omega_{vh} \in \mathbb{R}^{64 \times 512} \)) sahiptir ve \( 8 \) başın birleştirilen çıktısı son olarak \( \Omega_c \in \mathbb{R}^{512 \times 512} \) matrisiyle çarpılmaktadır. Bias sabitleri ihmal edildiğinde bu Çok Başlı Dikkat katmanındaki toplam ağırlık parametresi sayısı \( D \) cinsinden ve sayısal olarak kaçtır?</p>
+<ol>
+<li>Son birleştirme matrisi \( \Omega_c \) unutulup sadece sorgu, anahtar ve değer projeksiyonları toplandığı için toplam parametre sayısı \( 3D^2 = 786,432 \) olarak eksik hesaplanır.</li>
+<li>Her bir başın \( 512 \times 512 \) boyutunda tam matrisler kullandığı varsayılıp \( 8 \) ile çarpıldığı için toplam ağırlık sayısı \( 24D^2 = 6,291,456 \) olarak sekiz kat fazla bulunur.</li>
+<li>Sadece tek bir dikkat başının içindeki matrisler (\( 3 \times 64 \times 512 \)) ile çıkış matrisi toplandığı için diğer yedi baş unutularak toplamda \( 360,448 \) parametre tespit edilir.</li>
+<li>Sorgu ve anahtar matrislerinin ağırlık paylaştığı (aynı matris olduğu) yanılgısıyla toplam kapasite \( 3D^2 = 786,432 \) parametre olarak hatalı şekilde daraltılır.</li>
+<li>Sekiz başın Q, K, V matrisleri toplamı \( 8 \times 3 \times (64 \times 512) = 3D^2 \) olup, \( \Omega_c \) (\( D^2 \)) eklendiğinde toplam ağırlık sayısı \( 4D^2 = 4 \times 512^2 = 1,048,576 \) bulunur.</li>
+</ol></div>
+
+<div class="q"><p>39. Otoregresif bir Kod Çözücü (Decoder) olan GPT-3 (2020) mimarisinde gömme boyutu \( D = 12,288 \) ve dikkat başı sayısı \( H = 96 \) olarak tasarlanmıştır. Bu modelde \( N = 4 \) kelimelik bir dizi Maskelenmiş Öz-Dikkat (Masked Self-Attention) katmanından geçirilirken, gelecekteki kelimelere karşılık gelen üst üçgen elemanları \( -\infty \) ile maskelenir. Buna göre GPT-3'ün baş başına düşen anahtar/değer boyutu (\( d_k \)) ve \( 4 \times 4 \)'lük dikkat matrisinde Softmax sonrasında sıfırdan farklı (pozitif) kalan toplam ağırlık sayısı kaçtır?</p>
+<ol>
+<li>Baş boyutu \( d_k = 128 \) doğru bulunmasına rağmen, diyagonal üzerindeki elemanların da maskelendiği zannedilerek sıfırdan farklı dikkat ağırlığı sayısı \( 6 \) olarak hesaplanır.</li>
+<li>Baş başına düşen boyut \( 12,288 / 96 = 128 \) olup, \( 4 \times 4 \) matriste üst üçgendeki \( 6 \) adet \( -\infty \) değeri Softmax'ta sıfırlandığı için alt üçgende ve diyagonalde \( 1 + 2 + 3 + 4 = 10 \) pozitif ağırlık kalır.</li>
+<li>Gömme boyutu baş sayısına bölünürken hata yapılıp \( d_k = 64 \) bulunur ve maskelemenin sadece son satıra uygulandığı düşünülerek \( 12 \) pozitif ağırlık tespit edilir.</li>
+<li>Üst üçgendeki \( -\infty \) değerlerinin Softmax fonksiyonunda \( e^{-\infty} = 1 \) ürettiği yanılgısıyla matristeki \( 16 \) elemanın tamamının sıfırdan farklı kaldığı söylenir.</li>
+<li>Baş boyutu \( d_k = 256 \) olarak iki kat büyük hesaplanırken, alt üçgenin maskelenip sadece üst üçgenin korunduğu düşünülerek pozitif ağırlık sayısı \( 6 \) olarak bulunur.</li>
+</ol></div>
+
+<div class="q"><p>40. Çift yönlü Kodlayıcı (Encoder) mimarisine sahip olan BERT modeli, ön-eğitim (pre-training) aşamasında Maskelenmiş Dil Modellemesi (MLM / Cloze) görevini uygularken girdi dizisindeki tokenların \( \%15 \)'ini rastgele seçer. Ancak `[MASK]` sembolünün ince ayar (fine-tuning) aşamasında gerçek veride hiç görülmemesinin yarattığı uyumsuzluğu azaltmak için, BERT seçilen bu \( \%15 \)'lik token grubuna hangi oranlarda işlem uygular?</p>
+<ol>
+<li>Seçilen tokenların tamamını (\( \%100 \)) doğrudan `[MASK]` sembolü ile değiştirir ve ince ayar uyumsuzluğunu gidermek için son katmana ekstra bir dropout maskesi ekler.</li>
+<li>Seçilen kelimelerin \( \%50 \)'sini `[MASK]` sembolüyle gizlerken, geri kalan \( \%50 \)'lik kısmını cümlenin sonuna taşıyarak sıra tahmini (permutation) yaptırır.</li>
+<li>Seçilen tokenların \( \%90 \)'ını sözlükten rastgele seçilen başka bir kelimeyle değiştirirken, sadece \( \%10 \)'luk kısmını `[MASK]` sembolüyle kapatarak modeli eğitir.</li>
+<li>Seçilen tokenların \( \%80 \)'ini `[MASK]` tokenı ile değiştirir, \( \%10 \)'unu sözlükten rastgele bir kelimeyle değiştirir ve kalan \( \%10 \)'unu ise olduğu gibi (değiştirmeden) bırakır.</li>
+<li>Seçilen kelimelerin \( \%70 \)'ini tamamen cümleden silip diziyi kısaltırken, \( \%30 \)'unu ise `[CLS]` başlangıç sembolüyle ezerek bağlamsal temsili zorlar.</li>
+</ol></div>
+
+<div class="q">
+<table>
+<tr><th>Mimari Özellik</th><th>Düşük Tümevarımsal Önyargı (Örn: ViT)</th><th>Yüksek Tümevarımsal Önyargı (Örn: CNN)</th></tr>
+<tr><td>Yapısal Varsayım</td><td>Az (Küresel Öz-Dikkat)</td><td>Güçlü (Yerellik ve Kaydırma Eşdeğişkenliği)</td></tr>
+<tr><td>Hipotez Uzayı</td><td>Çok Geniş ve Esnek</td><td>Varsayımlarla Kısıtlanmış</td></tr>
+</table>
+<p>41. Yukarıdaki tabloda karşılaştırıldığı üzere, bir öğrenme algoritmasının daha önce görmediği girdiler için tahmin yaparken kullandığı varsayımlar kümesine Tümevarımsal Önyargı (Inductive Bias) denir. Buna göre, CNN'lere kıyasla Düşük Tümevarımsal Önyargıya sahip olan standart bir Vision Transformer (ViT) modelinin küçük veya orta ölçekli bir veri setinde sıfırdan eğitildiğinde yaşadığı temel dezavantaj nedir?</p>
+<ol>
+<li>Uzamsal yerellik ve öteleme eşdeğişkenliği gibi hipotez uzayını daraltan yerleşik varsayımlara sahip olmadığı için, küçük veri setlerinde verideki rastgele ve sahte örüntüleri ezberleyerek aşırı öğrenmeye (overfitting) uğrar ve genelleme yapabilmek için devasa eğitim verisine ihtiyaç duyar.</li>
+<li>Hipotez uzayı çok dar ve katı kurallarla sınırlandırıldığı için, veri seti ne kadar büyütülürse büyütülsün karmaşık görsel fonksiyonları öğrenecek esnekliğe (flexibility) hiçbir zaman ulaşamaz ve eksik öğrenmede kalır.</li>
+<li>Görüntüdeki pikseller üzerinde sadece \( 3 \times 3 \)'lük yerel pencerelerle ağırlık paylaşımı yaptığı için görüntünün uzak köşeleri arasındaki küresel (global) bağlam ilişkilerini yakalamakta matematiksel olarak yetersiz kalır.</li>
+<li>Eğitim öncesinde insan uzmanların görüntüdeki kenar ve doku özelliklerini elle (manually) tanımlamasını zorunlu kıldığı için tasarım aşamasında çok yüksek insan eforu ve alan bilgisi gerektirir.</li>
+<li>Sadece doğrusal olarak ayrılabilen basit veri setlerinde çalışabildiği için, görüntü sınıflandırma dışındaki ses, metin veya çok modlu (multimodal) veri kümelerine kesinlikle uyarlanamaz.</li>
+</ol></div>
+
+<div class="q"><p>42. Vision Transformer (ViT) mimarisi, \( 224 \times 224 \times 3 \) boyutundaki bir RGB görüntüyü \( 16 \times 16 \) piksellik örtüşmeyen karesel yamalara (patches) böler, her bir yamayı düzleştirip \( D = 768 \) boyutlu doğrusal bir gömme (patch embedding) uzayına projekte eder ve dizinin en başına öğrenilebilir bir `[CLS]` (sınıf) tokenı ekler. Bu işlem sonucunda üretilen toplam yama sayısı (\( N \)), tek bir yamanın projeksiyon öncesi düzleştirilmiş vektör boyutu ve Konum Gömme (Position Embedding) matrisinin eklendiği nihai dizi tensörünün boyutu sırasıyla nedir?</p>
+<ol>
+<li>Renk kanalları (\( 3 \)) yama sayısını üç katına çıkardığı için toplam \( 588 \) yama oluşur, düzleştirilmiş boyut \( 256 \) olur ve nihai dizi tensörü \( 589 \times 768 \) boyutuna ulaşır.</li>
+<li>Yama sayısı \( 196 \) ve düzleştirilmiş boyut \( 768 \) doğru bulunsa da, `[CLS]` tokenı diziye toplanarak eklendiği için nihai tensör boyutu değişmeyerek \( 196 \times 768 \) kalır.</li>
+<li>Görüntü boyutu yama boyutuna bölünürken karesi alınmadığı için \( 14 \) yama elde edilir, düzleştirilmiş boyut \( 768 \) olur ve nihai dizi tensörü \( 15 \times 768 \) olarak bulunur.</li>
+<li>Görüntüden \( (224/16)^2 = 196 \) adet yama elde edilir, her yamanın düzleştirilmiş boyutu \( 16 \times 16 \times 3 = 768 \) olur ve `[CLS]` tokenı eklendiğinde Transformer giriş tensörü \( 197 \times 768 \) boyutunu alır.</li>
+<li>Yama boyutu \( 16 \times 16 \) olduğu için düzleştirilmiş vektör boyutu renk kanalları unutularak \( 256 \) hesaplanır ve `[CLS]` tokenı sonrasında tensör boyutu \( 197 \times 256 \) olur.</li>
+</ol></div>
+
+<div class="q"><p>43. DeiT (Data-efficient image Transformers) mimarisi, devasa veri setlerine ihtiyaç duymadan ViT modelini eğitebilmek için diziye `[CLS]` tokenının yanına bir de `[DIST]` (damıtma) tokenı ekler ve güçlü bir CNN öğretmen (teacher) ağından Bilgi Damıtma (Knowledge Distillation) yapar. Damıtma kaybında logitlerin Sıcaklık (Temperature \( T \)) parametresiyle ölçeklendiği \( q_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)} \) formülünde, logit vektörü \( z = [2, 4] \) iken sıcaklığın \( T = 1 \) yerine \( T = 2 \) seçilmesi olasılık dağılımını nasıl değiştirir ve ne sağlar?</p>
+<ol>
+<li>Logitleri ikiyle çarparak \( [4, 8] \) haline getirir, bu sayede dağılımı keskinleştirip (hardening) en yüksek sınıfın olasılığını \( 1.0 \)'a yaklaştırarak öğretmenin hatalarını sıfırlar.</li>
+<li>Ölçeklenmiş logitleri \( [1, 2] \) yaparak olasılık dağılımını yumuşatır (daha homojen hale getirir); böylece öğretmenin hedef olmayan sınıflar arasında kurduğu benzerlik bilgisini (dark knowledge) öğrenciye aktarır.</li>
+<li>Sıcaklık parametresi logaritmik tabanı değiştirdiği için her iki sınıfın olasılığını da tam olarak \( [0.5, 0.5] \) noktasına kilitler ve öğretmen ağın etkisini tamamen devre dışı bırakır.</li>
+<li>Logitlerden \( T = 2 \) değerini doğrudan çıkararak \( [0, 2] \) vektörünü elde eder, bu işlem Softmax'ın öteleme değişmezliği sebebiyle olasılık dağılımında hiçbir değişiklik yaratmaz.</li>
+<li>Sıcaklığın artırılması KL Iraksaması gradyanlarını sıfıra çektiği için sadece sert etiketli (hard label) çapraz entropi kaybının çalışmasına izin vererek eğitimi hızlandırır.</li>
+</ol></div>
+
+<div class="q"><p>44. Swin Transformer mimarisi, pencereler arası bilgi alışverişini Kaydırılmış Pencereler (Shifted Windows) ile sağlarken, hiyerarşik (çok ölçekli) özellik haritaları oluşturmak için katmanlar arasında "Yama Birleştirme" (Patch Merging) işlemi uygular. Boyutu \( H \times W \times C = 56 \times 56 \times 96 \) olan bir özellik haritasına Patch Merging uygulandığında; komşu \( 2 \times 2 \) yamaların kanal boyutunda birleştirilmesiyle oluşan ara tensörün boyutu ve ardından uygulanan doğrusal (linear) katman sonrası nihai tensör boyutu sırasıyla nedir?</p>
+<ol>
+<li>Uzamsal boyutlar yarıya inerken kanal boyutu değişmediği için ara tensör \( 28 \times 28 \times 96 \) olur ve doğrusal katman sonrasında kanal sayısı yarıya düşerek \( 28 \times 28 \times 48 \) elde edilir.</li>
+<li>Komşu \( 2 \times 2 \) piksellerin ortalaması alındığı için ara tensör \( 28 \times 28 \times 96 \) boyutunda kalır, ardından doğrusal katman kanalları dört katına çıkararak \( 28 \times 28 \times 384 \) üretir.</li>
+<li>Birleştirme işlemi uzamsal boyutları dörtte bire düşürüp kanalları ikiye katladığı için ara tensör \( 14 \times 14 \times 192 \) ve doğrusal katman çıktısı \( 14 \times 14 \times 96 \) olarak bulunur.</li>
+<li>Uzamsal çözünürlük sabit tutulup sadece kanal sayısı dört katına çıkarıldığı için ara tensör \( 56 \times 56 \times 384 \) ve doğrusal katman sonrası çıktı \( 56 \times 56 \times 192 \) olarak hesaplanır.</li>
+<li>Uzamsal çözünürlük yarıya inip \( 2 \times 2 = 4 \) komşu kanalda birleştiğinden ara tensör \( 28 \times 28 \times 384 \) olur; doğrusal katman ise bu \( 4C \) kanalı \( 2C \)'ye indirerek \( 28 \times 28 \times 192 \) çıktısını üretir.</li>
+</ol></div>
+
+<div class="q"><p>45. DETR (DEtection TRansformer) nesne tespiti modeli, geleneksel çapa kutularını (anchor boxes) ve Maksimum Olmayan Bastırma (NMS) adımlarını tamamen kaldırarak, Transformer kod çözücüsüne paralel olarak \( N = 100 \) adet öğrenilebilir "Nesne Sorgusu" (Object Queries) besler. Eğitim sırasında bir görüntüde sadece \( 3 \) adet gerçek nesne (ground-truth) varsa, DETR üretilen \( 100 \) tahmin ile bu \( 3 \) gerçek nesne arasındaki kaybı nasıl eşleştirip hesaplar?</p>
+<ol>
+<li>Üretilen \( 100 \) tahmin kutusundan merkeze en yakın olan ilk \( 3 \) tanesini sırasıyla seçer ve geri kalan \( 97 \) sorgunun gradyanlarını tamamen sıfırlayarak eğitimden çıkarır.</li>
+<li>Gerçek görüntüdeki \( 3 \) nesneyi rastgele çoğaltarak (oversampling) \( 100 \) adede tamamlar ve her bir sorguyu kopyalanmış bu nesnelerle doğrudan birebir eşleştirir.</li>
+<li>Macar algoritmasıyla (Bipartite Matching) kaybı minimize edecek şekilde \( 3 \) gerçek nesneyi \( 3 \) tahminle birebir (1-to-1) eşleştirir; kalan \( 97 \) sorguyu ise "nesne yok" (\(\varnothing\)) sınıfına atar.</li>
+<li>Her bir gerçek nesneyi kendisine IoU (Kesişim/Birleşim) oranı \( 0.5 \)'ten büyük olan onlarca sorguyla aynı anda (çoktan-bire) eşleştirip sonunda NMS ile fazla kutuları siler.</li>
+<li>Yalnızca sınıflandırma olasılığı en yüksek çıkan tek bir sorguyu tüm gerçek nesnelerin ortalamasıyla eşleştirir ve diğer \( 99 \) sorguyu arka plan gürültüsü olarak cezalandırır.</li>
+</ol></div>
+
+<div class="q"><p>46. Çekişmeli Üretici Ağlarda (GAN) minimax hedef fonksiyonu \( V(D, G) = \mathbb{E}_{x}[\ln D(x)] + \mathbb{E}_{z}[\ln(1 - D(G(z)))] \) olarak tanımlanır. Bir mini-yığında \( 1 \) gerçek görüntü \( x_1 \) ve \( 1 \) üretilmiş sahte görüntü \( G(z_1) \) bulunmaktadır. Ayırt Edici ağ gerçek görüntüye \( D(x_1) = 0.8 \) ve sahte görüntüye \( D(G(z_1)) = 0.2 \) olasılığı verdiğine göre; bu iki örneklem için toplam \( V(D, G) \) değeri ve doygunluğa ulaşmayan (non-saturating) Üretici kaybı \( L_G = -\ln D(G(z_1)) \) sırasıyla kaçtır?</p>
+<ol>
+<li>Ayırt edici denkleminde sahte örneğin olasılığı birden çıkarılmadığı için \( V(D, G) = \ln(0.8) + \ln(0.2) \) bulunur ve üretici kaybı \( -\ln(0.8) \) olarak hatalı hesaplanır.</li>
+<li>Toplam ayırt edici hedefi \( \ln(0.8) + \ln(1 - 0.2) = 2\ln(0.8) \) olarak, doygunluğa ulaşmayan üretici kaybı ise \( L_G = -\ln(0.2) = \ln(5) \) olarak matematiksel kesinlikle bulunur.</li>
+<li>Logaritmalar yerine doğrudan olasılık değerleri toplandığı için ayırt edici skoru \( 0.8 + 0.8 = 1.6 \) ve üretici kaybı \( 1 - 0.2 = 0.8 \) olarak doğrusal biçimde tespit edilir.</li>
+<li>Gerçek ve sahte örneklerin etiketleri ters yerleştirildiği için ayırt edici hedefi \( 2\ln(0.2) \) çıkarken, doygunluğa ulaşmayan üretici kaybı \( -\ln(0.8) \) değerine düşer.</li>
+<li>Ayırt edici hedefi doğru olarak \( 2\ln(0.8) \) bulunsa da, doygunluğa ulaşmayan üretici kaybı yerine orijinal minimax terimi alındığı için \( L_G = \ln(0.8) \) olarak hesaplanır.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="240" height="75" viewBox="0 0 240 75">
+<rect x="10" y="20" width="45" height="30" fill="#eef" stroke="#000"/>
+<text x="15" y="38" font-size="8">\(z \sim \mathcal{N}(0,I)\)</text>
+<line x1="55" y1="35" x2="75" y2="35" stroke="#000" stroke-width="1.5"/>
+<rect x="75" y="20" width="50" height="30" fill="#fee" stroke="#000"/>
+<text x="80" y="38" font-size="8">Üretici \(G\)</text>
+<line x1="125" y1="35" x2="150" y2="35" stroke="#000" stroke-width="1.5"/>
+<text x="130" y="28" font-size="7.5">\(x^*\)</text>
+<rect x="150" y="10" width="80" height="50" fill="#efe" stroke="#000"/>
+<text x="160" y="30" font-size="8">Eleştirmen \(D\)</text>
+<text x="155" y="45" font-size="7">\(\|\partial D / \partial x\| \le 1\)</text>
+</svg>
+</div>
+<p>47. Şekildeki Wasserstein GAN (WGAN) mimarisinde, eğitim kararsızlığını ve kaybolan gradyan sorununu çözmek için çapraz entropi yerine Toprak Taşıma (Earth Mover) mesafesi kullanılır ve Eleştirmen (Critic \( D \)) ağının türev normunun \( 1 \)'den küçük olması (1-Lipschitz sürekliliği: \( |D(x_2) - D(x_1)| \le |x_2 - x_1| \)) şart koşulur. Tek boyutlu bir uzayda iki nokta \( x_1 = 2.0 \) ve \( x_2 = 5.0 \) iken Eleştirmen \( D(2.0) = 1.0 \) çıktısını üretiyorsa, 1-Lipschitz şartını ihlal etmemek için \( D(5.0) \) çıktısının alabileceği maksimum değer kaçtır?</p>
+<ol>
+<li>Eleştirmen çıktısının standart GAN'da olduğu gibi Sigmoid ile \( [0, 1] \) aralığına sıkıştırıldığı varsayıldığı için alabileceği maksimum değer \( 1.0 \) olarak sınırlandırılır.</li>
+<li>Noktalar arasındaki mesafe (\( 3.0 \)) başlangıç çıktısıyla toplanmak yerine doğrudan çarpıldığı için maksimum izin verilen eleştirmen çıktısı \( 3.0 \) olarak eksik bulunur.</li>
+<li>Lipschitz eşitsizliği \( |D(5.0) - 1.0| \le |5.0 - 2.0| = 3.0 \) olduğundan, \( D(5.0) \) değeri \( [-2.0, 4.0] \) aralığında kalmalı ve alabileceği maksimum değer \( 4.0 \) olmalıdır.</li>
+<li>Girdi noktalarının değerleri doğrudan toplanıp (\( 2.0 + 5.0 \)) üst sınır kabul edildiği için eleştirmen fonksiyonunun alabileceği maksimum değer \( 7.0 \) olarak hesaplanır.</li>
+<li>Farkların karesi alınarak (\( (5.0 - 2.0)^2 = 9.0 \)) kısıtlama uygulandığı için eleştirmen çıktısının ulaşabileceği maksimum teorik sınır \( 10.0 \) olarak fazla tespit edilir.</li>
+</ol></div>
+
+<div class="q"><p>48. GAN modellerinin performansını iyileştirmek için kullanılan üç temel hileden (Progressive Growing, Minibatch Discrimination, Truncation) biri olan "Budama Hilesi" (Truncation Trick), test/üretim aşamasında gizli (latent) değişken \( z \sim \mathcal{N}(0, I) \) çekilirken yalnızca mutlak değeri belirli bir \( \tau \) eşiğinden küçük olan (\( |z| < \tau \)) örneklerin kabul edilmesine dayanır. Bu \( \tau \) eşiğinin küçültülmesi (örneğin \( \tau = 2.0 \)'dan \( \tau = 0.5 \)'e indirilmesi) üretilen görüntüleri nasıl etkiler?</p>
+<ol>
+<li>Gizli uzayın kuyruk bölgelerini tamamen dahil ettiği için üretilen görüntülerin çeşitliliğini (diversity) maksimuma çıkarırken görsel gerçekçiliği ciddi oranda düşürür.</li>
+<li>Üretici ağın evrişim katmanlarındaki ağırlıkların yarısını sıfırlayarak (weight pruning) modelin bellek tüketimini azaltır ve çıkarım hızını dört katına çıkarır.</li>
+<li>Ayırt edici ağa mini-yığın içindeki örneklerin birbirine olan istatistiksel uzaklıklarını besleyerek eğitim sırasındaki mod çökmesini (mode collapse) tamamen engeller.</li>
+<li>Örneklerin yüksek olasılık yoğunluklu merkez bölgeden çekilmesini sağlayarak üretilen görüntülerin görsel kalitesini (sadakatini) artırır, ancak üretilen örneklerin çeşitliliğini (varyasyonunu) azaltır.</li>
+<li>Görüntüleri önce \( 4 \times 4 \) gibi çok düşük çözünürlükte üretip katmanları kademeli olarak ekleyerek \( 1024 \times 1024 \) çözünürlüğe çıkaran aşamalı büyütme sürecini başlatır.</li>
+</ol></div>
+
+<div class="q"><p>49. Eşlenmemiş (unpaired) görüntüler arasında çeviri yapan CycleGAN mimarisi (örneğin at görüntüsünü zebraya çeviren \( G: X \to Y \) ve zebrayı tekrar ata çeviren \( F: Y \to X \)), girdi görüntüsü ile geri dönüştürülmüş görüntü arasındaki içeriğin korunmasını sağlamak için çekişmeli (adversarial) kayba ek olarak hangi Döngüsel Tutarlılık Kaybı (Cycle-Consistency Loss) formülünü minimize eder?</p>
+<ol>
+<li>Orijinal görüntü \( x \) ile iki çevirmen ağdan geçerek geri dönen \( F(G(x)) \) görüntüsü arasındaki piksel bazlı L1 normunu (mutlak farklar toplamı: \( \|F(G(x)) - x\|_1 \)) minimize eder.</li>
+<li>Önceden eğitilmiş bir VGG ağının ara katmanlarından çıkarılan özellik haritaları arasındaki Öklid mesafesini ölçen Algısal Kaybı (Perceptual Loss - SRGAN) minimize eder.</li>
+<li>Yalnızca aynı sahnenin birebir eşlenmiş (paired) görüntü çiftleri arasında tanımlanabilen koşullu çapraz entropi ve piksel karesel hata toplamını (Pix2Pix) minimize eder.</li>
+<li>Gizli gürültü vektörü \( z \)'yi 8 katmanlı bir eşleme ağından (mapping network) geçirerek elde edilen \( w \) stil vektörlerinin AdaIN katmanlarındaki varyansını (StyleGAN) minimize eder.</li>
+<li>Üretilen sahte görüntünün sınıf etiketini tahmin eden yardımcı sınıflandırıcı başlığın (Auxiliary Classifier - ACGAN) negatif log-olabilirlik kaybını doğrudan minimize eder.</li>
+</ol></div>
+
+<div class="q"><p>50. Pekiştirmeli Öğrenmede (Reinforcement Learning) bir ajan (örneğin satranç oynayan model), durumlar (states) içinde çeşitli eylemler (actions) gerçekleştirerek ödüller (rewards) toplamaya çalışır. Ders notlarında vurgulandığı üzere; (1) oyun sonunda alınan bir ödülün geçmişteki onlarca hamleden hangisi sayesinde kazanıldığının belirlenmesi zorluğu ve (2) ajanın bildiği iyi bir açılış hamlesini kullanmaya devam etmesi ile daha iyi bir sonuç umuduyla yeni hamleler denemesi arasındaki ikilem literatürde sırasıyla nasıl adlandırılır?</p>
+<ol>
+<li>Birinci zorluk İçsel Ortak Değişken Kayması (Internal Covariate Shift), ikinci ikilem ise Yanlılık-Varyans Dengesi (Bias-Variance Trade-off) olarak adlandırılır.</li>
+<li>Birinci zorluk Mod Çökmesi Problemi (Mode Collapse Problem), ikinci ikilem ise Stokastik Eyer Noktası Kaçışı (Saddle Point Escape) olarak tanımlanır.</li>
+<li>Birinci zorluk Felaket Unutma (Catastrophic Forgetting), ikinci ikilem ise Öğretmen Zorlaması İkilemi (Teacher Forcing Dilemma) olarak isimlendirilir.</li>
+<li>Birinci zorluk Uzamsal Eşdeğişkenlik Kaybı (Equivariance Loss), ikinci ikilem ise Hiperparametre Izgara Araması (Grid Search Optimization) olarak adlandırılır.</li>
+<li>Birinci zorluk Zamansal Kredi Atama Problemi (Temporal Credit Assignment Problem), ikinci ikilem ise Keşif-Sömürü Dengesi (Exploration-Exploitation Trade-off) olarak adlandırılır.</li>
+</ol></div>
+
+</div>
+
+<div class="answer-key">
+    <h2 style="text-align: center;">CEVAP ANAHTARI</h2>
+    <table style="width:100%; font-size:7pt;">
+        <tr>
+            <td>1. D</td><td>11. B</td><td>21. E</td><td>31. C</td><td>41. A</td>
+        </tr>
+        <tr>
+            <td>2. A</td><td>12. E</td><td>22. C</td><td>32. B</td><td>42. D</td>
+        </tr>
+        <tr>
+            <td>3. E</td><td>13. A</td><td>23. D</td><td>33. E</td><td>43. B</td>
+        </tr>
+        <tr>
+            <td>4. B</td><td>14. C</td><td>24. A</td><td>34. D</td><td>44. E</td>
+        </tr>
+        <tr>
+            <td>5. C</td><td>15. D</td><td>25. B</td><td>35. A</td><td>45. C</td>
+        </tr>
+        <tr>
+            <td>6. E</td><td>16. A</td><td>26. D</td><td>36. C</td><td>46. B</td>
+        </tr>
+        <tr>
+            <td>7. A</td><td>17. D</td><td>27. E</td><td>37. A</td><td>47. C</td>
+        </tr>
+        <tr>
+            <td>8. D</td><td>18. B</td><td>28. A</td><td>38. E</td><td>48. D</td>
+        </tr>
+        <tr>
+            <td>9. B</td><td>19. E</td><td>29. C</td><td>39. B</td><td>49. A</td>
+        </tr>
+        <tr>
+            <td>10. C</td><td>20. C</td><td>30. B</td><td>40. D</td><td>50. E</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

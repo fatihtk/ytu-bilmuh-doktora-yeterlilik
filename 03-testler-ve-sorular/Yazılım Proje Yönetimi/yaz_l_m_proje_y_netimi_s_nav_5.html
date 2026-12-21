@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazılım Proje Yönetimi Sınavı - 5 (E Kitapçığı)</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+        .header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+        .columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #000; }
+        .q { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+        .q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+        ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+        li { margin-bottom: 3px; text-align: justify; }
+        table { width: 100%; border-collapse: collapse; margin: 5px 0; }
+        th, td { border: 1px solid #000; padding: 3px; text-align: center; }
+        .svg-container { text-align: center; margin: 5px 0; }
+        .answer-key { column-span: all; margin-top: 30px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        YAZILIM PROJE YÖNETİMİ KAVRAMSAL DEĞERLENDİRME SINAVI - V<br>
+        (Kapsam: Yazılım Proje Yönetimi Ders Notları ve Information Systems Project Management - Jolyon Hallows)
+    </div>
+
+    <div class="columns">
+
+        <div class="q">
+            <p>1. Yazılım proje yönetimini bir araya gelerek oluşturan üç temel unsurdan ikisi "proje yönetimi bilgi ve deneyimi" ile "yazılım mühendisliği teknikleri" olduğuna göre üçüncü unsur aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Bilişim hukuku standartları</li>
+                <li>Donanım mimarisi ilkeleri</li>
+                <li>Genel yönetim bilimi</li>
+                <li>Pazarlama araştırması yöntemleri</li>
+                <li>İstatistiksel veri madenciliği</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>2. 3P yaklaşımında "Bir proje planlanmadan önce amacı ve alanı belirlenmeli, alternatif çözümler düşünülmeli, teknik ve yönetim kısıtları tanımlanmalıdır" ifadesi hangi bileşen altında yer almaktadır?</p>
+            <ol>
+                <li>Problem</li>
+                <li>People</li>
+                <li>Process</li>
+                <li>Planning</li>
+                <li>Product</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>3. Aşağıdakilerden hangisi yapısal analiz süresince oluşturulan "Gereksinim Analizi Modeli"nin üç temel amacından biridir?</p>
+            <ol>
+                <li>Proje bütçesinin geri ödeme süresini hesaplamak</li>
+                <li>Alt yüklenicilerle yapılacak sözleşme maddelerini belirlemek</li>
+                <li>Ekip üyelerinin performans ve kariyer hedeflerini ölçmek</li>
+                <li>Risk bilgi sayfalarındaki alternatif planları devreye sokmak</li>
+                <li>Yazılım bir kere oluşturulduktan sonra belirlenen ihtiyaçları karşılayıp karşılamadığını onaylayan unsurları belirlemek</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>4. Aşağıdakilerden hangisi XP'nin dört temel değerinden biri değildir?</p>
+            <ol>
+                <li>Basitlik</li>
+                <li>Basit tasarım</li>
+                <li>İletişim</li>
+                <li>Geri besleme</li>
+                <li>Cesaret</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>5. Aşağıdaki ikililerden hangisinde verilen kavramların her ikisi de XP'nin özellikleri arasında yer almaktadır?</p>
+            <ol>
+                <li>Başabaş noktası — Eşle programlama</li>
+                <li>Küçük ve kısa yayımlar — Kritik yol</li>
+                <li>Sürekli tümleştirme — İş kırılım yapısı</li>
+                <li>Planlama oyunu — Sistem metaforu</li>
+                <li>Ortak kod mülkiyeti — Net bugünkü değer</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>6. Çevik yaklaşımlarda doğruluk ve süreklilik aşağıdaki hangi üç unsur ile sağlanmaktadır?</p>
+            <ol>
+                <li>Kullanıcı hikayeleri, birim testler, müşteri geri beslemesi</li>
+                <li>Statik değerlendirme, mimari tasarım, sistem testi</li>
+                <li>Gantt çizelgesi, PERT ağı, CPM diyagramı</li>
+                <li>Proje kabulleri, proje kısıtları, iletişim planı</li>
+                <li>Fizibilite raporu, iş tanımı, bütçe planı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>7. Proje zamanlamasının şematik olarak gösterilmesinde PERT işlem ağı ve GANTT çizelgesi dışında kullanılan diğer yöntem aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>SRS</li>
+                <li>WBS</li>
+                <li>CPM</li>
+                <li>CASE</li>
+                <li>SDLC</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>8. Bir yazılım geliştirme planı düzenlenirken ilk tahminler neye dayanarak yapılır ve plan hangi durumda yeniden gözden geçirilerek düzeltilir?</p>
+            <ol>
+                <li>Pazar araştırmasına dayanarak yapılır — Yalnızca proje bütçesi tükendiğinde düzeltilir</li>
+                <li>Müşteri organizasyon şemasına dayanarak yapılır — Yalnızca bakım aşamasında düzeltilir</li>
+                <li>Alt yüklenici tekliflerine dayanarak yapılır — Test aşaması bittiğinde düzeltilir</li>
+                <li>Geçmiş yıl bilançolarına dayanarak yapılır — Sözleşme imzalandığında düzeltilir</li>
+                <li>Yazılım mühendisinin bilgi ve deneyimine dayanarak yapılır — Görevin yerine getirilmesi aşamalarında sağlanacak yeni bilgilere göre düzeltilir</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>9. Spiral Model WBS yapısında hem "1. Prototip oluşturma" hem de "2. Ürün oluşturma" ana basamaklarının altında "c." ve "e." sıralarında yer alan alt aktiviteler sırasıyla hangileridir?</p>
+            <ol>
+                <li>Müşteriden bilgi alma — Tasarım</li>
+                <li>Plan hazırlama — Müşteri değerlendirmesi</li>
+                <li>Modelleme — Veri tabanı oluşturma</li>
+                <li>Risk analizi — Yapım (kodlama ve Müh. testi)</li>
+                <li>Mimari tasarım — Bütünlük testi</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>10. Waterfall WBS örneğinde yer alan "Mimari tasarım" ve "Modelleme" alt aktiviteleri sırasıyla hangi ana basamakların altında bulunmaktadır?</p>
+            <ol>
+                <li>Analiz — Tasarım</li>
+                <li>Tasarım — Analiz</li>
+                <li>Tasarım — Gerçekleme</li>
+                <li>Gerçekleme — Analiz</li>
+                <li>Analiz — Test</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>11. Waterfall WBS örneğinde "1. Analiz" ana basamağının alt aktiviteleri aşağıdakilerden hangisinde eksiksiz ve doğru sırayla verilmiştir?</p>
+            <ol>
+                <li>Müşteriden bilgi alma — Plan hazırlama — Risk analizi</li>
+                <li>Mimari tasarım — Ayrıntılı tasarım — Kodlama</li>
+                <li>Bütünlük testi — Sistem testi — Kullanıcı testi</li>
+                <li>Bilgi toplama — Modelleme — SRS hazırlama</li>
+                <li>Sorunun tanımlanması — Çözümün karşılaştırılması — Zamanlama</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>12. Çalışma dökümanında "Proje Planı" başlığı altında yer alan "Proje kapsamı" maddesinin karşısında belirtilen iki unsur aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Varsayım ve kısıtlar</li>
+                <li>Proje hedefleri ve sınırları</li>
+                <li>Görev atama ve proje atama</li>
+                <li>Bütçe ve zaman çizelgesi</li>
+                <li>İç kalite ve dış kalite</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>13. Aşağıdakilerden hangisi çalışma dökümanında "Proje Planı" listesinde yer aldığı halde "Yazılım Geliştirme Planı Aşamaları" listesinde yer almaz?</p>
+            <ol>
+                <li>Proje kalite planı ve Bütçe</li>
+                <li>Sorunun tanımlanması</li>
+                <li>Çözüm yolunun karşılaştırılması</li>
+                <li>Geliştirme sürecinin planlanması</li>
+                <li>Proje organizasyonu ve Proje zamanlaması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>14. "Yazılım Proje Yönetimi Hedefleri" başlığı altında "Yazılım ölçümü kriterleri" ve "Yazılım ölçüm yöntemleri" dışında ölçüm ve tahminle ilgili yer alan madde aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Yazılım kalite özellikleri</li>
+                <li>Yazılım sınama teknikleri</li>
+                <li>Hata giderme etkinliği</li>
+                <li>Geri ödeme süresi tahmini</li>
+                <li>Yazılım proje maliyeti tahmin yöntemleri</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>15. Beş basamaktan oluşan "Yazılım Geliştirme Planı Aşamaları"nın ilk üç basamağı sırasıyla aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Projeyi anlama — Projeyi tanımlama — Projeyi planlama</li>
+                <li>Bilgi toplama — Modelleme — SRS hazırlama</li>
+                <li>Sorunun tanımlanması — Çözüm yolunun karşılaştırılması — Geliştirme sürecinin planlanması</li>
+                <li>Riskleri tanımlama — Kabul ve kısıtlar — Kalite planı</li>
+                <li>Gereksinim analizi — Tasarım — Kodlama</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>16. "Kalitenin sağlanması" ve "Yazılımın sınanması" maddeleri çalışma dökümanında hangi ana başlığın alt konuları olarak listelenmektedir?</p>
+            <ol>
+                <li>Yazılım Proje Yönetimi Hedefleri</li>
+                <li>Yazılım Kalite Yönetimi</li>
+                <li>Süreç Ölçütleri</li>
+                <li>Gereksinim Analizi Modeli</li>
+                <li>Projenin Çalıştırılması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>17. Çalışma dökümanına göre "Yazılım Mühendisliği" sorun çözümünde mühendislik yöntemlerini kullanırken aşağıdaki hangi dört bilim dalından yararlanmaktadır?</p>
+            <ol>
+                <li>Matematik, istatistik, fizik, elektronik</li>
+                <li>Endüstri, işletme, maliye, hukuk</li>
+                <li>Bilgisayar bilimi, sosyoloji, psikoloji, ekonomi</li>
+                <li>Bilgisayar bilimi, yönetim bilimi, ekonomi, bilişim</li>
+                <li>Yönetim bilimi, muhasebe, pazarlama, bilişim</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>18. Yazılım geliştirme sürecinde gerçekleştirilen işlemlerden "Destek işlemler" grubunu oluşturan dört işlem aşağıdakilerden hangisinde bir arada verilmiştir?</p>
+            <ol>
+                <li>Proje yönetimi, Kalite yönetimi, Yazılım konfigürasyon yönetimi, Risk yönetimi</li>
+                <li>Gereksinim analizi, Tasarım, Kodlama, Test</li>
+                <li>Analiz, Modelleme, Gerçekleme, Bakım</li>
+                <li>Planlama, Bütçeleme, Zamanlama, Kapatma</li>
+                <li>Bütünlük testi, Sistem testi, Kullanıcı testi, Bakım</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>19. Waterfall (klasik süreç) modelinin beş aşamasından birincisi ve beşincisi sırasıyla aşağıdakilerden hangileridir?</p>
+            <ol>
+                <li>Inception phase — Transition phase</li>
+                <li>System design — Integration and Development</li>
+                <li>Requirement analysis — Operation and Maintenance</li>
+                <li>Planning — Test</li>
+                <li>Prototip oluşturma — Bakım</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>20. Unified Process Model'in dört fazından birincisi ve dördüncüsü sırasıyla aşağıdakilerden hangileridir?</p>
+            <ol>
+                <li>Requirement analysis — Operation and Maintenance</li>
+                <li>Elaboration phase — Construction phase</li>
+                <li>Planning — Coding</li>
+                <li>Inception phase — Construction phase</li>
+                <li>Inception phase — Transition phase</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>21. Aşağıdakilerden hangisi çalışma dökümanında "Agility (Çevik) Principles" başlığı altında belirtilen hedeflerden biri değildir?</p>
+            <ol>
+                <li>Statik kalite değerlendirmeyi dinamik değerlendirmeden daha fazla uygulamak</li>
+                <li>Değerlendirilebilir yazılımı müşteriye daha hızlı dağıtmak</li>
+                <li>Değişen gereksinimlere daha kolay uyum sağlamak</li>
+                <li>Projenin tamamında yazılımı kullanacak olan işletmedeki kişilerin daha ekip içinde çalışmasını sağlamak</li>
+                <li>Basit başla ve zenginleştir</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>22. Planlama ilkelerine göre "Öncelikleri, sınırları ve zamanlamayı" kim belirler ve kestirimlerde bulunurken "kestirimin doğruluğunu" hangi üç unsur etkiler?</p>
+            <ol>
+                <li>Proje yöneticisi belirler — Bütçe, takvim ve kapsam etkiler</li>
+                <li>Sistem analisti belirler — Araçlar, metot ve personel etkiler</li>
+                <li>Yazılım ekibi belirler — Deneyim, teknoloji ve metodoloji etkiler</li>
+                <li>Üst yönetim belirler — Olasılık, etki ve gelecek etkiler</li>
+                <li>Müşteri belirler — Bilginin kapsamı, doğruluğu ve belirginliği etkiler</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>23. Planlama ilkelerinde yer alan "Planların ölçeği" maddesine göre zaman ilerledikçe planların ayrıntı düzeyinde nasıl bir değişim gerçekleşir?</p>
+            <ol>
+                <li>İnce ayrıntıdan genel ayrıntıya geçilir</li>
+                <li>Kısa vadeli genel planlardan uzun vadeli ince planlara geçilir</li>
+                <li>Genel ayrıntıdan ince ayrıntıya geçilir</li>
+                <li>Ayrıntı düzeyi proje sonuna kadar sabit kalır</li>
+                <li>Yalnızca bakım aşamasında genel ayrıntıya dönülür</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>24. "Ölçüm sonuçlarına göre yazılım geliştirme ekibini iyiye yönlendirmek" ve "Sürecin tüm aşamalarında tutulan istatistiklere göre hem teknik hem de yönetimsel açıdan süreçleri iyileştirmek" yöntemleri sırasıyla hangi ölçüm türlerine aittir?</p>
+            <ol>
+                <li>Süreç Ölçümü — Proje Ölçümü</li>
+                <li>Bireysel Ölçüm — Takım Ölçümü</li>
+                <li>Dış Kalite Ölçümü — İç Kalite Ölçümü</li>
+                <li>Proje Ölçümü — Süreç Ölçümü</li>
+                <li>Statik Ölçüm — Dinamik Ölçüm</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>25. Proje yönetiminde kalite ile ilgili etkenlerden hangisi "takımın maneviyatını kırabilir" şeklinde belirtilmiştir ve bu durum hangi ana etken başlığı altında yer almaktadır?</p>
+            <ol>
+                <li>İletişim yeteneği eksikliği — Müşterinin özellikleri</li>
+                <li>Karmaşıklıkla artan zorluk düzeyi — Ürün</li>
+                <li>Yetenek ve isteklilik azlığı — Kişiler</li>
+                <li>Donanım bileşenlerinin kalitesi — Teknoloji</li>
+                <li>İş akışı kuralları — İş koşulları</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>26. Ölçüt toplama ve gizlilik düzeylerinde yer alan "Bireysel Düzey", "Takım Düzeyi" ve "Proje Düzeyi" sırasıyla kimlere özel olmalıdır?</p>
+            <ol>
+                <li>Tüm çalışanlara özel — Takıma özel — Kişiye özel</li>
+                <li>Yöneticiye özel — Müşteriye özel — Tüm çalışanlara özel</li>
+                <li>Kişiye özel — Tüm çalışanlara özel — Takıma özel</li>
+                <li>Takıma özel — Kişiye özel — Üst yönetime özel</li>
+                <li>Kişiye özel — Takıma özel — Tüm çalışanlara özel</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>27. Bir yazılım projesinde TÖ = 120 ve HGE = 0.80 olarak gerçekleşmiştir. Proje boyutu 75 birim olduğuna göre, toplam bulunan hata sayısı (TÖ + TS) üzerinden hesaplanan "Doğruluk" ölçütü kaçtır?</p>
+            <ol>
+                <li>2.0</li>
+                <li>1.6</li>
+                <li>0.4</li>
+                <li>1.5</li>
+                <li>2.4</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>28. Bir yazılım geliştirme sürecinin ardışıl adımları olan A(i) ve A(i+1) aşamalarında toplam 90 hata bulunmuş ve bu adımın HGE değeri 0.70 olarak hesaplanmıştır. Buna göre A(i) ve A(i+1) değerleri sırasıyla kaçtır?</p>
+            <ol>
+                <li>70 ve 20</li>
+                <li>63 ve 27</li>
+                <li>60 ve 30</li>
+                <li>54 ve 36</li>
+                <li>27 ve 63</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>29. Süreç ölçütlerinden biri olan "Güvenlik" hangi veriler üzerinde yapılan ölçümleri ifade etmektedir?</p>
+            <ol>
+                <li>Teslim öncesi ve teslim sonrası bulunan hata sayılarını</li>
+                <li>Bulunan hata sayısının proje boyutuna oranını</li>
+                <li>Hatanın bulunması ile giderilmesi arasında geçen zamanı</li>
+                <li>Bulunan güvenlik açıkları ve açıkların ciddilik düzeylerini</li>
+                <li>Çözümleme ve tasarımda bulunan hata oranlarını</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>30. Gerçekleşirse zamanlamanın ileri tarihlere sarkmasına ve maliyetin artmasına neden olan risk çeşidi ile gerçekleşirse yazılımı gerçeklemenin zorlaşmasına veya imkansızlaşmasına neden olan risk çeşidi sırasıyla hangileridir?</p>
+            <ol>
+                <li>Teknik riskler — Proje riskleri</li>
+                <li>İş riskleri — Teknik riskler</li>
+                <li>Proje riskleri — Teknik riskler</li>
+                <li>Proje riskleri — İş riskleri</li>
+                <li>Pazar riskleri — Satış riskleri</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>31. Çalışma dökümanında "MIS/MBA konuları!" olarak nitelendirilen genel risk çeşidi ve bu çeşidin alt türleri aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Proje riskleri — Bütçe, zaman ve personel riskleri</li>
+                <li>İş riskleri — Pazar riskleri ve satış riskleri</li>
+                <li>Teknik riskler — Çözümleme, tasarım, gerçekleme ve bakım riskleri</li>
+                <li>Yönetim riskleri — Organizasyon ve tahmin riskleri</li>
+                <li>Süreç riskleri — Araçlar ve metot riskleri</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>32. Çalışma dökümanındaki 9 satırlık Risk Tablosunda yer alan risklerden hangisinin etkisi "Küçük" ve olasılığı "Düşük" olarak belirtilmiştir?</p>
+            <ol>
+                <li>01 - Organizasyon</li>
+                <li>04 - Doğruluk</li>
+                <li>06 - Personel</li>
+                <li>07 - Araçlar</li>
+                <li>02 - Tahmin</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>33. Çalışma dökümanındaki Risk Tablosunda "Etkisi: Büyük" olarak sınıflandırılan dört risk aşağıdakilerden hangisinde eksiksiz verilmiştir?</p>
+            <ol>
+                <li>01 Organizasyon, 02 Tahmin, 07 Araçlar, 09 Pazarlama</li>
+                <li>03 Kullanışlılık, 04 Doğruluk, 05 Güvenilirlik, 08 Metot</li>
+                <li>01 Organizasyon, 03 Kullanışlılık, 05 Güvenilirlik, 06 Personel</li>
+                <li>02 Tahmin, 03 Kullanışlılık, 05 Güvenilirlik, 09 Pazarlama</li>
+                <li>02 Tahmin, 04 Doğruluk, 06 Personel, 09 Pazarlama</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>34. Çalışma dökümanındaki Etki - Olasılık matrisinin orta satırında (Büyük ve Küçük etki satırlarının arasında) Düşük, Orta ve Yüksek olasılık sütunlarına yerleştirilmiş olan Risk ID numaraları soldan sağa sırasıyla hangileridir?</p>
+            <ol>
+                <li>4 — 7, 8 — 1</li>
+                <li>2, 3, 5 — boş — 9</li>
+                <li>6 — 7, 8 — 9</li>
+                <li>1 — 4 — 6</li>
+                <li>2 — 7 — 9</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>35. Risk işleme sürecinde risklerin gerçekleşme olasılıkları ve etkilerinin büyüklüğü değerlendirildikten sonra oluşturulan tabloda yer alan beş bilgi alanı dökümanda nasıl sıralanmıştır?</p>
+            <ol>
+                <li>Sıra no, departman, bütçe, süre, kalite</li>
+                <li>Kod, kapsam, zaman, maliyet, sorumluluk</li>
+                <li>Ad, grup, önleme yolu, alternatif plan, durum</li>
+                <li>Aşama, aktivite, bağımlılık, adam-ay, milestone</li>
+                <li>Id, ad, çeşit, olasılık, etki</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>36. "Projeyi Anlama (Fizibilite Çalışması)" aşamasında hesaplanan "Geri Ödeme Süresi"nin formülü aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Yıllık Nakit Akışı / Yatırım Tutarı</li>
+                <li>Toplam Satışlar / Proje Boyutu</li>
+                <li>Yatırım Tutarı / Yıllık Nakit Akışı</li>
+                <li>Proje Bütçesi / Toplam Adam-Ay</li>
+                <li>Net Present Value / Yatırım Tutarı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>37. Yıllık nakit akışı 180.000 TL ve geri ödeme süresi 4.5 yıl olan bir K projesi ile yatırım tutarı 720.000 TL ve yıllık nakit akışı 240.000 TL olan bir L projesinin; K'nin yatırım tutarı ve L'nin geri ödeme süresi sırasıyla kaçtır?</p>
+            <ol>
+                <li>720.000 TL ve 4 Yıl</li>
+                <li>800.000 TL ve 3.5 Yıl</li>
+                <li>640.000 TL ve 2.5 Yıl</li>
+                <li>900.000 TL ve 3 Yıl</li>
+                <li>810.000 TL ve 3 Yıl</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>38. "Yeni bir yazılım mı yoksa zaten olan bir yazılıma yapılan bir şey mi?" sorusu çalışma dökümanında hangi başlığın altında yer almaktadır?</p>
+            <ol>
+                <li>Proje Planlanması</li>
+                <li>Projenin Çalıştırılması</li>
+                <li>Tahminlemede Tehlikeli Alanlar</li>
+                <li>Project Background</li>
+                <li>Kalite Planı</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>39. "Proje ve sistem alanı nedir?" ve "Müşteri organizasyonu yapısının tanımlanması" çalışmaları beş aşamalı proje yönetimi sürecinin hangi aşamasında gerçekleştirilir?</p>
+            <ol>
+                <li>Projeyi anlama</li>
+                <li>Projeyi tanımlama</li>
+                <li>Projeyi planlama</li>
+                <li>Projeyi çalıştırma</li>
+                <li>Projenin kapatılması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>40. 12 adımlı "Proje Planlanması" listesinde 2., 4. ve 6. sırada yer alan adımlar sırasıyla aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>2. Proje kabul ve kısıtlar tanımlanır — 4. Aktiviteler listesi, süresi ve adam-ay kararlaştırılır — 6. İşgücü maliyet tahmini tanımlanır</li>
+                <li>2. Riskleri tanımlama — 4. Kalite planı belirlenir — 6. Milestone'lar belirlenir</li>
+                <li>2. Kalite planı belirlenir — 4. Bağımlılıklar tanımlanır — 6. Gantt diyagramı oluşturulur</li>
+                <li>2. İşgücü maliyet tahmini — 4. PERT diyagramı — 6. Proje bütçesi hazırlanır</li>
+                <li>2. Aktiviteler listesi — 4. Proje bütçesi — 6. İletişim planı oluşturulur</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>41. 12 adımlı "Proje Planlanması" listesinde 1., 3. ve 10. sırada yer alan adımlar sırasıyla aşağıdakilerden hangileridir?</p>
+            <ol>
+                <li>1. Proje kabul ve kısıtlar — 3. Aktiviteler listesi — 10. PERT diyagramı</li>
+                <li>1. Kalite planı — 3. Bağımlılıklar — 10. İletişim planı</li>
+                <li>1. Fizibilite — 3. WBS — 10. Milestone'lar</li>
+                <li>1. İş tanımı — 3. SDLC seçimi — 10. Gantt diyagramı</li>
+                <li>1. Riskleri tanımlama — 3. Kalitenin nasıl yönetileceği ve kalite planı — 10. Proje bütçesinin hazırlanması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>42. Çalışma dökümanında "Aktivite bağımlılıkları" başlığı altında listelenen üç bağımlılık türü aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Start-finish, Finish-start, Parallel-start</li>
+                <li>Top-down, Bottom-up, Middle-out</li>
+                <li>Input-output, Process-control, Feedback-loop</li>
+                <li>Finish-start, Finish-finish, Start-start</li>
+                <li>Early-start, Late-start, Critical-finish</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>43. Bir projede X aktivitesi 6 gün, Y aktivitesi 9 gün ve Z aktivitesi 5 gün sürmektedir. X ile Y arasında Finish-Start, Y ile Z arasında ise Start-Start bağımlılığı bulunmaktadır. Gecikme süresi sıfır olduğuna ve tüm aktiviteler en erken zamanda başladığına göre, bu üç aktivitenin tamamı en erken kaçıncı günün sonunda biter?</p>
+            <ol>
+                <li>11</li>
+                <li>15</li>
+                <li>14</li>
+                <li>20</li>
+                <li>9</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>44. Bir projede A (4 hafta), B (6 hafta), C (5 hafta) ve D (8 hafta) aktiviteleri bulunmaktadır. A ile B arasında Start-Start, B ile C arasında Finish-Start ve C ile D arasında Finish-Finish bağımlılığı vardır. Tüm aktiviteler kısıtları sağlayan en erken zamanda başladığına göre D aktivitesi en erken kaçıncı haftanın sonunda tamamlanır?</p>
+            <ol>
+                <li>10</li>
+                <li>15</li>
+                <li>11</li>
+                <li>19</li>
+                <li>23</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table>
+                <tr><th>WBS Aktivitesi</th><th>Süre (Ay)</th><th>Kişi Sayısı</th></tr>
+                <tr><td>Analiz</td><td>3</td><td>2</td></tr>
+                <tr><td>Tasarım</td><td>2</td><td>4</td></tr>
+                <tr><td>Kodlama</td><td>4</td><td>5</td></tr>
+                <tr><td>Test</td><td>2</td><td>3</td></tr>
+            </table>
+            <p>45. Yukarıdaki tabloda süreleri ve personel sayıları verilen proje aktiviteleri için toplam kaç Adam-Ay işgücü gerekmektedir?</p>
+            <ol>
+                <li>40 Adam-Ay</li>
+                <li>25 Adam-Ay</li>
+                <li>34 Adam-Ay</li>
+                <li>44 Adam-Ay</li>
+                <li>154 Adam-Ay</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table>
+                <tr><th>Aktivite</th><th>Süre (Hafta)</th><th>Öncül Aktivite (Finish-Start)</th></tr>
+                <tr><td>K</td><td>3</td><td>—</td></tr>
+                <tr><td>L</td><td>4</td><td>K</td></tr>
+                <tr><td>M</td><td>6</td><td>K</td></tr>
+                <tr><td>N</td><td>5</td><td>L</td></tr>
+                <tr><td>P</td><td>2</td><td>M, N</td></tr>
+            </table>
+            <p>46. Yukarıdaki tabloda verilen işlem ağına göre projenin kritik yolu ve toplam süresi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>K → M → P (11 Hafta)</li>
+                <li>K → L → P (9 Hafta)</li>
+                <li>K → L → M → N → P (20 Hafta)</li>
+                <li>K → L → N → P (14 Hafta)</li>
+                <li>L → N → P (11 Hafta)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>47. Çalışma dökümanında 7. sayfanın sonunda yer alan "Proje planında neler olmalıdır?" sorusunun hemen altında sıralanan dört madde aşağıdakilerden hangisinde eksiksiz verilmiştir?</p>
+            <ol>
+                <li>Bütçe, Zaman çizelgesi, Kapsam, Kalite</li>
+                <li>Proje kabulleri, Proje kısıtları, Proje organizasyonu, Proje roller ve sorumlulukları</li>
+                <li>Gantt diyagramı, PERT diyagramı, CPM ağı, WBS</li>
+                <li>Integration, New Technology, Methodologies, SDLC</li>
+                <li>Payback period, Başabaş noktası, NPV, Cost-benefit</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>48. "Müşterinin beklentilerini anlayabiliyor muyum?" ve "Ekip toplantılarını düzenli yapabiliyor muyuz?" soruları çalışma dökümanında hangi başlık altında yer almaktadır?</p>
+            <ol>
+                <li>Projeyi Anlama</li>
+                <li>Projeyi Tanımlama</li>
+                <li>Proje Planlanması</li>
+                <li>Projenin Tamamlanması</li>
+                <li>Projenin Çalıştırılması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>49. Çalışma dökümanının sonunda referans olarak belirtilen "Information Systems Project Management" kitabının yazarı kimdir?</p>
+            <ol>
+                <li>Jolyon Hallows</li>
+                <li>Roger S. Pressman</li>
+                <li>Ian Sommerville</li>
+                <li>Kent Beck</li>
+                <li>Frederick P. Brooks</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>50. "Cost-benefit durumu", "SDLC türünün belirlenmesi", "Proje milestone'larının belirlenmesi" ve "Alt yüklenicilerle ilişkilerin kontrol edilmesi" maddeleri sırasıyla hangi proje yönetimi aşamalarına aittir?</p>
+            <ol>
+                <li>Projeyi tanımlama — Projeyi anlama — Projenin çalıştırılması — Proje planlanması</li>
+                <li>Projeyi anlama — Proje planlanması — Projeyi tanımlama — Projenin tamamlanması</li>
+                <li>Projeyi anlama — Projeyi tanımlama — Proje planlanması — Projenin çalıştırılması</li>
+                <li>Proje planlanması — Projeyi tanımlama — Projeyi anlama — Projenin çalıştırılması</li>
+                <li>Projeyi tanımlama — Proje planlanması — Projenin çalıştırılması — Projenin tamamlanması</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="answer-key">
+        <h2 style="text-align: center; font-size: 9pt; margin-bottom: 8px;">CEVAP ANAHTARI (SINAV - V)</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td>1. C</td><td>11. D</td><td>21. A</td><td>31. B</td><td>41. E</td>
+            </tr>
+            <tr>
+                <td>2. A</td><td>12. B</td><td>22. E</td><td>32. C</td><td>42. D</td>
+            </tr>
+            <tr>
+                <td>3. E</td><td>13. A</td><td>23. C</td><td>33. D</td><td>43. B</td>
+            </tr>
+            <tr>
+                <td>4. B</td><td>14. E</td><td>24. D</td><td>34. A</td><td>44. C</td>
+            </tr>
+            <tr>
+                <td>5. D</td><td>15. C</td><td>25. B</td><td>35. E</td><td>45. A</td>
+            </tr>
+            <tr>
+                <td>6. A</td><td>16. B</td><td>26. E</td><td>36. C</td><td>46. D</td>
+            </tr>
+            <tr>
+                <td>7. C</td><td>17. D</td><td>27. A</td><td>37. E</td><td>47. B</td>
+            </tr>
+            <tr>
+                <td>8. E</td><td>18. A</td><td>28. B</td><td>38. D</td><td>48. E</td>
+            </tr>
+            <tr>
+                <td>9. D</td><td>19. C</td><td>29. D</td><td>39. B</td><td>49. A</td>
+            </tr>
+            <tr>
+                <td>10. B</td><td>20. E</td><td>30. C</td><td>40. A</td><td>50. C</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

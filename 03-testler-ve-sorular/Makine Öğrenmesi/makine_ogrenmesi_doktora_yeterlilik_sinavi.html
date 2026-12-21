@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derin Öğrenme Doktora Yeterlilik Sınavı v2</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+.header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+.columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #ccc; }
+.q { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+.q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+li { margin-bottom: 3px; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 6.5pt; }
+th, td { border: 1px solid #000; padding: 3px; text-align: center; }
+.svg-container { text-align: center; margin: 5px 0; }
+.answer-key { column-span: all; margin-top: 40px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    DERİN ÖĞRENME VE YAPAY SİNİR AĞLARI DOKTORA YETERLİLİK SINAVI<br>
+    Süre: 150 Dakika
+</div>
+
+<div class="columns">
+
+<div class="q"><p>1. Yapay Zeka, Makine Öğrenmesi ve Derin Öğrenme kümeleri arasındaki hiyerarşik ilişki incelendiğinde, Derin Öğrenme'nin tanımı için aşağıdakilerden hangisi doğrudur?</p>
+<ol>
+<li>Derin öğrenme, özellik çıkarımını çok sayıda gizli katman aracılığıyla otomatik gerçekleştiren ve sinir ağlarına dayanan bir makine öğrenmesi alt dalıdır.</li>
+<li>Derin öğrenme, sinir ağlarındaki gizli katman sayısını bire indirgeyerek modelin doğrusal olmayan fonksiyonları ifade etme yeteneğini tamamen kısıtlayan bir daldır.</li>
+<li>Derin öğrenme, ağdaki nöronların yalnızca kendi aralarında rastgele bağlanmasını sağlayarak hata geriye yayılımını iptal eden genetik tabanlı bir yaklaşımdır.</li>
+<li>Derin öğrenme, girdi verilerini doğrudan çıktı katmanına bağlayarak özellik çıkarım aşamasını atlayan ve kayıp fonksiyonunu sabitleyen basit bir mimaridir.</li>
+<li>Derin öğrenme, katmanlar arasındaki aktivasyon fonksiyonlarını bütünüyle doğrusal denklemlere dönüştürerek ağın kapasitesini sadece sayısal olarak artıran bir yapıdır.</li>
+</ol></div>
+
+<div class="q"><p>2. Gözetimli (Supervised) ve Gözetimsiz (Unsupervised) makine öğrenmesi yaklaşımları arasındaki temel mimari ve veri girdisi farkı literatürde nasıl açıklanır?</p>
+<ol>
+<li>Gözetimsiz öğrenme, modelin eğitim aşamasında kesin etiketlenmiş çıktıları kullanarak her bir girdi için çapraz entropi kaybını minimize etmeye odaklanan doğrusal yaklaşımdır.</li>
+<li>Gözetimsiz öğrenme, eğitim verisinde herhangi bir hedef etiket bulunmadığı durumlarda veri içindeki gizli yapıları, kümeleri veya dağılımları otonom olarak keşfeden modelleme türüdür.</li>
+<li>Gözetimsiz öğrenme, pekiştirmeli öğrenmedeki ödül mekanizmasını kullanarak ajanın çevreyle etkileşime girmesini ve etiketleri deneme-yanılma yoluyla kendisinin oluşturmasını zorunlu kılar.</li>
+<li>Gözetimsiz öğrenme, yalnızca zaman serisi verilerinde çalışan ve geçmiş etiketleri kullanarak gelecekteki sayısal değerleri tahmin etmek için ağdaki gradyanları sıfırlayan yöntemdir.</li>
+<li>Gözetimsiz öğrenme, eğitim verisindeki bilinen tüm etiketleri özellik vektörlerine dönüştürerek destek vektör makinelerinin marj sınırlarını etiket frekanslarına göre bizzat genişletir.</li>
+</ol></div>
+
+<div class="q"><p>3. Gözetimli öğrenme algoritmalarında, modelin tahmin ettiği çıktıların sürekli (continuous) reel sayılar olduğu problem türüne ne ad verilir?</p>
+<ol>
+<li>Modelin giriş verilerini ayrık gruplara atayarak sınıflandırma sınırları çizdiği ve hata payını sıfırladığı Çok Sınıflı (Multiclass) Kategorizasyon Problemidir.</li>
+<li>Ağın verideki anormallikleri tespit etmek için destek vektörleri etrafında bir güven tüpü oluşturduğu Yarı Gözetimli (Semi-Supervised) Öğrenme Sürecidir.</li>
+<li>Verilen bir girdiye karşılık sürekli sayısal değerleri (örneğin fiyat veya sıcaklık) tahmin etmeyi amaçlayan modellemelere Regresyon (Regression) Problemi denir.</li>
+<li>Bir ajanın durum uzayında gerçekleştirdiği eylemlerin sonucunda sürekli ödül sinyalleri alarak matrisleri güncellediği Pekiştirmeli (Reinforcement) Öğrenmedir.</li>
+<li>Aktivasyon fonksiyonlarının adım fonksiyonuna dönüştürülerek ağın çıktılarını sadece 0 ve 1 aralığında kesikli değerlere hapsettiği Lojistik İkili Modellemedir.</li>
+</ol></div>
+
+<div class="q"><p>4. Bir modelin metin verisi (örneğin müşteri yorumları) alıp, bunun "Pozitif" veya "Negatif" olduğuna karar verdiği probleme Makine Öğrenmesinde ne isim verilir?</p>
+<ol>
+<li>Modelin çıktıları sürekli sayısal değerlere dönüştürerek kayıp yüzeyini dışbükey bir şekle getirmesini sağlayan Univariate Regresyon (Tek Değişkenli Regresyon) analizidir.</li>
+<li>Veri setindeki gözlem sayısını özellik sayısına eşitleyerek matrisin tekil hale gelmesini zorunlu kılan ve etiket varyansını bizzat sıfırlayan K-Means Kümeleme problemidir.</li>
+<li>Görüntüdeki tüm piksel değerlerini toplayıp kanal sayısına bölerek görüntüyü tamamen tek bir renk paletine eşitleyen doğrusal bir Görüntü Segmentasyon işlemidir.</li>
+<li>Sistemin belirli girdilere karşılık olarak önceden tanımlanmış ayrık (discrete) kategorilerden birini tahmin etmesini gerektiren İkili Sınıflandırma (Binary Classification) problemidir.</li>
+<li>Modelin aktivasyon fonksiyonlarını bütünüyle doğrusal denklemlere indirgeyip performansı bozmasını önleyen ve birden çok sayısal hedef üreten Multivariate Regresyon analizidir.</li>
+</ol></div>
+
+<div class="q"><p>5. Moleküllerin kaynama ve donma noktaları gibi birden çok sürekli (continuous) sayısal değeri aynı anda tahmin etmeyi amaçlayan Derin Öğrenme problemi nasıl adlandırılır?</p>
+<ol>
+<li>Çıktı değerlerini sadece ayrık sınıflara hapseden ve hata yüzeyindeki yerel minimumları tamamen silecek şekilde tasarlanmış Çok Sınıflı Sınıflandırma (Multiclass Classification) problemidir.</li>
+<li>Birden fazla bağımsız etiketli sınıflar oluşturarak verinin varyansını L1 düzenlileştirmesiyle otonom olarak tamamen sıfıra indirgeyen Gözetimsiz (Unsupervised) Kümeleme modelidir.</li>
+<li>Özellik Seçimi Rastgeleliği kullanılarak ağaçları birbirinden bağımsızlaştıran ve türevleri sürekli iptal eden İkili (Binary) Destek Vektör Sınıflandırma sistemidir.</li>
+<li>Zaman serilerindeki eksik değerlerin K-Means kümelerine atanarak otonom bir tahmin mekanizması kurmasını sağlayan Bağımsız Bileşenler Analizi (ICA) yöntemidir.</li>
+<li>Birden çok sürekli çıktının (hedefin) birbiriyle olan ilişkisini de hesaba katarak aynı anda tahmin edilmesini gerektiren Çok Değişkenli Regresyon (Multivariate Regression) problemidir.</li>
+</ol></div>
+
+<div class="q"><p>6. Sığ (Shallow) Sinir Ağlarında regresyon modeli oluşturulurken, modelin ürettiği matematiksel denklem tek boyutlu girdi için genel olarak hangi formdadır?</p>
+<ol>
+<li>Kayıp fonksiyonundaki yerel minimumlardan çıkabilmek için gradyanlara sentetik gürültüler ilave eden ve her zaman üstel olarak büyüyen \( y = e^{(\phi_0 \cdot x)} \) formundadır.</li>
+<li>Model, girdiyi doğrusal bir ağırlıkla çarpıp bir sapma (bias) değeri ekleyerek \( y = \phi_0 + \phi_1 x \) şeklinde sürekli sayısal bir çıkış üreten regresyon denklemi formundadır.</li>
+<li>Ağın ham çıktılarını logaritmik olarak oranlayarak normalize edilmiş olasılıklara dönüştüren ve sınıfları kesikli parçalara ayıran \( y = \log(x) / \phi_0 \) denklem formundadır.</li>
+<li>Bütün parametreleri aynı anda sıfıra indirgeyerek çapraz entropi kaybını lojistik regresyon sınıflarına doğrusal kilitleyen \( y = \max(0, x - \phi_1) \) sınır formundadır.</li>
+<li>Aktivasyon fonksiyonlarının lineer denklemlere dönüşmesini sağlayarak genelleme hatasını L2 düzenlileştirmesi olmadan otonom düşüren \( y = \sin(\phi_1 x) \) periyodik formundadır.</li>
+</ol></div>
+
+<div class="q"><p>7. Tek boyutlu (1D) lineer regresyonda, model parametrelerinden biri olan "Eğim" (Slope) değerinin değiştirilmesi, modelin ürettiği doğruyu grafik üzerinde nasıl etkiler?</p>
+<ol>
+<li>Doğrunun Y eksenini kestiği başlangıç noktasını aşağı veya yukarı kaydırarak x eksenine tamamen paralel yeni bir zemin çizgisi oluşmasını bizzat zorunlu kılar.</li>
+<li>Doğruyu origin etrafında veya kesişim noktası etrafında döndürerek, x girdisindeki bir birimlik değişimin y çıktısında yaratacağı değişimin şiddetini ve yönünü belirler.</li>
+<li>Modelin aktivasyon sınırlarını üstel fonksiyonlara mahkum ederek doğrunun tamamen eğrisel (non-linear) bir parabol şeklinde bükülmesini doğrudan garanti altına alır.</li>
+<li>X eksenindeki tüm negatif değerleri sıfıra eşitleyerek doğrunun sadece birinci kadranda doğrusal olarak kalmasını sağlayan bir kırılma (joint) noktası üretir.</li>
+<li>Kayıp fonksiyonunun en küçük karesini alarak ağın giriş katmanındaki gürültü varyansını sıfırlar ve doğruyu yatay bir K-Means ağırlık merkezine eşitleyerek kilitler.</li>
+</ol></div>
+
+<div class="q"><p>8. Makine Öğrenmesinde kullanılan "Parametre" ve "Hiperparametre" kavramları arasındaki temel ayrım aşağıdakilerden hangisinde doğru bir biçimde açıklanmıştır?</p>
+<ol>
+<li>Parametreler ağın katman sayısı veya öğrenme oranı gibi tasarımcı tarafından seçilirken, hiperparametreler hata fonksiyonu üzerinden ağın kendi kendine hesapladığı değerlerdir.</li>
+<li>Hem parametreler hem de hiperparametreler eğitim başlamadan önce sabitlenen, gradyan kaybolması sorununu önleyen ve çıktıları tam sayılara yuvarlayan dışsal katsayılardır.</li>
+<li>Parametreler sadece veri setinin özellik sütun sayısını ifade ederken, hiperparametreler L2 düzenlileştirmesinin ağın aktivasyonunu sıfıra çekmesini sağlayan rastgele arama uzayıdır.</li>
+<li>Parametreler (örn: ağırlıklar) eğitim sırasında optimizasyonla ağ tarafından kendi kendine öğrenilirken; hiperparametreler (örn: derinlik, öğrenme oranı) eğitime başlamadan önce tasarımcı tarafından manuel belirlenir.</li>
+<li>Hiperparametreler matrisin determinantını pozitif yönde maksimize eden içsel değişkenlerken, parametreler ağın rastgele bir oranını kapatarak dayanıklılığı artıran dropout maskeleridir.</li>
+</ol></div>
+
+<div class="q"><p>9. Bir sinir ağının her katmanında doğrusal dönüşümün ardından "Doğrusal Olmayan" (Non-Linear) bir aktivasyon fonksiyonu (örneğin ReLU) kullanılmasının en önemli teorik nedeni nedir?</p>
+<ol>
+<li>Öğrenme oranını iterasyon sayısı arttıkça eksponansiyel büyüterek modelin yerel minimumlara girmesini kesin ve kalıcı olarak engellemek ve işlemi matrislerle hızlandırmaktır.</li>
+<li>Bağımsız PCA özelliklerini K-Means ile kümeleyerek ağacı yapraklarından rastgele budama işlemini başlatmak ve kovaryans matrisinin tersinin alınamaması sorununu kökten çözmektir.</li>
+<li>L1 düzenlileştirmesinin modeldeki ağırlıkları sıfıra eşitleyerek ağın karmaşıklığını sınırlı bir Hilbert uzayına hapsetmesini ve sürekli sayısal değerlerin Z-skoru ile normalizasyonunu sağlamaktır.</li>
+<li>Model marj ihlallerine karşı aşırı tahammülsüzleştiğinde eğitim verisini ezberlediği için aşırı öğrenme riskini doğrudan patlatarak çapraz entropi kaybını ortadan bizzat kaldırmaktır.</li>
+<li>Eğer tüm katmanlar sadece doğrusal olsaydı, ağ ne kadar derin olursa olsun matematiksel olarak tek bir doğrusal denkleme çökerdi; aktivasyon fonksiyonları ağın karmaşık ve kıvrımlı fonksiyonları öğrenmesini sağlar.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="200" height="150" viewBox="0 0 200 150">
+<line x1="20" y1="130" x2="180" y2="130" stroke="black" stroke-width="2"/>
+<line x1="20" y1="130" x2="20" y2="10" stroke="black" stroke-width="2"/>
+<polyline points="20,130 80,130 180,30" fill="none" stroke="blue" stroke-width="3"/>
+<text x="75" y="145" font-size="10">Kırılma (Joint)</text>
+<text x="100" y="70" font-size="12" fill="blue">ReLU(x)</text>
+</svg>
+</div>
+<p>10. Yukarıdaki grafik bir sinir ağında kullanılan Rectified Linear Unit (ReLU) aktivasyon fonksiyonunu göstermektedir. Bu fonksiyonun matematiksel tanımı aşağıdakilerden hangisidir?</p>
+<ol>
+<li>\( f(x) = \max(0, x) \) formülüyle negatif girdileri sıfırlayan, pozitif girdileri aynen geçiren ve ağın doğrusal olmayan (non-linear) parçalı fonksiyonlar üretmesini sağlayan aktivasyondur.</li>
+<li>\( f(x) = \frac{1}{1 + e^{-x}} \) denklemiyle tüm girdileri 0 ile 1 arasında sıkıştırarak olasılık değerleri üreten ve ağın katmanlarındaki varyansı eksponansiyel olarak tamamen ezen yapıdır.</li>
+<li>\( f(x) = \tanh(x) \) formülüyle girdileri -1 ile +1 aralığına zorlayarak modelin gradyan kaybolmasını doğrudan hızlandıran ve L2 cezası üreten sürekli bir trigonometrik dalgadır.</li>
+<li>\( f(x) = x \) formülüyle çalışan, hiçbir doğrusal olmayan özellik katmayan ve ağın karmaşıklığını tek bir matris çarpımına indirgeyerek modeli tamamen körelten kimlik (identity) fonksiyonudur.</li>
+<li>\( f(x) = e^x / \sum e^x \) formülüyle çıktıların toplamını 1'e eşitleyerek ağın tahmin ettiği koşullu olasılık dağılımının negatif logaritmasını (NLL) bizzat minimize eden fonksiyondur.</li>
+</ol></div>
+
+<div class="q"><p>11. Derin öğrenme teorisinde "Evrensel Yaklaşım Teoremi" (Universal Approximation Theorem) sığ bir sinir ağının gücü hakkında ne söyler?</p>
+<ol>
+<li>Ağacın aktivasyon fonksiyonlarını ReLU yerine Kesikli Adım Fonksiyonlarına dönüştürerek görevlerin Kosinüs Benzerliğini sonsuza patlatıp modeli Karesel Hata formülüne bağlayacağını kanıtlar.</li>
+<li>Girdi görüntüsündeki tüm piksellerin rastgele karıştırılması durumunda bile çıktının hiçbir değişikliğe uğramadan aynı kategoriyi mutlak ve hatasız üreteceğini doğrudan garanti edeceğini söyler.</li>
+<li>Sadece tek bir gizli katmana ve doğrusal olmayan bir aktivasyon fonksiyonuna sahip olan bir ağın, yeterli sayıda nöron kullanıldığı takdirde istenilen herhangi bir sürekli fonksiyonu istenilen hassasiyette modelleyebileceğini ifade eder.</li>
+<li>Optimizasyon sürecini L1 ceza terimine bağlayarak parametrelerin sürekli olarak sıfıra çekilmesini tetikleyeceğini ve ağın karmaşıklığını logaritmik şekilde ciddi oranda bizzat optimize edeceğini belirtir.</li>
+<li>Kayıp yüzeyindeki tüm yerel minimumları tamamen silerek sadece tek bir global minimum bırakan güçlü bir dışbükey kayıp geometrisi oluşturacağını ve bu sayede hataları sıfırlayacağını kesin olarak söyler.</li>
+</ol></div>
+
+<div class="q"><p>12. Bir gizli katmanda (Hidden Layer) yer alan nöronların sayısı arttıkça, ağın oluşturduğu "Doğrusal Parçalar" (Linear Regions / Joints) sayısının artması modelin hangi yeteneğini doğrudan belirler?</p>
+<ol>
+<li>Kullanıcı-ürün matrisleri Kosinüs benzerliği ile çaprazlanarak yalnızca aykırı değer barındırmayan izole özellik kolonlarının filtrelenerek otonom korunması yeteneğini artırır.</li>
+<li>Ağın hiperparametrelerinin her iterasyonda rastgele orman dallarına bölünerek K-Means kümelerinin ağırlık merkezlerini Otokodlayıcı darboğazlarında sabitleme yeteneğini geliştirir.</li>
+<li>Modelin öğrenme oranını çok yüksek seviyelere çıkararak ağın aniden ıraksamasını ve çökmesini engelleyen Z-skoru tabanlı Lojistik Regresyon denklemlerini kurma becerisini tetikler.</li>
+<li>Ağın oluşturabileceği doğrusal bölgelerin (kırılmaların) sayısının artması, modelin kapasitesini yükselterek çok daha karmaşık, kıvrımlı ve detaylı fonksiyonları öğrenme (Expressive Power) yeteneğini doğrudan belirler.</li>
+<li>Tahminler ile gerçek değerler arasındaki En Küçük Kareler (MSE) kaybının birinci türevini doğrudan sıfırlayarak marj sınırlarını maksimize eden doğrusal bir çekirdek hilesi yeteneğini bizzat üretir.</li>
+</ol></div>
+
+<div class="q"><p>13. Zaslavsky Teoremi kullanılarak, \(D_i\) girdi boyutuna sahip ve \(D\) adet gizli nöron içeren bir sığ sinir ağının (Shallow NN) uzayı bölebileceği maksimum bölge sayısı formülize edildiğinde bu büyüme nasıl gerçekleşir?</p>
+<ol>
+<li>Bölge sayısı girdi boyutunun faktöriyeline bölünerek her zaman sabit kalır ve ağın kapasitesini kombinatoryal olarak düşürüp L1 cezasını sonsuza otonom doğrudan uzatır.</li>
+<li>Bu sayı her bir düğümde bölünme yapılırken rastgele seçilmiş belirli bir özellik alt kümesini değerlendirerek ağaçları birbirinden bağımsızlaştırıp logaritmik olarak küçülür.</li>
+<li>Oluşturulabilen bölgelerin sayısı, girdi boyutuna bağlı olarak ancak nöron sayısının oluşturabileceği \(\sum_{j=0}^{D_i} \binom{D}{j}\) binom katsayılarının toplamı kadar devasa (polinomsal) bir kombinatoryal büyümeye ulaşır.</li>
+<li>Bölge sayısı aktivasyon fonksiyonunun türeviyle çarpılarak negatif değerlere düşer ve modelin tüm parametrelerini birim matrise dönüştürerek sınırları bizzat otonom sıfırlar.</li>
+<li>Oluşturulan bölgeler sadece ağın çıktı katmanına hedef değerin ortalamasını tahmin eden nöronlar eklenerek doğrusal şekilde eksponansiyel küçülmeye mahkum edilir.</li>
+</ol></div>
+
+<div class="q"><p>14. Derin Ağların (Deep Networks), Sığ Ağlara (Shallow Networks) göre "Derinlik Verimliliği" (Depth Efficiency) açısından sunduğu istatistiksel avantaj nedir?</p>
+<ol>
+<li>Belirli karmaşık fonksiyonları veya simetrileri ifade etmek için, sığ bir ağın eksponansiyel sayıda çok fazla nörona (genişliğe) ihtiyaç duyduğu yerde, derin bir ağın bu yapıyı katlayarak (folding) çok daha az nöronla çözebilmesidir.</li>
+<li>Girdi verisinin logaritmasını alarak asimptotik sınırları belirleyen üstel bir yapıyla ağın öğrenme oranını her katmanda iki katına çıkarıp L2 düzenlileştirmesi olmadan mutlak sıfıra indirebilmesidir.</li>
+<li>Eğitim verisindeki tüm etiketleri otomatik olarak yok sayarak gözetimsiz öğrenme mimarilerine hızlı bir istatistiksel dönüşüm sağlaması ve çapraz entropiyi iptal ederek işlemesi avantajıdır.</li>
+<li>Ağın ileri yayılımında varyansın sönümlenmesini engellemek amacıyla varyansı girdinin sayısına göre ölçeklendirerek Tanh aktivasyonlarını tamamen doğrusal denklemlere dönüştürüp modeli bizzat köreltmesidir.</li>
+<li>Zaman serilerindeki eksik değerlerin K-Means kümelerine atanarak otonom bir tahmin mekanizması kurması ve hedefi rastgele orman dallarında oylamaya bizzat mutlak olarak doğrudan sokmasıdır.</li>
+</ol></div>
+
+<div class="q"><p>15. Nöral ağ modellerinde İleri Yayılım (Forward Pass) esnasında her bir katmanın, bir önceki katmandan gelen girdiyi katlayıp bükerek (Folding & Warping) oluşturduğu etki aşağıdakilerden hangisidir?</p>
+<ol>
+<li>Veri setindeki değişkenler arası korelasyon etkisini ortadan kaldırarak uzaklığı normalize eden ve birim matris durumunda Öklid'e eşit olan bir L1 cezasına kalıcı dönüştürmesidir.</li>
+<li>Derin mimarilerin arka arkaya gelen doğrusal olmayan (non-linear) aktivasyonları sayesinde uzayı adeta bir kağıt gibi kendi üzerine katlayarak, çok karmaşık fonksiyonları daha az parametreyle simetrik olarak eşleyip öğrenmesini sağlamasıdır.</li>
+<li>Milyonlarca parametresi olan derin ağlarda Hessian matrisinin hesaplanmasını bizzat sağlayarak modelin aktivasyonlarını doğrusal denklemlere indirgeyip performansı otonom ve kalıcı köreltmesidir.</li>
+<li>Sınıflar arasındaki marj ihlallerini maksimize eden ve destek vektörlerinin Kosinüs Benzerliği açısını eksi sonsuza doğru büken Karesel Hata (MSE) metriklerini ormanlara bizzat ve doğrudan bölmesidir.</li>
+<li>Görüntüyü mikroskobik boyutlarda keserek (patch) SVD uygulayan EigenFaces algoritması gibi davranıp sadece doğrusal aktivasyonlarla tüm yaprak düğümlerini entropi içinde kilitli bırakmasıdır.</li>
+</ol></div>
+
+<div class="q"><p>16. Sinir ağları eğitiminde kullanılan Maksimum Olabilirlik Kestirimi (MLE - Maximum Likelihood Estimation) prensibinin en temel matematiksel amacı nedir?</p>
+<ol>
+<li>Matrisin determinantını pozitif yönde maksimize ederek tüm doğrusal aktivasyonların K-Means küme merkezlerine ulaşmasını garanti etmek ve varyansı bizzat kalıcı yok etmektir.</li>
+<li>Kayıp fonksiyonundaki yerel minimumlardan çıkabilmek için gradyanlara rastgele sentetik gürültüler ilave ederek ağın aktivasyon sınırlarını hiperkübik uzaylara doğrudan çekmektir.</li>
+<li>Özellik Seçimi Rastgeleliği kullanılarak ağaçları birbirinden bağımsızlaştırıp türevleri sıfırlayan İleri Beslemeli algoritmanın L1 cezası üretmesini ve matrisi eksiye itmesini sağlamaktır.</li>
+<li>Modelin iç parametrelerini (ağırlıklar ve biaslar) öyle bir şekilde optimize edip ayarlamaktır ki, ağın bu parametrelerle eğitim verisi kümesindeki gerçek hedefleri (etiketleri) üretme (tahmin etme) olasılığı en yüksek (Maksimum) seviyeye çıksın.</li>
+<li>Aykırı değerlerin ağ üzerindeki etkisini sıfırlamak için kullanılan ve Jaccard benzerlik matrisi ile türetilen yeni bir öznitelik katsayısının gradyan kaybolması sorununu bizzat tetiklemesini otonom sağlamaktır.</li>
+</ol></div>
+
+<div class="q"><p>17. Olasılıkların çarpımının, çok küçük sayılar üretmesi nedeniyle donanımsal (Floating Point Underflow) sorunlara yol açmasını engellemek için MLE hesaplamalarında uygulanan matematiksel dönüşüm nedir?</p>
+<ol>
+<li>Modelin ağırlıklarını L2 düzenlileştirmesine tabi tutarak eğitim setindeki gürültüyü ezberlemesini kesin ve kati bir şekilde otonom önleyip Kosinüs benzerliğini hesaplamaktır.</li>
+<li>Ağın tahmin ettiği sürekli sayısal değerleri Z-skoru ile normalize edip Markov zincirlerindeki geçiş olasılıklarını sabit tutarak sadece pozitif ağırlıkları çarpanlara ayırmaktır.</li>
+<li>Gradyan inişi algoritmasının iterasyon sayısını sınırlayan ve veri setindeki sınıfların dengesizliğini tamamen ortadan kaldıran dışsal bir oranın karesini doğrudan alarak katlamaktır.</li>
+<li>Veri setindeki özelliklerin boyutsuzlaştırılarak tek bir PCA özvektörü üzerinde izole edilmesi suretiyle tüm olasılıkları 1'e eşitleyen doğrusal bir SVM marjı çekip işlemi durdurmaktır.</li>
+<li>Çarpım halindeki karmaşık olasılık fonksiyonlarının Logaritması alınarak (Log-Likelihood), çarpım işlemlerinin matematiksel olarak çok daha stabil olan toplama işlemlerine dönüştürülmesi ve sayısal çöküşün önlenmesidir.</li>
+</ol></div>
+
+<div class="q"><p>18. Makine Öğrenmesinde modelleri eğitirken genellikle neden "Log-Likelihood" değerini maksimize etmek yerine "Negatif Log-Likelihood" (NLL) değerini minimize etmek tercih edilir?</p>
+<ol>
+<li>Makine öğrenmesi ve optimizasyon literatüründe algoritmalar genellikle bir "Kayıp" veya "Hata" (Loss/Cost) fonksiyonunu sıfıra doğru düşürmek (minimize etmek) üzerine standartlaştığı için, olasılığı maksimize etmek yerine negatifini alıp minimize etmek aynı matematiksel sonucu verir.</li>
+<li>Bu dönüşüm özellikleri PCA ile birinci özvektöre projekte ederek düğümlerin Kosinüs Benzerliğini sıfıra eşitleyen Rastgele Orman bilgi kazancı metriklerini koruduğu için hata değerini sonsuza fırlatır.</li>
+<li>Tüm aktivasyon fonksiyonlarının Sigmoid yerine Kesikli Adım Fonksiyonuna dönüşerek matrisin rankını otomatik olarak birinci boyuta düşüren Karar Ağaçlarındaki Entropi değerini otonom olarak kalıcı bizzat artırdığı içindir.</li>
+<li>Kategorik değişkenleri tamamen silip sadece sürekli değişkenlerin ortalamasını girdi olarak kabul eden kısıtlayıcı bir yapı kurarak modelin L2 cezasını ezip Z-Skorunu iptal ettiği için bu kurala doğrudan uyulur.</li>
+<li>Modelin ağırlık katsayılarını her adımda sıfıra eşitleyen bir Hard Margin hiperdüzlemi kurulması ve aktivasyon fonksiyonlarını Tanh formundan doğrusal denklemlere geçirerek esnemeyi bizzat eylemesi üzerine kurulan istatistiktir.</li>
+</ol></div>
+
+<div class="q"><p>19. Hedef (\(y\)) değerlerinin sürekli (continuous) olduğu ve bir Gauss (Normal) dağılımından geldiği varsayıldığında, Negatif Log-Likelihood işleminin sonucunda literatürdeki hangi ünlü kayıp fonksiyonu türetilmiş olur?</p>
+<ol>
+<li>Kelimeleri yüksek boyutlu seyrek matrisler yerine düşük boyutlu karar kütüklerine haritalayarak aralarındaki Pearson korelasyonunu sıfıra indiren İleri Yönlü Sıralı Seçim (SFS) hatasıdır.</li>
+<li>Denklemin türetilmesi sonucunda doğrudan Karesel Hata (Mean Squared Error - MSE) / En Küçük Kareler (Least Squares) kayıp fonksiyonu matematiksel olarak ortaya çıkarak varyansı cezalandırır.</li>
+<li>Sınıf içi varyansı minimize ederken sınıflar arası mesafeyi maksimize eden Fisher Ayrım Analizi ile Z-skoru üzerinden normalize edilen ve dağılımı rastgeleliklere bölen Hinge (Menteşe) Kaybıdır.</li>
+<li>Otokodlayıcı darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp matris determinantını otonom olarak negatiflere çeken Epsilon-Açgözlü Huber Kaybı metriğidir.</li>
+<li>Gerçek Negatiflerin ne kadarının model tarafından doğru bir şekilde negatif tespit edildiğini L2 cezasına çeviren ve Sigmoid eğrisi üzerinde hapseden İkili Çapraz Entropi (BCE) Kaybıdır.</li>
+</ol></div>
+
+<table style="width:100%; font-size:6.5pt; margin: 10px 0;">
+<tr><th>Problem Türü</th><th>Dağılım Varsayımı</th><th>Çıktı Aktivasyonu</th><th>Kayıp Fonksiyonu (Loss)</th></tr>
+<tr><td>Tek Değişkenli Regresyon</td><td>Gauss (Normal)</td><td>Linear (Doğrusal)</td><td>Mean Squared Error (MSE)</td></tr>
+<tr><td>İkili Sınıflandırma</td><td>Bernoulli</td><td>Sigmoid</td><td>Binary Cross-Entropy (BCE)</td></tr>
+<tr><td>Çoklu Sınıflandırma</td><td>Categorical</td><td>Softmax</td><td>Cross-Entropy (CE)</td></tr>
+</table>
+<div class="q"><p>20. Yukarıdaki tabloya göre, İkili Sınıflandırma (Binary Classification) modelinde çıktıların sadece 0 ve 1 aralığında bir olasılık belirtmesi için Bernoulli dağılımı varsayımı kullanıldığında hangi aktivasyon ve kayıp formülü uygulanır?</p>
+<ol>
+<li>Ağın ham çıktılarını üstel olarak oranlayarak normalize edilmiş olasılıklara dönüştüren Softmax aktivasyonu ve Çapraz Entropi (CE) Kaybı doğrudan uygulanır.</li>
+<li>Öğrenme oranını iterasyon sayısı arttıkça eksponansiyel olarak büyüterek modelin yerel minimumlara girmesini engellemek için Linear aktivasyon ve Menteşe Kaybı uygulanır.</li>
+<li>Tahminlerin 0 ile 1 arasına sıkıştırılmasını sağlayan Sigmoid (Lojistik) aktivasyon fonksiyonu ve hataları logaritmik olarak cezalandıran İkili Çapraz Entropi (Binary Cross-Entropy) Kaybı kullanılır.</li>
+<li>Sürekli değerlerin varyansını sıfıra indirgeyerek özellikleri PCA özvektörlerine bağlayan Tanh aktivasyonu ve aykırı değerleri mutlak silen L1 Lasso Kaybı bizzat uygulanır.</li>
+<li>Girdi elemanlarının karesi alınarak filtrenin merkez elemanına bölündüğü Leaky ReLU aktivasyonu ve destek vektörlerinin marj ihlallerini doğrudan otonom sıfırlayan Karesel Hata Kaybı tatbik edilir.</li>
+</ol></div>
+
+<div class="q"><p>21. Modelin parametrelerini (\(\theta\)) eğitmek için kullanılan Standart (Full-Batch) Gradyan İnişi algoritması, kayıp fonksiyonunun eğimini (gradyanını) hesaplarken veri setinin ne kadarını kullanır ve bunun pratik dezavantajı nedir?</p>
+<ol>
+<li>Veri setindeki değişkenler arası korelasyon etkisini ortadan kaldırarak uzaklığı normalize ettiği için sadece tek bir rastgele satırı kullanır ve algoritmanın yerel minimumlara takılmasına neden olarak varyansı otonom iptal eder.</li>
+<li>Bütün veri setini sadece Otokodlayıcı darboğaz katmanlarına hapsederek verinin %10'unu rastgele seçer ve Jaccard Benzerlik Matrisini hesaplayarak dağılımın Karesel Hata değerlerine göre dışbükeyliğini bizzat kilitler.</li>
+<li>Sürekli sayısal değerler doğrusal girdinin Sigmoid fonksiyonundan geçirilerek olasılıklara dönüştürüldüğü için verinin yarısını kullanır ve L1 düzenlileştirmesini K-Means merkezlerine hapsederek zaman karmaşıklığını logaritmik yapar.</li>
+<li>Kelimeleri yüksek boyutlu seyrek matrisler yerine düşük boyutlu karar kütüklerine haritalayarak aralarındaki Pearson korelasyonunu sıfıra indirmek için verinin karesini alarak ağaç dallarında O(N^2) zorunlu işlem yaratır.</li>
+<li>Her bir iterasyonda ağırlıkları güncellemek için devasa veri setindeki TÜM (Milyonlarca) örneklem verisini tek seferde hesaplamak zorunda kaldığından donanım belleğine sığmaz ve adımları aşırı derecede yavaş (hantal) atar.</li>
+</ol></div>
+
+<div class="q"><p>22. Stokastik Gradyan İnişi (SGD) algoritmasının mini-batch (mini-yığın) kullanarak eğitime eklediği "gürültü" (noise), modelin optimizasyon sürecine (kayıp yüzeyindeki hareketine) nasıl bir olumlu etki sağlar?</p>
+<ol>
+<li>Modelin aktivasyon fonksiyonlarını bütünüyle doğrusal denklemlere indirgeyip performansı kalıcı bozarak Hessian matrisinin hesaplanmasını iptal eder ve Karesel Hatayı doğrudan eşitleyerek K-Means kümelerini otonom çizer.</li>
+<li>Küçük yığınlardan gelen hesaplama gürültüsü, gradyan vektörünün sürekli titremesine ve zikzaklar çizmesine yol açarak modelin kayıp fonksiyonundaki dar ve istenmeyen "yerel minimum" (local minima) çukurlarından sekerek kurtulmasına olanak tanır.</li>
+<li>Kayıp fonksiyonunun yalnızca ikinci dereceden türevlerini hesaplayarak matris tersini almaktan tamamen kaçınmasını sağlar ve evrişimli sinir ağlarının uzamsal özellikleri çıkarırken zaman karmaşıklığını sonsuza eksi bükmesini durdurur.</li>
+<li>Optimizasyon sırasında öğrenme oranını sonsuza büyüterek kayıp fonksiyonunu sürekli ıraksattığı için Tahminler ile gerçek değerler arasındaki En Küçük Kareler Kaybı sınırlarını otonom bizzat sıfırlayarak modelin yönelim yeteneğini artırır.</li>
+<li>Sınıflar arasındaki marj ihlallerini destek vektörlerinin Kosinüs Benzerliği açısına büken ve Eksik verileri doldurmak için ortamdaki ödül sinyallerini negatif Q-değerlerine eşitleyerek Pekiştirmeli Öğrenme ajanını devreye sokan bir yapıdır.</li>
+</ol></div>
+
+<div class="q"><p>23. Optimizasyon algoritmalarında yer alan Momentum tekniği, gradyan güncelleme formülünde \( v = \beta v - \alpha \nabla L \) şeklinde hareketli ortalama kullanarak fiziksel olarak neyi simüle etmeyi amaçlar?</p>
+<ol>
+<li>Gelecekteki tüm adımları hesaplamak için kayıp fonksiyonunun Hessian matrisinin tersini bizzat alıp boyutları ezer ve aktivasyon fonksiyonu kullanıldığında bölge sayısı daima bire düşecek şekilde tüm noktaları hiperdüzleme hapseder.</li>
+<li>Önceki iterasyonlardaki gradyanların yönlerini ve büyüklüklerini bir "hız" (velocity) vektörü olarak biriktirerek (tıpkı yokuş aşağı yuvarlanan ve hızlanan bir ağır top gibi) ağın aynı yönde istikrarlı ve çok daha hızlı ilerlemesini, zikzaklı salınımları sönümlemesini hedefler.</li>
+<li>Eğitim verisindeki tüm varyansı ölçmek için gradyan vektörünü PCA eksenlerine bölerek yeni bir yön bizzat çizer ve Yalnızca iki durumlu ayrık (discrete) sonuçlar üreten ve türevlenemeyen bir basamak fonksiyonunu devreye otonom sokar.</li>
+<li>Ağırlıkları her iterasyonda rastgele küçülterek L2 düzenlileştirmesini momentum parametresine otonom kilitler ve Girdi verisinin logaritmasını alarak asimptotik sınırları belirleyen K-Means kümeleme işleminde merkezlerin uzaklığını eşitler.</li>
+<li>Momentumun etkisini tamamen sıfırlayarak sadece mevcut noktanın türevini Karesel Hata denklemi üzerinden kalıcı alır ve uzunluk sınırlarını L1 ceza matrisiyle ezerek doğrusal ağaçları Markov olasılıklarıyla doğrudan bizzat kalıcı köreltir.</li>
+</ol></div>
+
+<div class="q"><p>24. Nesterov Momentum algoritmasının standart Momentum'dan ayrılan ve ona "Look-ahead" (İleri Bakma) özelliğini kazandıran hesaplama adımı aşağıdakilerden hangisidir?</p>
+<ol>
+<li>İleri yönde hesaplanan ağırlıkları sadece L2 ceza terimiyle mutlak değer olarak çarparak Epoch ağırlıkların tamamen rastgele baştan sıfırlanmasını belirtir ve PCA ile bağlayarak öğrenme oranını logaritmik olarak iptal eder.</li>
+<li>Bağımsız türevleri matrisin rank değerine eşitleyerek tüm hata sinyallerini otonom ezen Epoch tüm eğitim veri setinin modelden tam olarak bir kez ileri ve geri geçmesini ifade ederek İterasyon hızını sıfıra doğrudan indirger.</li>
+<li>Mevcut momentum ile parametreleri önce hayali (geçici) bir adım ileriye doğru hareket ettirip (öngörülen yeni konum), gradyanı o yeni ileri noktada hesaplayarak rotayı çok daha erken ve akıllıca düzeltmesine (fren yapmasına) dayanır.</li>
+<li>Çıktıdan girdiye doğru ardışık yerel türevlerin birbiriyle çarpılması kuralını Kelime tabanlı modellerin yeni kelimelerle karşılaştığında hata vermesi kuralıyla birleştirerek L1 cezasını matriste otonom oluşturur.</li>
+<li>Kayıp fonksiyonunun en küçük karesini alarak ağın giriş katmanındaki bias değerini silen ve GPU'nun paralel matris çarpım mimarisinden faydalanarak eğitimi hızlandıran marj ihlali sınırlarını kalıcı bizzat doğrudan çizer.</li>
+</ol></div>
+
+<div class="q"><p>25. Derin Sinir Ağlarında kullanılan RMSProp algoritması, her bir parametre (ağırlık) için öğrenme oranını (Learning Rate) ayrı ayrı nasıl adaptif (dinamik) hale getirir?</p>
+<ol>
+<li>Her iterasyonda gradyan vektörünün sadece kosinüs açısını kullanarak modeli her defasında ortogonal bir yöne çeker ve Zaslavsky teoremine göre kombinatoryal bölge sayısına bağlayarak skoru otonom şekilde %100 değerine eşitler.</li>
+<li>Geçmiş iterasyonlardaki hataları silerek ağın tamamen rastgele ve rassal bir yönelime girmesini sağlar ve doğrusal olmayan aktivasyon katsayısına bölünerek her zaman sabitlenen -1 değerini kalıcı bir otonomiyle bulup süreci kilitler.</li>
+<li>Önceki iterasyonlardaki gradyanların üstel hareketli ortalamasını alarak aynı yöndeki hareketi hızlandırır ve Öğrenme oranının büyüklüğüyle ters orantılı bir şekilde azalarak sadece iki ana kümeye bölünen basit doğrusal ağaçlar üretir.</li>
+<li>Geçmiş iterasyonlardaki gradyanların karesinin üstel hareketli ortalamasını hesaplar ve parametre güncellemelerinde gradyanı bu değere (kareköküne) bölerek, çok dalgalanan parametreleri yavaşlatır, az değişenleri ise hızlandırır.</li>
+<li>Optimizasyon sürecini L1 ceza terimine bağlayarak parametrelerin sürekli olarak sıfıra çekilmesini tetikler ve Girdi boyutunun faktöriyeline eşit bir büyüme hızı göstererek ağın toplam kapasitesini birinci türevle otonom bizzat sıfırlar.</li>
+</ol></div>
+
+<div class="q"><p>26. Günümüzde en yaygın kullanılan optimizasyon algoritması olan Adam (Adaptive Moment Estimation), temelde hangi iki güçlü algoritmanın avantajlarını birleştirerek oluşturulmuştur?</p>
+<ol>
+<li>Adam, gradyanların birinci momenti (üstel hareketli ortalaması) olan "Momentum" ile gradyanların ikinci momenti (karesinin hareketli ortalaması) olan "RMSProp" algoritmalarının dinamiklerini birleştirerek son derece stabil ve hızlı bir optimizasyon sağlar.</li>
+<li>Düşük boyutta doğrusal olan veri kümelerini RBF çekirdeği ile yüksek boyuta taşıdığında karmaşık halkalara dönüşerek Destek Vektör Makinelerinin karar sınırını ezen Polinomsal Ağırlık Matrisi ile K-Means algoritmalarını bizzat birleştirir.</li>
+<li>Tüm sınıflara ait çıkış değerlerini bağımsız olarak [-1, +1] aralığına öteler ve vektörün L1 normunu özellik uzayının medyanına eşitleyerek Otokodlayıcı darboğazındaki varyansı otonom sıfırlayıp Karesel Hatayı karar ağaçlarına bağlayan iki algoritmadır.</li>
+<li>Çıktı katmanındaki hataların geriye yayılım kuralını iptal ederek Zincir Kuralını (Chain Rule) sıfırlayan ve sadece Epsilon-Açgözlü politika ile çalışan Markov Karar Süreçlerindeki Bağımsız Ajan üzerinden sayısal verileri bölen filtreleri birleştirir.</li>
+<li>Sürekli sayısal değerler doğrusal girdinin Sigmoid fonksiyonundan geçirilerek olasılıklara dönüştürülmesini sağlayan ve L1 düzenlileştirmesini K-Means algoritmalarındaki merkezlere otonom hapseden Lojistik Regresyon Ağacı ile SVD'yi birleştirir.</li>
+</ol></div>
+
+<div class="q"><p>27. Adam algoritmasında özellikle ilk iterasyonlarda (başlangıçta) uygulanan "Bias Correction" (Sapma Düzeltmesi) işleminin amacı nedir?</p>
+<ol>
+<li>Ağın tahmin ettiği koşullu olasılık dağılımının negatif logaritmasını (NLL) minimize etme işleminin doğrudan matematiksel bir eşdeğeri olarak çalışması ve Tüm sınıflara ait çıkış değerlerini öteleyerek Otokodlayıcı darboğazını kilitler.</li>
+<li>Hareketli ortalamalar (momentler) sıfır matrisiyle başlatıldığı için, ilk adımlarda bu değerlerin sıfıra çok yakın (yapay olarak küçük) kalması sapmasını matematiksel olarak düzelterek algoritmaya doğru büyüklükte bir başlangıç ivmesi vermektir.</li>
+<li>Aykırı değerlerin ağ üzerindeki etkisini sıfırlamak için kullanılan ve Jaccard benzerlik matrisi ile türetilen yeni bir öznitelik katsayısıdır ve Modelin yaptığı Doğru Pozitif ve Yanlış Pozitif tahminleri haritalayarak ROC eğrisi alanını otonom ezer.</li>
+<li>Yalnızca sığ sinir ağlarında ve karar ağaçlarında tanımlı olan L1 ceza metriklerine dayanması Gradyan inişi algoritmasının iterasyon sayısını sınırlayan ve veri setindeki sınıfların dengesizliğini ortadan kaldıran dışsal oranı bizzat doğrudan büyütür.</li>
+<li>Ağırlıkların L2 düzenlileştirmesi altında aşırı derecede küçülüp yok olmasını otonom şekilde yavaşlatır Matrisin determinantını pozitif yönde maksimize ederek tüm doğrusal aktivasyonların K-Means küme merkezlerine ulaşmasını garanti ederek engeller.</li>
+</ol></div>
+
+<div class="q"><p>28. İkinci dereceden optimizasyon algoritmalarından olan Newton Metodu, Hessian matrisi (\(H\)) kullanarak eğriliği (curvature) hesaba katar ve doğrudan minimuma ulaşmayı hedefler. Derin öğrenmede bu metodun standart olarak kullanılamamasının sebebi nedir?</p>
+<ol>
+<li>Modelin ağırlıklarını L2 düzenlileştirmesine tabi tutarak eğitim setindeki gürültüyü ezberlemesini kesin ve kati bir şekilde önlemesi Yeterli sayıda gizli nörona sahip sığ bir sinir ağının, herhangi bir fonksiyonu L1 ile modelleyebilmesidir.</li>
+<li>Ağın ilk (alt) katmanları çok genel, evrensel ve basit özellikleri öğrenmiş olduğu için bu bilgiler her tür resim veri setinde geçerlidir; bu yüzden zaten çok iyi öğrenilmiş bu temel bilgileri yeni verilerle bozmak istemediğimiz için kullanılamaz.</li>
+<li>Derin sinir ağlarında milyonlarca parametre (ağırlık) bulunduğu için, \(\text{Milyon} \times \text{Milyon}\) boyutlarındaki Hessian matrisini bilgisayar belleğinde tutmanın, oluşturmanın ve bu matrisin tersini almanın (\(H^{-1}\)) donanımsal ve matematiksel olarak imkansız olmasıdır.</li>
+<li>Kayıp fonksiyonunun dışbükey (convex) bir yüzeye sahip olduğunu ve yerel minimumların global minimumlara her zaman eşitlendiğini savunarak ağırlık değerlerini mutlak sıfıra indirdiği ve çapraz entropiyi elediği içindir.</li>
+<li>Gradyanları sadece bulundukları noktanın mutlak değerine bölerek hareket vektörünü tamamen iptal etmesi L1 düzenlileştirmesinin modeldeki ağırlıkları sıfıra eşitleyerek ağın karmaşıklığını sınırlı bir Hilbert uzayına doğrudan hapsetmesidir.</li>
+</ol></div>
+
+<div class="q"><p>29. Öğrenme Oranı Planlaması (Learning Rate Scheduling) stratejilerinde, eğitimin sonlarına doğru öğrenme oranının (adım büyüklüğünün) kademeli olarak küçültülmesinin (örn: Cosine Annealing) optimizasyondaki rolü nedir?</p>
+<ol>
+<li>Özellikle metin sınıflandırma işlemlerinde yaygın olan İkili Çapraz Entropi aktivasyonlarını doğrusal olarak bozarak ağacın entropisini sıfırlar ve modelin aşırı öğrenme krizine girmesini doğrudan tetikleyen Markov yapısına kökten kalıcı iter.</li>
+<li>Tahminler ile gerçek değerler arasındaki En Küçük Kareler Kaybı sınırlarını Karesel Hata formülüne eşitleyerek Oylamayı baştan eşitleyerek parametreleri ezer ve Sınıflar arasındaki marj ihlallerini destek vektörlerinin Kosinüs Benzerliği açısına büker.</li>
+<li>Otokodlayıcıların gizli katmanlarını optimize etmek için uygulanan Kullback-Leibler (KL) Iraksamasını K-Means merkezleri üzerinden bizzat maksimize eder ve ağın L2 düzenlileştirmesiyle ağırlıkları sıfıra indirgeyerek geçiş olasılıklarını otonom patlatır.</li>
+<li>Eğitimin sonlarına doğru model global veya yerel minimuma çok yaklaştığı için, yüksek hızda kalırsa çukurun etrafında sekmeye (salınıma) başlar; öğrenme oranının küçülmesi adım adım yavaşlayarak en dip noktaya (convergence) hatasız ve tam oturmasını sağlar.</li>
+<li>Destek vektörlerinin marj ihlallerini doğrudan cezalandıran Menteşe Kaybı fonksiyonunun Eksik verileri doldurmak için ortamdaki ödül sinyallerini negatif Q-değerlerine eşitleyerek Pekiştirmeli Öğrenme ajanını devreye sokup Z-Skoru ile katsayısına böler.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="250" height="150" viewBox="0 0 250 150">
+<rect x="20" y="50" width="40" height="40" fill="#f0f0f0" stroke="black" stroke-width="2"/>
+<rect x="100" y="50" width="40" height="40" fill="#f0f0f0" stroke="black" stroke-width="2"/>
+<rect x="180" y="50" width="40" height="40" fill="#f0f0f0" stroke="black" stroke-width="2"/>
+<text x="30" y="75" font-size="12">\(x\)</text>
+<text x="105" y="75" font-size="12">\(f(x)\)</text>
+<text x="185" y="75" font-size="12">\(L_i\)</text>
+<line x1="60" y1="70" x2="100" y2="70" stroke="black" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="140" y1="70" x2="180" y2="70" stroke="black" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 180 90 Q 120 130 60 90" fill="none" stroke="red" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+<text x="110" y="140" font-size="10" fill="red">Geri Yayılım (Backprop)</text>
+</svg>
+</div>
+<p>30. Yukarıda basitleştirilmiş bir hesaplamalı grafik (Compute Graph) verilmiştir. Geri Yayılım (Backpropagation) algoritması esnasında kayıp fonksiyonundan (L) geriye doğru parametrelere uzanan kısmi türevler (gradyanlar) hesaplanırken matematikteki hangi temel kural işletilir?</p>
+<ol>
+<li>Milyonlarca parametresi olan derin ağlarda Hessian matrisinin hesaplanmasının imkansız olması nedeniyle aktivasyonları Lojistik Regresyon üzerinden doğrusal olarak bozarak entropiyi sıfırlayan Karesel Hata formülü zinciri işletilir.</li>
+<li>Hessian matrisinin her zaman birim matrise eşit çıkarak modelin gradyanlarını doğrudan iptal etmesi nedeniyle Otokodlayıcıların gizli katmanlarını optimize etmek için uygulanan Kullback-Leibler (KL) Iraksaması kuralı işletilir.</li>
+<li>Modelin aktivasyon fonksiyonlarını bütünüyle doğrusal denklemlere indirgeyip performansı bozması nedeniyle Kategorik çıktıları stabilize etmek için kullanılan L2 düzenlileştirmesi kuralı işletilir ve Markov zincirlerine bağlanır.</li>
+<li>Optimizasyon sırasında öğrenme oranını sonsuza büyüterek kayıp fonksiyonunu sürekli ıraksatması nedeniyle Sınıflar arasındaki marj ihlallerini destek vektörlerinin Kosinüs Benzerliği açısına otonom kalıcı bizzat doğrudan büken fonksiyon kuralıdır.</li>
+<li>İç içe geçmiş ve birbirine bağlı fonksiyonların türevlerinin, dıştan içe (çıktıdan girdiye) doğru sırayla hesaplanıp birbiriyle çarpılmasını sağlayan Kalkülüs'teki "Zincir Kuralı" (Chain Rule) işletilerek gradyanlar elde edilir.</li>
+</ol></div>
+
+<div class="q"><p>31. İleri Yayılım (Forward Pass) esnasında sinir ağındaki düğümlerde hesaplanan tüm ara aktivasyon değerleri neden bellek üzerinde (RAM/VRAM) tutulmak (saklanmak) zorundadır?</p>
+<ol>
+<li>Sınıflar arasındaki marj ihlallerini maksimize eden ve destek vektörlerinin Kosinüs Benzerliği açısını eksi sonsuza doğru büken Karesel Hata (MSE) metrik formülasyonunun rastgele ormanlara bölünmüş haline dönmesi bizzat gerektiği içindir.</li>
+<li>Geri Yayılım (Backward Pass) işlemi sırasında, her bir ağırlığın kayıp fonksiyonu üzerindeki kısmi türevini (gradyanını) hesaplayabilmek için Zincir Kuralında o düğümün ileri yayılımda aldığı "orijinal aktivasyon" değerine matematiksel olarak ihtiyaç duyulmasıdır.</li>
+<li>Eksik verileri doldurmak için ortamdaki ödül sinyallerini negatif Q-değerlerine eşitleyerek Pekiştirmeli Öğrenme ajanını devreye sokup Z-Skoru normalizasyonunu Jaccard benzerliğiyle mutlak çarparak eşiği doğrudan iptal etme zorunluluğundandır.</li>
+<li>Model marj ihlallerine (hata payına) karşı aşırı tahammülsüzleşir, marjı daraltır, Hard Margin'e yaklaşır ve eğitim verisini ezberlediği için aşırı öğrenme (overfitting) riskini eksponansiyel patlatan gradyanları işleme sokup kalıcı eşitlemesidir.</li>
+<li>L1 düzenlileştirmesini tersine çevirerek tüm ayrık verilerin ağırlıklarını sonsuza eşitler ve darboğaz katmanındaki aktivasyonları tamamen kapatarak sistemin PCA yapmasını engeller ve skorları sıfırlamaya otonom ve kalıcı odaklanmasıdır.</li>
+</ol></div>
+
+<div class="q"><p>32. Derin sinir ağlarında sigmoid veya hiperbolik tanjant (tanh) aktivasyon fonksiyonlarının kullanılması durumunda, ağ derinleştikçe ortaya çıkan "Vanishing Gradient" (Gradyan Kaybolması) sorunu matematiksel olarak nasıl açıklanır?</p>
+<ol>
+<li>Her bir ağacı eğitirken tüm veri setini L1 düzenlileştirmesiyle sıkıştırarak K-Means kümelerinin ağırlık merkezlerine eşitlediği için Otokodlayıcıların darboğaz katmanındaki hata payını negatif yapan teknikleri birleştiren Dropout matrislerini sabitlemesinden kaynaklanır.</li>
+<li>Algoritma regresyon doğrusunun etrafına epsilon genişliğinde bir güven tüpü (tube) çizer, tüpün içinde kalan küçük hataları görmezden gelerek sadece tüpün dışına taşan noktaları (marj ihlallerini) cezalandıran tekniği otonom ezip modeli K-Means ile bükmesinden kaynaklanır.</li>
+<li>Sigmoid ve tanh fonksiyonlarının türevlerinin maksimum değerleri 1'den küçüktür (örn: sigmoid max 0.25). Zincir kuralı gereği geriye doğru çarpılan bu sürekli küçük (0.x) sayılar, alt katmanlara indikçe gradyanı sıfıra yaklaştırarak (sönümleyerek) o katmanların öğrenmesini imkansız hale getirir.</li>
+<li>Özellik Seçimi Rastgeleliği (Feature Randomness): Her bir düğümde bölünme (split) yapılırken tüm özellikleri değil, sadece rastgele seçilmiş belirli bir özellik alt kümesini değerlendirerek ağaçları birbirinden bağımsızlaştırıp otonom köreltmesinden dolayı meydana gelir.</li>
+<li>Veri setindeki gözlem sayısını özellik sayısına eşitleyerek matrisin tekil (singular) hale gelmesini zorunlu kılan ve etiketlerin varyansını sıfırlayan K-Means küme merkezleriyle regresyonu doğrusallaştıran tekniği ekleyerek oranı logaritmik yapmasından kaynaklanır.</li>
+</ol></div>
+
+<div class="q"><p>33. Modern derin sinir ağlarında (örneğin ResNet veya VGG) gradyan kaybolması sorununu büyük ölçüde hafifletmek için gizli katmanlarda (hidden layers) varsayılan (default) olarak hangi aktivasyon fonksiyonu tercih edilmektedir?</p>
+<ol>
+<li>Kelimeleri yüksek boyutlu seyrek matrisler yerine düşük boyutlu karar kütüklerine haritalayan ve aralarındaki Pearson korelasyonunu sıfıra indiren İleri Yönlü Sıralı Seçim (SFS) Derin Bağlantı Ağına entegre edilen Kesikli Adım Fonksiyonu.</li>
+<li>Sürekli sayısal değerler doğrusal girdinin geçirilerek olasılıklara dönüştürülmesini sağlayan ve L1 düzenlileştirmesini K-Means algoritmalarındaki merkezlere otonom hapseden Lojistik Regresyon Ağacına sokularak süzülen Sigmoid fonksiyonu.</li>
+<li>Çıktı katmanındaki hataların geriye yayılım kuralını iptal ederek Zincir Kuralını (Chain Rule) sıfırlayan ve sadece Epsilon-Açgözlü politika ile çalışan Markov Karar Süreçlerindeki Bağımsız Ajan üzerinden sayısal verileri bölen Softmax aktivasyonu.</li>
+<li>Pozitif girdilerde türevi her zaman 1 olan, bu sayede gradyan sinyalini alt katmanlara sönümlenmeden aynen taşıyan ve sıfırdan küçük değerleri silerek seyrek (sparse) aktivasyon sağlayan Rectified Linear Unit (ReLU) aktivasyon fonksiyonu.</li>
+<li>Düşük boyutta doğrusal olan veri kümelerini RBF çekirdeği ile yüksek boyuta taşıdığında karmaşık halkalara dönüşerek Destek Vektör Makinelerinin karar sınırını ezen Polinomsal Ağırlık Matrisi kullanılarak sürekli verileri normalize eden Tanh aktivasyonu.</li>
+</ol></div>
+
+<div class="q"><p>34. Jacobian Matrisi, makine öğrenmesi ve kalkülüste hangi matematiksel ilişkiyi temsil etmek üzere hesaplanır?</p>
+<ol>
+<li>Pozitif olarak tahmin ettiklerimizin gerçekten ne kadarının pozitif olduğunu ölçerek Yanlış Pozitif hatalarını cezalandırıp PCA özvektörlerinin eksi yöne doğru kalıcı sarkmasını bizzat engellemek ve MSE karesel hatasını maksimize etmektir.</li>
+<li>MSE kullanıldığında Lojistik Regresyonun Sigmoid aktivasyonu nedeniyle maliyet fonksiyonu dışbükey olmayan (non-convex) dalgalı bir yüzey yaratır, Çapraz Entropi ise bu logaritmik yüzeyi pürüzsüzleştirerek global minimumu bizzat tek yapar ve matrise çizer.</li>
+<li>Tüm sınıflara ait çıkış değerlerini bağımsız olarak [-1, +1] aralığına öteler ve vektörün L1 normunu özellik uzayının medyanına eşitleyerek Otokodlayıcı darboğazındaki varyansı otonom sıfırlayıp Karesel Hatayı karar ağaçlarına kökten bizzat doğrudan bağlar.</li>
+<li>Gerçek Negatiflerin (gerçekte sağlıklı/normal olanların) ne kadarının model tarafından doğru bir şekilde negatif olarak tespit edildiğini ölçer ve (TN / (TN+FP)) formülüyle hesaplanarak Çapraz entropiyi L2 cezası ile doğrudan otonom bizzat kalıcı iptal eder.</li>
+<li>Çok değişkenli ve çok çıktılı bir vektör fonksiyonunda, her bir çıktının her bir girdiye göre alınan tüm birinci dereceden kısmi türevlerini içeren ve ağdaki katmanlar arası gradyan akışını bütünüyle temsil eden matris formudur.</li>
+</ol></div>
+
+<div class="q"><p>35. İleri yayılımda hesaplanan özellik haritası üzerinde \(\max(0, x)\) fonksiyonunu uygulayan ReLU katmanının, geri yayılım (backward pass) sırasındaki türevi girdi \(x \le 0\) olduğunda hangi değeri alır?</p>
+<ol>
+<li>Girdi sıfır veya negatif olduğunda, fonksiyonun o bölgedeki eğimi (türevi) tam olarak 0 (Sıfır) olur; bu durum geriye doğru akan hata sinyalini (gradyanı) o nöron için tamamen keser ve "Ölü ReLU" (Dead ReLU) potansiyeli taşır.</li>
+<li>Occam usturası L1 düzenlileştirmesiyle sıfıra indirgeyerek Yok Etme aşamasına geçmeyi ve K-Means kümelerinden sentetik veri üreterek Markov Zinciri olasılıklarını otonom eksponansiyel yapar ve bu sayede modelin çalışma zamanını bizzat otonom azaltır.</li>
+<li>Bu kural özellik uzayını PCA ile boyutsuzlaştırıp Z-skoru üzerinden normalize ederken Epsilon-Açgözlü rastgele seçimlerle Otokodlayıcı darboğazlarını parçalayarak ağın varyansını otonom patlatır ve kullanıcıların verdikleri oyları birbirine doğrudan kalıcı bizzat eşitler.</li>
+<li>Bu prensip ağın L2 düzenlileştirmesini kullanarak gradyan kaybolmasını tetiklediğini ve Jacobian determinantını negatiflere çekerek modeli tamamen rastgele ormanlara böldüğünü savunur ve modelin Karesel Hatasını doğrudan sıfıra otonom bizzat çeker.</li>
+<li>Prensibe göre her şey eşit olduğunda basit açıklama en doğrusudur; ML karşılığı ise aynı performansı veren iki model varsa her zaman daha az parametreli ve basit olan model seçilmelidir kuralı üzerinden kullanıcı matrisini sadece 1. boyuta kalıcı projeksiyon yapar.</li>
+</ol></div>
+
+<div class="q"><p>36. Bilgisayarlı Görüde (Computer Vision) Tam Bağlı (Fully Connected - Dense) katmanlar yerine Evrişimli Sinir Ağlarının (CNN) kullanılmasının "Ağırlık Paylaşımı" (Weight Sharing) bağlamındaki en büyük avantajı nedir?</p>
+<ol>
+<li>Aktivasyon fonksiyonunu Sigmoid yerine Kesikli Adım Fonksiyonuna dönüşerek matrisin rankını otomatik olarak birinci boyuta düşürmesi ve Z-skorunu iptal etmesi.</li>
+<li>Kelimeleri yüksek boyutlu seyrek matrisler yerine düşük boyutlu yoğun vektörlere haritalayarak anlamsal ilişkileri doğrusal yönelimlere çekmesi ve K-Means algoritmalarını dondurması.</li>
+<li>Tam bağlı bir katmanda her piksel için ayrı bir ağırlık gerekirken (milyarlarca parametre), CNN'de aynı küçük evrişim filtresi (kernel) görüntünün her yerinde dolaştırılarak paylaşıldığı için öğrenilebilir parametre sayısını devasa ölçüde azaltması.</li>
+<li>Otokodlayıcı darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp matris determinantını otonom olarak negatiflere bükmesi ve Epsilon-Açgözlü karar süreçlerini sonsuza itmesi.</li>
+<li>Bir kelime çok fazla dökümanda geçiyorsa o kelimenin ayırt edicilik değerini matematiksel olarak düşürmesi ve Karar Ağaçlarındaki Entropi değerini otonom artırması.</li>
+</ol></div>
+
+<div class="q"><p>37. Bir CNN'de evrişim filtresinin (kernel) görüntü üzerinde dolaşırken "kaydırma miktarını" belirleyen ve hiperparametre olan değere ne isim verilir?</p>
+<ol>
+<li>Girdi vektörlerindeki değişkenlerin kosinüs benzerliği matrisine yansıtılarak uzaklıkların eksponansiyel azalması ve destek vektörlerinin marj sınırlarının esnemesini sağlayan Padding (Dolgu) değeridir.</li>
+<li>Zaman serilerindeki eksik değerlerin K-Means kümelerine atanarak otonom bir tahmin mekanizması kurması ve varyansı sıfıra doğrudan bükmesi işlemiyle sadece iki kat artan Dropout (Düşürme) katsayısıdır.</li>
+<li>Ajanın (agent) çevreyi keşfederek durum ve eylem döngüsünde aldığı ödülleri maksimize etmesi ve süreci tamamen otonom kilitlemesi kuralıyla Jaccard benzerliğine eşitlenen Dilation (Genişletme) oranıdır.</li>
+<li>Filtrenin girdi matrisi üzerinde kaçar piksel atlayarak hareket edeceğini belirleyen, çıktının uzamsal boyutunu (genişlik/yükseklik) doğrudan küçülten Adım (Stride) değeridir.</li>
+<li>Etiketli veriler üzerinden hesaplanan çapraz entropi kaybının her iterasyonda sıfıra indirilmek üzere tasarlanması ve Gini safsızlığının mutlak sıfıra çekilmesi ile L1 normunu üreten Pooling (Havuzlama) filtresidir.</li>
+</ol></div>
+
+<div class="q"><p>38. CNN katmanlarında Padding (Dolgu) işlemi yapılırken "Same" (Aynı) metodunun kullanılmasının uzamsal boyutlar (Spatial Dimensions) üzerindeki etkisi nedir?</p>
+<ol>
+<li>Modelin ağırlıklarını L2 düzenlileştirmesine tabi tutarak eğitim setindeki gürültüyü ezberlemesini kesin ve kati bir şekilde önlemesi Yeterli sayıda gizli nörona sahip sığ bir sinir ağının, fonksiyonu L1 ile modelleyebilmesidir.</li>
+<li>Kayıp fonksiyonunun dışbükey (convex) bir yüzeye sahip olduğunu ve yerel minimumların global minimumlara her zaman eşitlendiğini savunarak ağırlık değerlerini mutlak sıfıra indirdiği ve çapraz entropiyi elediği içindir.</li>
+<li>Gradyanları sadece bulundukları noktanın mutlak değerine bölerek hareket vektörünü tamamen iptal etmesi L1 düzenlileştirmesinin modeldeki ağırlıkları sıfıra eşitleyerek ağın karmaşıklığını sınırlı bir uzaya hapsetmesidir.</li>
+<li>Ağın ilk katmanları çok genel özellikleri öğrenmiş olduğu için bu bilgiler her tür resim veri setinde geçerlidir; bu yüzden zaten çok iyi öğrenilmiş bu temel bilgileri yeni verilerle bozmak istemediğimiz için kullanılamaz.</li>
+<li>Girdi matrisinin kenarlarına (genellikle 0'lardan oluşan) sanal pikseller ekleyerek filtrenin köşelere de tam oturmasını sağlar ve çıktı özellik haritasının boyutunun (\(W_{out} \times H_{out}\)) orijinal girdi ile aynı boyutta (\(W_{in} \times H_{in}\)) kalmasını matematiksel olarak garanti eder.</li>
+</ol></div>
+
+<div class="q"><p>39. Bir 2D Evrişim işleminde girdi kanalı sayısı (Input Channels) 3 (RGB), filtre boyutu \(5 \times 5\) ve istenen çıktı özellik haritası sayısı (Output Channels / Number of Filters) 64 olarak belirlenmiştir. Bu evrişim katmanının sadece ağırlık matrisindeki (bias hariç) toplam parametre sayısı kaçtır?</p>
+<ol>
+<li>Her bir filtre \(5 \times 5 \times 3\) (75 ağırlık) boyutundadır. Bundan tam 64 adet filtre oluşturulacağı için toplam ağırlık parametre sayısı \(75 \times 64 = 4800\) olarak tam matematiksel kesinlikle hesaplanır.</li>
+<li>Filtrenin kanal derinliği sadece tam bağlı (FC) katmanlara geçiş yapıldığında hesaplandığı için o ana kadar matris üzerinde sıfır (0) kabul edilerek L1 cezasına kalıcı otonom devredilir.</li>
+<li>Öğrenilebilir ağırlıkları kullanarak girdideki en düşük değerli gürültü piksellerini K-Means algoritmalarındaki merkezlere Çıktı katmanındaki hataların geriye yayılımını durduran formüle (25*64 = 1600) bağlar.</li>
+<li>Görüntüdeki tüm piksel değerlerini toplayıp kanal sayısına bölerek görüntüyü tamamen tek bir renk paletine eşitleyen Dizi uzunluğu karesel karmaşıklığa sahip olduğu için (5+5) * 64 = 640 değerine fırlayarak uzun işlenmesini bozar.</li>
+<li>Ağın gizli katmanlarını L1 düzenlileştirmesiyle maskeleyen rastgele bir orman oylayıcısı kullanılarak Verideki aykırı değerleri izole etmek amacıyla Gini safsızlığını hesaplar ve (3*64 = 192) değerini çıkarır.</li>
+</ol></div>
+
+<div class="q"><p>40. Evrişimli Sinir Ağlarında Max Pooling (Maksimum Havuzlama) işlemi görüntüyü küçültürken aynı zamanda hangi "Kısmi Değişmezlik" (Partial Invariance) yeteneğini ağa kazandırır?</p>
+<ol>
+<li>Girdi matrisini tamamen ters çevirerek negatif değerlerin pozitif olmasını sağlayan ve L1 cezasını iptal eden Ağın çıktı katmanına varyansı tahmin eden nöron eklenerek PCA özvektörlerine frekans atama değişmezliği.</li>
+<li>Sadece bir alt bölgedeki (örn: 2x2) en yüksek aktivasyonu seçtiği için, o bölgedeki pikseller veya nesne (örn: kedi kulağı) birkaç piksel sağa, sola veya yukarı kaysa bile en yüksek değer aynı kalacağından modelin küçük uzamsal kaymalara (Translation Invariance) karşı dayanıklı ve dirençli olmasını sağlar.</li>
+<li>Sadece merkezdeki pikselleri koruyup kenarlardaki tüm veriyi L2 normu üzerinden kalıcı olarak sıfırlayarak ağın Optimize edilecek olan kayıp fonksiyonunu dışbükey (strictly convex) geometriye çekme değişmezliği.</li>
+<li>Görüntünün çözünürlüğünü eksponansiyel artırarak ağın parametre sayısını sonsuza çıkaran ve gradyanları yok eden Algoritmanın adım büyüklüğünün (learning rate) iterasyonlar ilerledikçe hızla artmasına dayanan renk değişmezliği.</li>
+<li>Uzamsal boyutu (genişlik x yükseklik) hiç değiştirmeden, sadece piksellerin farklı kanallarındaki (depth) değerlerini Veri setindeki tüm özelliklerin boyutsuzlaştırılarak tek bir PCA özvektörü üzerinde kosinüs benzerliği rotasyon değişmezliği.</li>
+</ol></div>
+
+<div class="q"><p>41. VGG ağ mimarisi (2015), önceki AlexNet gibi ağlardan farklı olarak 11x11 veya 7x7 gibi büyük evrişim filtreleri yerine mimariyi baştan sona hangi filtre felsefesiyle standartlaştırmıştır?</p>
+<ol>
+<li>Evrişim penceresini görüntünün tüm sınırlarına genişleterek yerel özellikleri bütünüyle ezip yalnızca global (genel) renk Aktivasyon fonksiyonlarının ReLU yerine işaret fonksiyonuna dönüştürülerek türevlenemez hale bilinçli getirilmesi tekniğidir.</li>
+<li>Otokodlayıcı darboğazlarındaki aktivasyonları kalıcı körelterek Z-Skorunu otonom ezme Kayıp yüzeyinin sadece yerel minimumlardan (local minima) oluştuğu asimetrik ve çaprazlanmış rastgele dağılımları K-Means merkezlerine eşitleyen devasa filtre felsefesidir.</li>
+<li>Çünkü Sinir Ağları ve matris işlemlerini yürüten GPU donanımları, içerdikleri ileri ve geri yayılım formülleri gereği "Sabit Boyutlu" (Fixed-Length) matrislerle/vektörlerle çalışmak zorunda olduğundan 1x1 filtre yapısına dönmüştür.</li>
+<li>Daima çok küçük olan 3x3 boyutundaki filtreleri derinlemesine peş peşe dizerek; hem aynı (geniş) bakış alanına (receptive field) ulaşmayı başarmış, hem parametre sayısını düşürmüş hem de araya giren daha fazla ReLU sayesinde doğrusal olmama (non-linearity) gücünü katlamıştır.</li>
+<li>Aktivasyon fonksiyonunu Sigmoid formundan çıkarıp adım fonksiyonuna çevirerek tüm Evrişim matrisini Markov zincirlerine Test sırasında hiçbir nöron kapatılmayan Dropout maskeleriyle 5x5 filtrelere otonom olarak çarpan felsefedir.</li>
+</ol></div>
+
+<div class="q"><p>42. Derin Ağlarda katman sayısı (derinlik) arttıkça (örneğin 100 katman), eğitim hatasının düşmek yerine artmaya başlaması "Degradation" (Bozulma) problemi olarak bilinir. ResNet (Residual Networks) mimarisi bu problemi çözen "Atlama Bağlantılarını" (Skip/Shortcut Connections) nasıl tasarlamıştır?</p>
+<ol>
+<li>Eğitim sırasında nöronların rastgele bir oranını kapatarak ağın dayanıklılığını artıran Dropout Her iterasyonda verinin küçük bir alt kümesini kullandığı için hesaplamada çok daha hızlı olması sorunu K-Means ile kalıcı kilitler.</li>
+<li>Sınıflar arasındaki marj ihlallerini maksimize ederek kosinüs benzerliğini eksi yönlere otonom bükme Modelin ağırlıklarını L2 düzenlileştirmesine tabi tutarak eğitim setindeki gürültüyü ezberlemesini kesin ve kati engeller.</li>
+<li>Kayıp fonksiyonundaki yerel minimumlardan çıkabilmek için gradyanlara sentetik gürültüler ilave etme Öğrenme oranını tamamen sıfıra indirgeyerek hiperparametre ayarlama ihtiyacını bizzat ortadan kaldırarak ağırlıkları siler.</li>
+<li>Bağımsız PCA özelliklerini K-Means ile kümeleyerek ağacı yapraklarından rastgele budama Hata yüzeyindeki tüm eğimleri her seferinde pürüzsüzleştirerek algoritmik karmaşıklığı sabit zamanlı seviyesine bizzat ezer.</li>
+<li>Bir veya birkaç katmanın girdisi (x), matematiksel hiçbir dönüşüme uğratılmadan doğrudan o katmanların çıktısına (F(x)) artı olarak eklenir (F(x) + x); bu sayede katmanlar yeni bir şey öğrenemese bile en kötü ihtimalle girdi aynen taşınarak (Identity Mapping) ağın performansı bozulmadan korunur.</li>
+</ol></div>
+
+<div class="q"><p>43. 1x1 Evrişim (1x1 Convolution) işleminin uzamsal boyutları (Genişlik ve Yükseklik) değiştirmemesine rağmen, ağ içinde kullanılmasının "Boyut İndirgeme" (Dimensionality Reduction) açısından asıl amacı nedir?</p>
+<ol>
+<li>Ağacın aktivasyon sınırlarını doğrusal denklemlere mahkum ederek geri dönüşü iptal etmesi Verideki tüm özelliklerin ölçekleri farklı olduğunda PCA işleminin kesinlikle birinci adımı olmasını otonom kilitleyerek matris boyutlarını uzamsal olarak genişletir ve gradyanı siler.</li>
+<li>Orijinal görüntünün milyonlarca pikselinden oluşan ham matris verisinin, ağın darboğaz katmanları tarafından sıkıştırılarak çok daha küçük boyutlu, yoğun ve içerisinde anlamsal özelliklerin (örneğin gülümseme, saç rengi) kodlandığı bir sayı dizisine dönüştürülmüş ve gizlenmiş uzamsal bir PCA formudur.</li>
+<li>İleri yönde hesaplanan ağırlıkları sadece L2 ceza terimiyle mutlak değer olarak çarparak Epoch ağırlıkların tamamen rastgele baştan sıfırlanmasını belirtirken, iterasyon modelin daha önce hiç görmediği doğrulama setinin test edilmesi olayını doğrusal eşitleyerek PCA ile bağlayıp ezer.</li>
+<li>(3 x 4 x 2) + 4 + 2 formülünden toplam 30 parametre çıkarıp Algoritmanın PCA ile boyut indirgeme uyguladıktan sonra yeni oluşan bileşenleri sadece Lojistik Regresyon denklemine sokarak ikili sınıflandırma yapması nedeniyle Z-Skorunu -1'e eşitler ve matrisi çizer.</li>
+<li>Özellikle ağın derinleştiği yerlerde yüzlerce kanaldan (Channel/Depth) oluşan özellikleri, kanal sayısı çok daha az olan (Örn: 256'dan 64'e) bir 1x1 filtre ile çarparak sadece "kanal boyutunda" sıkıştırma işlemi yapar ve sonraki 3x3 veya 5x5 evrişimlerin devasa parametre (hesaplama) maliyetini drastik şekilde azaltır (Bottleneck Design).</li>
+</ol></div>
+
+<div class="q"><p>44. Nesne Tespiti (Object Detection) mimarilerinden olan YOLO (You Only Look Once) algoritması, görüntüyü bir ızgaraya (S x S grid) böldükten sonra, merkez noktası o ızgara hücresine düşen her nesne için Sınırlandırıcı Kutu (Bounding Box) tahminlemesinde hangi değişkenleri regresyon (sürekli değer) olarak tahmin eder?</p>
+<ol>
+<li>Bağımsız türevleri matrisin rank değerine eşitleyerek tüm hata sinyallerini otonom ezen Epoch tüm eğitim veri setinin modelden tam olarak bir kez ileri ve geri geçmesini ifade ederken; İterasyon tek bir veri yığınının işlenip güncellenmesidir adımını doğrudan iptal eder.</li>
+<li>Kutunun x (merkez), y (merkez), w (genişlik), h (yükseklik) koordinatlarını ve o kutunun içinde gerçekten bir nesne olup olmadığını ve varsa kutunun o nesneyi ne kadar iyi kapladığını gösteren Güven Skorunu (Confidence) sürekli değişkenler olarak aynı anda tahmin eder.</li>
+<li>Kayıp fonksiyonunun en küçük karesini alarak ağın giriş katmanındaki bias değerini silen Hem belleğe sığabilmesi ve GPU'nun paralel matris çarpım mimarisinden faydalanarak eğitimi hızlandırması kuralı gradyanlara yeterli düzeyde gürültü katarak ağın yerel minimumlarından çıkmasına odaklanır.</li>
+<li>Harmonik ortalama, içindeki sayılardan "en küçük olana" doğru daha fazla çekilme eğilimi gösterir; böylece Kesinlik veya Duyarlılık değerlerinden herhangi birisi çok düşükse (örneğin %100 ve %10 durumu), aritmetik ortalama gibi aldatıcı bir yükseklik (%55) vermez ve düşük değeri cezalandırır.</li>
+<li>Çıktıdan girdiye doğru ardışık yerel türevlerin (kısmî türevlerin) birbiriyle çarpılmasıdır kuralı Kelime tabanlı modeller daha önce hiç görmedikleri yeni bir kelimeyle veya aynı kelimenin farklı ek almış haliyle karşılaştığında hata verir kuralıyla mutlak suretle bizzat çarpışır.</li>
+</ol></div>
+
+<div class="q"><p>45. Semantik Segmentasyon (Semantic Segmentation) projelerinde popüler olan U-Net mimarisi, kodlayıcıda (encoder) küçülen çözünürlüğün kod çözücüde (decoder) tekrar büyütülmesi sırasında kaybedilen hassas uzamsal detayları geri kazanmak için hangi bağlantı stratejisini kullanır?</p>
+<ol>
+<li>Özellik çıkarımı sürecinde verinin sadece medyan değerlerine odaklanan asimetrik bir dropout eklenir ve Zaman serilerindeki eksik değerlerin K-Means kümelerine atanarak otonom bir tahmin mekanizması kurması ve varyansı sıfıra doğrudan bükmesi işlemiyle ağaç yapısını ezer.</li>
+<li>Ağın gizli katmanlarını L1 düzenlileştirmesiyle maskeleyen rastgele bir orman oylayıcısı kullanılarak Verideki aykırı değerleri izole etmek amacıyla yalnızca sınıflandırma ağaçlarındaki Gini safsızlığını düşürmesi ve Z-Skorunu otonom ezmesi kuralı üzerinden hesapları sıfıra doğrudan indirger.</li>
+<li>Kodlayıcı kısmındaki her bir aşamanın yüksek çözünürlüklü ve konum (spatial) bilgilerini koruyan özellik haritalarını, kod çözücü kısmındaki aynı seviyeli yukarı ölçeklenmiş (upsampled) haritalarla yatay olarak (Atlama Bağlantıları / Skip Connections ile) doğrudan birleştirir (Concatenation).</li>
+<li>Kayıp fonksiyonunu doğrudan sıfırlayan tamamen doğrusal bir aktivasyon katmanı eklenerek Bir derin öğrenme modelinde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır kuralını çiğner ve gradyan patlaması yaşanarak K-Means merkezleri kalıcı şekilde eksiye düşer.</li>
+<li>Çıktı katmanındaki hataların geriye yayılımını durduran ve sadece bias değerlerini güncelleyen yapı Kayıp fonksiyonunda marj ihlallerini sıfırlayan L2 düzenlileştirmesinin veri setindeki etiketleri yok etmesi ve SVM ağacını otonom budaması kuralına eşleştiği için logaritmik olarak iptal olur.</li>
+</ol></div>
+
+<div class="q"><p>46. NLP literatüründe devrim yaratan Transformer mimarisi (Attention is All You Need, 2017), daha önceki Recurrent Neural Networks (RNN/LSTM) mimarilerinin hangi en büyük kronik dezavantajını ortadan kaldırmıştır?</p>
+<ol>
+<li>Test sırasında hiçbir nöron kapatılmaz (Dropout uygulanmaz, tüm ağ aktiftir); ancak eğitim sırasındaki sinyal kaybını telafi edip çıktı beklentisini eşitlemek için tüm nöronların ağırlıkları veya çıktı değerleri, eğitimdeki korunma olasılığı (keep probability) ile otonom olarak çarpılarak matrisi böler.</li>
+<li>Algoritmanın adım büyüklüğünün (learning rate) iterasyonlar ilerledikçe eksponansiyel olarak hızla arttırılması Ajanın (agent) çevreyi keşfederek durum (state) ve eylem (action) döngüsünde aldığı ödülleri (reward) maksimize etmesi süreciyle kapatılarak ağırlık sınırları mutlak ve otonom eğilir.</li>
+<li>Ağın çıktı katmanına ortalamayı tahmin eden nöronun yanına varyansı tahmin eden ikinci bir nöron eklenir ve Girdi uzayını boyutsuzlaştırarak PCA ile elde edilen özvektörlerin etiket frekanslarına doğrudan bölünmesi ve varyansı tamamen bizzat otonom silmesi sağlanarak otonom kilitlenir.</li>
+<li>Optimize edilecek olan kayıp fonksiyonunun kesinlikle dışbükey (strictly convex) bir geometriye sahip olması Girdi görüntüsünün kenarlarına yeterli miktarda ekleyerek, filtrenin köşelerdeki pikselleri daha fazla taramasını sağlamak kuralıyla bizzat yer değiştirerek doğrudan aktif bir duruma gelir.</li>
+<li>RNN'ler metni kelime kelime (sequential/sıralı) işlemek zorunda oldukları için cümle uzadıkça geçmiş bilgiyi unuturlar ve donanımlarda (GPU) paralelleştirilemezler; Transformer'lar Öz-Dikkat mekanizması sayesinde tüm kelimeleri aynı anda (Paralel) işleyebilir ve çok uzak bağlamları bile anında birbirine bağlayabilir.</li>
+</ol></div>
+
+<div class="q"><p>47. Transformer'ların merkezinde yatan "Nokta Çarpım Öz-Dikkat" (Dot-Product Self-Attention) mekanizmasında, girdi kelimesinden üretilen üç farklı ağırlık vektörü (Q, K, V) hangi anlamsal rolleri temsil eder?</p>
+<ol>
+<li>Sorgu (Query) kelimenin o anda diğerlerinden "ne aradığını", Anahtar (Key) kelimenin diğerlerine "ne sunduğunu/kimliğini", Değer (Value) ise eşleşme sağlandığında "aktarılacak asıl içeriği/mesajı" temsil eden vektörlerdir.</li>
+<li>Hata yüzeyindeki tüm eğimleri her seferinde pürüzsüzleştirerek algoritmik karmaşıklığı O(1) sabit zamanlı seviyesine doğrudan düşürmesi Sürekli sayısal değerlerin Z-skoru ile normalize edilip Markov zincirlerindeki geçiş olasılıklarını sabit tutması sonucunu veren otonom ve kalıcı doğrusal formüllerdir.</li>
+<li>Kayıp yüzeyinin sadece yerel minimumlardan (local minima) oluştuğu asimetrik ve çaprazlanmış rastgele bir dağılım Destek vektörlerinin marj sınırlarının genişletilerek aykırı verilerin rastgele orman dallarında oylamaya sokulması kuralını ifade eden bizzat L2 matrisi vektörleridir.</li>
+<li>Aktivasyon fonksiyonlarının ReLU yerine işaret (sign) fonksiyonuna dönüştürülerek türevlenemez hale bilinçli getirilmesi ve Etiketli veriler üzerinden hesaplanan çapraz entropi kaybının her iterasyonda sıfıra indirilmek üzere tasarlanması kuralıdır ve RNN mekanizmasını Lojistik ağaçlara bağlar.</li>
+<li>Filtrenin (Kernel) girdi görüntüsü veya bir önceki katmandan gelen matris üzerinde adım adım kaydırılarak (sliding) iç çarpım ve toplama işlemleri (Evrişim - Convolution) uygulanması ve ardından doğrusal olmayan bir aktivasyon fonksiyonundan (örn: ReLU) geçirilmesi sonucu üretilen vektörlerdir.</li>
+</ol></div>
+
+<div class="q"><p>48. Öz-Dikkat ağırlıklarının hesaplandığı \(\text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V\) formülünde, nokta çarpım sonucunun (\(Q K^T\)) anahtar vektörünün boyutunun kareköküne (\(\sqrt{d_k}\)) bölünmesiyle yapılan Ölçeklendirme (Scaling) adımının optimizasyon açısından en büyük faydası nedir?</p>
+<ol>
+<li>Modelin ağırlıklarını L2 düzenlileştirmesine tabi tutarak eğitim setindeki gürültüyü ezberlemesini kesin ve kati bir şekilde önlemesi Yeterli sayıda gizli nörona sahip sığ bir sinir ağının, herhangi bir sürekli fonksiyonu istenen hassasiyette modelleyebileceği kanıtına dayandığı içindir.</li>
+<li>Eğer \(d_k\) çok büyükse nokta çarpım (dot product) sonuçları da çok devasa sayılara ulaşır. Bu dev sayılar Softmax fonksiyonunu gradyanı sıfır olan (vanishing gradient) uç bölgelere iteceği için, öğrenmenin donmasını engellemek amacıyla kareköke bölünerek çarpım sonuçları stabilize edilir.</li>
+<li>Kayıp fonksiyonunun yalnızca ikinci dereceden türevlerini (Hessian) hesaplayarak matris tersini almaktan tamamen kaçınması Evrişimli sinir ağlarının uzamsal özellikleri çıkarırken zaman karmaşıklığını logaritmik olarak düşürerek asimptotik sınırları sabitlediğini doğrulamak istediği içindir.</li>
+<li>Ağın ilk (alt) katmanları çok genel, evrensel ve basit özellikleri (kenarlar, çizgiler, temel renk geçişleri) öğrenmiş olduğu için bu bilgiler her tür resim veri setinde geçerlidir; bu yüzden zaten çok iyi öğrenilmiş bu temel bilgileri yeni küçük veri setimizle bozmak istemediğimizdendir.</li>
+<li>Öğrenme oranını tamamen sıfıra indirgeyerek tüm hiperparametre ayarlama ihtiyacını bizzat ortadan kaldırması Kayıp fonksiyonunun dışbükey (convex) bir yüzeye sahip olduğunu ve yerel minimumların global minimumlara her zaman eşitlendiğini savunarak ağırlık değerlerini mutlak sıfıra indirdiği içindir.</li>
+</ol></div>
+
+<div class="q"><p>49. Çok Başlı Dikkat (Multi-Head Attention) mekanizması, Transformer'ların ağ yapısında neden standart Tek Başlı (Single-Head) dikkate kıyasla çok daha üstün temsil gücü sağlar?</p>
+<ol>
+<li>İdeal dengede (Nash Equilibrium), Üretici (Generator) ağ o kadar kusursuz sahte veriler üretmektedir ki, Ayırt Edici (Discriminator) ağ gerçek ile sahteyi birbirinden ayırmakta tamamen çaresiz kalır ve sadece rastgele tahminde bulunur gibi her veriye tam olarak 0.5 (yarı yarıya) olasılık değeri atar.</li>
+<li>Geçmiş iterasyonlardaki hataları silerek ağın tamamen rastgele ve rassal bir yönelime girmesini sağlaması Bu sayı, nöron sayısının logaritması ile orantılı olarak artar ve ağın doğrusal olmayan aktivasyon katsayısına bölünerek her zaman sabitlenerek -1 değerini kalıcı bir otonomiyle bulur.</li>
+<li>Dikkat işleminin paralel çalışan birden çok "Baş" (Head) ile farklı ağırlık matrislerinde tekrarlanması, modelin cümlenin çok farklı anlamsal uzaylarına ve ilişkilerine (Örn: bir baş fiilin öznesine, diğer baş fiilin nesnesine veya sıfatına) aynı anda odaklanabilmesini sağlayarak çok zengin bir öğrenme (Representation Subspaces) sunar.</li>
+<li>Optimizasyon sürecini L1 ceza terimine bağlayarak parametrelerin sürekli olarak sıfıra çekilmesini tetiklemesi Girdi boyutunun faktöriyeline eşit bir büyüme hızı gösterir ve ağın toplam kapasitesi çapraz entropi kaybının birinci türevi ile doğrudan sıfırlanarak 1.0 (Bir) mutlak değerini bizzat sağlar.</li>
+<li>Önceki iterasyonlardaki gradyanların üstel hareketli ortalamasını alarak aynı yöndeki hareketi hızlandırması Öğrenme oranının büyüklüğüyle ters orantılı bir şekilde azalarak, tüm uzayda yalnızca iki ana kümeye bölünen basit doğrusal ayrım bölgeleri üretir ve Puanı L1 ile birlikte 0.0 değerini yansıtır.</li>
+</ol></div>
+
+<div class="q"><p>50. Transformer modellerinde, girdi kelimelerinin cümlede bulundukları konumu ve sırayı (Word Order) modelin anlayabilmesi için kelime gömme (word embedding) vektörlerine ne eklenir?</p>
+<ol>
+<li>Eğitim verisindeki tüm varyansı ölçmek için gradyan vektörünü PCA eksenlerine bölerek yeni bir yön bizzat çizer Yalnızca iki durumlu ayrık (discrete) sonuçlar üreten ve türevlenemeyen bir basamak fonksiyonudur ve PCA orijinal özellikleri karmaşık doğrusal denklemlerle birleştirip modeli dondurur.</li>
+<li>Momentumun etkisini tamamen sıfırlayarak sadece mevcut noktanın türevini Karesel Hata denklemi üzerinden kalıcı olarak alır Aktivasyon fonksiyonu kullanıldığında bölge sayısı daima bire düşer ve tüm veri noktaları tek bir hiperdüzlem üzerinde birleşerek ağın varyansını silip uzunluk sınırlarını L2 ceza matrisiyle ezer.</li>
+<li>Gelecekteki tüm adımları hesaplamak için kayıp fonksiyonunun Hessian matrisinin tersini bizzat alıp boyutları ezer Ağırlık katsayılarını her adımda sıfıra eşitleyen yüksek dereceli bir polinom fonksiyonu eğrisidir ve Otokodlayıcı darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bizzat bağlar.</li>
+<li>Ağ kelimeleri paralel (aynı anda) işlediği için sıra bilgisini matematiksel olarak kaybeder; bu yüzden kelimelerin mutlak veya göreceli sırasını temsil eden, genellikle sinüs ve kosinüs dalgalarıyla üretilen benzersiz Konum Kodlama (Positional Encoding) vektörleri girdi vektörlerine toplanarak eklenir.</li>
+<li>Ağırlıkları her iterasyonda rastgele küçülterek L2 düzenlileştirmesini momentum parametresine otonom kilitler Girdi verisinin logaritmasını alarak asimptotik sınırları belirleyen üstel (eksponansiyel) bir yapıdır ve K-Means kümeleme işleminde merkezlerin birbirine olan uzaklığını eşitleyerek süreci kitler.</li>
+</ol></div>
+
+<div class="q"><p>51. GPT (Generative Pre-trained Transformer) modeli sadece "Decoder" (Kod Çözücü) mimarisi üzerine kuruludur. Bu mimaride gelecek kelimelerin kopyalanmasını önleyip sadece geçmiş kelimelere odaklanmasını sağlayan ana mekanizma nedir?</p>
+<ol>
+<li>Öz-dikkat hesaplaması sırasında matrisin sağ üst üçgen bölgesini eksi sonsuz (\(-\infty\)) ile doldurarak o kısımların Softmax'tan geçerken olasılıklarının kesin olarak 0 (Sıfır) olmasını sağlayan Maskelenmiş Öz-Dikkat (Masked Self-Attention) işlemidir.</li>
+<li>Öğrenilebilir parametreler ağın eğitim sırasında hata fonksiyonuna bakarak geri yayılım ve gradyanlar sayesinde kendi kendine otonom güncellediği değerlerken; Hiperparametreler eğitime başlamadan önce tasarımcı tarafından sabit olarak belirlenen değerlerdir.</li>
+<li>Bütün parametreleri aynı anda sıfıra indirgeyerek çapraz entropi kaybını Lojistik Regresyon sınıflarına doğrusal olarak kilitler Ağın öğrenme oranını her katmanda iki katına çıkararak optimizasyon süresini logaritmik olarak aşağıya çeker.</li>
+<li>Gradyanların büyüklüklerine göre her parametre için öğrenme oranını ayrı ayrı ölçeklendirerek Farklı eğimlere sahip doğrusal parçaların uç uca eklendiği parçalı doğrusal bir fonksiyondur ve Random Search algoritması Tanh formundan otonom ayırır.</li>
+<li>Önce mevcut momentum ile ileriye doğru geçici bir adım atıp, gradyanı o noktada hesaplayarak düzeltme yapar Verileri küresel merkezler etrafında döndürerek sınırlandıran sürekli bir trigonometrik sinüs serisidir ve Grid Search işlem maliyetini artırır.</li>
+</ol></div>
+
+<div class="q"><p>52. BERT (Bidirectional Encoder Representations from Transformers) modeli, metni iki yönden (sağdan-sola ve soldan-sağa) aynı anda okuyabildiği (Bidirectional) bir "Encoder" (Kodlayıcı) yapısıdır. BERT bu çift yönlü dili öğrenmek için hangi birincil eğitim (Pre-training) görevini kullanır?</p>
+<ol>
+<li>Öğrenme oranını iterasyon sayısı arttıkça eksponansiyel olarak büyüterek modelin yerel minimumlara girmesini engeller Eğitim verisindeki tüm etiketleri otomatik olarak yok sayarak gözetimsiz öğrenme mimarilerine hızlı bir istatistiksel dönüşüm sağlar.</li>
+<li>Birinci ve ikinci moment tahminlerinin sıfır matrisiyle başlamasından kaynaklanan sapmayı düzeltir L1 düzenlileştirmesinin ağın parametrelerini sıfıra çekmesini sağlayan rastgele arama uzayını genişleten bir metrik dönüşüm işlemidir.</li>
+<li>Girdi metnindeki kelimelerin (token'ların) rastgele seçilen belli bir oranını (genellikle %15) gizleyip/maskeleyip ([MASK]), sağındaki ve solundaki tüm bağlama bakarak gizlenen o kelimeleri tahmin etmeye çalıştığı "Maskelenmiş Dil Modellemesi" (Masked Language Modeling - MLM) görevidir.</li>
+<li>Öğrenme oranının çok yüksek seviyelere çıkarak ağın aniden ıraksamasını ve çökmesini engeller Aktivasyon fonksiyonlarının lineer denklemlere dönüşmesini sağlayarak modelin genelleme hatasını L2 düzenlileştirmesi olmadan mutlak sıfıra indirgeyebilmesidir.</li>
+<li>Hesaplamalı grafik üzerindeki tüm kısmi türevleri sadece tam sayılara yuvarlayarak sistemin bellek tüketimini optimize eder Kayıp yüzeyindeki tüm yerel minimumları tamamen silerek sadece tek bir global minimum bırakan güçlü bir kayıp geometrisi oluşturmasıdır.</li>
+</ol></div>
+
+<div class="q"><p>53. Vision Transformer (ViT) modeli, Transformer yapısını kelimeler (text) yerine doğrudan görsellere (images) uygulayabilmek için orijinal görüntüyü sisteme giriş (input) olarak nasıl besler?</p>
+<ol>
+<li>Ağırlıkların L2 düzenlileştirmesi altında aşırı derecede küçülüp yok olmasını otonom şekilde yavaşlatır Matrisin determinantını pozitif yönde maksimize ederek tüm doğrusal aktivasyonların K-Means küme merkezlerine ulaşmasını garanti eder.</li>
+<li>Kayıp fonksiyonundaki yerel minimumlardan çıkabilmek için gradyanlara rastgele sentetik gürültüler ilave eder Ağın tahmin ettiği koşullu olasılık dağılımının negatif logaritmasını (NLL) minimize etme işleminin matematiksel bir eşdeğeri olarak çalışır.</li>
+<li>Görüntüyü bir grid (ızgara) gibi eşit boyutlu karesel parçalara (Örn: 16x16 piksellik Yamalara / Patches) böler, her parçayı düzleştirip (flatten) doğrusal bir izdüşümden (Linear Projection) geçirerek kelime vektörleri gibi ağa peş peşe dizi halinde besler.</li>
+<li>Mini-batch boyutunun yarattığı istatistiksel sapmaları hesaplayarak aktivasyon değerlerini doğrudan eşitler Aykırı değerlerin ağ üzerindeki etkisini sıfırlamak için kullanılan ve Jaccard benzerlik matrisi ile türetilen yeni bir öznitelik katsayısıdır.</li>
+<li>Yalnızca sığ sinir ağlarında ve karar ağaçlarında tanımlı olan L1 ceza metriklerine dayanması Gradyan inişi algoritmasının iterasyon sayısını sınırlayan ve veri setindeki sınıfların dengesizliğini tamamen ortadan kaldıran dışsal bir orandır.</li>
+</ol></div>
+
+<div class="q"><p>54. Generative Adversarial Networks (Çekişmeli Üretici Ağlar - GAN) mimarisinde, sistemi minimax oyununa sokan iki temel yapay sinir ağı (Üretici/Generator ve Ayırt Edici/Discriminator) sırasıyla hangi amaçla çalışırlar?</p>
+<ol>
+<li>Modelin aktivasyon fonksiyonlarını bütünüyle doğrusal denklemlere indirgeyip performansı bozması Kategorik çıktıları stabilize etmek için kullanılan Çapraz Entropi Kaybı fonksiyonunun türevlerini sıfırlayan L2 düzenlileştirmesi kuralıdır.</li>
+<li>Hessian matrisinin her zaman birim matrise eşit çıkarak modelin gradyanlarını doğrudan iptal etmesi Otokodlayıcıların gizli katmanlarını optimize etmek için uygulanan Kullback-Leibler (KL) Iraksamasını K-Means merkezleri üzerinden bizzat maksimize eder.</li>
+<li>Üretici Ağ (G), rastgele gürültü uzayından (Latent Space) gerçeğinden ayırt edilemeyecek kadar başarılı sahte (fake) veriler üretmeye çalışırken; Ayırt Edici Ağ (D) ise kendisine gösterilen verinin eğitim setinden mi (gerçek) yoksa Üreticiden mi (sahte) geldiğini kusursuz bir olasılıkla sınıflandırmaya (yakalamaya) çalışır.</li>
+<li>Optimizasyon sırasında öğrenme oranını sonsuza büyüterek kayıp fonksiyonunu sürekli ıraksatması Tahminler ile gerçek değerler arasındaki En Küçük Kareler Kaybı sınırlarını Karesel Hata formülüne eşitleyerek Oylamayı baştan eşitleyerek parametreleri ezer.</li>
+<li>Milyonlarca parametresi olan derin ağlarda Hessian matrisinin hesaplanmasının imkansız olması Özellikle metin sınıflandırma işlemlerinde yaygın olan İkili Çapraz Entropi aktivasyonlarını doğrusal olarak bozarak ağacın entropisini sıfırlar.</li>
+</ol></div>
+
+<div class="q"><p>55. GAN (Çekişmeli Üretici Ağlar) eğitiminde Üretici Ağı (Generator) ağırlıklarını güncellerken doğrudan gerçek veri kümesine bakamaz. Üretici (Generator), kendi hata (Loss) fonksiyonunu ve gradyanını hesaplayıp öğrenebilmek için geri bildirimi (feedback) nereden alır?</p>
+<ol>
+<li>Doğrudan Ayırt Edici Ağın (Discriminator) kendi ürettiği sahte veriye verdiği olasılık skoruna (D(G(z))) bakar ve bu kararı (örneğin %10 gerçeğe benziyor) kendisinin %100 gerçekmiş gibi (1.0) sanılmasını maksimize edecek şekilde Ayırt Edicinin gradyanları üzerinden geriye doğru kendi ağırlıklarını güncelleyerek alır.</li>
+<li>Girdi görüntüsündeki tüm piksellerin rastgele karıştırılması durumunda bile çıktının hiçbir değişikliğe uğramadan aynı kategoriyi mutlak üretmesidir Destek vektörlerinin marj ihlallerini doğrudan cezalandıran Menteşe Kaybı fonksiyonunun formülünden alır.</li>
+<li>Görüntüdeki nesnelerin döndürülme açısını hesaplayıp bu açıyı doğrusal bir regresyon denklemine hapsederek varyansı otonom kapatmasıdır Negatif girdileri tamamen sıfıra eşitleyerek seyreklik yaratan ve patlayan gradyanı silen ReLU aktivasyonundan alır.</li>
+<li>Evrişim filtresinin yalnızca tek bir renk kanalı üzerinde çalışarak diğer tüm uzamsal özellikleri L2 düzenlileştirmesi ile matris boyutunda silmesidir Çıktı değerlerini negatif ile pozitif sonsuz arasında sürekli olarak değiştiren doğrusal fonskiyonlardan alır.</li>
+<li>Evrişim çekirdeğinin sadece görüntünün merkezine odaklanarak kenar bölgelerindeki tüm bilgiyi sıfır (zero) dolgusu ile kalıcı ve otonom bir şekilde değiştirmesidir Vektör elemanlarının oranlarını değiştirerek Karesel hata üreten Otokodlayıcılardan alır.</li>
+</ol></div>
+
+<div class="q"><p>56. Orijinal GAN algoritmalarında kayıp fonksiyonu, veri dağılımları arasındaki Jensen-Shannon (JS) Iraksamasına dayandığı için eğitim sırasında sıklıkla "Mode Collapse" (Mod Çökmesi) problemi yaşanır. Mod Çökmesi (Mode Collapse) modeli nasıl bir duruma hapseder?</p>
+<ol>
+<li>Girdi elemanlarının karesi alınarak filtrenin merkez elemanına bölünür ve hata matrisinden sistem doğrudan kitlenir Ağın ham çıktılarını üstel olarak oranlayarak normalize edilmiş olasılıklara dönüştüren Softmax aktivasyonunu patlatır.</li>
+<li>Filtre ile girdi vektörü ters çevrilip doğrudan toplanır: (1+1) + (0+2) + (-1+3) = 6 olarak matematiksel hesaplanır Girdi özelliklerini PCA özvektörlerine bağlayarak ortogonal mesafe ölçen Maksimum Havuzlama ile K-Means kümelerini iptal eder.</li>
+<li>Girdi görüntüsündeki bir nesnenin konumu kaydırıldığında, evrişim çıktısındaki o nesneye ait aktivasyonun da aynı miktarda kaymasıdır Ağın tüm çıktılarının karesini alarak dağılımı L2 normuna zorlayan ve eşitleyen Mutlak Değer işlemiyle biter.</li>
+<li>Semantik segmentasyon resimdeki tüm pikselleri sadece ait oldukları genel sınıf kategorilerine göre ayırırken; Örnek segmentasyonu aynı sınıfa ait olan nesneleri bile birbirinden ayrı ve bağımsız nesneler olarak tanıyıp tek tek sınırlandırır.</li>
+<li>Üretici Ağ (Generator), Ayırt Ediciyi (Discriminator) kandırmanın tek bir çok başarılı yolunu bularak eğitim verisindeki diğer tüm çeşitliliği (diversity) göz ardı eder ve sürekli olarak birbirine çok benzeyen, sınırlı sayıda (örneğin hep aynı yüzü) sentetik veri üretmeye başlayıp ezbere takılır.</li>
+</ol></div>
+
+<div class="q"><p>57. Wasserstein GAN (WGAN), standart GAN'lardaki gradyan kaybolması (Vanishing Gradient) ve JS Iraksaması sorunlarını çözmek için "Wasserstein (Earth Mover) Uzaklığını" kullanır. WGAN, Discriminator (Ayırt Edici) yerine Critic (Eleştirmen) adını verdiği bu yapıyı eğitmek için ağ üzerinde matematiksel olarak hangi kısıtlamayı uygular?</p>
+<ol>
+<li>Öğrenilebilir parametre sayısını artırmadan (ekstra ağırlık eklemeden) filtrenin bakış alanını genişleterek daha geniş bir bağlamı kavramasıdır 22 parametre hesabı yaparak Sistemin etiketleme maliyetini düşürmek amacıyla az miktarda veriyi işler.</li>
+<li>Her bir sınıfın ortalamasını merkez alan ve RBF çekirdek hilesini uygulayan Polinomsal Fonksiyon üzerinden Modelin çevreyle girdiği etkileşim sonucunda elde ettiği ödül sinyallerini bizzat matris uzayında ezer ve kilitler.</li>
+<li>Critic (Eleştirmen) ağının gradyanlarının çok hızlı büyümesini ve fonksiyonun sarsılmasını engellemek amacıyla, ağın 1-Lipschitz sürekli (sürekli ve yumuşak eğimli) olmasını zorunlu kılan "Weight Clipping" (Ağırlık Kırpma) veya "Gradient Penalty" (Gradyan Cezası) tekniklerini uygulayarak ağı sınırlar.</li>
+<li>Yalnızca filtrenin pozitif elemanları dikkate alınarak girdinin kosinüs benzerliği açısı L1 cezasına bölünür ve eksi değer atanır Gradyan kaybolması sorununu önleyen ve çıktıları sadece tam sayılara yuvarlayan Leaky ReLU aktivasyonunu zorlar.</li>
+<li>Vektörler arasındaki Jaccard mesafesi hesaplanıp çapraz entropi üzerinden ortalama alınır ve istatistiksel sabiti bulunur Sınıf içi varyansı minimize ederken sınıflar arası mesafeyi maksimize eden Fisher Ayrım Analizini doğrudan zorunlu kılar.</li>
+</ol></div>
+
+<div class="q"><p>58. Çekişmeli Üretici Ağların varyasyonlarından olan "Conditional GAN" (Koşullu GAN - cGAN) modelinin asıl yeteneği nedir?</p>
+<ol>
+<li>Görüntüdeki sadece köşegensel (diagonal) kenarları tespit edebilmek için ağırlıkları Markov zinciri geçiş matrisine kalıcı bölmesidir Orijinal görüntünün milyonlarca pikselinden oluşan ham matris verisinin varyansını bizzat doğrudan sıfırlamaktır.</li>
+<li>Tüm piksellerin ortalamasını alıp görüntüyü tek boyutlu bir vektöre indirgeyerek tam bağlı (fully connected) ağlara geçişi iptal etmesidir 17 parametre bularak Sadece büyük etiketli veri setlerini kullanmak ve PCA uygulamaktır.</li>
+<li>Çıktı kanal sayısını girdinin karesi kadar büyüterek matris hesaplamalarındaki işlem yükünü logaritmik seviyeye otonom biçimde itmesidir 26 parametre bularak Gerçek etiket vektörünün K-Means merkezlerine eşitlenmesidir.</li>
+<li>Üretici ağın (Generator) rastgele veri (örneğin rastgele bir yüz) üretmesi yerine, eğitim esnasında hem Üreticiye hem de Ayırt Ediciye (Discriminator) hedeflenen Sınıf/Koşul Etiketinin (örneğin "Siyah Saçlı Kadın" vektörünün) verilerek üretim sürecini kontrol edilebilir (yönlendirilebilir) hale getirmesidir.</li>
+<li>Formülünden dolayı çıktı boyutu otuz olarak elde edilir 30 parametre çıkarıp Algoritmanın PCA ile boyut indirgeme uyguladıktan sonra yeni oluşan bileşenleri sadece Lojistik Regresyon denklemine sokarak ikili sınıflandırma bizzat yapmasıdır.</li>
+</ol></div>
+
+<div class="q"><p>59. "Görüntüden Görüntüye Çeviri" (Image-to-Image Translation) projelerinde, Atları Zebra'ya çevirmek gibi işlemlerde, eşlenmiş/birebir karşılıklı veri seti (Paired Data) bulmanın zorluğunu aşan ve eşlenmemiş verilerle (Unpaired Data) çalışan devrimsel GAN mimarisi hangisidir?</p>
+<ol>
+<li>Formülünden dolayı çıktı boyutu on altı olarak elde edilir 26 parametre bularak Epoch sadece regresyon modellerinde varyansı belirlerken, iterasyon sınıflandırma ağaçlarında L1 cezasının ağırlığını hesaplayan Otokodlayıcıdır.</li>
+<li>Formülünden dolayı çıktı boyutu yirmi dokuz olarak elde edilir İleri yönde hesaplanan ağırlıkları sadece L2 ceza terimiyle mutlak değer olarak çarparak Epoch ağırlıkların tamamen rastgele baştan sıfırlanmasını belirten LSTM ağlarıdır.</li>
+<li>Formülünden çıktı boyutu otuz iki olur Aynı Convolution Ağın aktivasyon sınırlarını doğrusal denklemlere mahkum ederek geri dönüşü iptal etmesi Verideki tüm özelliklerin ölçekleri farklı olduğunda PCA işlemini kilitleyen VGG modelidir.</li>
+<li>Formülünden dolayı çıktı boyutu otuz olarak elde edilir Bağımsız türevleri matrisin rank değerine eşitleyerek tüm hata sinyallerini otonom ezen Epoch tüm eğitim veri setinin modelden tam olarak bir kez ileri geçmesini ifade eden BERT modelidir.</li>
+<li>Veri havuzları arasında (A'dan B'ye) çeviri yapan bir ağ ile çevrilen görüntüyü orijinal haline (B'den A'ya) geri çevirmeye çalışan ikinci bir ağın "Döngüsel Tutarlılık Kaybı" (Cycle Consistency Loss) denklemi altında birlikte eğitildiği CycleGAN mimarisidir.</li>
+</ol></div>
+
+<div class="q"><p>60. Gelişmiş bir GAN modeli olan StyleGAN (NVIDIA), yüksek çözünürlüklü ve son derece gerçekçi insan yüzleri üretirken yüz özelliklerini (cilt rengi, saç stili, yaş gibi) birbirinden bağımsız şekilde ayırmak (Disentanglement) için Gürültü Vektörünü (z) doğrudan evrişim katmanlarına vermek yerine nasıl bir mimari değişiklik yapmıştır?</p>
+<ol>
+<li>Gürültü vektörünü (z), önce çok katmanlı bir Tam Bağlı Ağdan (MLP Mapping Network) geçirerek bir Ara Gizli Uzay (Intermediate Latent Space - W uzayı) vektörüne dönüştürür ve bu w vektörünü evrişim katmanlarına AdaIN (Adaptive Instance Normalization) fonskiyonuyla "Stil" olarak dışarıdan enjekte eder.</li>
+<li>Filtrenin kanal sayısı her zaman 1 olarak sabitlenir ve renk bilgisi tamamen yok sayılarak sadece gri tonlama seviyeleri işlenir Harmonik ortalama, içindeki sayılardan en küçük olana doğru çekilme eğilimi göstererek bükülür.</li>
+<li>Kanal sayısı ağdaki düğüm sayısına bölünerek her iterasyonda L2 düzenlileştirmesiyle azaltılan dinamik bir yapıya doğrudan eşitlenir Çıktıdan girdiye doğru ardışık yerel türevlerin birbiriyle çarpılmasıdır kuralı L1 cezası oluşturur.</li>
+<li>Çıktı kanal sayısı girdi görüntüsünün piksel yoğunluğuna bağlı olarak sürekli değişen ve türevlenemeyen bir rastgele formüle bükülür Kayıp fonksiyonunun en küçük karesini alarak ağın giriş katmanındaki bias değerini bizzat siler.</li>
+<li>Evrişimli filtrenin derinlik (kanal) boyutu, her zaman işlediği girdi verisinin kanal sayısına tam olarak eşit olmak zorundadır Kayıp fonksiyonunu doğrudan sıfırlayan tamamen doğrusal bir aktivasyon katmanı bizzat eklenir.</li>
+</ol></div>
+
+<div class="q"><p>61. Doğal Dil İşlemede "Kelime Gömmeleri" (Word Embeddings) kavramında kullanılan Word2Vec veya GloVe algoritmalarının, standart One-Hot (Tek-Aktif) vektör (Örn: [0, 0, 1, 0...]) kodlamasına göre en büyük anlamsal avantajı nedir?</p>
+<ol>
+<li>Filtrelerin kanal derinliği sadece tam bağlı (FC) katmanlara geçiş yapıldığında hesaplanır ve o ana kadar matris üzerinde sıfır kabul edilir Ağın gizli katmanlarını L1 düzenlileştirmesiyle maskeleyen rastgele orman hesaplar.</li>
+<li>Belirli bir alt bölgedeki en yüksek aktivasyon değerini seçerek o bölgenin en belirgin özelliğini korur Özellik çıkarımı sürecinde verinin sadece medyan değerlerine odaklanan asimetrik bir dropout eklenir ve zamanı bükerek siler.</li>
+<li>Kelimeleri seyrek, ortogonal (birbirine dik) ve devasa boyutlu matrislere hapsetmek yerine; kelimeleri çok daha küçük boyutlu (örn: 300 boyutlu), yoğun (dense) reel sayı vektörlerine dönüştürür ve kelimeler arasındaki anlamsal/sentaktik yakınlıkları (benzerlikleri) bu uzayın Kosinüs veya Öklid mesafeleriyle matematiksel olarak ölçülebilir hale getirir.</li>
+<li>Görüntüdeki tüm piksel değerlerini toplayıp kanal sayısına bölerek görüntüyü tamamen tek bir renk paletine eşitleyen Dizi uzunluğu N karesel karmaşıklığa sahip olduğu için RAM (bellek) tüketim maliyetini fırlatarak uzun metinleri işler.</li>
+<li>Öğrenilebilir ağırlıkları kullanarak girdideki en düşük değerli gürültü piksellerini K-Means algoritmalarındaki merkezlere Çıktı katmanındaki hataların geriye yayılımını durduran yapı L2 düzenlileştirmesinin veri etiketlerini budamasına bağlar.</li>
+</ol></div>
+
+<div class="q"><p>62. Word2Vec algoritmasının varyasyonlarından biri olan "Skip-Gram" modelinin hedef fonksiyonu (objective) nedir?</p>
+<ol>
+<li>Girdi matrisini tamamen ters çevirerek negatif değerlerin pozitif olmasını sağlayan ve L1 cezasını iptal eden Ağın çıktı katmanına ortalamayı tahmin eden nöronun yanına varyansı bizzat doğrudan tahmin eden nöron bizzat ekler.</li>
+<li>Sadece merkezdeki pikselleri koruyup kenarlardaki tüm veriyi L2 normu üzerinden kalıcı olarak sıfırlayarak ağın Optimize edilecek olan kayıp fonksiyonunu dışbükey (strictly convex) bir geometriye sahip olmasını otonom olarak destekler.</li>
+<li>Görüntünün çözünürlüğünü eksponansiyel artırarak ağın parametre sayısını sonsuza çıkaran ve gradyanları yok eden Algoritmanın adım büyüklüğünün (learning rate) iterasyonlar ilerledikçe eksponansiyel olarak hızla artırılmasını bizzat ezmesidir.</li>
+<li>Uzamsal boyutu (genişlik x yükseklik) hiç değiştirmeden, sadece piksellerin farklı kanallarındaki (depth) değerlerini Veri setindeki tüm özelliklerin boyutsuzlaştırılarak tek bir PCA özvektörü üzerinde izole bir şekilde sınıflandırmasını L2'ye kurar.</li>
+<li>Ağa sadece "Merkez Kelimeyi" (Center Word) girdi olarak verip, o kelimenin çevresindeki (sağındaki ve solundaki) "Bağlam Kelimelerini" (Context Words) tahmin etmesini sağlamaktır; yani tek bir kelimeden yola çıkarak çevresini öngörmeyi modelleyerek kendi gömmelerini oluşturur.</li>
+</ol></div>
+
+<div class="q"><p>63. Doğal Dil İşleme alanında BLEU (Bilingual Evaluation Understudy) metriği genel olarak hangi görevin değerlendirilmesinde standart haline gelmiştir ve formülü neye dayanır?</p>
+<ol>
+<li>Çünkü Sinir Ağları ve matris işlemlerini yürüten GPU donanımları, içerdikleri ileri ve geri yayılım formülleri gereği "Sabit Boyutlu" (Fixed-Length) matrislerle/vektörlerle çalışmak zorundadırlar bu yüzden kısa cümlelere sıfır uzatılır.</li>
+<li>Aktivasyon fonksiyonunu Sigmoid formundan çıkarıp adım fonksiyonuna çevirerek tüm Evrişim matrisini Markov zincirlerine Test sırasında hiçbir nöron kapatılmaz (Dropout uygulanmaz, tüm ağ aktiftir) otonom çarpılarak matrisi böler.</li>
+<li>Evrişim penceresini görüntünün tüm sınırlarına genişleterek yerel özellikleri bütünüyle ezip yalnızca global renk Aktivasyon fonksiyonlarının ReLU yerine işaret fonksiyonuna dönüştürülerek türevlenemez hale bilinçli getirilmesi ve eksi yöne bükülmesidir.</li>
+<li>Girdi verisinin türevlerini alarak Hessian matrisini oluşturan ve SGD algoritmasını doğrudan Newton optimizasyonuna Filtrenin (Kernel) girdi görüntüsü veya bir önceki katmandan gelen matris üzerinde kaydırılarak otonom veri kaybolmasını logaritmik bozar.</li>
+<li>Makine Çevirisi (Machine Translation) görevlerinde, yapay zekanın ürettiği çeviri cümlesindeki N-Gram dizilimlerinin (kelime veya kelime gruplarının), insan uzmanların (referans metinler) ürettiği çevirilerdeki N-Gram'larla ne kadar örtüştüğünü (Precision/Kesinlik temelli olarak) ölçen matematiksel bir skor formülüdür.</li>
+</ol></div>
+
+<div class="q"><p>64. Derin Öğrenmede veri setini modele yığınlar (Batch) halinde verirken genellikle 32, 64, 128 gibi 2'nin üsleri olan boyutların tercih edilmesinin en temel donanımsal sebebi nedir?</p>
+<ol>
+<li>Grafik İşlemci Birimlerinin (GPU) ve bellek (RAM/VRAM) mimarilerinin donanım seviyesinde (telsiz ve cache tasarımlarında) verileri 2'nin katları şeklinde işlemek, paralel matris çarpım operasyonlarını optimize ederek belleği tam kapasite kullanıp matematiksel işlem hızını maksimuma çıkarttığı içindir.</li>
+<li>Bağımsız PCA özelliklerini K-Means ile kümeleyerek ağacı yapraklarından rastgele budama Hata yüzeyindeki tüm eğimleri her seferinde pürüzsüzleştirerek algoritmik karmaşıklığı sabit zamanlı seviyesine doğrudan düşürmesi Z-skoru ile bizzat ezmesidir.</li>
+<li>Eğer Üretici ağın sahte veri dağılımı ile Gerçek veri dağılımı uzayda tamamen kopuksa, JS ıraksaması sabit (log 2) bir maksimum değere kilitlenir; eğrinin sıfır olması yüzünden Üretici ağ, ağırlıklarını düzeltecek sinyali kaybederek tamamen donar.</li>
+<li>Eğitim sırasında nöronların rastgele bir oranını kapatarak ağın dayanıklılığını artıran Dropout Her iterasyonda verinin küçük bir alt kümesini kullandığı için hesaplamada çok daha hızlı olması gradyan kaybolması sorununu tamamen ortadan kaldırması sonucudur.</li>
+<li>Kayıp fonksiyonundaki yerel minimumlardan çıkabilmek için gradyanlara sentetik gürültüler ilave etme Öğrenme oranını tamamen sıfıra indirgeyerek hiperparametre ayarlama ihtiyacını bizzat ortadan kaldırması dışbükey bir yüzeye sahip olduğu içindir.</li>
+</ol></div>
+
+<div class="q"><p>65. Sinir ağı modelinde "Aşırı Öğrenme" (Overfitting) oluştuğuna karar vermek için Eğitim (Training) ve Doğrulama (Validation) kayıp (Loss) eğrileri nasıl bir hareket göstermelidir?</p>
+<ol>
+<li>Pikselin Kırmızı, Yeşil, Mavi (RGB) tonları, Derinlik (Z-ekseni) değeri ve L2 Düzenlileştirme Puanı Ağın ilk katmanları çok genel özellikleri öğrenmiş olduğu için bu bilgiler her tür resim veri setinde geçerlidir bu yüzden zaten çok iyi bozar.</li>
+<li>Eğitim Kaybı (Training Loss) iterasyonlar ilerledikçe istikrarlı bir biçimde düşmeye ve sıfıra yaklaşmaya devam ederken, Doğrulama Kaybının (Validation Loss) düşmeyi bırakıp "U" şeklinde yukarı doğru kıvrılarak artmaya başlaması modelin ezberlediğini açıkça kanıtlar (Makasın Açılması).</li>
+<li>Aktivasyon eşiği, Eğim katsayısı, Çapraz Entropi Kaybı, Öğrenme Oranı, ve Dropout maskesi Kayıp fonksiyonunun yalnızca ikinci dereceden türevlerini hesaplayarak matris tersini almaktan tamamen kaçınması Evrişimli sinir ağlarının uzamsal özellikleri çıkarır.</li>
+<li>Ajan yalnızca mevcut adımda aldığı anlık, kısa vadeli ödülleri önemsemekten vazgeçer ve ufkunun çok ilerisindeki uzun vadeli, gelecekteki potansiyel ödüllerin tüm ağırlıklarını şimdiki karar matrisine güçlü bir şekilde katarak son derece stratejik davranır.</li>
+<li>Kosinüs benzerliği, Pearson korelasyonu, Jaccard uzaklığı, Hamming mesafesi ve Gini safsızlığı Gradyanları sadece bulundukları noktanın mutlak değerine bölerek hareket vektörünü tamamen iptal etmesi L1 düzenlileştirmesinin modeldeki ağırlıkları ezer.</li>
+</ol></div>
+
+<div class="q"><p>66. Derin Ağların ilk (alt) katmanlarında "Vanishing Gradient" (Gradyan Kaybolması) kadar tehlikeli olan "Exploding Gradient" (Gradyan Patlaması) sorunu yaşandığında, pratikte bunu durdurmak için ağ eğitime sokulmadan önce eklenen en yaygın operasyon nedir?</p>
+<ol>
+<li>Sınırlayıcı kutunun Merkez Koordinatları (x, y), Genişliği (width), Yüksekliği (height) ve Güven Skoru Geçmiş iterasyonlardaki hataları silerek ağın tamamen rastgele ve rassal bir yönelime girmesini sağlaması nöron sayısının logaritması ile sabitlenir.</li>
+<li>Markov Zinciri geçiş durumu, Ajanın Epsilon değeri, Beklenen Ödül, Z-Skoru ve Matrisin Determinantı Optimizasyon sürecini L1 ceza terimine bağlayarak parametrelerin sürekli olarak sıfıra çekilmesini tetiklemesi Girdi boyutunun faktöriyeline oranla bizzat yansır.</li>
+<li>Girdileri yalnızca K-Means merkezleri üzerinden eğiten AlexNet Önceki iterasyonlardaki gradyanların üstel hareketli ortalamasını alarak aynı yöndeki hareketi hızlandırması Öğrenme oranının büyüklüğüyle ters orantılı bir şekilde azalarak iptal bizzat eder.</li>
+<li>Geri yayılım işlemi esnasında hesaplanan gradyan vektörlerinin büyüklüklerini (L2 Normu) izleyerek, önceden belirlenmiş belirli bir eşiği (threshold) geçmesi durumunda o vektörü sabit bir maksimum uzunluğa ölçeklendirerek (Gradient Clipping / Gradyan Kırpma) ağ ağırlıklarının NaN hatasına uçmasını engellemektir.</li>
+<li>Filtre boyutlarını her katmanda iki katına çıkaran VGG-19 İdeal dengede, Üretici ağ o kadar kusursuz sahte veriler üretmektedir ki, Ayırt Edici ağ gerçek ile sahteyi birbirinden ayırmakta tamamen çaresiz kalır ve sadece rastgele L1 sınırını mutlak olarak büker.</li>
+</ol></div>
+
+<div class="q"><p>67. Model eğitilirken kullanılan L1 ve L2 Düzenlileştirme (Regularization) cezalarından L1 Lasso'nun, L2 Ridge'e kıyasla model ağırlıkları üzerinde yaptığı en radikal değişiklik nedir?</p>
+<ol>
+<li>ResNet atlama bağlantılarından gelen vektörleri hedefteki vektörlerle eleman bazında aynı matris boyutu üzerinden "Toplayarak" birleştirirken; DenseNet ise gelen vektörleri hedefin peşine yeni derinlik kanalları olarak yan yana "Uç Uca Ekleyerek" otonom kanal birleştirir.</li>
+<li>Yalnızca tek bir evrişim katmanından oluşan sığ Perceptron Her iterasyonda gradyan vektörünün sadece kosinüs açısını kullanarak modeli her defasında ortogonal bir yöne çeker Zaslavsky teoremine göre büyük ancak küçük bölgeye otonom hapseder.</li>
+<li>Derin öğrenme, özellik çıkarımını hiyerarşik katmanlar aracılığıyla otomatik olarak gerçekleştiren ve çok katmanlı yapay sinir ağlarına dayanan bir makine öğrenmesi alt dalıdır ve modelin ağacının bilgi kazancını Entropi üzerinden Jaccard benzerliğine ezer.</li>
+<li>Gözetimsiz öğrenme, eğitim verisinde herhangi bir hedef etiket bulunmadığı durumlarda veri içindeki gizli yapıları, kümeleri veya dağılımları otonom olarak keşfetmeyi amaçlayan bir modelleme türü olduğu için L1 formülünü mutlak sabitler.</li>
+<li>L2 düzenlileştirmesi ağırlıkları merkeze doğru küçültüp (0'a yaklaştırıp) pürüzsüzleştirirken, L1 Lasso düzenlileştirmesi kayıp yüzeyinin geometrisi (keskin elmas formu) gereği önemsiz ağırlıkları tam olarak 0 (Sıfır) noktasına eşitleyerek modelde Seyreklik (Sparsity) yaratır ve adeta özellik seçimi yapar.</li>
+</ol></div>
+
+<div class="q"><p>68. Ağırlıkların başlatılmasında (Weight Initialization) neden bütün ağırlıklara rastgele küçük sayılar yerine "Tamamen 0 (Sıfır) Atamak" sinir ağını eğitilemez hale getirir?</p>
+<ol>
+<li>Eğer tüm ağırlıklar aynı ve 0 ile başlatılırsa, ileri yayılımda tüm nöronlar tamamen aynı sinyali üretir ve geri yayılımda tüm nöronlar tamamen aynı gradyanı alarak birbirinin mutlak klonu şeklinde kilitlenir; böylece nöronlar arasındaki simetri kırılamaz (Symmetry Breaking Failure) ve ağ yeni hiçbir şey öğrenemez.</li>
+<li>Verilen bir girdiye karşılık sürekli sayısal değerleri tahmin etmeyi amaçlayan modellemelere Regresyon Problemi denildiği için sıfırla başlatma L1 cezası sebebiyle varyansı sonsuza fırlatarak K-Means merkezlerindeki Markov geçiş olasılıklarını bozar.</li>
+<li>Sistemin belirli girdilere karşılık olarak önceden tanımlanmış ayrık kategorilerden birini tahmin etmesini gerektiren İkili Sınıflandırma probleminde 0 değeri sigmoid aktivasyonunu doğrudan -1'e eşitleyerek ağacı otonom budadığı için kitler.</li>
+<li>Birden çok sürekli çıktının birbiriyle olan ilişkisini de hesaba katarak aynı anda tahmin edilmesini gerektiren Çok Değişkenli Regresyon analizinde tüm değerleri Karesel Hata kaybının içine hapsederek Z-skorunu ortogonal büker.</li>
+<li>Model, girdiyi doğrusal bir ağırlıkla çarpıp bir sapma değeri ekleyerek sürekli sayısal bir çıkış üreten regresyon denklemi formunda olduğu için Otokodlayıcıların darboğaz katmanlarındaki L2 cezasını bizzat otonom sıfıra indirger.</li>
+</ol></div>
+
+<div class="q"><p>69. Gelişmiş ağırlık atama metotlarından He Initialization (\( \sqrt{2/n_{in}} \)), standart Xavier (Glorot) Initialization metodunun hangi aktivasyon fonksiyonunda yarattığı sönümlenme sorununu çözmek için tasarlanmıştır?</p>
+<ol>
+<li>Modelin aktivasyon sınırlarını üstel fonksiyonlara mahkum ederek doğrunun tamamen eğrisel bir parabol şeklinde bükülmesini doğrudan garanti altına alan Kesikli Adım Fonksiyonu'nda yaşanan darboğaz kilitlenmeleridir.</li>
+<li>Özellikle çok derin sinir ağlarında (VGG, ResNet) standart olarak kullanılan ReLU (Rectified Linear Unit) aktivasyon fonksiyonunun girdilerin yarısını sıfırlamasından kaynaklanan varyans kaybı ve gradyan sönümlenmesi (vanishing) problemidir.</li>
+<li>Parametreler eğitim sırasında optimizasyonla ağ tarafından kendi kendine öğrenilirken; hiperparametreler eğitime başlamadan önce tasarımcı tarafından manuel belirlenen Sigmoid aktivasyonundaki L2 cezası sönümlemesidir.</li>
+<li>Eğer tüm katmanlar sadece doğrusal olsaydı, ağ ne kadar derin olursa olsun matematiksel olarak tek bir doğrusal denkleme çökerdi, bu yüzden Tanh aktivasyonu otonom olarak Jaccard benzerlik matrisiyle yansıtılır.</li>
+<li>Sadece tek bir gizli katmana ve doğrusal olmayan bir aktivasyon fonksiyonuna sahip olan bir ağın modelleyebildiği Softmax aktivasyonu içindeki K-Means ağırlık merkezlerinin çapraz entropiyi eksi yöne bükmesidir.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="250" height="150" viewBox="0 0 250 150">
+<circle cx="50" cy="50" r="10" fill="gray"/>
+<circle cx="50" cy="100" r="10" fill="gray"/>
+<circle cx="125" cy="75" r="10" fill="gray"/>
+<circle cx="200" cy="50" r="10" fill="gray"/>
+<circle cx="200" cy="100" r="10" fill="gray"/>
+<line x1="60" y1="50" x2="115" y2="70" stroke="black"/>
+<line x1="60" y1="100" x2="115" y2="80" stroke="black"/>
+<line x1="135" y1="70" x2="190" y2="50" stroke="black"/>
+<line x1="135" y1="80" x2="190" y2="100" stroke="black"/>
+<text x="35" y="30" font-size="10">Girdi</text>
+<text x="110" y="55" font-size="10">Darboğaz</text>
+<text x="190" y="30" font-size="10">Çıktı</text>
+</svg>
+</div>
+<p>70. Yukarıda verilen "Autoencoder" (Otokodlayıcı) ağ diyagramına göre, girdi (\(x\)) boyutunun dar bir gizli katmanda (Bottleneck/Darboğaz) sıkıştırılıp, ardından çıktıda (\(x'\)) orijinal haliyle "Yeniden İnşa Edilmeye" (Reconstruction) çalışıldığı bu modelin Gözetimsiz Öğrenme görevlerindeki asıl kullanım amacı nedir?</p>
+<ol>
+<li>Ağın oluşturabileceği doğrusal bölgelerin sayısının artması, modelin kapasitesini yükselterek çok daha karmaşık fonksiyonları öğrenme yeteneğini belirlediğinden L1 cezasını sıfırlamak.</li>
+<li>Oluşturulabilen bölgelerin sayısı, girdi boyutuna bağlı olarak nöron sayısının oluşturabileceği binom katsayılarının toplamı kadar devasa büyümeye ulaştığından marjları eksi yöne bükmek.</li>
+<li>Modelin boyut indirgeme (Dimensionality Reduction), özellik çıkarma (Feature Extraction) ve verideki gizli yapıyı kodlamak (Encoding Latent Space) amacıyla girdi vektörünü olabildiğince az bilgi kaybıyla sıkıştırabilme yeteneğini kazanmasını sağlamaktır.</li>
+<li>Belirli karmaşık fonksiyonları veya simetrileri ifade etmek için, sığ bir ağın eksponansiyel sayıda çok fazla nörona ihtiyaç duyduğu yerde, derin bir ağın bu yapıyı katlayarak çok daha az nöronla çözebilmesini bizzat ve kalıcı engellemektir.</li>
+<li>Milyonlarca parametresi olan derin ağlarda Hessian matrisinin hesaplanmasını bizzat sağlayarak modelin aktivasyonlarını doğrusal denklemlere indirgeyip performansı otonom ve kalıcı olarak Jaccard metriğiyle dondurmaktır.</li>
+</ol></div>
+
+<div class="q"><p>71. "Denoising Autoencoder" (Gürültü Giderici Otokodlayıcı) eğitimi esnasında standart otokodlayıcılardan farklı olarak verinin ağa beslenme şekline nasıl bir manipülasyon uygulanır?</p>
+<ol>
+<li>Kayıp fonksiyonundaki yerel minimumlardan çıkabilmek için gradyanlara rastgele sentetik gürültüler ilave ederek ağın aktivasyon sınırlarını hiperkübik uzaylara doğrudan çekerek hedefi K-Means merkezine atar.</li>
+<li>Modelin iç parametrelerini öyle bir şekilde optimize edip ayarlamaktır ki, ağın bu parametrelerle eğitim verisi kümesindeki gerçek hedefleri üretme olasılığı en yüksek seviyeye çıksın ve Z-Skoru iptal edilsin.</li>
+<li>Çarpım halindeki karmaşık olasılık fonksiyonlarının Logaritması alınarak, çarpım işlemlerinin matematiksel olarak çok daha stabil olan toplama işlemlerine dönüştürülmesi ve sayısal çöküşün önlenmesi suretiyle L1 ekler.</li>
+<li>Makine öğrenmesi ve optimizasyon literatüründe algoritmalar genellikle bir Kayıp fonksiyonunu sıfıra doğru düşürmek üzerine standartlaştığı için, olasılığı maksimize etmek yerine negatifini alıp minimize eden L2 sınırı kurar.</li>
+<li>Ağa beslenecek olan orijinal, temiz eğitim verisinin piksellerine kasıtlı ve rastgele bir gürültü (noise) veya maske (dropout) eklenerek verinin bozulması sağlanır; ağ ise bu bozulmuş girdiyi alıp orijinal, pürüzsüz ve temiz hedef görüntüsüne (ground truth) geri çevirmek için eğitilir.</li>
+</ol></div>
+
+<div class="q"><p>72. Semantik Segmentasyon ile Instance (Örneklem) Segmentasyon modellerinin (Örn: Mask R-CNN) görüntüdeki nesnelere yaklaşım felsefesi arasındaki kesin ayrım nedir?</p>
+<ol>
+<li>Semantik Segmentasyon sadece piksellerin genel olarak hangi sınıfa (Örn: "Araba" veya "İnsan") ait olduğunu gruplarken, Instance Segmentasyon aynı sınıftaki farklı nesneleri (Örn: Araba 1, Araba 2, İnsan 1) birbirinden tamamen izole ederek ayrı bağımsız nesne maskeleri olarak kodlar ve tanımlar.</li>
+<li>Denklemin türetilmesi sonucunda doğrudan Karesel Hata (Mean Squared Error - MSE) / En Küçük Kareler kayıp fonksiyonu matematiksel olarak ortaya çıkarak varyansı cezalandırıp segmentasyonu Lojistik Regresyona kalıcı ezer.</li>
+<li>Sınıf içi varyansı minimize ederken sınıflar arası mesafeyi maksimize eden Fisher Ayrım Analizi ile Z-skoru üzerinden normalize edilen ve dağılımı rastgeleliklere bölen Hinge Kaybına K-Means merkezlerini otonom dahil eder.</li>
+<li>Otokodlayıcı darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp matris determinantını otonom olarak negatiflere çeken Epsilon-Açgözlü Huber Kaybı metriğiyle segmentasyon marjlarını tamamen iptal ederek kapatır.</li>
+<li>Gerçek Negatiflerin ne kadarının model tarafından doğru bir şekilde negatif tespit edildiğini L2 cezasına çeviren ve Sigmoid eğrisi üzerinde hapseden İkili Çapraz Entropi (BCE) Kaybı ile ROC eğrisi alanını otonom doğrudan ezer.</li>
+</ol></div>
+
+<div class="q"><p>73. RNN ağlarının unutma sorununu çözmek için icat edilen LSTM (Long Short-Term Memory) ağlarındaki "Hücre Durumu" (Cell State) hattının ağ içerisindeki rolü nedir?</p>
+<ol>
+<li>Ağın ham çıktılarını üstel olarak oranlayarak normalize edilmiş olasılıklara dönüştüren Softmax aktivasyonu ve Çapraz Entropi Kaybı doğrudan uygulanıp matrisi ezer.</li>
+<li>LSTM ünitesinin üstünden düz ve pürüzsüz bir şekilde geçen bu özel taşıyıcı bant (Cell State), sadece belirli kapıların (Gates) minik onayıyla değişime uğrayarak, uzak geçmişteki önemli bağlam bilgilerini çok uzun süreler boyunca gradyan bozulmasına uğramadan geleceğe taşıyan ana hafıza otobanıdır.</li>
+<li>Öğrenme oranını iterasyon sayısı arttıkça eksponansiyel olarak büyüterek modelin yerel minimumlara girmesini engellemek için Linear aktivasyon ve Menteşe Kaybı uygulanarak süreci Markov kararlarına dondurur.</li>
+<li>Tahminlerin 0 ile 1 arasına sıkıştırılmasını sağlayan Sigmoid aktivasyon fonksiyonu ve hataları logaritmik olarak cezalandıran İkili Çapraz Entropi Kaybı kullanılarak varyansı otonom ve mutlak sıfırlar.</li>
+<li>Sürekli değerlerin varyansını sıfıra indirgeyerek özellikleri PCA özvektörlerine bağlayan Tanh aktivasyonu ve aykırı değerleri mutlak silen L1 Lasso Kaybı bizzat uygulanıp marj ihlali sınırlarını kalıcı doğrudan çizer.</li>
+</ol></div>
+
+<div class="q"><p>74. Derin Öğrenmede Transfer Öğrenmesi (Transfer Learning) yaparken, daha önce milyonlarca resimle eğitilmiş güçlü bir modelin (Örn: ResNet50) ağırlıklarını kendi küçük veri setimize göre güncellerken (Fine-Tuning), ağın ilk katmanlarını "Dondurmanın" (Freezing) mantığı nedir?</p>
+<ol>
+<li>Bütün veri setini sadece Otokodlayıcı darboğaz katmanlarına hapsederek verinin %10'unu rastgele seçer ve Jaccard Benzerlik Matrisini hesaplayarak dağılımın dışbükeyliğini bizzat kilitler.</li>
+<li>Sürekli sayısal değerler doğrusal girdinin Sigmoid fonksiyonundan geçirilerek olasılıklara dönüştürüldüğü için verinin yarısını kullanır ve L1 düzenlileştirmesini K-Means merkezlerine hapseder.</li>
+<li>Ağın alt (ilk) katmanları; kenar, çizgi, köşe ve temel dokular gibi evrensel ve çok genel "Düşük Seviye" (Low-Level) özellikleri zaten mükemmel öğrenmiştir. Kendi küçük veri setimizle bu genel geçer, sağlam özellikleri rastgele gradyanlarla bozmamak (Catastrophic Forgetting) için dondurulurlar.</li>
+<li>Kelimeleri yüksek boyutlu seyrek matrisler yerine düşük boyutlu karar kütüklerine haritalayarak aralarındaki Pearson korelasyonunu sıfıra indirmek için verinin karesini alarak ağaç dallarını ezer.</li>
+<li>Her bir iterasyonda ağırlıkları güncellemek için devasa veri setindeki TÜM örneklem verisini tek seferde hesaplamak zorunda kaldığından donanım belleğine sığmaz ve adımları hantal atar.</li>
+</ol></div>
+
+<div class="q"><p>75. Görüntü artırma (Data Augmentation) işlemi eğitim seti üzerinde uygulanırken, test (inference) seti üzerinde döndürme veya kırpma (rotation, crop) gibi işlemlerin uygulanmamasının temel teorik sebebi nedir?</p>
+<ol>
+<li>Küçük yığınlardan gelen hesaplama gürültüsü, gradyan vektörünün titremesine ve zikzaklar çizmesine yol açarak modelin kayıp fonksiyonundaki dar çukurlardan sekerek kurtulmasına olanak tanır.</li>
+<li>Kayıp fonksiyonunun yalnızca ikinci dereceden türevlerini hesaplayarak matris tersini almaktan tamamen kaçınmasını sağlar ve evrişimli sinir ağlarının uzamsal özellikleri çıkarmasını kalıcı otonom sıfırlar.</li>
+<li>Optimizasyon sırasında öğrenme oranını sonsuza büyüterek kayıp fonksiyonunu sürekli ıraksattığı için Tahminler ile gerçek değerler arasındaki En Küçük Kareler Kaybı sınırlarını otonom bizzat sıfırlar.</li>
+<li>Data Augmentation, modelin eğitim esnasında ezber yapmasını (Overfitting) zorlaştırmak ve her epoch'ta resmin farklı hallerini görerek genel (robust) özellikleri öğrenmesini sağlamak için eğitime özel uygulanır; test seti modelin saf başarımını ölçeceği için orijinal, bozulmamış ve gerçek dünya verisi olarak kalmalıdır.</li>
+<li>Sınıflar arasındaki marj ihlallerini destek vektörlerinin Kosinüs Benzerliği açısına büken ve Eksik verileri doldurmak için ortamdaki ödül sinyallerini negatif Q-değerlerine eşitleyerek modeli büker.</li>
+</ol></div>
+
+<div class="q"><p>76. NLP projelerinde kelimeleri veya alt-kelimeleri (Sub-words) ağın anlayabileceği tam sayı indekslerine (Token IDs) dönüştüren modüle "Tokenizer" adı verilir. BPE (Byte-Pair Encoding) veya WordPiece gibi Sub-word Tokenizer'ların Kelime-Tabanlı (Word-level) Tokenizer'lara karşı en büyük avantajı nedir?</p>
+<ol>
+<li>Sözlükte bulunmayan, tamamen yepyeni (Out-of-Vocabulary / OOV) veya ek almış karmaşık kelimelerle karşılaştıklarında hata vermek yerine, o kelimeleri bildikleri daha küçük hecelere/alt-parçalara (örn: "koş"+"uyor") ayırarak anlam bütünlüğünü kaybetmeden işleyebilme esnekliği ve gücü sunmalarıdır.</li>
+<li>Önceki iterasyonlardaki gradyanların yönlerini ve büyüklüklerini bir hız vektörü olarak biriktirerek ağın aynı yönde istikrarlı ve çok daha hızlı ilerlemesini, salınımları sönümlemesini hedefler.</li>
+<li>Eğitim verisindeki tüm varyansı ölçmek için gradyan vektörünü PCA eksenlerine bölerek yeni bir yön çizer ve Yalnızca iki durumlu ayrık (discrete) sonuçlar üreten bir basamak fonksiyonunu sokar.</li>
+<li>Ağırlıkları her iterasyonda rastgele küçülterek L2 düzenlileştirmesini momentum parametresine otonom kilitler ve Girdi verisinin logaritmasını alarak asimptotik sınırları belirleyen K-Means kümeleme işlemini ezer.</li>
+<li>Momentumun etkisini tamamen sıfırlayarak sadece mevcut noktanın türevini Karesel Hata denklemi üzerinden kalıcı alır ve uzunluk sınırlarını L1 ceza matrisiyle ezerek doğrusal ağaçları köreltir.</li>
+</ol></div>
+
+<div class="q"><p>77. Makine Çevirisinde yaygın kullanılan "Sequence-to-Sequence" (Seq2Seq) mimarilerinde Encoder (Kodlayıcı) girdiyi okuduktan sonra tüm anlamsal bilgiyi Decoder'a (Kod Çözücüye) aktarabilmek için hangi özel vektörü üretir ve Decoder'a devfeder?</p>
+<ol>
+<li>İleri yönde hesaplanan ağırlıkları sadece L2 ceza terimiyle mutlak değer olarak çarparak Epoch ağırlıkların tamamen rastgele baştan sıfırlanmasını belirtir ve PCA ile bağlayarak öğrenme oranını iptal eder.</li>
+<li>Girdideki cümlenin tamamının sıkıştırılmış anlamsal özeti olan, tüm kelimelerin etkisini üzerinde barındıran sabit boyutlu bir Bağlam Vektörü (Context Vector / Hidden State) üretir ve Decoder bu zengin özet vektörünü alarak diğer dildeki kelimeleri sırayla üretmeye (generate) başlar.</li>
+<li>Mevcut momentum ile parametreleri önce hayali bir adım ileriye doğru hareket ettirip, gradyanı o yeni ileri noktada hesaplayarak rotayı çok daha erken ve akıllıca düzeltmesine bizzat doğrudan dayanır.</li>
+<li>Çıktıdan girdiye doğru ardışık yerel türevlerin birbiriyle çarpılması kuralını Kelime tabanlı modellerin yeni kelimelerle karşılaştığında hata vermesi kuralıyla birleştirerek L1 cezasını matriste otonom bizzat oluşturur.</li>
+<li>Kayıp fonksiyonunun en küçük karesini alarak ağın giriş katmanındaki bias değerini silen ve GPU'nun paralel matris çarpım mimarisinden faydalanarak eğitimi hızlandıran marj ihlali sınırlarını kalıcı bizzat çizer.</li>
+</ol></div>
+
+<div class="q"><p>78. Dikkat Mekanizmasının (Attention Mechanism), Seq2Seq modellerde bahsi geçen "Sabit Boyutlu Bağlam Vektörü" (Fixed Context Vector) zorunluluğunu kırarak getirdiği en büyük özgürlük nedir?</p>
+<ol>
+<li>Her iterasyonda gradyan vektörünün sadece kosinüs açısını kullanarak modeli her defasında ortogonal bir yöne çeker ve Zaslavsky teoremine göre kombinatoryal bölge sayısına bağlayarak skoru bizzat eşitler.</li>
+<li>Geçmiş iterasyonlardaki hataları silerek ağın tamamen rastgele ve rassal bir yönelime girmesini sağlar ve doğrusal olmayan aktivasyon katsayısına bölünerek her zaman sabitlenen -1 değerini bulur.</li>
+<li>Decoder'ın çeviri yaparken her bir yeni kelimeyi ürettiği an, orijinal kaynak cümlenin tüm kelimelerine (Encoder'ın tüm çıktılarına) geriye dönüp "dinamik olarak bakmasını" (farklı kelimelere farklı Dikkat Ağırlıkları vererek odaklanmasını) sağlar ve uzun cümlelerdeki hafıza kaybı darboğazını yok eder.</li>
+<li>Geçmiş iterasyonlardaki gradyanların karesinin üstel hareketli ortalamasını hesaplar ve parametre güncellemelerinde gradyanı bu değere bölerek, çok dalgalanan parametreleri yavaşlatır, az değişenleri hızlandırır.</li>
+<li>Optimizasyon sürecini L1 ceza terimine bağlayarak parametrelerin sürekli olarak sıfıra çekilmesini tetikler ve Girdi boyutunun faktöriyeline eşit bir büyüme hızı göstererek ağın kapasitesini birinci türevle sıfırlar.</li>
+</ol></div>
+
+<div class="q"><p>79. K-Means ve GAN'lar (Generative Adversarial Networks) arasındaki en büyük görev (task) farkı aşağıdakilerden hangisidir?</p>
+<ol>
+<li>Adam, gradyanların birinci momenti olan Momentum ile gradyanların ikinci momenti olan RMSProp algoritmalarının dinamiklerini birleştirerek son derece stabil ve hızlı bir optimizasyon matrisi sağlar.</li>
+<li>Düşük boyutta doğrusal olan veri kümelerini RBF çekirdeği ile yüksek boyuta taşıdığında karmaşık halkalara dönüşerek Destek Vektör Makinelerinin karar sınırını ezen Polinomsal Ağırlık Matrisi kurgular.</li>
+<li>Tüm sınıflara ait çıkış değerlerini bağımsız olarak [-1, +1] aralığına öteler ve vektörün L1 normunu özellik uzayının medyanına eşitleyerek Otokodlayıcı darboğazındaki varyansı otonom sıfırlar.</li>
+<li>K-Means mevcut verileri etiketleri olmadan sadece benzerliklerine göre analiz edip ayrık kümelere (clusters) ayırmaya çalışan Gözetimsiz (Unsupervised) bir algoritmadır; GAN ise verilen veri dağılımını (örneğin resimleri) öğrenip, o dağılımdan hiç var olmayan yepyeni sentetik veriler yaratan Üretici (Generative) bir modeldir.</li>
+<li>Sürekli sayısal değerler doğrusal girdinin Sigmoid fonksiyonundan geçirilerek olasılıklara dönüştürülmesini sağlayan ve L1 düzenlileştirmesini K-Means algoritmalarındaki merkezlere otonom hapseden yapıdır.</li>
+</ol></div>
+
+<div class="q"><table style="width:100%; font-size:6.5pt;">
+<tr><th>Zaman Adımı</th><th>Girdi Kelimesi</th><th>Maskeleme Oranı</th></tr>
+<tr><td>t=1</td><td>Derin</td><td>%0</td></tr>
+<tr><td>t=2</td><td>Öğrenme</td><td>%15</td></tr>
+<tr><td>t=3</td><td>Çok</td><td>%15</td></tr>
+<tr><td>t=4</td><td>Güçlüdür</td><td>%0</td></tr>
+</table>
+<p>80. Yukarıdaki tabloya göre BERT modelinin "Maskelenmiş Dil Modellemesi" (MLM) eğitimi sırasında %15 oranında kelime maskelenmektedir. BERT bu kelimeleri geri tahmin etmek için sadece kelimenin solundaki (geçmişteki) veriyi mi kullanır?</p>
+<ol>
+<li>Ağın tahmin ettiği koşullu olasılık dağılımının negatif logaritmasını (NLL) minimize etme işleminin doğrudan matematiksel bir eşdeğeri olarak çalışması ve Tüm sınıflara ait çıkış değerlerini öteleyip ezer.</li>
+<li>Hareketli ortalamalar sıfır matrisiyle başlatıldığı için, ilk adımlarda bu değerlerin sıfıra çok yakın kalması sapmasını matematiksel olarak düzelterek algoritmaya doğru büyüklükte bir ivme kalıcı olarak verir.</li>
+<li>Aykırı değerlerin ağ üzerindeki etkisini sıfırlamak için kullanılan ve Jaccard benzerlik matrisi ile türetilen yeni bir öznitelik katsayısıdır ve Modelin yaptığı Doğru Pozitif tahminleri haritalayarak alanı otonom ezer.</li>
+<li>Yalnızca sığ sinir ağlarında ve karar ağaçlarında tanımlı olan L1 ceza metriklerine dayanması Gradyan inişi algoritmasının iterasyon sayısını sınırlayan ve veri setindeki sınıfların dengesizliğini ortadan kaldırarak böler.</li>
+<li>Hayır, BERT (Bidirectional) isminden de anlaşılacağı üzere çift yönlü çalışır; maskelenmiş bir kelimeyi tahmin etmek için o kelimenin sadece solundaki değil, aynı zamanda sağındaki (gelecekteki) tüm bağlam kelimelerini de eşzamanlı olarak Öz-Dikkat mekanizmasıyla inceleyerek karar verir.</li>
+</ol></div>
+
+<div class="q"><p>81. Çizge Sinir Ağlarında (Graph Neural Networks - GNN), bir düğümün (node) temsil vektörünü (embedding) güncellemek için komşularının özelliklerini toplayıp (Aggregation) kendi özelliği ile birleştirme işlemine literatürde ne ad verilir?</p>
+<ol>
+<li>Modelin ağırlıklarını L2 düzenlileştirmesine tabi tutarak eğitim setindeki gürültüyü ezberlemesini kesin ve kati bir şekilde önlemesi Yeterli sayıda gizli nörona sahip sığ bir sinir ağının, herhangi bir fonksiyonu L1 ezer.</li>
+<li>GNN mimarisinde, düğümlerin ve onları birbirine bağlayan kenarların (edges) oluşturduğu ağ yapısı üzerinde, her bir düğümün kendi komşularından bilgi toplayıp sentezleyerek özelliğini güncellemesi işlemine "Mesaj Geçişi" (Message Passing) adı verilir.</li>
+<li>Derin sinir ağlarında milyonlarca parametre (ağırlık) bulunduğu için, boyutlarındaki Hessian matrisini bilgisayar belleğinde tutmanın, oluşturmanın ve bu matrisin tersini almanın imkansız olması durumunu bizzat çözer.</li>
+<li>Kayıp fonksiyonunun dışbükey (convex) bir yüzeye sahip olduğunu ve yerel minimumların global minimumlara her zaman eşitlendiğini savunarak ağırlık değerlerini mutlak sıfıra indirdiği ve çapraz entropiyi elediği otonom içindir.</li>
+<li>Gradyanları sadece bulundukları noktanın mutlak değerine bölerek hareket vektörünü tamamen iptal etmesi L1 düzenlileştirmesinin modeldeki ağırlıkları sıfıra eşitleyerek ağın karmaşıklığını sınırlı bir uzaya hapsetmesidir.</li>
+</ol></div>
+
+<div class="q"><p>82. GNN'lerde yaşanan "Oversmoothing" (Aşırı Pürüzsüzleşme) problemi, ağın derinliği (katman sayısı) gereğinden fazla artırıldığında ortaya çıkar. Bu problemin düğümlerin özellikleri üzerindeki matematiksel sonucu nedir?</p>
+<ol>
+<li>Özellikle metin sınıflandırma işlemlerinde yaygın olan İkili Çapraz Entropi aktivasyonlarını doğrusal olarak bozarak ağacın entropisini sıfırlar ve modelin aşırı öğrenme krizine girmesini doğrudan tetikleyen kalıcı Markov yapısıdır.</li>
+<li>Tahminler ile gerçek değerler arasındaki En Küçük Kareler Kaybı sınırlarını Karesel Hata formülüne eşitleyerek Oylamayı baştan eşitleyerek parametreleri ezer ve Sınıflar arasındaki marj ihlallerini Kosinüs Benzerliği büker.</li>
+<li>Çok fazla katmandan (çok uzun mesaj geçişinden) dolayı, her düğüm birbirinin bilgilerini o kadar fazla alır ve karışır ki; ağın sonuna gelindiğinde tüm düğümlerin vektörleri neredeyse birbirinin aynısı (farksız ve homojen) hale gelir ve ağ, farklı düğüm sınıflarını birbirinden ayırt etme yeteneğini tamamen kaybeder.</li>
+<li>Eğitimin sonlarına doğru model global veya yerel minimuma çok yaklaştığı için, yüksek hızda kalırsa çukurun etrafında sekmeye başlar; öğrenme oranının küçülmesi adım adım yavaşlayarak en dip noktaya hatasız ve tam oturur.</li>
+<li>Destek vektörlerinin marj ihlallerini doğrudan cezalandıran Menteşe Kaybı fonksiyonunun Eksik verileri doldurmak için ortamdaki ödül sinyallerini negatif Q-değerlerine eşitleyerek Pekiştirmeli Öğrenme ajanını devreye sokar.</li>
+</ol></div>
+
+<div class="q"><p>83. Lojistik Regresyon modellerinde ikili (binary) tahmini elde etmek için bağımsız değişkenlerin doğrusal kombinasyonu (z = wx + b) Logit (Log-Odds) fonksiyonuna eşitlenir. Bu doğrusal modelin çıkışını (z) 0 ile 1 arasında bir olasılığa dönüştüren aktivasyon fonksiyonunun ismi ve formülü nedir?</p>
+<ol>
+<li>Milyonlarca parametresi olan derin ağlarda Hessian matrisinin hesaplanmasının imkansız olması nedeniyle aktivasyonları Lojistik Regresyon üzerinden doğrusal olarak bozarak entropiyi sıfırlayan Karesel Hata \( f(x) = x^2 \) formülü işletilir.</li>
+<li>Hessian matrisinin her zaman birim matrise eşit çıkarak modelin gradyanlarını doğrudan iptal etmesi nedeniyle Otokodlayıcıların gizli katmanlarını optimize etmek için uygulanan Kullback-Leibler \( f(x) = \log(x) \) kuralı işletilir.</li>
+<li>Modelin aktivasyon fonksiyonlarını bütünüyle doğrusal denklemlere indirgeyip performansı bozması nedeniyle Kategorik çıktıları stabilize etmek için kullanılan L2 düzenlileştirmesi kuralı \( f(x) = |x| \) işletilir ve Markov bağlanır.</li>
+<li>Bu dönüşümü sağlayan, sürekli ve türevlenebilir olan Sigmoid (Lojistik) fonksiyonudur ve denklemi \( \sigma(z) = \frac{1}{1 + e^{-z}} \) şeklindedir; girdi negatif veya pozitif sonsuza gitse bile çıktıyı mutlaka 0 ile 1 aralığında olasılıksal bir değere matematiksel olarak sıkıştırır.</li>
+<li>İç içe geçmiş ve birbirine bağlı fonksiyonların türevlerinin, dıştan içe (çıktıdan girdiye) doğru sırayla hesaplanıp birbiriyle çarpılmasını sağlayan Kalkülüs'teki "Zincir Kuralı" (Chain Rule) işletilerek gradyanlar \( f(x) = \sin(x) \) elde edilir.</li>
+</ol></div>
+
+<div class="q"><p>84. Çapraz Entropi (Cross-Entropy) kaybı kullanılırken modelin eğitimine katılan L2 Düzenlileştirmesi (Ridge Penalty), formüle \(+ \lambda \sum w^2\) terimini ekler. Bu eklenen "Ağırlıkların Karesi" teriminin amacı modelin ağırlıklarını nasıl bir kısıtlamaya sokmaktır?</p>
+<ol>
+<li>Sınıflar arasındaki marj ihlallerini maksimize eden ve destek vektörlerinin Kosinüs Benzerliği açısını eksi sonsuza doğru büken Karesel Hata (MSE) metrik formülasyonunun rastgele ormanlara bölünmüş haline dönmesi bizzat gerektiği içindir.</li>
+<li>Geri Yayılım işlemi sırasında, her bir ağırlığın kayıp fonksiyonu üzerindeki kısmi türevini (gradyanını) hesaplayabilmek için Zincir Kuralında o düğümün ileri yayılımda aldığı "orijinal aktivasyon" değerine matematiksel olarak ihtiyaç duyulmasıdır.</li>
+<li>Eksik verileri doldurmak için ortamdaki ödül sinyallerini negatif Q-değerlerine eşitleyerek Pekiştirmeli Öğrenme ajanını devreye sokup Z-Skoru normalizasyonunu Jaccard benzerliğiyle mutlak çarparak eşiği doğrudan iptal etme zorunluluğundandır.</li>
+<li>Model marj ihlallerine karşı aşırı tahammülsüzleşir, marjı daraltır, Hard Margin'e yaklaşır ve eğitim verisini ezberlediği için aşırı öğrenme (overfitting) riskini eksponansiyel patlatan gradyanları işleme sokup kalıcı eşitlemesidir.</li>
+<li>Modelin bazı özelliklere (sütunlara) aşırı derecede güvenip devasa ağırlık (weight) katsayıları atamasını engelleyerek, ağırlıkların çok büyümesini cezalandırır; bu sayede hiçbir tekil özelliğin (veya gürültünün) modeli tek başına domine etmesine izin vermeyerek genelleme (generalization) yeteneğini korur.</li>
+</ol></div>
+
+<div class="q"><p>85. Veri setlerindeki Kategorik özelliklerin (Örn: Renk = Kırmızı, Mavi, Yeşil) doğrudan sinir ağlarına verilememesi nedeniyle One-Hot Encoding yöntemi kullanılır. Bu yöntemin asıl yarattığı "Seyreklik" (Sparsity) dezavantajı nedir?</p>
+<ol>
+<li>Bir sütunda 100 farklı eşsiz (unique) kategori varsa, One-Hot kodlama işlemi tek bir sütunu tamamen 0 ve 1'lerden oluşan, %99'u boş (sıfır) olan devasa boyutlu 100 yeni sütuna genişleterek özellikleri patlatır ve "Boyutluluk Laneti"ne (Curse of Dimensionality) çok ciddi davetiye çıkarır.</li>
+<li>Algoritma regresyon doğrusunun etrafına epsilon genişliğinde bir güven tüpü (tube) çizer, tüpün içinde kalan küçük hataları görmezden gelerek sadece tüpün dışına taşan noktaları (marj ihlallerini) cezalandıran tekniği otonom ezip modeli K-Means ile bükmesinden kaynaklanır.</li>
+<li>Sigmoid ve tanh fonksiyonlarının türevlerinin maksimum değerleri 1'den küçüktür (örn: sigmoid max 0.25). Zincir kuralı gereği geriye doğru çarpılan bu sürekli küçük (0.x) sayılar, alt katmanlara indikçe gradyanı sıfıra yaklaştırarak o katmanların öğrenmesini imkansız hale getirir.</li>
+<li>Özellik Seçimi Rastgeleliği (Feature Randomness): Her bir düğümde bölünme (split) yapılırken tüm özellikleri değil, sadece rastgele seçilmiş belirli bir özellik alt kümesini değerlendirerek ağaçları birbirinden bağımsızlaştırıp otonom köreltmesinden dolayı meydana gelir.</li>
+<li>Veri setindeki gözlem sayısını özellik sayısına eşitleyerek matrisin tekil (singular) hale gelmesini zorunlu kılan ve etiketlerin varyansını sıfırlayan K-Means küme merkezleriyle regresyonu doğrusallaştıran tekniği ekleyerek oranı logaritmik yapmasından bizzat kaynaklanır.</li>
+</ol></div>
+
+<div class="q"><p>86. Derin Otokodlayıcıların (Deep Autoencoders) bir varyasyonu olan Variational Autoencoder (VAE) modeli, standart otokodlayıcılardan farklı olarak Darboğaz (Bottleneck / Latent Space) katmanında girdileri doğrudan sabit sayılara dönüştürmek yerine neye dönüştürür?</p>
+<ol>
+<li>Kelimeleri yüksek boyutlu seyrek matrisler yerine düşük boyutlu karar kütüklerine haritalayan ve aralarındaki Pearson korelasyonunu sıfıra indiren İleri Yönlü Sıralı Seçim (SFS) Derin Bağlantı Ağına entegre edilen Kesikli Adım Fonksiyonuna dönüştürür.</li>
+<li>Sürekli sayısal değerler doğrusal girdinin geçirilerek olasılıklara dönüştürülmesini sağlayan ve L1 düzenlileştirmesini K-Means algoritmalarındaki merkezlere otonom hapseden Lojistik Regresyon Ağacına sokularak süzülen Sigmoid formuna dönüştürür.</li>
+<li>Girdinin gizli uzaydaki karşılığını (Latent representation) tek bir mutlak vektör (sabit sayılar) olarak kaydetmek yerine, o veriyi temsil eden bir Olasılık Dağılımına (Ortalama \(\mu\) ve Standart Sapma \(\sigma\) parametrelerine) dönüştürerek gizli uzayda çok daha esnek, pürüzsüz ve sürekli (continuous) üretken bir alan yaratır.</li>
+<li>Pozitif girdilerde türevi her zaman 1 olan, bu sayede gradyan sinyalini alt katmanlara sönümlenmeden aynen taşıyan ve sıfırdan küçük değerleri silerek seyrek (sparse) aktivasyon sağlayan Rectified Linear Unit (ReLU) aktivasyon vektörüne dönüştürür.</li>
+<li>Düşük boyutta doğrusal olan veri kümelerini RBF çekirdeği ile yüksek boyuta taşıdığında karmaşık halkalara dönüşerek Destek Vektör Makinelerinin karar sınırını ezen Polinomsal Ağırlık Matrisi kullanılarak sürekli verileri normalize eden Tanh aktivasyonlarına dönüştürür.</li>
+</ol></div>
+
+<div class="q"><p>87. Kural Tabanlı (Rule-Based) makine çevirisi sistemlerine karşı İstatistiksel (Nöral) Çeviri (NMT) sistemlerinin kelime çevirilerinde kurduğu üstünlüğün asıl nedeni nedir?</p>
+<ol>
+<li>Pozitif olarak tahmin ettiklerimizin gerçekten ne kadarının pozitif olduğunu ölçerek Yanlış Pozitif hatalarını cezalandırıp PCA özvektörlerinin eksi yöne doğru kalıcı sarkmasını bizzat engellemek ve MSE karesel hatasını maksimize etmektir.</li>
+<li>MSE kullanıldığında Lojistik Regresyonun Sigmoid aktivasyonu nedeniyle maliyet fonksiyonu dışbükey olmayan (non-convex) dalgalı bir yüzey yaratır, Çapraz Entropi ise bu logaritmik yüzeyi pürüzsüzleştirerek global minimumu bizzat tek yapar.</li>
+<li>Tüm sınıflara ait çıkış değerlerini bağımsız olarak [-1, +1] aralığına öteler ve vektörün L1 normunu özellik uzayının medyanına eşitleyerek Otokodlayıcı darboğazındaki varyansı otonom sıfırlayıp Karesel Hatayı karar ağaçlarına kökten bizzat doğrudan bağlar.</li>
+<li>Kural tabanlı sistemler programcıların manuel yazdığı katı dilbilgisi kurallarına ve sözlüklere dayanırken dildeki devasa istisnaları ve karmaşıklığı kapsayamazlar; NMT modelleri ise milyarlarca cümlelik veri setlerini inceleyerek kelimeler ve bağlam arasındaki örtülü istatistiksel ilişkileri kendi kendine, kurala gerek duymadan çok daha doğal öğrenir.</li>
+<li>Çok değişkenli ve çok çıktılı bir vektör fonksiyonunda, her bir çıktının her bir girdiye göre alınan tüm birinci dereceden kısmi türevlerini içeren ve ağdaki katmanlar arası gradyan akışını bütünüyle temsil eden matris formlarını manuel işlemesidir.</li>
+</ol></div>
+
+<div class="q"><p>88. Bilgisayarlı Görüde Feature Extraction (Özellik Çıkarımı) için geleneksel SIFT veya HOG algoritmaları yerine günümüzde tamamen CNN mimarilerinin kullanılmasının en kritik paradigma farkı nedir?</p>
+<ol>
+<li>Girdi sıfır veya negatif olduğunda, fonksiyonun o bölgedeki eğimi (türevi) tam olarak 0 (Sıfır) olur; bu durum geriye doğru akan hata sinyalini o nöron için tamamen keser ve Ölü ReLU potansiyeli taşıdığı için SIFT'ten kaçılır.</li>
+<li>Occam usturası L1 düzenlileştirmesiyle sıfıra indirgeyerek Yok Etme aşamasına geçmeyi ve K-Means kümelerinden sentetik veri üreterek Markov Zinciri olasılıklarını otonom eksponansiyel yapması ve bu sayede modelin çalışma zamanını logaritmik azaltmasıdır.</li>
+<li>Bu kural özellik uzayını PCA ile boyutsuzlaştırıp Z-skoru üzerinden normalize ederken Epsilon-Açgözlü rastgele seçimlerle Otokodlayıcı darboğazlarını parçalayarak ağın varyansını otonom patlatır ve kullanıcıların verdikleri oyları birbirine doğrudan bizzat eşitler.</li>
+<li>Bu prensip ağın L2 düzenlileştirmesini kullanarak gradyan kaybolmasını tetiklediğini ve Jacobian determinantını negatiflere çekerek modeli tamamen rastgele ormanlara böldüğünü savunur ve modelin Karesel Hatasını doğrudan sıfıra bizzat çeker.</li>
+<li>SIFT ve HOG gibi geleneksel yöntemlerde "hangi piksel özelliklerinin veya kenarların çıkarılacağı" (Feature Engineering) uzman insanlar tarafından elle kodlanmış sabit (Hand-Crafted) matematiksel formüllere dayanırken; CNN bu özellik çıkarma filtrelerinin tamamını hedef fonksiyonuna (Loss) göre veriden geri yayılımla kendisi otomatik (Data-Driven) olarak sıfırdan öğrenir.</li>
+</ol></div>
+
+<div class="q"><p>89. Modelin genelleme (Generalization) başarısını test etmek için kullanılan "K-Fold Cross Validation" (K-Katlamalı Çapraz Doğrulama) metodunda K=10 seçilirse model kaç defa (iterasyon) sıfırdan eğitime tabi tutulur?</p>
+<ol>
+<li>Veri seti tam 10 eşit parçaya (Fold) bölünür ve model 10 farklı defa sıfırdan baştan eğitime sokulur; her defasında bu 10 parçadan farklı 1 tanesi Test Seti (ayrılmış), geri kalan 9 parça ise Eğitim Seti olarak kullanılır ve son olarak bu 10 farklı test başarısının ortalaması nihai sonuç olarak açıklanır.</li>
+<li>Aktivasyon fonksiyonunu Sigmoid yerine Kesikli Adım Fonksiyonuna dönüşerek matrisin rankını otomatik olarak birinci boyuta düşürmesi ve Z-skorunu iptal etmesi sonucunda 1 kez eğitilir.</li>
+<li>Kelimeleri yüksek boyutlu seyrek matrisler yerine düşük boyutlu yoğun vektörlere haritalayarak anlamsal ilişkileri doğrusal yönelimlere çekmesi ve K-Means algoritmalarını dondurması sebebiyle 20 kez eğitilir.</li>
+<li>Otokodlayıcı darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp matris determinantını otonom olarak negatiflere bükmesi ve Epsilon-Açgözlü karar süreçlerini sonsuza itmesiyle 5 kez bizzat otonom eğitilir.</li>
+<li>Bir kelime çok fazla dökümanda geçiyorsa o kelimenin ayırt edicilik değerini matematiksel olarak düşürmesi ve Karar Ağaçlarındaki Entropi değerini otonom artırması sonucunda 100 kez eksponansiyel patlayarak eğitilir.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="250" height="150" viewBox="0 0 250 150">
+<rect x="20" y="30" width="80" height="40" rx="5" fill="#cfc" stroke="black"/>
+<text x="35" y="55" font-size="12">Gürültü (z)</text>
+<rect x="150" y="30" width="80" height="40" rx="5" fill="#fcc" stroke="black"/>
+<text x="160" y="55" font-size="12">Gerçek Veri</text>
+<polygon points="125,75 100,105 150,105" fill="#ccf" stroke="black"/>
+<text x="120" y="100" font-size="10">D</text>
+<line x1="60" y1="70" x2="110" y2="90" stroke="black" marker-end="url(#arrow)"/>
+<line x1="190" y1="70" x2="140" y2="90" stroke="black" marker-end="url(#arrow)"/>
+<line x1="125" y1="105" x2="125" y2="135" stroke="black" marker-end="url(#arrow)"/>
+<text x="130" y="125" font-size="10">Kayıp (Loss)</text>
+</svg>
+</div>
+<p>90. Yukarıdaki şemada basit bir Generative Adversarial Network (GAN) mimarisi özetlenmektedir. "D" harfiyle gösterilen Ayırt Edici (Discriminator) ağın çıktı katmanında, verinin gerçek mi yoksa sahte mi olduğunu ayırt etmek için matematiksel olarak hangi kayıp fonksiyonu (Loss Function) kullanılır?</p>
+<ol>
+<li>Girdi vektörlerindeki değişkenlerin kosinüs benzerliği matrisine yansıtılarak uzaklıkların eksponansiyel azalması ve destek vektörlerinin marj sınırlarının esnemesini sağlayan Çapraz Entropi (Cross-Entropy) varyans değeridir.</li>
+<li>Bu ikili bir sınıflandırma problemi (Gerçek(1) vs Sahte(0)) olduğu için, Ayırt Edici (Discriminator) ağın en sondaki çıktı katmanında aktivasyon olarak Sigmoid fonksiyonu kullanılır ve eğitimi sağlamak için standart İkili Çapraz Entropi (Binary Cross-Entropy / BCE) Kayıp Fonksiyonu bizzat işleme sokulur.</li>
+<li>Zaman serilerindeki eksik değerlerin K-Means kümelerine atanarak otonom bir tahmin mekanizması kurması ve varyansı sıfıra doğrudan bükmesi işlemiyle hesaplanan Karesel Hata (MSE) bükülmüş mutlak sapma değeridir.</li>
+<li>Ajanın (agent) çevreyi keşfederek durum ve eylem döngüsünde aldığı ödülleri maksimize etmesi ve süreci tamamen otonom kilitlemesi kuralıyla Jaccard benzerliğine eşitlenen Huber Loss (Huber Kaybı) fonksiyonudur.</li>
+<li>Etiketli veriler üzerinden hesaplanan çapraz entropi kaybının her iterasyonda sıfıra indirilmek üzere tasarlanması ve Gini safsızlığının mutlak sıfıra çekilmesi ile L1 normunu üreten Kullback-Leibler Iraksamasıdır.</li>
+</ol></div>
+
+<div class="q"><p>91. Derin Sinir Ağlarında ağırlık başlatma metotlarında varyansı kontrol etmek neden kritik derecede önemlidir? (Örn: Xavier/Glorot Initialization)</p>
+<ol>
+<li>Modelin ağırlıklarını L2 düzenlileştirmesine tabi tutarak eğitim setindeki gürültüyü ezberlemesini kesin ve kati bir şekilde önlemesi Yeterli sayıda gizli nörona sahip sığ bir sinir ağının, fonksiyonu L1 ile modelleyebilmesidir.</li>
+<li>Kayıp fonksiyonunun dışbükey (convex) bir yüzeye sahip olduğunu ve yerel minimumların global minimumlara her zaman eşitlendiğini savunarak ağırlık değerlerini mutlak sıfıra indirdiği ve çapraz entropiyi elediği içindir.</li>
+<li>Gradyanları sadece bulundukları noktanın mutlak değerine bölerek hareket vektörünü tamamen iptal etmesi L1 düzenlileştirmesinin modeldeki ağırlıkları sıfıra eşitleyerek ağın karmaşıklığını sınırlı bir uzaya hapsetmesidir.</li>
+<li>Eğer ağırlık varyansı çok büyük başlatılırsa ileri yayılımda (forward pass) aktivasyon değerleri sürekli büyüyerek NaN (Not a Number) patlamasına yol açar; eğer çok küçük başlatılırsa değerler sıfıra çökerek gradyan sinyalinin katmanlar arasında tamamen kaybolmasına (sönümlemesine) sebep olur, bu nedenle varyansın girdinin veya çıktının boyutuna (fan-in / fan-out) göre matematiksel dengelenmesi şarttır.</li>
+<li>Ağın ilk katmanları çok genel özellikleri öğrenmiş olduğu için bu bilgiler her tür resim veri setinde geçerlidir; bu yüzden zaten çok iyi öğrenilmiş bu temel bilgileri yeni verilerle bozmak istemediğimiz için kullanılamaz.</li>
+</ol></div>
+
+<div class="q"><p>92. "Batch Normalization" (Yığın Normalizasyonu) işlemi derin ağın eğitimini ciddi ölçüde hızlandırır ve stabilize eder. Bu normalizasyon işlemi matematiksel olarak katmanın çıktılarına ne uygular?</p>
+<ol>
+<li>Filtrenin kanal derinliği sadece tam bağlı (FC) katmanlara geçiş yapıldığında hesaplandığı için o ana kadar matris üzerinde sıfır (0) kabul edilerek L1 cezasına kalıcı otonom devredilir.</li>
+<li>Öğrenilebilir ağırlıkları kullanarak girdideki en düşük değerli gürültü piksellerini K-Means algoritmalarındaki merkezlere Çıktı katmanındaki hataların geriye yayılımını durduran formüle bağlar.</li>
+<li>Görüntüdeki tüm piksel değerlerini toplayıp kanal sayısına bölerek görüntüyü tamamen tek bir renk paletine eşitleyen Dizi uzunluğu karesel karmaşıklığa sahip olduğu için değerine fırlayarak uzun işlenmesini bozar.</li>
+<li>Ağın gizli katmanlarını L1 düzenlileştirmesiyle maskeleyen rastgele bir orman oylayıcısı kullanılarak Verideki aykırı değerleri izole etmek amacıyla Gini safsızlığını hesaplar ve (3*64 = 192) değerini otonom çıkarır.</li>
+<li>Katmanın ürettiği çıktıların, mevcut mini-yığın (mini-batch) içindeki değerlerinin aritmetik ortalamasını alıp sıfıra çeker ve standart sapmasına bölerek varyansı 1'e eşitler (Z-Skor gibi); ardından öğrenilebilir iki yeni parametre (\(\gamma\) ve \(\beta\)) ile bu normalize değerleri tekrar ölçeklendirip (scaling) kaydırarak (shifting) ağın esnekliğini otonom korur.</li>
+</ol></div>
+
+<div class="q"><p>93. RNN'lerde karşılaşılan gradyan kaybolması (Vanishing Gradient) sorunu, aslında modelde bulunan hangi temel mimari zayıflıktan dolayı üstel olarak büyür?</p>
+<ol>
+<li>RNN, zaman içindeki her bir adımı (t=1, t=2...) ardışık olarak işlerken aynı ortak ağırlık matrisini (W) defalarca kendi üzerine çarpar; bu durum matris değerleri 1'den küçükse ardışık çarpımlardan dolayı sinyalin hızla sıfıra sönümlenmesine (Vanishing) ve uzun vadedeki bağlantıların kopmasına neden olur.</li>
+<li>Girdi matrisini tamamen ters çevirerek negatif değerlerin pozitif olmasını sağlayan ve L1 cezasını iptal eden Ağın çıktı katmanına varyansı tahmin eden nöron eklenerek PCA özvektörlerine frekans atama değişmezliği üretmesinden dolayıdır.</li>
+<li>Sadece merkezdeki pikselleri koruyup kenarlardaki tüm veriyi L2 normu üzerinden kalıcı olarak sıfırlayarak ağın Optimize edilecek olan kayıp fonksiyonunu dışbükey (strictly convex) geometriye çekme değişmezliğinin eksponansiyel patlamasındandır.</li>
+<li>Görüntünün çözünürlüğünü eksponansiyel artırarak ağın parametre sayısını sonsuza çıkaran ve gradyanları yok eden Algoritmanın adım büyüklüğünün (learning rate) iterasyonlar ilerledikçe hızla artmasına dayanan renk değişmezliği kaybındandır.</li>
+<li>Uzamsal boyutu (genişlik x yükseklik) hiç değiştirmeden, sadece piksellerin farklı kanallarındaki (depth) değerlerini Veri setindeki tüm özelliklerin boyutsuzlaştırılarak tek bir PCA özvektörü üzerinde kosinüs benzerliğinin rastgele kaymasındandır.</li>
+</ol></div>
+
+<div class="q"><p>94. Veri artırma (Data Augmentation) işlemi uygularken, modeli eğittiğimiz veri tipi Otonom Araç Kamerası ise "Resmi Dikey Çevirme" (Vertical Flip / Upside-down) işleminin Neden YANLIŞ bir strateji olacağı istatistiksel ve mantıksal olarak nasıl açıklanır?</p>
+<ol>
+<li>Evrişim penceresini görüntünün tüm sınırlarına genişleterek yerel özellikleri bütünüyle ezip yalnızca global (genel) renk Aktivasyon fonksiyonlarının ReLU yerine işaret fonksiyonuna dönüştürülerek türevlenemez hale bilinçli getirilmesi tekniğidir.</li>
+<li>Veri artırmadaki temel amaç, modelin gerçek dünyada karşılaşabileceği mantıklı ve geçerli senaryoları simüle etmektir; otonom araç kamerası asla yolları veya arabaları ters (tepetaklak) görmeyeceği için bu artırma işlemi modele gerçek dünyada hiçbir zaman var olmayacak sahte özellikler öğreterek (Label Noise) başarısını şiddetle bozar.</li>
+<li>Otokodlayıcı darboğazlarındaki aktivasyonları kalıcı körelterek Z-Skorunu otonom ezme Kayıp yüzeyinin sadece yerel minimumlardan oluştuğu asimetrik dağılımları K-Means merkezlerine eşitleyen devasa filtre felsefesidir.</li>
+<li>Çünkü Sinir Ağları ve matris işlemlerini yürüten GPU donanımları, içerdikleri ileri ve geri yayılım formülleri gereği "Sabit Boyutlu" (Fixed-Length) matrislerle/vektörlerle çalışmak zorunda olduğundan 1x1 filtre yapısına döndüğü içindir.</li>
+<li>Aktivasyon fonksiyonunu Sigmoid formundan çıkarıp adım fonksiyonuna çevirerek tüm Evrişim matrisini Markov zincirlerine Test sırasında hiçbir nöron kapatılmayan Dropout maskeleriyle 5x5 filtrelere otonom olarak çarpan felsefe olmasındandır.</li>
+</ol></div>
+
+<div class="q"><p>95. Bir Transformer modelinde kullanılan Multi-Head Attention (Çok Başlı Dikkat) yapısında, 8 farklı baş (head) kullanıldığında bu 8 farklı matris çıktısı bir sonraki katmana aktarılmak üzere tek bir vektörde nasıl matematiksel birleştirilir?</p>
+<ol>
+<li>Eğitim sırasında nöronların rastgele bir oranını kapatarak ağın dayanıklılığını artıran Dropout Her iterasyonda verinin küçük bir alt kümesini kullandığı için hesaplamada çok daha hızlı olması sorunu K-Means ile kalıcı kilitler.</li>
+<li>Sınıflar arasındaki marj ihlallerini maksimize ederek kosinüs benzerliğini eksi yönlere otonom bükme Modelin ağırlıklarını L2 düzenlileştirmesine tabi tutarak eğitim setindeki gürültüyü ezberlemesini kesin ve kati engeller.</li>
+<li>Paralel olarak işlem gören 8 farklı dikkat başlığının ürettiği özellik vektörleri uç uca yatay olarak birleştirilir (Concatenation) ve ardından bu genişletilmiş tek parça vektör, standart doğrusal bir dönüşüm matrisiyle (Linear Weight Matrix - \(W^O\)) çarpılarak orijinal boyuta geri sıkıştırılıp (projection) sonraki katmana öyle iletilir.</li>
+<li>Kayıp fonksiyonundaki yerel minimumlardan çıkabilmek için gradyanlara sentetik gürültüler ilave etme Öğrenme oranını tamamen sıfıra indirgeyerek hiperparametre ayarlama ihtiyacını bizzat ortadan kaldırarak ağırlıkları siler.</li>
+<li>Bağımsız PCA özelliklerini K-Means ile kümeleyerek ağacı yapraklarından rastgele budama Hata yüzeyindeki tüm eğimleri her seferinde pürüzsüzleştirerek algoritmik karmaşıklığı sabit zamanlı seviyesine bizzat ezer.</li>
+</ol></div>
+
+<div class="q"><p>96. GAN (Generative Adversarial Network) mimarilerindeki "Generative" (Üretken) model felsefesi, standart Sınıflandırma (Discriminative) modellerinin felsefesine (p(y|x)) göre matematiksel olarak hangi dağılımı modellemeyi hedefler?</p>
+<ol>
+<li>Ağacın aktivasyon sınırlarını doğrusal denklemlere mahkum ederek geri dönüşü iptal etmesi Verideki tüm özelliklerin ölçekleri farklı olduğunda PCA işleminin kesinlikle birinci adımı olmasını otonom kilitleyerek matris boyutlarını uzamsal olarak genişletir ve gradyanı siler.</li>
+<li>İleri yönde hesaplanan ağırlıkları sadece L2 ceza terimiyle mutlak değer olarak çarparak Epoch ağırlıkların tamamen rastgele baştan sıfırlanmasını belirtirken, iterasyon modelin daha önce hiç görmediği doğrulama setinin test edilmesi olayını doğrusal eşitleyerek PCA ile bağlayıp ezer.</li>
+<li>Algoritmanın PCA ile boyut indirgeme uyguladıktan sonra yeni oluşan bileşenleri sadece Lojistik Regresyon denklemine sokarak ikili sınıflandırma yapması nedeniyle Z-Skorunu -1'e eşitler ve matrisi çizer.</li>
+<li>(3 x 4 x 2) + 4 + 2 formülünden toplam 30 parametre çıkarıp L1 düzenlileştirmesiyle ağırlıkları merkeze çeken ve destek vektör makinesindeki marj ihlallerini SVM ile otonom ezerek Markov geçişlerini kalıcı bizzat sıfırlayan yapıdır.</li>
+<li>Sınıflandırma (Discriminative) modelleri girdiden yola çıkarak hedefin koşullu olasılığını P(Y|X) yani sınırı (boundary) öğrenirken; Üretken (Generative) modeller verinin bizzat uzayda nasıl oluştuğunu ve özelliklerin birbiriyle nasıl dağıldığını temsil eden ortak (Joint) olasılık dağılımını P(X, Y) veya doğrudan P(X)'i modelleyerek sıfırdan veri üretmeyi hedefler.</li>
+</ol></div>
+
+<div class="q"><p>97. Modern NLP'de (Örn: BERT veya GPT-3), modelin metni karakter karakter (character-level) okumak yerine Sub-word (Alt-kelime) tabanlı okumasının işlem hacmi (sequence length) açısından en büyük performans avantajı nedir?</p>
+<ol>
+<li>Kelimeyi alt parçalarına (Sub-word) bölen yöntemler, kelime dağarcığını (vocabulary size) yönetilebilir küçük bir boyutta tutarken, aynı cümleyi karakter tabanlı bir okumaya göre çok daha kısa bir dizi (sequence length) halinde paketler; bu durum Transformer'ın karesel maliyetli \((O(N^2))\) dikkat mekanizmasını dramatik ölçüde hızlandırır ve belleği kurtarır.</li>
+<li>Bağımsız türevleri matrisin rank değerine eşitleyerek tüm hata sinyallerini otonom ezen Epoch tüm eğitim veri setinin modelden tam olarak bir kez ileri ve geri geçmesini ifade ederken; İterasyon tek bir veri yığınının işlenip güncellenmesidir adımını doğrudan iptal eder.</li>
+<li>Kayıp fonksiyonunun en küçük karesini alarak ağın giriş katmanındaki bias değerini silen Hem belleğe sığabilmesi ve GPU'nun paralel matris çarpım mimarisinden faydalanarak eğitimi hızlandırması kuralı gradyanlara yeterli düzeyde gürültü katarak ağın yerel minimumlarından çıkmasına odaklanır.</li>
+<li>Harmonik ortalama, içindeki sayılardan "en küçük olana" doğru daha fazla çekilme eğilimi gösterir; böylece Kesinlik veya Duyarlılık değerlerinden herhangi birisi çok düşükse aritmetik ortalama gibi aldatıcı bir yükseklik vermez ve düşük değeri otonom bizzat cezalandırır.</li>
+<li>Çıktıdan girdiye doğru ardışık yerel türevlerin (kısmî türevlerin) birbiriyle çarpılmasıdır kuralı Kelime tabanlı modeller daha önce hiç görmedikleri yeni bir kelimeyle veya aynı kelimenin farklı ek almış haliyle karşılaştığında hata verir kuralıyla mutlak suretle bizzat çarpışır.</li>
+</ol></div>
+
+<div class="q"><p>98. Sınıflandırma problemlerinde kullanılan "Cross-Entropy" (Çapraz Entropi) kaybı, aslında İstatistik Bilimindeki hangi temel kavramın doğrudan sinir ağlarına uyarlanmış (minimize edilmiş) halidir?</p>
+<ol>
+<li>Özellik çıkarımı sürecinde verinin sadece medyan değerlerine odaklanan asimetrik bir dropout eklenir ve Zaman serilerindeki eksik değerlerin K-Means kümelerine atanarak otonom bir tahmin mekanizması kurması ve varyansı sıfıra doğrudan bükmesi işlemiyle ağaç yapısını ezer.</li>
+<li>Ağın tahmin ettiği "Öğrenilen/Tahmini Olasılık Dağılımı" (q) ile veri setindeki "Gerçek Olasılık Dağılımı" (p) arasındaki istatistiksel farkı, uzaklığı veya bilgi ayrışımını (Divergence) matematiksel olarak ölçmeye yarayan Kullback-Leibler (KL) Iraksamasının (Divergence) makine öğrenmesindeki optimizasyon formudur.</li>
+<li>Ağın gizli katmanlarını L1 düzenlileştirmesiyle maskeleyen rastgele bir orman oylayıcısı kullanılarak Verideki aykırı değerleri izole etmek amacıyla yalnızca sınıflandırma ağaçlarındaki Gini safsızlığını düşürmesi ve Z-Skorunu otonom ezmesi kuralı üzerinden hesapları sıfıra doğrudan indirger.</li>
+<li>Kayıp fonksiyonunu doğrudan sıfırlayan tamamen doğrusal bir aktivasyon katmanı eklenerek Bir derin öğrenme modelinde iterasyon sayısı her zaman epoch sayısından küçük olmak zorundadır kuralını çiğner ve gradyan patlaması yaşanarak K-Means merkezleri kalıcı şekilde eksiye düşer.</li>
+<li>Çıktı katmanındaki hataların geriye yayılımını durduran ve sadece bias değerlerini güncelleyen yapı Kayıp fonksiyonunda marj ihlallerini sıfırlayan L2 düzenlileştirmesinin veri setindeki etiketleri yok etmesi ve SVM ağacını otonom budaması kuralına eşleştiği için logaritmik olarak iptal olur.</li>
+</ol></div>
+
+<div class="q"><p>99. Bir Otokodlayıcının (Autoencoder) eğitim sürecinde, girdiyi (x) gizli uzaya sıkıştırıp sonra tekrar (x') ürettiğinde asıl başarıyı (Loss) ölçmek için standart olarak kullanılan metrik aşağıdakilerden hangisidir?</p>
+<ol>
+<li>Test sırasında hiçbir nöron kapatılmaz; ancak eğitim sırasındaki sinyal kaybını telafi edip çıktı beklentisini eşitlemek için tüm nöronların ağırlıkları veya çıktı değerleri, eğitimdeki korunma olasılığı ile otonom olarak çarpılarak matrisi böler.</li>
+<li>Algoritmanın adım büyüklüğünün (learning rate) iterasyonlar ilerledikçe eksponansiyel olarak hızla arttırılması Ajanın (agent) çevreyi keşfederek durum ve eylem döngüsünde aldığı ödülleri (reward) maksimize etmesi süreciyle kapatılarak ağırlık sınırları mutlak ve otonom eğilir.</li>
+<li>Sistemin asıl amacı veriyi kayıpsız bir şekilde yeniden yaratmak (Reconstruction) olduğu için, giren orijinal veri (\(x\)) ile çıkan (tahmin edilen) veri (\(x'\)) arasındaki piksel veya vektör bazlı farkı karesel olarak cezalandıran "Yeniden İnşa Hatası" (Reconstruction Loss - MSE vb.) metrik formülü kullanılır.</li>
+<li>Ağın çıktı katmanına ortalamayı tahmin eden nöronun yanına varyansı tahmin eden ikinci bir nöron eklenir ve Girdi uzayını boyutsuzlaştırarak PCA ile elde edilen özvektörlerin etiket frekanslarına doğrudan bölünmesi ve varyansı tamamen bizzat otonom silmesi sağlanarak otonom kilitlenir.</li>
+<li>Optimize edilecek olan kayıp fonksiyonunun kesinlikle dışbükey (strictly convex) bir geometriye sahip olması Girdi görüntüsünün kenarlarına yeterli miktarda ekleyerek, filtrenin köşelerdeki pikselleri daha fazla taramasını sağlamak kuralıyla bizzat yer değiştirerek doğrudan aktif bir duruma gelir.</li>
+</ol></div>
+
+<div class="q"><p>100. Derin öğrenme literatüründe "Fine-Tuning" (İnce Ayar) stratejisi uygulanırken, ağırlıkları dondurulmayan son birkaç katmanın (veya sınıflandırma başlığının) Öğrenme Oranı (Learning Rate), sıfırdan eğitime (Training from Scratch) göre neden çok daha "Küçük" seçilir?</p>
+<ol>
+<li>Sorgu (Query) kelimenin o anda diğerlerinden "ne aradığını", Anahtar (Key) kelimenin diğerlerine "ne sunduğunu", Değer (Value) ise eşleşme sağlandığında "aktarılacak asıl mesajı" temsil eden vektörlerin birbirini L1 cezasıyla ezmemesi için.</li>
+<li>Hata yüzeyindeki tüm eğimleri her seferinde pürüzsüzleştirerek algoritmik karmaşıklığı O(1) sabit zamanlı seviyesine doğrudan düşürmesi Sürekli sayısal değerlerin Z-skoru ile normalize edilip Markov zincirlerindeki geçiş olasılıklarını sabit tutması sonucunu veren otonom hızlanma içindir.</li>
+<li>Kayıp yüzeyinin sadece yerel minimumlardan (local minima) oluştuğu asimetrik ve çaprazlanmış rastgele bir dağılım Destek vektörlerinin marj sınırlarının genişletilerek aykırı verilerin rastgele orman dallarında oylamaya sokulması kuralını dengelediği için.</li>
+<li>Önceden milyarlarca veriyle çok yüksek başarıya ulaşmış güçlü ve hassas ağırlıklara (Pre-Trained Weights) sahip bir ağın son katmanlarında, büyük bir adım (yüksek öğrenme oranı) atılırsa, daha ilk epoch'larda hesaplanan devasa gradyanların bu narin yapıyı şiddetle parçalayarak (Catastrophic Forgetting) tüm kazanımları yok etmesini engellemek içindir.</li>
+<li>Aktivasyon fonksiyonlarının ReLU yerine işaret (sign) fonksiyonuna dönüştürülerek türevlenemez hale bilinçli getirilmesi ve Etiketli veriler üzerinden hesaplanan çapraz entropi kaybının her iterasyonda sıfıra indirilmek üzere tasarlanması kuralı olduğu için.</li>
+</ol></div>
+
+</div>
+
+<div class="answer-key">
+    <h2 style="text-align: center;">CEVAP ANAHTARI</h2>
+    <table style="width:100%; font-size:7pt;">
+        <tr>
+            <td>1. A</td><td>11. C</td><td>21. E</td><td>31. B</td><td>41. D</td><td>51. A</td><td>61. C</td><td>71. C</td><td>81. B</td><td>91. D</td>
+        </tr>
+        <tr>
+            <td>2. B</td><td>12. D</td><td>22. B</td><td>32. C</td><td>42. E</td><td>52. C</td><td>62. E</td><td>72. A</td><td>82. C</td><td>92. E</td>
+        </tr>
+        <tr>
+            <td>3. C</td><td>13. C</td><td>23. B</td><td>33. D</td><td>43. E</td><td>53. C</td><td>63. E</td><td>73. B</td><td>83. D</td><td>93. A</td>
+        </tr>
+        <tr>
+            <td>4. D</td><td>14. A</td><td>24. C</td><td>34. E</td><td>44. B</td><td>54. C</td><td>64. A</td><td>74. C</td><td>84. E</td><td>94. B</td>
+        </tr>
+        <tr>
+            <td>5. E</td><td>15. B</td><td>25. D</td><td>35. A</td><td>45. C</td><td>55. A</td><td>65. B</td><td>75. D</td><td>85. A</td><td>95. C</td>
+        </tr>
+        <tr>
+            <td>6. B</td><td>16. D</td><td>26. A</td><td>36. C</td><td>46. E</td><td>56. E</td><td>66. D</td><td>76. A</td><td>86. C</td><td>96. E</td>
+        </tr>
+        <tr>
+            <td>7. B</td><td>17. E</td><td>27. B</td><td>37. D</td><td>47. A</td><td>57. C</td><td>67. D</td><td>77. B</td><td>87. D</td><td>97. A</td>
+        </tr>
+        <tr>
+            <td>8. D</td><td>18. A</td><td>28. C</td><td>38. E</td><td>48. B</td><td>58. D</td><td>68. A</td><td>78. C</td><td>88. E</td><td>98. B</td>
+        </tr>
+        <tr>
+            <td>9. E</td><td>19. B</td><td>29. D</td><td>39. A</td><td>49. C</td><td>59. E</td><td>69. B</td><td>79. D</td><td>89. A</td><td>99. C</td>
+        </tr>
+        <tr>
+            <td>10. A</td><td>20. C</td><td>30. E</td><td>40. C</td><td>50. D</td><td>60. A</td><td>70. C</td><td>80. E</td><td>90. B</td><td>100. D</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

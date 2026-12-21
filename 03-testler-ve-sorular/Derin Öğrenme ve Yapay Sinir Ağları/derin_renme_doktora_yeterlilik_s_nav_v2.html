@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derin Öğrenme Doktora Yeterlilik Sınavı</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+.header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+.columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #ccc; }
+.q { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+.q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+li { margin-bottom: 3px; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 6.5pt; }
+th, td { border: 1px solid #000; padding: 3px; text-align: center; }
+.svg-container { text-align: center; margin: 5px 0; }
+.answer-key { column-span: all; margin-top: 40px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    DERİN ÖĞRENME VE YAPAY SİNİR AĞLARI DOKTORA YETERLİLİK SINAVI<br>
+    (Özel Kapsam: İleri Hesaplama ve Metrikler) - Süre: 150 Dakika
+</div>
+
+<div class="columns">
+
+<div class="q"><p>1. Bir regresyon problemi için kurulan tek boyutlu sığ ağın hipotezi \( y = \phi_0 + \phi_1 x \) şeklindedir. Ağın mevcut parametreleri \( \phi_0 = 1.5 \) ve \( \phi_1 = -0.5 \) anındayken, ağa giren yeni girdi \( x = 4.0 \) olduğuna göre, ağın üreteceği tahmini çıktı (y) değeri tam olarak kaçtır?</p>
+<ol>
+<li>Girdi değeri ağırlık katsayısıyla toplanıp bias ihmal edildiği için sonuç \( 3.5 \) olarak hesaplanır ve regresyon doğrusunun orijinden geçtiği yanlış varsayımı ağın yönelimini bizzat kalıcı köreltir.</li>
+<li>Bias değeri formülden çıkarılarak sadece eğim ve girdi çarpıldığından sonuç \( -2.0 \) çıkar ve ağın her bir öznitelik için öğrenmesi gereken merkez kaydırma esnekliği tamamen engellenir.</li>
+<li>Girdi ve ağırlık çarpılıp üzerine bias sabitinin doğru formülle (\( 1.5 - 2.0 \)) eklenmesi işleminin kusursuz çalışması sonucunda tahmini y çıktısı \( -0.5 \) şeklinde matematiksel netlikle bulunur.</li>
+<li>Eğim parametresi girdi yerine bias ile çarpıldığı için tahmini sonuç \( -0.75 \) değerine kayar ve modelin giriş verilerine karşı olan duyarlılığı sıfırlanarak sabit bir hataya kilitlenir.</li>
+<li>Eksi işareti formülde artı olarak alındığı için y çıktısı \( 3.5 \) olarak çok yüksek çıkar ve modelin eğim yönünü tersine çevirerek gradyan tırmanışına (gradient ascent) neden olur.</li>
+</ol></div>
+
+<div class="q"><p>2. Karesel Hata (MSE) kaybı \( L = \sum (f(x) - y)^2 \) üzerinden hesaplanmaktadır. İki veri noktasından oluşan mini-yığında gerçek değerler \( y = [3, 5] \), modelin tahminleri ise \( f(x) = [1, 5] \) olarak ölçülmüştür. Bu mini-yığın için (ortalama alınmadan) toplam karesel kayıp değeri kaçtır?</p>
+<ol>
+<li>Hataların mutlak değerleri toplanarak karesel etki tamamen silindiği için sonuç \( 2 \) olarak bulunur ve büyük sapmaların model üzerinde yaratması gereken eksponansiyel ceza mekanizması çöker.</li>
+<li>Kayıp hesaplanırken çıkarma yerine toplama işlemi uygulanıp karesi alındığı için toplam kayıp \( 116 \) seviyesine fırlar ve optimizasyon algoritmasının ağırlıkları güncelleme adımları inanılmaz büyür.</li>
+<li>İkinci verinin hatası sıfır olduğu halde birinci verinin farkı karelenmeden alındığı için kayıp \( -2 \) çıkar ve negatif maliyet yüzeyi yüzünden ağın öğrenme süreci kökten kilitlenir.</li>
+<li>Hataların karesi formülize edildiğinde ilk noktanın farkı (\( 2^2 \)) ve ikinci noktanın farkı (\( 0^2 \)) doğru şekilde toplanarak toplam maliyet skoru tam \( 4 \) olarak isabetle tespit edilir.</li>
+<li>Tüm verilerin toplam tahmininden toplam gerçek değerler çıkarılıp karesi alındığı için skor \( 4 \) bulunsa da, bu işlem her satırın bağımsız hata karakteristiğini yok ederek ağı bozar.</li>
+</ol></div>
+
+<div class="q"><p>3. Geriye yayılım (Backpropagation) esnasında bir nöronun çıktı aktivasyonu \( f(x) = \max(0, x) \) ReLU fonksiyonudur. Bu nörona giren pre-aktivasyon değeri \( x = -3.2 \) olduğuna göre, bu nöron üzerinden geriye akacak olan yerel türev (gradyan) çarpanı kaçtır?</p>
+<ol>
+<li>Sigmoid türevi yanlışlıkla uygulandığı için geriye akan türev \( 0.04 \) civarında küçük bir değer alır ve hatanın yok olması (vanishing gradient) tehlikesi ağın alt katmanlarına bulaşır.</li>
+<li>Girdi sıfırdan küçük (negatif) bir bölgede yer aldığı için ReLU fonksiyonunun bu noktadaki matematiksel eğimi tam olarak \( 0.0 \) sonucunu verir ve hata sinyalini tamamen keser.</li>
+<li>Fonksiyonun içi mutlak değer olarak algılandığı için türev çarpanı \( 1.0 \) olarak geriye iletilir ve ağın aktif olmaması gereken ölü bölgeleri yanlışlıkla gradyan güncellemelerine maruz kalır.</li>
+<li>Girdi değeri eksi bir ile çarpılarak pozitif yapıldığı için türev \( 3.2 \) olarak çok büyük çıkar ve optimizasyonun adım atma boyutunu bozarak kayıp çukurunu ıskalamasına sebep olur.</li>
+<li>Tanh fonksiyonunun karesi üzerinden hesaplama yapıldığı için çarpan \( -1.0 \) olur ve algoritmanın maliyeti minimize etme rotası tam tersi yöne saparak ağırlıkları kalıcı parçalar.</li>
+</ol></div>
+
+<div class="q"><p>4. İkili sınıflandırmada (Binary Classification) modelin tahmin ettiği çıktı \( \hat{y} = 0.5 \) ve gerçek etiket \( y = 1 \) olarak verilmiştir. Çapraz Entropi (BCE) kaybı formülü \( -[y \ln(\hat{y}) + (1-y)\ln(1-\hat{y})] \) kullanılarak bu tek örneklemin kayıp değeri nasıl hesaplanır?</p>
+<ol>
+<li>Formülün sağ tarafındaki Negatif sınıf denklemi yanlış işletildiği için kayıp değeri \( \ln(0.5) \) olarak bulunur ve logaritmanın negatifliği ağın maliyetini eksi sonsuza doğru yansıtır.</li>
+<li>Gerçek etiketin pozitif (1) olduğu durumda sağ terimler sıfırlanıp sadeleştiği için, optimizasyon yüzeyi hatasız bir şekilde doğrudan \( -\ln(0.5) \) büyüklüğündeki matematiksel kayba eşitlenir.</li>
+<li>Logaritma işlemi yerine kareler farkı uygulandığı için çapraz entropi puanı \( 0.25 \) olarak bulunur ve modelin olasılık dağılımları arasındaki bilgi teorisi uzaklık metrikleri ezilir.</li>
+<li>Sınıfların olasılıkları birbiriyle toplanarak formüle sokulduğu için hesaplanan değer \( 0.0 \) çıkar ve sistem henüz kesinleşmemiş (0.5) bir tahminde bile öğrenmeyi otonom durdurur.</li>
+<li>Tahmin değeri bir eksi formundan geçirilmediği için kayıp doğrudan \( \ln(1.0) \) değerine çekilir ve ağaç yapısındaki belirsizlik skoru sıfırlanarak düğümlerin dallanmasını kitler.</li>
+</ol></div>
+
+<div class="q"><p>5. Tam Bağlı (Fully Connected) bir Derin Sinir Ağında, \( D_{in} = 4 \), birinci gizli katman \( D_1 = 3 \) ve çıktı katmanı \( D_{out} = 2 \) nörondan oluşmaktadır. Bu iki katmanlı ağın toplam öğrenebilir parametre sayısı (Ağırlıklar ve Bias'lar dahil) formülle kaçtır?</p>
+<ol>
+<li>Gizli katmanlar arası bias değerleri eklenmeyi unutulduğu için toplam ağırlık sayısı \( 18 \) olarak bulunur ve nöronların aktivasyon eşiğini bağımsız kaydırma esnekliği kaybolur.</li>
+<li>Matris çarpımları \( (4 \times 3) \) ve \( (3 \times 2) \) hesaplanıp üzerine her nöron için birer bias \( (3 + 2) \) hatasız şekilde eklendiğinde sistemdeki tüm parametreler \( 23 \) adet olarak bulunur.</li>
+<li>Katmanlardaki nöron sayıları sadece birbiriyle toplandığı için ağın kapasitesi \( 9 \) parametre olarak aşırı düşük çıkar ve karmaşık doğrusal olmayan uzayları ayırma yeteneği biter.</li>
+<li>Girdi katmanındaki özelliklerin de kendilerine ait bias'ları olduğu gibi yanlış bir varsayımla parametre sayısı \( 27 \) hesaplanır ve bellek gereksinimi anlamsız şekilde artırılmış olur.</li>
+<li>Çarpım sırası değiştirilerek matris boyutları ters çevrildiğinde parametre sayısı \( 14 \) seviyesine düşer ve derin ağın genişliği daraltılarak çok değişkenli analiz gücü tamamen körlenir.</li>
+</ol></div>
+
+<div class="q"><p>6. Sığ bir sinir ağında (Shallow NN) Zaslavsky Teoremine göre, girdi boyutu \( D_{in} = 2 \) ve gizli nöron sayısı \( D = 3 \) olduğunda ağın uzayı bölebileceği maksimum doğrusal bölge sayısı (kombinasyon formülü: \( \sum_{j=0}^{2} \binom{3}{j} \)) tam olarak kaçtır?</p>
+<ol>
+<li>Kombinasyon yerine permutasyon işlemi yapılarak bölge sayısı \( 12 \) olarak çok yüksek bulunur ve modelin oluşturabileceği kıvrımların (joints) teorik üst sınırı yanlış değerlendirilir.</li>
+<li>Formüldeki alt sınır sıfır yerine bir alındığı için doğrusal bölge sayısı \( 6 \) olarak eksik çıkar ve ağın sadece tek bir hiperdüzlem kullanarak yaptığı otonom bölmeler yoksayılır.</li>
+<li>Binom açılımlarının toplanması \( (\binom{3}{0} + \binom{3}{1} + \binom{3}{2}) \) formülüyle kusursuz işletildiğinde, modelin bölebileceği bölge sayısı \( (1 + 3 + 3) \) yani tam \( 7 \) olarak saptanır.</li>
+<li>Girdi ve nöron sayıları birbirinin üssü olarak hesaplandığı için sonuç \( 8 \) çıkar ve ağın katlama (folding) mekanizmasının gerçekte sahip olduğu geometrik parçalama gücü ezer.</li>
+<li>Nöron sayısından girdi boyutu çıkarılarak faktöriyeli alındığı için kapasite sadece \( 1 \) olarak bulunur ve aktivasyon fonksiyonlarının ağa kattığı parçalı doğrusal esneklik bozulur.</li>
+</ol></div>
+
+<div class="q"><p>7. SGD (Stokastik Gradyan İnişi) algoritmasında ağırlık güncelleme formülü \( \theta_{k+1} = \theta_k - \alpha \nabla L \) şeklindedir. Mevcut ağırlık \( \theta_k = 0.8 \), öğrenme oranı \( \alpha = 0.05 \) ve o noktadaki gradyan \( \nabla L = -4.0 \) ise güncellenen yeni parametre (\( \theta_{k+1} \)) kaçtır?</p>
+<ol>
+<li>Gradyan değeri eksi işaretiyle geldiği için formüldeki eksiyle çarpılıp artıya dönüşmesi gerekirken çıkarıldığı için yeni ağırlık \( 0.6 \) olur ve model yanlılık tuzağına sertçe düşer.</li>
+<li>Öğrenme oranı gradyana bölünerek işlem yapıldığı için atılan adım devasa büyür ve yeni parametre \( -79.2 \) seviyesine fırlayarak optimizasyon eğrisindeki global minimumu ıskalar.</li>
+<li>Eksi gradyanın eksi operatörüyle çarpılıp toplanması formülü (\( 0.8 - (0.05 \times -4.0) \)) doğru işletildiğinde yeni ağırlık değeri başarılı bir şekilde \( 1.0 \) seviyesine otonom çekilir.</li>
+<li>Sadece öğrenme oranı ve mevcut parametre kullanılıp gradyan silindiği için değer \( 0.75 \) kalır ve algoritma kayıp yüzeyindeki eğimi (slope) tamamen kaybederek körleşir ve donar.</li>
+<li>Çarpım önceliği atlanarak önce çıkarma işlemi yapıldığı için parametre \( -3.0 \) sonucuna kilitlenir ve geriye yayılımın (backprop) zincir kuralı matematiksel olarak tamamen parçalanır.</li>
+</ol></div>
+
+<div class="q"><p>8. Momentum algoritmasının hız (velocity) güncelleme formülü \( v_{k+1} = \beta v_k - \alpha \nabla L \) olarak verilmiştir. Önceki iterasyondan gelen hız \( v_k = 2.0 \), sürtünme katsayısı \( \beta = 0.9 \), öğrenme oranı \( \alpha = 0.1 \) ve gradyan \( \nabla L = 3.0 \) ise yeni hız (\( v_{k+1} \)) kaçtır?</p>
+<ol>
+<li>Mevcut gradyan sürtünme katsayısıyla çarpıldığı için ivmelenme etkisi tersine döner ve hız \( 1.5 \) olarak hesaplanarak momentumun geçmişi hatırlama avantajı kökten tamamen sıfırlanır.</li>
+<li>Hareketli ortalama alınırken çıkarma yerine toplama işlemi uygulandığı için hız vektörü \( 2.1 \) değerine fırlar ve algoritma zikzaklı salınımları sönümlemek yerine tehlikeli artırır.</li>
+<li>Geçmiş ivmenin katsayıyla daraltılıp, mevcut gradyan etkisinin çıkarılmasıyla kurulan \( (0.9 \times 2.0 - 0.1 \times 3.0) \) denklemi sonucunda yeni hız değeri \( 1.5 \) olarak net hesaplanır.</li>
+<li>Öğrenme oranı her iki terime de dağıtılarak hız vektörü zayıflatılır ve sonuç \( 0.15 \) seviyesine çakılarak ağır topun yokuş aşağı yuvarlanma (hızlanma) mantığını kasten ihlal eder.</li>
+<li>Gradyan değeri hız vektörüne doğrudan bölündüğü için adım atma boyutu \( 0.6 \) olarak bozulur ve kayıp çukurunun etrafında yörüngeye oturarak modelin yakınsamasını kalıcı kitler.</li>
+</ol></div>
+
+<div class="q"><p>9. Nesterov Momentum (Look-ahead) yönteminde geçici ileri konum formülü \( \tilde{\theta} = \theta_k + \beta v_k \) kullanılarak öngörü yapılır. Mevcut konum \( \theta_k = 1.5 \), \( \beta = 0.8 \) ve hız vektörü \( v_k = 0.5 \) ise gradyanın hesaplanacağı ileri referans noktası neresidir?</p>
+<ol>
+<li>Geçici konum hesaplanırken hız yerine gradyan doğrudan eklendiği için öngörü noktası \( 1.6 \) olarak eksik bulunur ve algoritma çok daha geç fren yaparak çukurun dibini ıskalar.</li>
+<li>Momentum katsayısı mevcut konumla çarpıldığı için referans noktası \( 1.7 \) olarak kayar ve Nesterov algoritmasının akıllıca rotayı erken düzeltme yeteneği matematiksel olarak engellenir.</li>
+<li>Mevcut konuma sadece geçmiş hız vektörünün momentum oranı kadarının eklenmesi işlemiyle (\( 1.5 + 0.4 \)) gradyanın bakılacağı geçici ileri konum tam olarak \( 1.9 \) şeklinde hesaplanır.</li>
+<li>Hız vektörü konumdan çıkarıldığı için öngörü noktası geriye doğru bükülerek \( 1.1 \) değerini alır ve algoritma ilerlemek yerine kendi üzerine katlanıp optimizasyon yönünü karıştırır.</li>
+<li>Sabit bir eklenti yapmak yerine katsayılar bölündüğü için geçici referans \( 2.12 \) gibi aşırı uzak bir yere fırlar ve modelin dışbükey (convex) olmayan alanlarda çökmesini tetikler.</li>
+</ol></div>
+
+<div class="q"><p>10. Adam (Adaptive Moment Estimation) algoritmasında, ikinci moment (varyans) için Sapma Düzeltmesi (Bias Correction) formülü \( \hat{v}_t = v_t / (1 - \beta_2^t) \) ile işletilir. İlk iterasyonda (\( t=1 \)), \( v_1 = 0.02 \) ve \( \beta_2 = 0.99 \) iken, düzeltilmiş varyans (\( \hat{v}_1 \)) kaç çıkar?</p>
+<ol>
+<li>Paydada zaman adımının üssü alınması unutulduğu için düzeltme katsayısı bozulur ve \( 0.5 \) olarak hesaplanarak başlangıç varyansının ağdaki dengeli dağılımını eksponansiyel patlatır.</li>
+<li>Beta katsayısı doğrudan birinci momente bölündüğü için sapma düzeltmesi \( 49.5 \) gibi devasa bir değere fırlar ve ağın öğrenme oranı yapay bir biçimde çok şiddetli yavaşlatılmış olur.</li>
+<li>Varyans değerinin karesi alındığı için düzeltilmiş büyüklük \( 0.0004 \) olarak aşırı küçülür ve RMSProp tabanlı hareketli ortalamanın getirdiği hızlanma ivmesi başlamadan yok edilir.</li>
+<li>Sıfırla başlamanın yarattığı matematiksel yapay küçüklüğü iptal etmek için kullanılan formül \( 0.02 / (1 - 0.99) \) şeklinde çalışarak sonucu \( 2.0 \) değerine otonom ve kalıcı şekilde çeker.</li>
+<li>İşlem sırasında çıkarma yerine toplama yapıldığı için payda ikiye yaklaşır ve sonuç \( 0.01 \) çıkarak sıfıra yakınsama sapmasını iyileştirmek yerine daha da kötü ve tehlikeli hale sokar.</li>
+</ol></div>
+
+<div class="q"><p>11. RMSProp algoritması karesel gradyan ortalamasını \( S_{k+1} = \beta S_k + (1-\beta)(\nabla L)^2 \) formülüyle günceller. Önceki ortalama \( S_k = 0.5 \), \( \beta = 0.8 \) ve o anki iterasyonda gradyan \( \nabla L = 3.0 \) olduğuna göre yeni \( S_{k+1} \) varyans değeri kaçtır?</p>
+<ol>
+<li>Gradyanın karesi yerine mutlak değeri kullanıldığı için yeni hareketli ortalama \( 1.0 \) olarak eksik hesaplanır ve aşırı dalgalanan yönlerdeki salınımları sönümleme (bastırma) gücü sarsılır.</li>
+<li>Geçmiş iterasyonların katsayısı yanlışlıkla bir eksi beta olarak alındığı için sonuç \( 7.3 \) seviyesine fırlar ve algoritmanın geçmişi hatırlama penceresi tamamen terse dönerek kilitlenir.</li>
+<li>Mevcut gradyanın karesi (\( 9.0 \)) ile geçmişin ortalaması (\( 0.5 \)) formüldeki ilgili katsayılarla (\( 0.8 \) ve \( 0.2 \)) çarpılıp toplandığında, güncel varyans değeri \( 2.2 \) olarak doğru bulunur.</li>
+<li>İki ana terim birbirine bölündüğü için ortaya çıkan oran \( 0.22 \) gibi anlamsız bir boyuta çekilir ve öğrenme oranını bölen bu sayı ağın yavaşlamasını engellerken patlamasını tetikler.</li>
+<li>Betanın sadece birinci terimde kullanılması formülü bozduğu için sonuç \( 9.4 \) olur ve RMSProp optimizasyonunun parametrelere adaptif hız verme yeteneği tamamen devreden çıkartılır.</li>
+</ol></div>
+
+<div class="q"><p>12. Evrişimli ağlarda (CNN) uzamsal çıktıyı hesaplama formülü \( O = \lfloor (W - F + 2P)/S \rfloor + 1 \) şeklindedir. Girdi genişliği \( W=32 \), filtre boyutu \( F=5 \), Adım \( S=1 \), ve Dolgu \( P=0 \) (Valid mod) olduğunda, çıktı boyutunun genişliği (Width) kaç piksel olur?</p>
+<ol>
+<li>Dolgu (Padding) ekleneceği yanılgısıyla formüle artı değer katıldığı için boyut \( 32 \) olarak hesaplanır ve "Valid" (Dolgusuz) modun asıl amacı olan uzamsal daralma iptal edilmiş olur.</li>
+<li>Formüldeki çıkarma işlemi yerine filtre boyutu doğrudan bölündüğü için sonuç \( 6 \) çıkar ve görüntünün kenarlarındaki zengin özelliklerin devasa bir kısmı henüz ilk katmandan çöpe gider.</li>
+<li>Stride değeri iki olarak varsayıldığı için özellik haritası genişliği \( 14 \) seviyesine düşer ve piksellerin birbirinin üstüne binerek (overlap) taranması özelliği kökten zarar görerek sarsılır.</li>
+<li>Formül parametreleri (\( 32 - 5 + 0 \)) birer birer uygulanıp adım sayısına (\( 1 \)) bölündükten sonra artı bir eklendiğinde, daralan yeni özellik haritasının eni tam \( 28 \) piksel olarak saptanır.</li>
+<li>Artı bir sabiti bölme işleminden önce parantez içine alındığı için sonuç \( 29 \) çıkar ve bir sonraki katmanın beklediği tensör boyutuyla eşleşmeyerek donanım hafızasında (VRAM) hata üretir.</li>
+</ol></div>
+
+<div class="q"><p>13. "Same" Padding metodu, evrişim sonucunda uzamsal boyutun orijinal görüntüyle aynı kalmasını (\( O = W \)) hedefler. Stride \( S=1 \) ve filtre \( F=3 \) iken girdi \( W=10 \) ise, bu kuralı sağlayabilmek için görüntünün sadece BİR TARAFINA eklenecek sıfır dolgu (P) miktarı kaçtır?</p>
+<ol>
+<li>Formül \( 10 = (10 + 2P - 3)/1 + 1 \) üzerinden hesaplanıp toplam dolgu (2P) \( 2 \) bulunduğunda, simetri gereği tek bir kenara eklenecek sıfır piksel sayısı \( 1 \) olarak matematiksel saptanır.</li>
+<li>Görüntünün her iki yanına eklenecek miktar toplamı doğrudan tek tarafa atandığı için cevap \( 2 \) olarak bulunur ve haritanın asimetrik kayarak merkezinin bozulmasına yol açar ve ezer.</li>
+<li>Filtre boyutu kadar padding eklenmesi gerektiği yanlış kabul edilerek değer \( 3 \) bulunur ve bu durum ağın çok fazla sanal (siyah) pikseli işlemesine neden olarak performansı köreltir.</li>
+<li>Stride iki olduğunda geçerli olan formül uygulandığı için P değeri \( 0.5 \) gibi ondalık bir sayı çıkar ve piksellerin tamsayı tabanlı ızgara mantığını (grid system) tamamen işlemez kılar.</li>
+<li>Çıktı boyutunu aynı tutmak imkansız sanılarak değer \( 0 \) kabul edilir ve ağın evrişim adımlarında sürekli küçülerek derinleşmesini (Vanishing size) zorunlu hale getirip modeli kitler.</li>
+</ol></div>
+
+<div class="q"><p>14. Genişliği \( 64 \times 64 \) olan bir özellik haritasına, \( 4 \times 4 \) boyutunda bir evrişim filtresi, Stride (Adım) \( S=2 \) ve Padding (Dolgu) \( P=1 \) ile uygulanmaktadır. Alt tabakaya (downsampling) geçecek olan yeni matrisin bir kenar uzunluğu formülle kaçtır?</p>
+<ol>
+<li>Adım sayısına (Stride) bölme işlemi atlandığı için çıktı boyutu \( 63 \) olarak devasa hesaplanır ve bu hata ağın çözünürlüğü düşürmek (downsampling) yerine aynı tutup RAM'i doldurur.</li>
+<li>Dolgu işlemi (P=1) iki ile çarpılmadan formüle sadece 1 eklendiği için boyut \( 30 \) şeklinde eksik bulunur ve özellik haritasının kenarlarındaki piksellerin uzamsal bilgisi budanarak yitirilir.</li>
+<li>Matematiksel kural olan \( \lfloor(64 + 2(1) - 4) / 2\rfloor + 1 \) denkleminin kusursuzca işletilmesi neticesinde, yarı yarıya sıkışan yeni matrisin boyutu \( 32 \) olarak tam ve eksiksiz ölçülür.</li>
+<li>Filtre boyutu girdi boyutundan çıkarılmak yerine doğrudan toplandığı için hesap \( 34 \) sonucunu verir ve evrişim ağının yerel özellik kümeleme mantığına zıt bir genişleme otonom üretilir.</li>
+<li>Bölme sonrasında eklenecek olan +1 sabiti unutulduğu için harita boyutu \( 31 \) kalır ve sonraki Max Pooling (Havuzlama) katmanının çift sayılı pencerelerine tam oturamayarak hata fırlatır.</li>
+</ol></div>
+
+<div class="q"><p>15. 2D Evrişim katmanına giren RGB renkli görüntünün derinliği \( C_{in} = 3 \) kanaldır. Bu katmanda boyutları \( 3 \times 3 \) olan toplam \( 16 \) adet farklı filtre (kernel) tanımlanmıştır. Bu katmanda öğrenilecek toplam parametre (Ağırlıklar ve Bias'lar) sayısı formülle kaçtır?</p>
+<ol>
+<li>Renk kanalları ihmal edilerek (sanki gri görüntüymüş gibi) \( C_{in}=1 \) üzerinden işlem yapıldığı için parametre sayısı \( 160 \) çıkar ve ağın RGB renkler arası korelasyonu öğrenmesi körlenir.</li>
+<li>Her filtrenin sadece tek bir bias (sabit) değeri alacağı gerçeği unutulduğundan dolayı sayı \( 432 \) olarak eksik hesaplanır ve nöronların aktivasyon eşiklerini bağımsız kaydırması engellenir.</li>
+<li>Filtrelerin sayısıyla kanal sayısının toplanıp boyutla çarpılması gibi yanlış bir denklem kurularak sonuç \( 171 \) bulunur ve kapasitenin asıl çarpımsal (multiplicative) büyümesi iptal olur.</li>
+<li>Denklemin \( (3 \times 3 \times 3 + 1) \times 16 \) kurgusuyla, her filtrenin hacmi ve bir biasının, toplam filtre sayısıyla eksiksiz çarpılmasıyla tüm ağ kapasitesi \( 448 \) parametre olarak netleşir.</li>
+<li>Çıktı kanal sayısının (16) karesi alınarak yanlış bir tensör derinliği varsayıldığı için sayı \( 7168 \) gibi korkunç bir seviyeye fırlayarak ağdaki matris boyut uyuşmazlığını kalıcı çökertir.</li>
+</ol></div>
+
+<div class="q"><p>16. Dilated (Atrous) Convolution işleminde filtre boyutunu fiziksel parametre eklemeden genişleten Etkin Filtre Boyutu formülü \( F_{eff} = F + (F-1)(d-1) \) şeklindedir. Orijinal filtre \( F=3 \) ve genişletme oranı \( d=2 \) iken yeni etkin boyut (Receptive Field) kaç olur?</p>
+<ol>
+<li>Genişletme oranı doğrudan filtre boyutuyla çarpıldığı için etkin alan \( 6 \) çift sayısına dönüşür ve ağın simetrik bir merkez piksel etrafında (tek sayılı) hizalanma zorunluluğu çiğnenir.</li>
+<li>Formüldeki terimler toplanmak yerine çıkarıldığı için özellik haritası büzülür ve yeni boyut \( 1 \) çıkarak evrişimin komşuluk (neighborhood) bağlamını anlama felsefesini tamamen parçalar.</li>
+<li>Formülün \( 3 + (2 \times 1) \) adımlarıyla çözülmesi sonucunda filtrenin yeni kapsama boyutları ekstra ağırlık öğrenmeye gerek kalmadan \( 5 \times 5 \) şekline yayılarak daha geniş bir alanı tarar.</li>
+<li>Boşlukları temsil eden çarpanlar yanlış yerleştirildiği için etkin boyut \( 4 \) olarak hesaplanır ve asimetrik kaymalar (shifting) nedeniyle nesnenin haritadaki yeri giderek köşelere doğru ezer.</li>
+<li>Dilation oranının karesi alındığı için filtre kapsama alanı \( 7 \) seviyesine fırlar ve hedeflenenden çok daha geniş bir bağlama bakarak ince uzamsal detayların pürüzsüzleşip (blur) kaybolmasını sağlar.</li>
+</ol></div>
+
+<div class="q"><p>17. Maksimum Havuzlama (Max Pooling) penceresinin boyutları \( F = 2 \times 2 \) ve Adım (Stride) \( S=2 \) olarak ayarlanmıştır. Girdi matrisinin boyutları \( 32 \times 32 \) iken, pooling işleminden sonra elde edilecek daraltılmış (downsampled) matrisin boyutu nedir?</p>
+<ol>
+<li>Pencere boyutu sadece genişlikten çıkarıldığı için sonuç \( 30 \times 32 \) gibi dikdörtgen bir forma dönüşür ve görüntünün orijinal kare simetrisi (aspect ratio) bozularak en-boy oranı ezer.</li>
+<li>Adım sayısının 1 olduğu yanılgısıyla harita sadece bir piksel kaydırılarak hesaplandığında boyut \( 31 \times 31 \) çıkar ve havuzlamanın "boyut küçültme ve veri sıkıştırma" asıl amacı fiyaskoya döner.</li>
+<li>Havuzlama penceresi matrisi birbiri üzerine binmeden (overlap olmadan) tam ikişer ikişer atlayarak taradığı için, yeni uzamsal haritanın boyutu yarı yarıya düşerek tam \( 16 \times 16 \) olur.</li>
+<li>Girdi boyutundan doğrudan adım sayısının karesi çıkarıldığı için özellik haritası \( 28 \times 28 \) şeklinde eksik bulunur ve modelin küçük kaymalara karşı kazanacağı (invariance) özellik iptal edilir.</li>
+<li>Çözünürlük hesaplanırken kanal (depth) derinliğine bölme yapıldığı için boyut \( 8 \times 8 \) gibi aşırı küçük bir tensöre dönüşerek orijinal görüntüdeki detaylı nesne uzamsal bilgilerini siler.</li>
+</ol></div>
+
+<div class="q"><p>18. Bir evrişimli sinir ağında (CNN) peş peşe dizilmiş iki adet \( 3 \times 3 \) evrişim katmanı (her ikisi de Stride=1) bulunmaktadır. İkinci katmandan çıkan tek bir aktivasyon pikselinin, en baştaki orijinal girdi görüntüsü üzerinde "Kapsadığı Bakış Alanı" (Receptive Field) boyutu kaçtır?</p>
+<ol>
+<li>İki filtrenin boyutları birbiriyle doğrudan çarpıldığı için kapsama alanı \( 9 \times 9 \) gibi aşırı büyük bulunur ve ağın henüz başlarında tüm bağlamı (global context) gördüğü gibi hatalı bir varsayım üretilir.</li>
+<li>Peş peşe eklenen bu iki küçük filtrenin orijinal girdi üzerindeki kapsama alanı \( F_1 + (F_2 - 1) \) mantığıyla birleştirildiğinde tam olarak \( 5 \times 5 \) boyutunda bir uzamsal bağlama eşdeğer olur.</li>
+<li>İkinci katmanın hiçbir genişleme yapmadığı zannedilerek bakış alanı \( 3 \times 3 \) olarak kalır ve derin ağların asıl amacı olan "derinleştikçe daha geniş parçaları anlama" felsefesi matematiksel yalanlanır.</li>
+<li>Stride değeri iki olarak varsayıldığı için özellik haritası çok hızlı küçülür ve bakış alanı \( 7 \times 7 \) şeklinde fırlayarak modelin kapasitesini olduğundan daha devasa (kompleks) bir formata büründürür.</li>
+<li>Filtrelerin elemanları tek boyutlu diziye açılıp toplandığı için kapsama alanı \( 6 \) boyutlu bir çizgi haline gelir ve 2 boyutlu uzamsal (spatial) yapıların en-boy korelasyonu tamamen parçalanır.</li>
+</ol></div>
+
+<div class="q"><p>19. Derin sinir ağlarında (örn: ResNet veya Inception) Boyut İndirgeme (Dimensionality Reduction) amacıyla kullanılan \( 1 \times 1 \) Evrişim katmanının girdiği tensör derinliği \( C_{in} = 256 \) kanaldır. Çıktıda \( C_{out} = 64 \) filtre varsa, bu \( 1 \times 1 \) sıkıştırma bloğunda kaç parametre (bias dahil) öğrenilir?</p>
+<ol>
+<li>Her bir kanalın birbirinden bağımsız sıkıştırıldığı düşünülerek parametre sayısı \( 16384 \) eksik bulunur ve bias (sabit) değerlerinin aktivasyon kaydırma gücü hesaba katılmadan optimizasyon biter.</li>
+<li>Ağırlıklar sadece kanal sayısıyla toplanıp boyutlarla çarpılmadığı için parametre hesabı \( 320 \) olarak çok düşük çıkar ve bu darboğaz (bottleneck) katmanının gerçek operasyonel maliyeti yoksayılır.</li>
+<li>İşlem \( (1 \times 1 \times 256 + 1) \times 64 \) formülü üzerinden hatasız kurularak, bu kanal sıkıştırma bloğunun ağda tam olarak \( 16448 \) adet öğrenilebilir bağımsız parametre barındırdığı saptanır.</li>
+<li>Uzamsal boyutlar (\( W \times H \)) filtre derinliği ile doğrudan çarpıldığı için sayı milyonlara fırlar ve 1x1 evrişimin "sadece kanal boyutunda (depth) işlem yapma" teorik kuralı bizzat devreden çıkarılır.</li>
+<li>Girdi ve çıktı kanal sayıları yer değiştirilip formüle konduğundan sonuç \( 4160 \) çıkar ve katmanın asıl hedefi olan bilgiyi dar bir boyuta (bottleneck) hapsederek özetleme yeteneği çöker.</li>
+</ol></div>
+
+<div class="q"><p>20. Transformer mimarisindeki Öz-Dikkat (Self-Attention) katmanında, Sorgu (Query - Q) matrisi \( N \times d_k \), Anahtar (Key - K) matrisi \( N \times d_k \) boyutlarındadır. Softmax öncesinde hesaplanan ham Dikkat Skorları Matrisi (\( Q \cdot K^T \)) matematiksel olarak hangi boyutlarda (Shape) üretilir?</p>
+<ol>
+<li>Matris çarpım kuralı ihlal edilerek her kelimenin boyutu doğrudan birbiriyle çarpıldığından matris \( d_k \times d_k \) şekline bürünür ve dizideki (N) kelimelerin birbirleriyle olan bağlamsal etkileşimleri silinir.</li>
+<li>Q matrisi ile K matrisinin transpozu çarpıldığında, boyutların iç kısımları (\( d_k \)) sadeleşerek her kelimenin diğer tüm kelimelere olan ilişkisini tutan \( N \times N \) boyutunda bir kare matris ortaya çıkar.</li>
+<li>Matrislerin her ikisinin de transpozu alınarak işleme sokulduğu için \( N \times d_k \) formatı korunur ve kelimeler arası çapraz dikkat skorlarını (attention weights) dağıtacak olan olasılık yüzeyi oluşamaz.</li>
+<li>Dikkat işlemi sadece tek bir yöne kısıtlanıp üçgensel matris yapılmadığı için boyut \( N \times 1 \) olarak daralır ve her kelimenin cümleden alacağı zengin içerik vektörü (Value) bilgisi tamamen yok edilir.</li>
+<li>Dizi uzunluğu N ile özellik boyutu toplanarak matris eklendiği için boyut \( 2N \times d_k \) olur ve Multi-Head Attention (Çok Başlı Dikkat) yapısındaki boyutların parçalanıp birleştirilmesini imkansız kılar.</li>
+</ol></div>
+
+<div class="q"><p>21. Transformer'larda Öz-Dikkat Skorları Matrisi (\( N \times N \)) elde edildikten sonra, bu matrisin Değer (Value - V) matrisi ile (\( N \times d_v \)) çarpılması işleminin (\( \text{softmax} \times V \)) sonucunda çıkacak yeni tensörün boyutları nedir?</p>
+<ol>
+<li>Dikkat matrisi ile değer matrisi çarpılırken boyutlar ters eşleştirildiği için yeni matris \( d_v \times N \) olarak hatalı hesaplanır ve her bir kelimenin kendi orijinal bağlamsal konum bilgisi (word order) biter.</li>
+<li>Nokta çarpımları ve olasılık dağılımının değer (Value) matrisiyle çarpılması sonucu üretilen yeni bağlamla güçlendirilmiş temsil vektörleri kümesinin boyutu doğruca \( N \times d_v \) şeklinde net bir biçimde bulunur.</li>
+<li>Matrislerin iç boyutlarının birbirini götürme kuralı atlanıp tüm boyutlar eklendiğinden sonuç \( N \times (N+d_v) \) çıkar ve Transformer'ın ardışık katmanları arasındaki bilgi aktarımı boyut uyuşmazlığıyla çöker.</li>
+<li>Sadece dikkat matrisinin diyagonal elemanları kullanıldığı için boyut \( 1 \times d_v \) olarak daralır ve her kelimenin diğer kelimelerden aldığı "ne aktarılacak" (Value) mesajı içeriği mecburen sıfırlanıp dizi silinir.</li>
+<li>Softmax işleminden sonra V matrisinin transpozu alınarak çarpıldığı için \( N \times N \) boyutlu tanımsız bir tensör çıkar ve kelimelerin kendi gömmelerine (embeddings) olan projeksiyon yeteneği kalıcı şekilde yitirilir.</li>
+</ol></div>
+
+<div class="q"><p>22. Vision Transformer (ViT) modeli, girdi olarak aldığı \( 256 \times 256 \) piksel boyutlarındaki bir orijinal görüntüyü, her biri \( 16 \times 16 \) piksel boyutlarında olan karesel yamalara (Patches) bölmektedir. Görüntüden elde edilen toplam yama dizisinin uzunluğu (N sequence length) matematiksel olarak kaçtır?</p>
+<ol>
+<li>Yamaların boyutları doğrudan toplanarak hesaplandığı için dizi uzunluğu \( 32 \) olarak eksik bulunur ve görüntünün çok büyük bir kısmı modele hiç verilmeden (kırpılarak) dışarıda bırakılır ve bilgi kaybedilir.</li>
+<li>Görüntünün eni ve boyu yama boyutlarına bölünerek (\( (256/16) \times (256/16) \)) toplam dizi uzunluğunun \( 16 \times 16 = 256 \) yama (token) şeklinde oluşturulacağı kusursuz ve net bir biçimde tespit edilir.</li>
+<li>Piksel sayısı yamaların alanına bölünmek yerine çarpıldığı için dizi uzunluğu \( 1048576 \) seviyesine fırlar ve Transformer'ın karesel dikkat maliyeti yüzünden ekran kartı (VRAM) anında dolarak sistemi çökertir.</li>
+<li>Sadece bir eksen boyunca (genişlik) yama hesabı yapıldığı için uzunluk \( 16 \) olarak kalır ve iki boyutlu uzamsal (spatial) verinin yükseklik bilgisi modelin algısından tamamen silinerek körlük (bias) yaratır.</li>
+<li>Görüntü boyutunun karekökü alınarak yamalara bölündüğü için uzunluk \( 4 \) çıkar ve her bir yamanın içine sığdırılması gereken piksel sayısı imkansızlaşarak doğrusal izdüşüm (linear projection) bozulur.</li>
+</ol></div>
+
+<div class="q"><p>23. YOLO (You Only Look Once) nesne tespit modelinde görüntü \( S \times S \) (Örn: \( 7 \times 7 \)) bir ızgaraya bölünür. Her ızgara hücresi \( B=3 \) adet sınırlandırıcı kutu (Box = x, y, w, h, conf) ve \( C=15 \) sınıf olasılığı tahmin ediyorsa, sadece TEK bir hücrenin üreteceği toplam regresyon çıktısı sayısı (Kanal Derinliği) kaçtır?</p>
+<ol>
+<li>Kutu sayısı ile sınıf olasılıkları doğrudan birbiriyle çarpıldığı için tahmin edilen değişken sayısı \( 45 \) olarak yanlış bulunur ve her hücrenin kanal yapısını bozarak sınıflandırma kayıplarını ezer.</li>
+<li>Koordinat ve güven skoru (5 parametre) kutu sayısıyla çarpılıp sınıf sayısına (\( 3 \times 5 + 15 \)) eklendiğinde, tek bir ızgara hücresinin toplam \( 30 \) adet değişkeni aynı anda tahmin ettiği ispatlanır.</li>
+<li>Sadece sınır kutusu koordinatları hesaplanıp güven skorları (confidence) ve sınıflar atlandığı için çıktı boyutu \( 12 \) olarak daralır ve YOLO'nun nesneyi tanıma (classification) yeteneği tamamen devreden çıkar.</li>
+<li>Tüm ızgara boyutunun (\( 7 \times 7 \)) elemanlarıyla sınıf sayısı toplandığı için çıktı değişkeni \( 64 \) seviyesine ulaşır ve hücrelerin uzamsal ayrım mantığı (grid cell responsibility) kökten yok edilerek patlar.</li>
+<li>Kutu başına düşen 5 parametre sınıf sayısından çıkarılarak formülize edildiği için sonuç \( 0 \) çıkar ve ağın son evrişim katmanından hiçbir anlamlı tahmin matrisi (tensor) elde edilemeden donma yaşanır.</li>
+</ol></div>
+
+<div class="q"><p>24. ResNet (Residual Networks) mimarisinde, bir alt bloğun girdisi \( x \) ve bloğun öğrendiği dönüşüm \( F(x) \) ise "Atlama Bağlantısı" (Skip Connection) sonrası aktivasyona giren çıktı \( F(x) + x \) olur. Girdi \( x \) 128 boyutlu bir vektör ise, \( F(x) \) tensörünün boyutu matris toplama kuralı gereği kaç olmalıdır?</p>
+<ol>
+<li>Atlama bağlantısında vektörler uç uca (concat) eklendiği varsayılarak dönüşüm boyutunun \( 64 \) olması gerektiği düşünülür ve iki vektörün birleştirilmesi ağın kapasitesini DenseNet yapısına zorunlu dönüştürür.</li>
+<li>İki matrisin skaler (dot) çarpımı yapıldığı yanılgısıyla boyutun \( 1 \) olması gerektiği sonucuna varılır ve derin ağın öğrendiği tüm karmaşık uzamsal özellikler tek bir sayısal değere hapsedilerek çökertilir.</li>
+<li>Vektörlerin eleman bazında (element-wise) toplanabilmesi için matematiksel boyutlarının birebir eşleşmesi kuralı gereğince, \( F(x) \) dönüşüm tensörünün de kesinlikle \( 128 \) boyutunda olması zorunlu bulunur.</li>
+<li>Ağın kendi iç varyansını düşürmesi gerektiği düşünülerek dönüşüm boyutunun \( 256 \) seviyesine genişletilmesi hedeflenir ve toplama işleminde ortaya çıkan boyut uyuşmazlığı derleyici (compiler) hatası verir.</li>
+<li>Alt bloğun aktivasyon eşiğini atlaması için boyutların karesel oranlanması gerektiği düşünülüp \( 16 \) sonucuna ulaşılır ve kimlik eşleşmesinin (identity mapping) gradyan koruma yeteneği kalıcı olarak silinir.</li>
+</ol></div>
+
+<div class="q"><p>25. Sigmoid aktivasyon fonksiyonunun \( \sigma(z) = 1 / (1 + e^{-z}) \) matematiksel türevi \( \sigma(z) \cdot (1 - \sigma(z)) \) formülüyle hesaplanır. İleri yayılım sırasında bir nöronun sigmoid çıktısı \( y = 0.5 \) ise, geriye yayılım (backprop) sırasında bu nöronun türev çarpanı (gradyanı) en fazla kaçtır?</p>
+<ol>
+<li>Fonksiyonun türevinde çıkarma işlemi toplama olarak yanlış yazıldığı için gradyan çarpanı \( 0.75 \) değerine yükselir ve ağın her adımda ağırlıkları aşırı güncelleyerek (overshooting) ıraksamasına zemin hazırlar.</li>
+<li>Türev fonksiyonunda x değeri yerine eksi sonsuz varsayıldığı için eğim doğrudan \( 0.0 \) sonucuna çekilir ve modelin ürettiği olasılık değeri üzerinden geriye hiçbir hata sinyali akmamasına (ölü nöron) yol açar.</li>
+<li>İleri yayılım çıktısı olan 0.5 değerinin formüle (\( 0.5 \times (1 - 0.5) \)) kusursuzca yerleştirilmesi sonucunda, sigmoid fonksiyonunun alabileceği bu maksimum türev değerinin \( 0.25 \) olduğu açıkça ispatlanır.</li>
+<li>Logit fonksiyonunun tersi alınırken e tabanı iki ile çarpıldığı için sonuç \( 1.0 \) olarak hatalı bulunur ve dağılımın sönümlenme (vanishing gradient) dezavantajı yok sayılarak ağ mimarisi yanlış dizayn edilir.</li>
+<li>Çıktı değeri ile türev oranı birbirine eklendiği için çarpan \( 0.5 \) olarak hesaplanır ve aktivasyon fonksiyonu simetrik olmayan bir yüzey yaratarak hata oranını her iterasyonda katlanarak (exploding) patlatır.</li>
+</ol></div>
+
+<div class="q"><p>26. Karışıklık Matrisinde (Confusion Matrix) hesaplanan "Doğruluk" (Accuracy) metriği \( \frac{TP + TN}{TP + TN + FP + FN} \) formülüyle işletilir. Tüm veri seti 100 kişi ise, model 90 kişiye Doğru Negatif (Sağlıklı), 5 kişiye Yanlış Pozitif (Sahte Hasta), 5 kişiye de Doğru Pozitif (Hasta) derse Doğruluk oranı yüzde kaçtır?</p>
+<ol>
+<li>Modelin gerçek pozitifleri yakalama başarısı sadece yanlış pozitiflere bölündüğü için oran %50 çıkar ve modelin çoğunluk sınıfındaki (Sağlıklı) ezici başarısı Accuracy metriğinden tamamen silinerek gizlenir.</li>
+<li>Toplam doğru tahminler (90 TN + 5 TP) tüm veri sayısına (100) bölündüğünde genel Accuracy oranı %95 çıkar, ancak bu yüksek oran, azınlık sınıfı üzerindeki (dengesiz veri) olası hataları perdeler.</li>
+<li>Sadece pozitif sınıfın içindeki doğrular (TP) değerlendirmeye alındığı için Accuracy oranı %5 olarak aşırı düşük çıkar ve modelin aslında çok başarılı olduğu Negatif (TN) tespit yeteneği değerlendirmeye katılmaz.</li>
+<li>Yanlış pozitif hataları (FP) doğrudan ceza olarak pay kısmından çıkarıldığı için oran %85 seviyesine düşer ve modelin Karmaşıklık Matrisi (Confusion Matrix) üzerindeki genel doğruluk denklemi bizzat çarpıtılır.</li>
+<li>Gerçek negatifler (TN) hesaplamaya dahil edilmediği için oran %10 gibi anlamsız bir boyuta çekilir ve çapraz entropi üzerinden maksimize edilmeye çalışılan genel sınıflandırma performansı yok sayılmış olur.</li>
+</ol></div>
+
+<div class="q"><p>27. Aynı Karışıklık Matrisine (Confusion Matrix) göre; 5 Doğru Pozitif (TP), 5 Yanlış Pozitif (FP), ve 0 Yanlış Negatif (FN) olduğunda, modelin "Kesinlik" (Precision = \( \frac{TP}{TP + FP} \)) skoru matematiksel olarak kaçtır?</p>
+<ol>
+<li>Kesinlik formülünde payda kısmına sadece Gerçek Pozitifler (TP) eklendiği için sonuç %100 olarak yanıltıcı yüksek çıkar ve modelin yaptığı "yanlış alarm" (FP) hatalarının getirdiği maliyet tamamen gizlenir.</li>
+<li>Doğru tahmin edilen pozitiflerin (5), tahmin edilen tüm pozitiflere (5+5) oranlanması işlemiyle modelin Kesinlik (Precision) değeri matematiksel bir berraklıkla ve tam ölçümle %50 oranında otonomca belirlenir.</li>
+<li>Yanlış negatifler (FN) sıfır olduğu için formüldeki toplama işleminde hata oluştuğu varsayılarak oran %0 seviyesine fırlar ve Karmaşıklık Matrisinin Tip 1 hatalarına olan doğrudan duyarlılığı kalıcı kaybedilir.</li>
+<li>Sadece yanlış pozitifler (FP) paya alındığı için oran hesaplamasında ters (negatif) bir Kesinlik skoru oluşarak %100 çıkar ve sınıflandırıcının eşik değerinin (threshold) güvenilirliğini tespiti imkansız hale gelir.</li>
+<li>Doğru negatifler (TN) denklemde payda kısmına eklendiği için Kesinlik oranı %5 gibi aşırı düşük bir seviyeye düşer ve modelin "Pozitif" dediği durumların aslında ne kadar güvenilir olduğu gerçeği ezer geçer.</li>
+</ol></div>
+
+<div class="q"><p>28. İkili Sınıflandırma problemi için F1 Skoru formülü \( 2 \times \frac{Precision \times Recall}{Precision + Recall} \)'dir. Modelin Kesinliği (Precision) %100, ancak Duyarlılığı (Recall) sadece %10 ise, hesaplanan F1 Skoru yaklaşık olarak yüzde kaçtır?</p>
+<ol>
+<li>Aritmetik ortalama alındığı yanılgısıyla değer %55 olarak çok yüksek çıkar ve modelin aslında hastaların (Pozitiflerin) %90'ını kaçırdığı gerçeği (düşük Recall) bu sahte yükseklik yüzünden tehlikeli biçimde gizlenir.</li>
+<li>Hassasiyet değerleri formülde doğrudan birbiriyle toplanıp ikiyle çarpılmadığı için sonuç %110 seviyesine fırlar ve herhangi bir performans metriğinin yüzde yüz sınırını geçemeyeceği temel doğrulama kuralı kalıcı çiğnenir.</li>
+<li>Kesinlik ve Duyarlılık çarpımları payda kısmında çıkarıldığı için formül eksi %20 değerini üretir ve harmonik ortalamanın düşük olan metriğe doğru çekilme eğilimi kasten ve bizzat devre dışı bırakılarak çöker.</li>
+<li>Değerlerin çarpımının iki ile çarpılıp toplamlarına bölünmesi (\(2 \times 0.10 / 1.10\)) işlemiyle, düşük olan Recall değerinin zayıflığını sertçe yansıtan F1 Skoru yaklaşık %18 olarak matematiksel bir isabetle saptanır.</li>
+<li>Sadece en yüksek olan metrik (Precision) karesi alınarak hesaba katıldığı için F1 değeri %100 olarak hesaplanır ve modelin Yanlış Negatifleri (False Negative) yakalama konusundaki aşırı başarısızlığı perdelenmiş olur.</li>
+</ol></div>
+
+<div class="q"><p>29. Karar Ağaçlarında kullanılan Gini Safsızlık İndeksi (Impurity) formülü \( 1 - \sum (P_i)^2 \) şeklindedir. Bir yaprak düğüme düşen 10 verinin 8'i "Evet", 2'si "Hayır" sınıfındansa, bu düğümün Gini safsızlık değeri formülde kaçtır?</p>
+<ol>
+<li>Sınıf olasılıkları toplanıp doğrudan birden çıkarıldığı için sonuç sıfır olarak bulunur ve düğümde iki farklı sınıf bulunduğu gerçeği atlanarak, algoritma yaprağın tamamen saf (pure) olduğuna hatalı karar verir.</li>
+<li>Çoğunluk sınıfının (0.8) karesi tek başına dikkate alındığı için safsızlık değeri 0.64 çıkar ve azınlık sınıfının (0.2) düğüm içinde yarattığı belirsizlik (karışıklık) ağaç algoritması tarafından tamamen yoksayılır.</li>
+<li>Olasılıkların ayrı ayrı kareleri alınıp toplanarak (\( 0.64 + 0.04 \)) birden çıkarılması formülü harfiyen uygulandığında, düğümün Gini safsızlık (kirlilik) değeri \( 1 - 0.68 \) yani \( 0.32 \) olarak kesin biçimde saptanır.</li>
+<li>Karesel ifadeler yerine olasılıkların logaritması hesaplandığı için (Entropi) değer 0.72 çıkar ve modelin karar sınırlarını hızlıca çizen Gini indeksinin işlem hızı avantajı logaritmik karmaşıklık yüzünden yitirilir.</li>
+<li>Olasılıklar doğrudan birbiriyle çarpılıp ikili katsayıyla genişletilmediği için indeks 0.16 olarak bulunur ve Rastgele Orman algoritmalarının saflık (Information Gain) karşılaştırması yapma mekanizması kökten sarsılır.</li>
+</ol></div>
+
+<div class="q"><p>30. Entropi formülü \( -\sum P_i \log_2(P_i) \) belirsizliği ölçer. İki sınıflı bir hedef değişkende sınıfların dağılımı %50-%50 eşit ise entropi 1.0 çıkar. Sınıflardan biri %100, diğeri %0 olduğunda entropi matematiksel olarak kaç değerini alır?</p>
+<ol>
+<li>Logaritma işlemi tanımsızlığa düştüğü yanılgısıyla değer sonsuza yaklaşır ve modelin bilgi kazancını (Information Gain) hesaplamasını imkansız hale getirerek karar ağaçlarını rastgele merkezlere bizzat hapsedip ezer.</li>
+<li>Olasılık değerlerinin karesi alınarak hesaplandığı için Entropi 0.5 değerini alarak modelin destek vektör makinelerindeki marj sınırlarına kalıcı şekilde dayanmasını (SVM slack kuralı) doğrudan ve hatalıca belirtir.</li>
+<li>Yüzde sıfırlık sınıfın katkısı (limit yaklaşımıyla) sıfır kabul edildiğinden ve yüzde yüzlük tarafın logaritması sıfır olduğundan Entropi mutlak \( 0.0 \) değerini alarak o düğümün mükemmel saflığını ispatlar.</li>
+<li>Skor eksi 1.0 olarak çıkar ve karar ağacının dallanma kurallarını (splitting criteria) tamamen iptal edip tüm düğümleri L1 düzenlileştirmesiyle otonom körelterek yaprak oluşumunu doğrudan ve kalıcı olarak çökertir.</li>
+<li>İki taraf birbirinden çıkarıldığı için hesaplama sonucunda 1.0 değeri elde edilir, bu da sistemin maksimum belirsizlik düzeyinde kilitlendiğini ve bir sonraki yaprak oluşumunu (dallanmayı) sonsuza dek durdurduğunu gösterir.</li>
+</ol></div>
+
+<div class="q"><p>31. Uzaklık ölçümlerinde (K-NN vb.) kullanılan Minkowski formülünde \( p=1 \) (Manhattan Distance) seçilmiştir. \( A = [2, 5] \) ve \( B = [6, 2] \) noktaları arasındaki Manhattan uzaklığı (Mutlak farklar toplamı) kaçtır?</p>
+<ol>
+<li>Koordinat farklarının kareleri alınıp toplandığı için Öklid (Euclidean) mesafesi olan 5 hesaplanıp ızgara (grid) mesafe geometrisi iptal edilerek K-Means kümeleme algoritmalarının dairesel atama yöntemine kayılır.</li>
+<li>İki vektör birbiriyle çapraz çarpıldığı için benzerlik 22 olarak bulunur ve algoritmada mesafe yerine nokta çarpım (dot product) gücü kullanılarak yönelimsel bir açısal kayma (angular shift) hatası yaşanır.</li>
+<li>Noktalar arası X farkının (4) ve Y farkının (3) mutlak değerleri karesel bir işleme sokulmadan sadece doğrudan toplandığı için L1 Normuna dayanan Manhattan mesafesi tam \( 7 \) birim olarak mutlak ve net bulunur.</li>
+<li>Farkların mutlak değerleri birbirinden çıkarıldığı için mesafe 1 olarak sisteme girilir ve bu aşırı kısa uzaklık, K-NN algoritmasında komşuluk ağırlıklarını (Distance Weighting) tamamen yanlış dağıtarak ağacı bozar.</li>
+<li>Karekök alma işlemi unutulup doğrudan toplandığı için mesafe 25 birim çıkar ve verilerin uzaydaki göreceli konumları birbirlerinden tamamen bağımsız rastgele orman kümelerine doğru otonomca hızlıca itilir.</li>
+</ol></div>
+
+<div class="q"><p>32. Aynı \( A = [2, 5] \) ve \( B = [6, 2] \) noktaları arasında Minkowski formülünde \( p=2 \) (Öklid / Euclidean Distance) kullanılsaydı, karelerin toplamının karekökü (L2 Norm) işleminden çıkacak olan uzaklık değeri kaçtır?</p>
+<ol>
+<li>Noktalar arası mutlak farklar doğrudan toplandığı için Manhattan mesafesi (7) bulunarak modelin aykırı değerleri karesel olarak cezalandırma yeteneği silinip SVM marjları gibi esnek (slack) bir formata bürünülür.</li>
+<li>Karekök işlemi formülden çıkarıldığı için elde edilen Karesel Hata sonucu \( 25 \) birim olarak sisteme yansıtılır ve küme merkezleri (Centroids) gerçek konumlarından uzağa doğru eksponansiyel şekilde fırlatılır.</li>
+<li>X ekseni farkının (16) ve Y ekseni farkının (9) kareleri toplanıp karekökünün alınması kuralıyla, iki nokta arasındaki en kısa doğrusal uzamsal mesafe (Öklid) hatasız biçimde tam \( 5 \) birim olarak hesaplanır.</li>
+<li>Sadece x eksenindeki fark dikkate alındığı için uzaklık 4 olarak daraltılır ve K-NN algoritması çok boyutlu özellik uzayını tek bir boyuta hapsederek (PCA gibi) sınıfları birbirinden ayırma kapasitesini yitirir.</li>
+<li>Değişkenler arası korelasyon eklenerek hesaplandığı için sonuç 3 birim çıkar ve Mahalanobis uzaklığı formülüne yanlışlıkla geçiş yapılarak veri setinin varyans dağılımı (covariance matrix) anlamsızca ezilir.</li>
+</ol></div>
+
+<div class="q"><p>33. İç Çarpım (Dot Product) ile Kosinüs Benzerliği (Cosine Similarity) arasındaki matematiksel ilişki \( \cos(\theta) = \frac{A \cdot B}{||A|| ||B||} \) formülüyle kurulur. İki vektör \( A = [3, 4] \) ve \( B = [6, 8] \) (aynı yönde) ise aralarındaki Kosinüs Benzerliği skoru kaçtır?</p>
+<ol>
+<li>Vektörler arasındaki mutlak farklar (Manhattan) çıkarılarak hesaplandığı için benzerlik skoru eksi 1 olarak bulunur ve tamamen zıt yönlere baktıkları gibi yanlış bir istatistiksel çıkarımla ağa geri yayılım yapılır.</li>
+<li>İç çarpım sonucu (50) doğrudan benzerlik skoru kabul edildiği için büyüklük sınırlaması (normalization) atlanır ve katsayı aralığının (-1, 1) dışına taşılarak aktivasyon fonksiyonlarının patlamasına zemin hazırlar.</li>
+<li>Vektörlerin iç çarpımı (50), kendi uzunluklarının (5 ve 10) çarpımına (50) bölündüğü için sonuç kusursuzca \( 1.0 \) çıkar ve iki vektörün uzayda birbirine tam paralel (aynı yönlü) oldukları matematiksel ispatlanır.</li>
+<li>Sadece vektör uzunlukları hesaba katılıp açılar yoksayıldığı için benzerlik 0.5 olarak bulunur ve tavsiye sistemlerinde cömert kullanıcı ile zor beğenen kullanıcı ayrımını yapmak (Pearson) tamamen imkansızlaşır.</li>
+<li>Ağırlık katsayılarının mutlak toplamı cezalandırılıp sıfıra eşitlendiği için L1 Lasso Düzenlileştirme Metriği üzerinden Entropi Katsayısı 0 (sıfır) olarak bulunur ve vektörlerin ortogonal (dik) olduğu yalanı üretilir.</li>
+</ol></div>
+
+<div class="q"><p>34. Jaccard Benzerlik Katsayısı asimetrik ikili (binary) verilerde \( J = \frac{f_{11}}{f_{01} + f_{10} + f_{11}} \) formülüyle hesaplanır (0-0 eşleşmeleri dahil edilmez). \( A = [1, 1, 0, 0] \) ve \( B = [1, 0, 1, 0] \) vektörleri arasındaki Jaccard katsayısı kaçtır?</p>
+<ol>
+<li>Sıfır-sıfır (0-0) eşleşmeleri de paydaya dahil edilerek SMC (Simple Matching) yapıldığı için benzerlik 0.5 çıkar ve binlerce ürünlük sepet analizinde sadece almadıkları ürünler yüzünden kullanıcılar sahte ortak yapılır.</li>
+<li>Sadece birbirinden farklı olan 1-0 ve 0-1 bitlerinin sayısı toplandığı için katsayı 2 olarak bulunur ve Hamming Uzaklığı kuralı devreye girerek iki vektörün benzerliği yerine ne kadar uzak (farklı) olduğu hesaplanır.</li>
+<li>Sadece ortak sahip olunan birler (\(f_{11} = 1\)), herhangi birinde sahip olunan tüm birlerin sayısına (\(1+1+1 = 3\)) bölündüğü için Jaccard benzerlik skoru matematiksel olarak doğru formülle \( 1/3 \) (yaklaşık 0.33) bulunur.</li>
+<li>Ortak bulunmayan (0-0) öğeler pay kısmına konularak ters bir oran kurulduğu için benzerlik 0.25 çıkar ve tavsiye algoritması müşterilerin izlemedikleri filmlere göre eşleşmesini zorlayarak Otokodlayıcıları çökerterek ezer.</li>
+<li>Vektör elemanlarının karesel farkı alınıp Öklid mesafesine uyarlandığı için katsayı 1.41 seviyesine fırlar ve K-Means algoritmalarının kümeleri dairesel bir Voronoi yapısına çekerek asimetrik veriyi hapsederek kilitler.</li>
+</ol></div>
+
+<div class="q"><p>35. K-NN (K-En Yakın Komşu) algoritmasında sınıflandırma yaparken Uzaklık Ağırlıklı Oylama (Distance-Weighted Voting) yerine Eşit Oylama (Majority Voting) kullanılırsa, aşırı büyük K değerlerinde (örn: K=1000) ve dengesiz bir veri setinde modelin vereceği karar kime doğru kayar?</p>
+<ol>
+<li>Oylama eşit katsayılara sahip olduğu için uzak komşuların etkisi silinir ve model sadece en yakın 1 komşunun (K=1) kararını tüm veri seti için mutlak doğru kabul ederek sınıflar arasındaki marj ihlallerini maksimize eder.</li>
+<li>Sürekli sayısal değerler doğrusal girdinin Sigmoid fonksiyonundan geçirilerek olasılıklara dönüştürüldüğü için verinin yarısını kullanır ve L1 düzenlileştirmesini K-Means merkezlerine hapsederek azınlık sınıfını tamamen bizzat ezer.</li>
+<li>Uzaklıklar hesaba katılmadığından tüm oylar aynı değeri taşır; bu yüzden devasa K sayısında bakılan bölge çok genişler ve "çoğunluk sınıfının (Majority Class)" kalabalık oyları her zaman galip gelerek azınlığı sürekli ezer.</li>
+<li>Her iterasyonda ağırlıkları güncellemek için devasa veri setindeki tüm komşuları tek seferde hesaplamak zorunda kaldığından donanım belleğine sığmaz ve adımları aşırı derecede yavaş (hantal) atarak oylamayı iptal eder.</li>
+<li>Tüm sınıflara ait çıkış değerlerini bağımsız olarak eksi bir ile artı bir aralığına öteler ve vektörün L1 normunu özellik uzayının medyanına eşitleyerek Otokodlayıcı darboğazındaki varyansı otonom sıfırlayıp Karesel hatayı ezer.</li>
+</ol></div>
+
+<div class="q"><p>36. Bir Karar Ağacı modelinin yapraklarında (Leaf Nodes) sınıfları temsil etmek yerine sürekli sayısal (Continuous) değerler tahmin ediliyorsa (Regresyon Ağacı), bu yapraktaki "tahmin değeri" ve "bölünme kuralı" genelde hangi iki metrik kullanılarak hesaplanır?</p>
+<ol>
+<li>Kelimeleri yüksek boyutlu seyrek matrisler yerine düşük boyutlu karar kütüklerine haritalayarak aralarındaki Pearson korelasyonunu sıfıra indirmek için yaprak değerini Logaritmik Çapraz Entropi ile hesaplayarak L2 cezasını ezer.</li>
+<li>Yapraktaki tahmin, o yaprağa düşen verilerin Ortalama (Mean) değeridir; düğümün bölünme kalitesi ise sağ ve sol dallardaki Karesel Hataların (MSE veya Varyans) toplamının ne kadar düşürüldüğüne (Varyans Azalması) bakılarak ölçülür.</li>
+<li>Bütün parametreleri aynı anda sıfıra indirgeyerek çapraz entropi kaybını Lojistik Regresyon sınıflarına doğrusal olarak kilitler ve yapraklardaki tüm tahminleri Gini safsızlık (Impurity) indeksine bölerek ortogonal rotada kilitler.</li>
+<li>Aktivasyon fonksiyonlarının lineer denklemlere dönüşmesini sağlayarak modelin genelleme hatasını L1 düzenlileştirmesi olmadan mutlak sıfıra indirmek için yapraktaki medyan değeri Kosinüs benzerlik matrisi üzerinden oylayarak ezer.</li>
+<li>Gerçek Negatiflerin (gerçekte sağlıklı olanların) ne kadarının model tarafından doğru bir şekilde negatif olarak tespit edildiğini ölçer ve (TN / (TN+FP)) formülüyle yapraktaki tahmin sınırını Manhattan mesafesine çekerek böler.</li>
+</ol></div>
+
+<div class="q"><p>37. K-Means (K-Ortalamalar) algoritmasında hedef fonksiyon olan Hata Kareler Toplamı (Sum of Squared Errors - SSE veya WCSS) formülü \( \sum_{i=1}^{K} \sum_{x \in C_i} (x - \mu_i)^2 \) neyi minimize etmeye çalışır?</p>
+<ol>
+<li>Sistemin belirli girdilere karşılık olarak önceden tanımlanmış ayrık (discrete) kategorilerden birini tahmin etmesini gerektiren İkili Sınıflandırma probleminde destek vektörlerinin marj sınırlarını maksimize ederek varyansı şişirir.</li>
+<li>Kümelerin merkezlerini (\(\mu_i\)) birbirine bağlayan doğrusal eksenlerin uzaklığını ölçer ve sınıflar arası mesafeyi (Inter-class separation) sıfıra doğru bükerek tüm veriyi devasa tek bir Otokodlayıcı darboğazında kalıcı toplamaya odaklanır.</li>
+<li>Küme içindeki (Intra-cluster) her bir veri noktasının (x), atandığı kendi kümesinin merkezine (centroid - \(\mu_i\)) olan karesel uzaklıklarının toplamını minimize ederek kümelerin olabildiğince "sıkı ve kendi içinde benzer" olmasını hedefler.</li>
+<li>Ağın ham çıktılarını logaritmik olarak oranlayarak normalize edilmiş olasılıklara dönüştüren ve sınıfları kesikli parçalara ayıran L1 normu üzerinden her bir noktanın diğer küme merkezlerine olan sapmasını minimize ederek çalışır.</li>
+<li>Modelin aktivasyon sınırlarını üstel fonksiyonlara mahkum ederek doğrunun tamamen eğrisel (non-linear) bir parabol şeklinde bükülmesini sağlar ve veri noktalarının Kosinüs açısındaki sapmasını Epsilon-Açgözlü kurala bölerek ezer.</li>
+</ol></div>
+
+<div class="q"><p>38. Naive Bayes (Saf Bayes) algoritmasında, eğer veri setindeki bir öznitelik (örneğin "Kelime") eğitim sırasında bir sınıfta hiç geçmemişse, hesaplanan olasılık değeri 0 (Sıfır) olur. Çarpım kuralından dolayı (\(P_1 \times P_2 \times P_3\)) tüm denklemin sıfırlanmasına yol açan bu felakete "Zero-Frequency Problem" denir. Çözümü için eklenen matematiksel düzeltme nedir?</p>
+<ol>
+<li>Her olasılık hesabının pay kısmına sadece (+1) eklenerek değil, dengeyi korumak için payda kısmına da o özelliğin alabileceği eşsiz değer sayısının (V) eklenmesiyle çalışan Laplace Smoothing (Yumuşatma) veya Ekle-1 düzeltmesidir.</li>
+<li>Sınıflar arasındaki marj ihlallerini maksimize eden ve destek vektörlerinin Kosinüs Benzerliği açısını eksi sonsuza doğru büken Karesel Hata (MSE) metrik formülasyonunun rastgele ormanlara bölünmüş haline otonom dönmesi bizzat gerektiği içindir.</li>
+<li>Geçmiş iterasyonlardaki hataları silerek ağın tamamen rastgele ve rassal bir yönelime girmesini sağlar ve doğrusal olmayan aktivasyon katsayısına bölünerek her zaman sabitlenen eksi bir (-1) değerini bulup çarparak olasılığı ezer.</li>
+<li>Düşük boyutta doğrusal olan veri kümelerini RBF çekirdeği ile yüksek boyuta taşıdığında karmaşık halkalara dönüşerek Destek Vektör Makinelerinin karar sınırını ezen Polinomsal Ağırlık Matrisi kullanılarak tüm sıfırları eksi bire bükmektir.</li>
+<li>Özellik Seçimi Rastgeleliği (Feature Randomness): Her bir düğümde bölünme yapılırken tüm özellikleri değil, sadece rastgele seçilmiş belirli bir özellik alt kümesini değerlendirerek ağaçları birbirinden bağımsızlaştırıp sıfırları doğrudan silmektir.</li>
+</ol></div>
+
+<div class="q"><p>39. Min-Max Scaling (Normalizasyon) uygularken formül \( x' = \frac{x - \min(x)}{\max(x) - \min(x)} \) şeklindedir. Veri setinde tek bir devasa "Outlier" (Aykırı Değer) olduğunda (örn: max(x) aniden 1000'den 1,000,000'a fırladığında) normal veri dağılımı (çoğunluk 10-50 arası) matematiksel olarak nasıl bir deformasyona uğrar?</p>
+<ol>
+<li>Normalizasyon denklemi gereği maksimum değer payda kısmını (Max-Min) korkunç derecede büyüteceği için, çoğunluğu oluşturan tüm normal veriler sıfıra (0.000...) çok dar bir alana ezilerek sıkışır ve aralarındaki anlamlı ayırt edici farklar yok olur.</li>
+<li>Veri setindeki değişkenler arası korelasyon etkisini ortadan kaldırarak uzaklığı normalize eden ve birim matris durumunda Öklid'e eşit olan bir L1 cezasına kalıcı dönüştürülerek tüm normal veriler eksi bir ile artı bir arasına otonom yansıtılır.</li>
+<li>Aykırı değerlerin ağ üzerindeki etkisini sıfırlamak için kullanılan ve Jaccard benzerlik matrisi ile türetilen yeni bir öznitelik katsayısının gradyan kaybolması sorununu tetiklemesini sağlayarak normal verileri K-Means merkezinde sabit tutup patlatır.</li>
+<li>Kayıp fonksiyonunun dışbükey (convex) bir yüzeye sahip olduğunu ve yerel minimumların global minimumlara her zaman eşitlendiğini savunarak ağırlık değerlerini mutlak sıfıra indirir ve uç değerin yarattığı sapmayı Z-skoruyla ezer ve tamamen siler.</li>
+<li>Öğrenme oranını iterasyon sayısı arttıkça eksponansiyel olarak büyüterek modelin yerel minimumlara girmesini engeller ve veri setindeki tüm etiketleri otomatik olarak yok sayarak gözetimsiz öğrenme mimarilerine hızlı bir istatistiksel dönüşüm otonom sağlar.</li>
+</ol></div>
+
+<div class="q"><p>40. Standart K-Katlamalı Çapraz Geçerleme (K-Fold Cross Validation) yönteminde, veri seti K adet eşit parçaya (Fold) bölünür. Eğer K=5 seçilirse, model değerlendirme sürecindeki (Evaluation) TEK BİR iterasyon adımında verinin yüzde kaçı (%) Eğitim (Training) için, yüzde kaçı (%) Test için kullanılır?</p>
+<ol>
+<li>Modelin iç parametrelerini öyle bir şekilde optimize edip ayarlar ki, ağın bu parametrelerle eğitim verisi kümesindeki hedefleri üretme olasılığı maksimize edilip veri seti %50 eğitim ve %50 test olarak yarı yarıya kalıcı olarak dengeli bölünür.</li>
+<li>Verinin tamamı (%100) eğitim için kullanılıp modelin kayıp fonksiyonu (loss) sıfıra indirildikten sonra, test için ayrılan %20'lik kısım dışarıdan rastgele eklenerek Karar Ağaçlarının Gini safsızlığı üzerinden Kosinüs Benzerliği metriklerini hesaplamak üzere otonom değerlendirilir.</li>
+<li>Beş parçaya bölünen veri setinin tek bir iterasyonda sadece 1 parçası (%20) teste ayrılırken, geri kalan 4 parçası (%80) modeli sıfırdan eğitmek için birleştirilir; bu süreç her parça bir kez test olana kadar toplam 5 defa tekrarlanarak devam eder.</li>
+<li>Çarpım halindeki karmaşık olasılık fonksiyonlarının Logaritması alınarak (Log-Likelihood), işlemlerin stabil olan toplama işlemlerine dönüştürülmesi sayesinde eğitim verisi %99 oranında kullanılırken test verisi her bir Fold içinde sadece %1 olarak bırakılıp eksi yöne bükülür.</li>
+<li>Girdi elemanlarının karesi alınarak filtrenin merkez elemanına bölündüğü Leaky ReLU aktivasyonu ve destek vektörlerinin marj ihlallerini doğrudan sıfırlayan Karesel Hata Kaybı tatbik edilerek verinin %70'i eğitime, %30'u ise doğrulama (validation) setine kilitlenir.</li>
+</ol></div>
+
+<div class="q"><p>41. "Z-Score" (Standardizasyon) yönteminin formülü \( z = \frac{x - \mu}{\sigma} \) olarak tanımlanır. Bir verinin Z-skoru +3.0 çıkarsa, Normal (Gauss) dağılım varsayımı altında bu veri noktası istatistiksel olarak neyi ifade eder?</p>
+<ol>
+<li>Aktivasyon fonksiyonlarının lineer denklemlere dönüşmesini sağlayarak modelin genelleme hatasını L2 düzenlileştirmesi olmadan mutlak sıfıra indirebildiği için bu veri noktası K-Means kümelerinin ağırlık merkezine en yakın ve en sıradan veri noktası olarak kabul edilir.</li>
+<li>Eğitim verisindeki tüm etiketleri otomatik olarak yok sayarak gözetimsiz öğrenme mimarilerine hızlı bir istatistiksel dönüşüm sağlaması avantajıyla bu veri noktası doğrudan eksi yöne bükülür ve Kosinüs Benzerliği matrisindeki en düşük değeri otonom kalıcı üretir.</li>
+<li>Özellik Seçimi Rastgeleliği (Feature Randomness) kullanılarak karar ağaçlarını birbirinden bağımsızlaştıran ve türevleri sürekli iptal eden formül gereği bu değer verinin medyan noktasından sadece yüzde üç (%3) oranında bir sapma gösterdiğinin kesin bir istatistiksel ve net kanıtıdır.</li>
+<li>Bu değer, verinin aritmetik ortalamadan tam "3 Standart Sapma" (\(3\sigma\)) kadar sağda (yukarıda) bulunduğunu, yani veri setindeki nüfusun yaklaşık %99.7'sinden daha büyük ve ekstrem bir uç noktada (Outlier sınırında) yer alan oldukça nadir bir değer olduğunu ifade eder.</li>
+<li>Model marj ihlallerine karşı aşırı tahammülsüzleşir, marjı daraltır ve eğitim verisini ezberlediği için Z-skoru üç olan bu nokta modelin karar yüzeyini dışbükey olmayan (non-convex) bir alana iterek gradyanların sönümlenmesini (vanishing) kalıcı olarak bizzat tetikleyen değerdir.</li>
+</ol></div>
+
+<div class="q"><p>42. Bir Doğal Dil İşleme (NLP) uygulamasında kelimeleri vektörlere dönüştürmek için kullanılan TF-IDF (Term Frequency - Inverse Document Frequency) ağırlıklandırmasında IDF kısmının (Ters Döküman Frekansı) formülü \( \log(N/df) \) formundadır. Bir kelime (örn: "ve", "ama") veri setindeki HER dökümanda geçiyorsa (\(df = N\)), IDF skoru matematiksel olarak ne olur ve modele etkisi nasıldır?</p>
+<ol>
+<li>Formül \( \log(N/N) = \log(1) = 0 \) olacağından, kelimenin IDF skoru sıfır olur; yani "ve", "ama" gibi her yerde geçen sıkıcı bağlaçların dökümanları birbirinden ayırt edici hiçbir bilgi (Information Gain) taşımadığı matematiksel olarak ispatlanır ve ağırlıkları sıfırlanarak cezalandırılır.</li>
+<li>Denklemin türetilmesi sonucunda doğrudan Karesel Hata (MSE) kayıp fonksiyonu matematiksel olarak ortaya çıkarak varyansı cezalandırdığı için IDF skoru 1.0 olarak sabitlenir ve tüm dökümanların kelime çantası matrisi Otokodlayıcı darboğaz katmanlarına hapsedilerek model bizzat ezer.</li>
+<li>Gerçek Negatiflerin ne kadarının model tarafından doğru bir şekilde negatif tespit edildiğini L2 cezasına çeviren formül devreye girer ve IDF değeri sonsuza ıraksayarak kelimenin K-Means kümelerinde rastgele orman dallarına bölünmesini zorunlu hale getirip entropiyi kalıcı kilitler.</li>
+<li>Girdi uzayını boyutsuzlaştırarak PCA ile elde edilen özvektörlerin etiket frekanslarına doğrudan bölünmesi sebebiyle IDF skoru N'in karesi olarak çıkar ve bu çok sık geçen kelimenin modeldeki en değerli (high-weight) öznitelik olarak Jaccard benzerlik matrisine işlenmesini sağlar.</li>
+<li>Tüm sınıflara ait çıkış değerlerini bağımsız olarak [-1, +1] aralığına öteleyen ve vektörün L1 normunu özellik uzayının medyanına eşitleyen formül sayesinde IDF skoru eksi bir (-1) olarak hesaplanır ve SVM'deki Slack değişken kurallarını ihlal ederek dökümanları karıştırır.</li>
+</ol></div>
+
+<div class="q"><p>43. K-Means algoritması başlatılırken (Initialization) K adet merkez noktası (Centroid) tamamen rastgele seçildiğinde, bazı şanssız durumlarda algoritmanın yakınsadığı (convergence) nokta en iyi çözüm (Global Optimum) yerine kötü bir "Yerel Minimum" (Local Minimum) olabilir. Bu sorunu çözmek için K-Means++ yöntemi merkezleri başlatırken hangi matematiksel hileyi kullanır?</p>
+<ol>
+<li>K-Means++ ilk merkezi rastgele seçtikten sonra, diğer merkezleri seçerken daha önce seçilen merkezlere "uzaklıklarının karesiyle orantılı olarak (\(D(x)^2\)) olasılık atar"; yani yeni merkezleri bilerek ve ağırlıklı bir ihtimalle mevcutlardan olabildiğince UZAĞA yerleştirerek kümelerin uzaya iyi yayılmasını sağlar.</li>
+<li>Sistemin belirli girdilere karşılık olarak önceden tanımlanmış ayrık (discrete) kategorilerden birini tahmin etmesini gerektiren İkili Sınıflandırma (Binary Classification) problemine dönüştürerek tüm merkezleri doğrudan orijin (0,0) noktasına yığar ve varyansı sıfıra L1 cezasıyla eksiksiz otonom şekilde indirger.</li>
+<li>Zaman serilerindeki eksik değerlerin K-Means kümelerine atanarak otonom bir tahmin mekanizması kurmasını sağlayan Bağımsız Bileşenler Analizi (ICA) yöntemini çalıştırıp merkezlerin birbirine en yakın Kosinüs açısıyla bağlanmasını ve tüm verilerin tek bir kümede kalıcı toplanmasını otonom olarak garanti eder.</li>
+<li>Algoritma regresyon doğrusunun etrafına epsilon genişliğinde bir güven tüpü (tube) çizer, tüpün içinde kalan küçük hataları görmezden gelerek sadece tüpün dışına taşan noktaları (marj ihlallerini) yeni merkezler (centroids) ilan edip karar ağaçlarındaki Gini safsızlık sınırlarına hapseder.</li>
+<li>Otokodlayıcı darboğaz katmanlarındaki gizli değişkenleri Markov zincirlerine bağlayıp matris determinantını otonom olarak negatiflere çeken Epsilon-Açgözlü (E-Greedy) Keşif Katsayısını kullanarak merkezleri tamamen aynı koordinatlara dizer ve Karesel Hatayı maksimize ederek tüm kümeleri doğrudan ezer.</li>
+</ol></div>
+
+<div class="q"><p>44. Hiyerarşik Kümeleme yöntemlerinden "Complete Linkage" (Tam Bağlantı / En Uzak Komşu) iki kümeyi birleştirirken aralarındaki mesafeyi nasıl tanımlar ve bu geometrik kuralın (Single Linkage'a kıyasla) ortaya çıkardığı kümelerin yapısal karakteristiği nedir?</p>
+<ol>
+<li>Complete Linkage, iki küme arasındaki mesafeyi, bu iki kümedeki "birbirine EN UZAK" iki noktanın mesafesi (Maksimum Mesafe) olarak tanımlar; bu zorlu (kötümser) kriter sayesinde verileri uzun zincirler halinde yutmak yerine, oldukça sıkı, küresel (compact) ve dengeli çaplara sahip homojen kümeler oluşturur.</li>
+<li>İki küme arasındaki "en yakın" iki noktanın mesafesini baz alır; bu durum algoritmanın verileri yutarak uzun ince zincirler (chaining effect) oluşturmasına yol açar ve uzaydaki ayrık noktaları PCA bileşenlerinden kopararak Otokodlayıcıların darboğaz katmanlarındaki Jaccard benzerliği katsayısını eksi sonsuza bizzat iter.</li>
+<li>Kümelerin merkezlerini (\(\mu_i\)) birbirine bağlayan doğrusal eksenlerin uzaklığını ölçer ve sınıflar arası mesafeyi (Inter-class separation) sıfıra doğru bükerek tüm veriyi devasa tek bir Karar Ağacı yaprağında toplayıp L1 düzenlileştirmesinin modeldeki ağırlıkları sıfıra eşitlemesini kalıcı sağlar ve işlemi kitler.</li>
+<li>Mesafe hesaplamasını Euclidean (Öklid) yerine Pearson Korelasyonu yaptığı için, karesi alınan büyük değerli noktalar mesafe formülünü domine eder ve kümeleme işlemi küçük değerli noktaları neredeyse tamamen yoksayarak merkeze kayar ve kümeleri birbirinden tamamen bağımsız doğrusal ormanlara otonom böler.</li>
+<li>Her adımda olası tüm küme birleştirme senaryolarını test eder ve birleşme sonrasında yeni oluşan kümelerin içindeki toplam varyans (Hata Kareler Toplamı) değerini en az artıracak olan iki kümeyi birbirine bağlamayı hedefleyerek destek vektörlerinin marj ihlallerini maksimize eder ve ağacın entropisini otonom ezer.</li>
+</ol></div>
+
+<div class="q"><p>45. Bir Lojistik Regresyon (Logistic Regression) modelinde Cost Function (Maliyet Fonksiyonu) olarak Karesel Hata (MSE) yerine Çapraz Entropi (Log Loss) kullanılmasının optimizasyon (Gradyan İnişi) yüzeyinde sağladığı en büyük geometrik ve matematiksel avantaj nedir?</p>
+<ol>
+<li>MSE kullanıldığında sigmoid aktivasyonunun yatay kuyrukları yüzünden maliyet fonksiyonu dışbükey olmayan (non-convex), girintili çıkıntılı ve yerel minimumlarla (local minima) dolu bir yüzey yaratır; Log Loss ise bu yüzeyi matematikte tek bir çukuru (global minimum) olan "Kesin Dışbükey" (Strictly Convex) mükemmel bir geometriye çevirir.</li>
+<li>Eğitim hatasını sabitlerken test hatasını logaritmik düşürdüğü için algoritma PCA ile birinci özvektöre kilitlenerek Düşük Yanlılık Düşük Varyans bölgesinde sınır çizer ve ağın aktivasyon fonksiyonlarını Tanh formundan doğrusal denklemlere geçirdiği esneme aşamasını eyleyerek modelin Jaccard benzerliğini otonom ezmesini bizzat garanti eder.</li>
+<li>Çıktı değerlerini 0 ile 1 arasına sıkıştırarak bir olasılık skoru üreten Lojistik Sigmoid fonksiyonu gibi Model marj ihlallerine (hata payına) karşı aşırı tahammülsüzleşir, marjı daraltır, Hard Margin'e yaklaşır ve eğitim verisini otonom ezberleyerek K-Means kümelerinin ağırlık merkezlerini Otokodlayıcı darboğazlarında dondurur.</li>
+<li>Veri setindeki değişkenler arası korelasyon etkisini ortadan kaldırarak uzaklığı normalize eden ve birim matris durumunda Öklid'e eşit olan Mahalanobis Distance (Mahalanobis Mesafesi) metriğini kullanarak Karar Ağaçlarındaki Entropiyi maksimize eden ve Yüksek Yanlılık Düşük Varyans yaratan Markov Düğüm Geçiş Matrisi oluşturur.</li>
+<li>Ağın ham çıktılarını üstel olarak oranlayarak normalize edilmiş olasılıklara dönüştüren Softmax aktivasyonuyla L1 düzenlileştirmesini kullanarak gradyan kaybolmasını tetiklediğini ve Jacobian determinantını negatiflere çekerek modeli tamamen rastgele ormanlara kalıcı böldüğünü savunur ve modelin Karesel Hatasını doğrudan sıfıra otonom bizzat çeker.</li>
+</ol></div>
+
+<div class="q"><p>46. Sınıflandırma problemlerinde Aşırı Öğrenmeyi (Overfitting) tespit etmek için kullanılan ROC Eğrisi Analizinde, modelin Eğitim Setindeki (Training) AUC (Alan) değeri 0.99 çıkarken, hiç görmediği Doğrulama (Validation) Setindeki AUC değerinin 0.60 çıkması model hakkında hangi kesin yargıya varmamızı sağlar?</p>
+<ol>
+<li>Modelin aktivasyon fonksiyonlarını bütünüyle doğrusal denklemlere indirgeyip performansı bozması nedeniyle Kategorik çıktıları stabilize etmek için kullanılan L2 düzenlileştirmesi kuralı işletilmiş ve Markov zincirlerine bağlanarak AUC'nin eksponansiyel büyümesi sağlanmış, model hatasız şekilde optimuma oturmuştur.</li>
+<li>Hessian matrisinin her zaman birim matrise eşit çıkarak modelin gradyanlarını doğrudan iptal etmesi nedeniyle Otokodlayıcıların gizli katmanlarını optimize etmek için uygulanan Kullback-Leibler (KL) Iraksamasını K-Means merkezleri üzerinden bizzat maksimize ederek ağın eğitim sırasında hiç hata yapmadığını ve ezberden kaçtığını kesinleştirir.</li>
+<li>Eğitim verisindeki tüm detayları, gürültüyü (noise) ve özel durumları kusursuzca ezberlemiş (Yüksek Eğitim Başarısı), ancak genelleme yeteneğini tamamen kaybettiği için yeni verilerde neredeyse rastgele tahmine (AUC=0.5'e yakın) düşmüştür; bu durum "Overfitting"in (Aşırı Ezberleme) en klasik ve en tehlikeli istatistiksel kanıtıdır.</li>
+<li>İç içe geçmiş ve birbirine bağlı fonksiyonların türevlerinin, dıştan içe (çıktıdan girdiye) doğru sırayla hesaplanıp birbiriyle çarpılmasını sağlayan Kalkülüs'teki "Zincir Kuralı" (Chain Rule) işletilerek gradyanlar elde edildiğinden model "Underfitting" (Eksik Öğrenme) bölgesine kaymış ve eğitim verisini dahi öğrenmekten aciz kalmıştır.</li>
+<li>Optimizasyon sırasında öğrenme oranını sonsuza büyüterek kayıp fonksiyonunu sürekli ıraksatması nedeniyle Sınıflar arasındaki marj ihlallerini destek vektörlerinin Kosinüs Benzerliği açısına otonom kalıcı bizzat doğrudan büken fonksiyon kuralı işletilmiş ve model hem eğitim hem test verisinde mükemmel denge (Bias-Variance Tradeoff) sağlamıştır.</li>
+</ol></div>
+
+<div class="q"><p>47. Bilgisayarlı Görüde (CNN) boyut küçültme işlemi yapan Pooling (Havuzlama) katmanlarından Max-Pooling işleminin, Average-Pooling'e (Ortalama Havuzlama) kıyasla ağın özellik haritaları üzerinde matematiksel olarak korumaya çalıştığı en önemli (agresif) özellik nedir?</p>
+<ol>
+<li>Ağın çıktı katmanına ortalamayı tahmin eden nöronun yanına varyansı tahmin eden ikinci bir nöron eklenir ve Girdi uzayını boyutsuzlaştırarak PCA ile elde edilen özvektörlerin etiket frekanslarına doğrudan bölünmesi ve varyansı tamamen bizzat otonom silmesi sağlanarak model pürüzsüzleştirilir.</li>
+<li>Uzamsal boyutu (genişlik x yükseklik) hiç değiştirmeden, sadece piksellerin farklı kanallarındaki (depth) değerlerini Veri setindeki tüm özelliklerin boyutsuzlaştırılarak tek bir PCA özvektörü üzerinde kosinüs benzerliğinin rastgele kaymasından koruyarak görüntüyü tamamen tek bir renk paletine eşitleyen doğrusal bir bloktur.</li>
+<li>Görüntünün çözünürlüğünü eksponansiyel artırarak ağın parametre sayısını sonsuza çıkaran ve gradyanları yok eden Algoritmanın adım büyüklüğünün (learning rate) iterasyonlar ilerledikçe hızla artmasına dayanan renk değişmezliği kuralını işleterek arka plan gürültüsünü (background noise) tamamen öne çıkaran pikseller seçer.</li>
+<li>Sadece merkezdeki pikselleri koruyup kenarlardaki tüm veriyi L2 normu üzerinden kalıcı olarak sıfırlayarak ağın Optimize edilecek olan kayıp fonksiyonunu dışbükey (strictly convex) geometriye çekme değişmezliğinin eksponansiyel patlamasını sağlayan ve sadece karanlık (düşük değerli) pikselleri seçen bir ağ örgüsüdür.</li>
+<li>Average-Pooling tüm piksellerin ortalamasını alarak keskin özellikleri yumuşatıp (blur) bulanıklaştırırken, Max-Pooling sadece o bölgedeki en yüksek (en güçlü/en parlak) aktivasyon değerini seçtiği için nesnenin en kritik ve belirgin hatlarını (kenar, köşe, doku gibi) kaybetmeden agresifçe korur ve öne çıkarır.</li>
+</ol></div>
+
+<div class="q"><p>48. Apriori algoritmasında kural türetimi (Rule Generation) aşamasında, Sık Öğe Kümelerinden (Frequent Itemsets) çıkarılan if-then kurallarının geçerliliğini test etmek için "Support" değeri tek başına yetmez ve "Confidence" (Güven) değerine bakılır. Confidence metriği \( \frac{Support(X \cup Y)}{Support(X)} \) formülüne göre aslında hangi klasik istatistik kavramını temsil eder?</p>
+<ol>
+<li>Ajanın ortamdaki durumlar arası geçiş olasılıklarını ve anlık ödüllerini tutan, Epsilon-Açgözlü politika ile çalışan Bellman Matrisindeki L2 düzenlileştirme katsayısının sabit bir türev kuralı üzerinden sıfırlanmasını temsil eden Markov Zinciri (Markov Chain) olasılığıdır ve sürekli güncellenir.</li>
+<li>X öğelerinin sepette bulunduğu BİLİNDİĞİNDE (koşul sağlandığında), Y öğelerinin de o sepette bulunma ihtimalini temsil eden klasik Bayes "Koşullu Olasılık" (Conditional Probability - \(P(Y|X)\)) kavramının veri madenciliği literatüründeki doğrudan ve birebir matematiksel karşılığıdır.</li>
+<li>Milyonlarca parametresi olan derin ağlarda Hessian matrisinin hesaplanmasının imkansız olması nedeniyle aktivasyonları Lojistik Regresyon üzerinden doğrusal olarak bozarak entropiyi sıfırlayan Karesel Hata formülü zincirinin ürettiği Varyans (Variance) sapmasıdır ve Jaccard katsayısına denktir.</li>
+<li>Model marj ihlallerine (hata payına) karşı aşırı tahammülsüzleşir, marjı daraltır, Hard Margin'e yaklaşır ve eğitim verisini ezberlediği için aşırı öğrenme (overfitting) riskini eksponansiyel patlatan gradyanları işleme sokup eşitleyen Pearson Korelasyonu (Pearson Correlation) katsayısıdır.</li>
+<li>Tüm sınıflara ait çıkış değerlerini bağımsız olarak [-1, +1] aralığına öteler ve vektörün L1 normunu özellik uzayının medyanına eşitleyerek Otokodlayıcı darboğazındaki varyansı otonom sıfırlayıp Karesel Hatayı karar ağaçlarına kökten bağlayan Z-Skoru (Standard Score) eğrisidir.</li>
+</ol></div>
+
+<div class="q"><p>49. Çok Sınıflı (Multiclass) ve Çok Etiketli (Multilabel) sınıflandırma problemleri, çıktı (output) mimarisi açısından farklıdır. Görüntüdeki nesnenin (Kedi, Köpek, Araba) sadece BİRİNE ait olduğunu varsayan Çok Sınıflı ağlarda Softmax kullanılırken, aynı görüntüde (Kedi VE Araba) birden çok etiketin aynı anda doğru olabildiği Çok Etiketli ağların son katmanında Neden "Sigmoid" aktivasyonu tercih edilir?</p>
+<ol>
+<li>Sigmoid fonksiyonunun sadece pozitif tam sayılarda tanımlı olup türevinin sabit bir tam sayı vermesi ve Markov karar süreçlerindeki indirim faktörünü kalıcı eksi değerlere eyleyerek ağın L1 cezasını sonsuza itmesi ve entropiyi sıfırlaması nedeniyle zorunlu kalındığı içindir.</li>
+<li>Girdi görüntüsündeki bir nesnenin konumu (örneğin sağa doğru) kaydırıldığında (translation), evrişim çıktısındaki o nesneye ait aktivasyonun da aynı miktarda kaymasıdır Ağın tüm çıktılarının karesini alarak dağılımı L2 normuna zorlayan ve eşitleyen Mutlak Değer işlemi kullanıldığı içindir.</li>
+<li>Softmax tüm sınıfların olasılıklarının toplamını "Zorunlu Olarak 1'e" eşitleyerek sınıfları birbirine rakip yapar (biri artarsa diğeri düşmek zorundadır); Sigmoid ise her bir sınıfın olasılığını "Diğerlerinden Tamamen Bağımsız Olarak" 0 ile 1 arasına çektiği için birden fazla sınıfın olasılığının aynı anda 0.90 olabilmesine izin verir.</li>
+<li>Doğrusal aktivasyonlar kullanıldığında modelin ağırlıklarının her iterasyonda negatif sonsuza ıraksaması ve Otokodlayıcı darboğaz katmanlarındaki varyansı iptal ederek ağı köreltmesi sonucunda K-Means algoritmalarının merkezlerine olan Kosinüs benzerliğini eksi yönlere büktüğü için tercih edilir.</li>
+<li>Sınıf içi varyansı minimize ederken sınıflar arası mesafeyi maksimize eden Fisher Ayrım Analizi ile Z-skoru üzerinden normalize edilen ve dağılımı rastgeleliklere bölen Hinge Kaybına K-Means merkezlerini otonom dahil edip Jaccard uzaklığını eksponansiyel şekilde doğrudan sildiği için Sigmoid kullanılır.</li>
+</ol></div>
+
+<div class="q"><p>50. Yapay Sinir Ağlarında Eğitim (Training) işlemi sürerken Öğrenme Oranı (Learning Rate - $\alpha$) parametresinin ÇOK YÜKSEK (Örn: $\alpha=10.0$) seçilmesi durumunda, Hata Fonksiyonunun (Loss) grafiğinde iterasyonlar boyunca matematiksel olarak nasıl bir felaket gözlemlenir?</p>
+<ol>
+<li>Algoritma sadece eğitim hatasını düşürürken test hatasını sabit bir asimptotik sınırda tutmayı başarır ve SVM marj ihlallerini maksimize ederek destek vektörlerini otonom bir biçimde tamamen silip grafiği düz, sıfır hatalı mükemmel bir yatay çizgiye kalıcı bizzat döndürür.</li>
+<li>Modelin ağırlık güncellemeleri durur ve algoritma birinci iterasyonda hemen global minimuma yakınsayarak Karar Ağaçlarındaki Gini safsızlık skorunu otonom sıfırlayıp boyutları doğrudan iptal eder ve kayıp fonksiyonunu eksi sonsuz değerine çekerek grafiği matristen siler.</li>
+<li>Ağırlıklar her adımda merkeze yaklaşarak L2 düzenlileştirmesi gibi katsayıları sıfıra doğru büzer ve K-Means algoritmalarındaki ağırlık merkezlerini Jaccard benzerlik matrisiyle kökten parçalayarak Loss grafiğinde çok yavaş ama emin adımlarla sıfıra doğru pürüzsüz bir iniş eğrisi çizer.</li>
+<li>Kayıp fonksiyonu negatif değerlere düşerek modelin tüm parametrelerini birim matrise dönüştürür ve aktivasyon fonksiyonlarını ReLU'dan Tanh'a zorunlu çekerek varyansı sıfıra kesin indirgeyen bir çan eğrisi (Gaussian) oluşturarak optimizasyon eğrisini tamamen donuklaştırıp sabitler.</li>
+<li>Algoritmanın attığı devasa adımlar sebebiyle maliyet çukurunun dibi sürekli ıskalanır (overshooting), bu nedenle kayıp (Loss) değeri minimuma inmek yerine iterasyonlar boyunca zikzaklar çizerek yukarı doğru tırmanır ve eksponansiyel şekilde sonsuza (\(NaN\)) ıraksar (divergence).</li>
+</ol></div>
+
+</div>
+
+<div class="answer-key">
+    <h2 style="text-align: center;">CEVAP ANAHTARI</h2>
+    <table style="width:100%; font-size:7pt;">
+        <tr>
+            <td>1. C</td><td>11. C</td><td>21. B</td><td>31. C</td><td>41. D</td>
+        </tr>
+        <tr>
+            <td>2. D</td><td>12. D</td><td>22. B</td><td>32. C</td><td>42. A</td>
+        </tr>
+        <tr>
+            <td>3. B</td><td>13. C</td><td>23. C</td><td>33. C</td><td>43. A</td>
+        </tr>
+        <tr>
+            <td>4. B</td><td>14. C</td><td>24. C</td><td>34. C</td><td>44. A</td>
+        </tr>
+        <tr>
+            <td>5. B</td><td>15. D</td><td>25. C</td><td>35. C</td><td>45. A</td>
+        </tr>
+        <tr>
+            <td>6. C</td><td>16. C</td><td>26. B</td><td>36. B</td><td>46. C</td>
+        </tr>
+        <tr>
+            <td>7. C</td><td>17. C</td><td>27. B</td><td>37. C</td><td>47. E</td>
+        </tr>
+        <tr>
+            <td>8. C</td><td>18. C</td><td>28. D</td><td>38. A</td><td>48. B</td>
+        </tr>
+        <tr>
+            <td>9. C</td><td>19. C</td><td>29. D</td><td>39. A</td><td>49. C</td>
+        </tr>
+        <tr>
+            <td>10. D</td><td>20. B</td><td>30. C</td><td>40. C</td><td>50. E</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İleri Seviye Tasarım Kalıpları Uzmanlık Sınavı</title>
+<style>
+    @page { size: A4; margin: 10mm 15mm; }
+    body { font-family: 'Times New Roman', Times, serif; font-size: 8pt; color: #000; background: #fff; line-height: 1.2; margin: 0 auto; max-width: 180mm; padding: 0; }
+    h1 { font-size: 12pt; text-align: center; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1.5px solid #000; padding-bottom: 4px; }
+    .q-box { margin-bottom: 8px; text-align: justify; page-break-inside: avoid; }
+    .q-num { font-weight: bold; }
+    ol { list-style-type: upper-alpha; margin: 2px 0 2px 18px; padding: 0; }
+    li { margin-bottom: 2px; text-align: justify; }
+    .instruction { text-align: center; font-style: italic; margin-bottom: 10px; font-size: 8pt; }
+</style>
+</head>
+<body>
+
+<h1>İleri Seviye Tasarım Kalıpları Uzmanlık Sınavı</h1>
+<p class="instruction">Açıklama: Bu sınav GoF tarafından belirlenen 22 tasarım kalıbının derinlemesine anlaşılmasını ölçer. Tüm şıklar kavramsal olarak eşit detayda hazırlanmıştır. Lütfen en doğru seçeneği işaretleyiniz.</p>
+
+<div class="q-box"><span class="q-num">1.</span> Bir veritabanı bağlantı havuzunun (connection pool) sistemde sadece bir kez oluşturulması ve tüm modüllerin aynı havuz nesnesini kullanması istenmektedir. Bu senaryo için en uygun mimari çözüm hangisidir?
+<ol>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">2.</span> Aşağıdaki senaryolardan hangisi Singleton tasarım kalıbının temel felsefesine ve çözüm odaklı yapısına doğrudan uygun bir örnektir?
+<ol>
+<li>Seçilen belge türüne göre nesne yaratım işinin üst sınıf yerine alt sınıfların kurucu metotlarına bırakılması senaryosudur.</li>
+<li>Paylaşılan bir konfigürasyon dosyasının tek bir kopyasının tutulması ve her bileşenin buraya güvenle erişebilmesinin sağlanması senaryosudur.</li>
+<li>Farklı işletim sistemlerine özel ve birbiriyle uyumlu arayüz bileşeni ailelerinin tek bir merkezden topluca üretilmesi senaryosudur.</li>
+<li>Devasa bir canavarın sıfırdan yaratılmasının maliyetli olması nedeniyle bellekteki mevcut bir örneğinin kopyalanarak hızla çoğaltılması senaryosudur.</li>
+<li>Çok fazla özelliğe sahip bir bilgisayar kasasının, gereksiz kurucu parametreleri olmadan adım adım kontrollü sipariş edilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">3.</span> Çoklu iş parçacığı (multi-thread) ortamında çalışan bir loglama servisinin veri bütünlüğünü koruyabilmesi için aynı bellek adresini paylaşması gerekmektedir. Hangi kalıp uygulanmalıdır?
+<ol>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">4.</span> Aşağıdakilerden hangisi Singleton tasarım kalıbının yazılım mimarisindeki temel varoluş amacını (intent) açıklamaktadır?
+<ol>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">5.</span> Bir uygulamanın üst sınıfında (Creator) yer alan nesne yaratım işlevinin, "is-a" ilişkisi kurulan alt sınıflar (ConcreteCreators) tarafından ezilerek (override) kendi istedikleri tipte nesneler üretilmesi istenmektedir. Hangi kalıp uygundur?
+<ol>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">6.</span> Aşağıdaki senaryolardan hangisi Factory Method tasarım kalıbının uygulama alanına giren ve onunla çözülmesi gereken bir durumdur?
+<ol>
+<li>Seçilen belge türüne göre nesne yaratım işinin üst sınıf yerine alt sınıfların kurucu metotlarına bırakılması senaryosudur.</li>
+<li>Bir kahve siparişine alt sınıflar oluşturmadan dinamik olarak yeni özelliklerin sarılarak çalışma zamanında fiyatın artırılması senaryosudur.</li>
+<li>Bir ev sinema sistemindeki bileşenlerin karmaşık açılış sırasının, istemci için tek bir tuşun ardına gizlenerek basitleştirilmesi senaryosudur.</li>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+<li>Yüksek çözünürlüklü bir görselin, kullanıcı ekranda onu görüntülemek isteyene kadar belleğe yüklenmesinin ve oluşturulmasının ertelenmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-block">
+<div class="q-box"><span class="q-num">7.</span> İstemcinin (Client) yalnızca bir "Araba" arayüzü talep ettiği, ancak bu arabanın Sedan mı yoksa SUV mu olacağının çalışma zamanındaki koşullara göre ilgili alt fabrikalar tarafından karar verilmesi gereken durumda hangi kalıp uygulanmalıdır?
+<ol>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">8.</span> Factory Method tasarım kalıbının yazılım mimarisindeki birincil amacı (intent) aşağıdakilerden hangisinde en doğru şekilde belirtilmiştir?
+<ol>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">9.</span> Sistemin hem MacOS hem de Windows işletim sistemlerine aynı anda destek vermesi gerekmektedir. Bir pencere oluşturulduğunda içerisindeki butonların ve kaydırma çubuklarının kesinlikle aynı işletim sistemi ailesine ait olması (çapraz karışımın engellenmesi) hangi kalıpla sağlanır?
+<ol>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">10.</span> Aşağıdaki senaryolardan hangisi Abstract Factory tasarım kalıbının kullanılmasını zorunlu kılan bir gereksinimi ifade eder?
+<ol>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Metin editöründe yapılan kopyalama ve yapıştırma eylemlerinin birer bağımsız nesneye çevrilerek yığın üzerinde tutulması ve geri alınması senaryosudur.</li>
+<li>Bir borsa uygulamasında hisse fiyatı değiştiği anda, bu hisseyi takip eden tüm grafik modüllerinin anında uyarılması senaryosudur.</li>
+<li>Uçakların havada birbirleriyle doğrudan konuşmak yerine, tüm iniş ve kalkış izinlerini sadece kontrol kulesi üzerinden yürütmesi senaryosudur.</li>
+<li>Farklı işletim sistemlerine özel ve birbiriyle uyumlu arayüz bileşeni ailelerinin tek bir merkezden topluca üretilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">11.</span> "Birbiriyle ilişkili veya bağımlı nesne ailelerini, onların somut sınıflarını belirtmeden yaratmak için bir arayüz sağlar" tanımı hangi kalıba aittir?
+<ol>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">12.</span> Veritabanından karmaşık sorgularla getirilen, işlenmesi ve yaratılması ağır olan bir "Rapor" nesnesinin her istekte yeniden yaratılması yerine bellekteki halinden kopyalanarak (cloning) yeni bir kopyasının oluşturulması istenmektedir. Çözüm nedir?
+<ol>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">13.</span> Aşağıdaki durumlardan hangisi Prototype kalıbının işlevsel hedefine ve uygulanma mantığına doğrudan uymaktadır?
+<ol>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+<li>Otomat makinesine para atıldığında cihazın farklı davranması, ürün verildiğinde ise tamamen farklı otonom bir duruma geçmesi senaryosudur.</li>
+<li>E-ticaret platformunda müşterinin ödeme sırasında farklı yöntemlerden birini seçerek ödeme algoritmasını anlık ve dinamik olarak değiştirmesi senaryosudur.</li>
+<li>Bir hastanedeki tüm doktor sınıflarının kodlarına dokunulmadan, dışarıdan yeni bir vergi hesaplama operasyonunun tüm çalışanlara uygulanması senaryosudur.</li>
+<li>Devasa bir canavarın sıfırdan yaratılmasının maliyetli olması nedeniyle bellekteki mevcut bir örneğinin kopyalanarak hızla çoğaltılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">14.</span> Nesne klonlama (Deep Copy / Shallow Copy) stratejilerine dayanan yaratımsal tasarım kalıbı aşağıdakilerden hangisidir?
+<ol>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">15.</span> Bir "Sipariş" nesnesi oluşturulurken müşteri bilgisi, kargo adresi, fatura adresi, indirim kodu ve paketleme türü gibi 15 farklı opsiyonel parametrenin girilmesi gerekmektedir. İçiçe geçmiş kurucu (telescoping constructor) kirliliğini çözmek için hangi kalıp uygundur?
+<ol>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">16.</span> Builder tasarım kalıbının gerçek dünya modellemesine ve nesne yönelimli felsefesine en çok uyan senaryo hangisidir?
+<ol>
+<li>Bir veri çıkarma işleminin dosya açma adımlarının sabitlenerek, sadece veri ayrıştırma adımının alt sınıflar tarafından özelleştirilmesi senaryosudur.</li>
+<li>Karmaşık bir ağaç veri yapısı içerisindeki tüm düğümlerin dışarıdan yapısı bilinmeden, standart bir arayüzle sırayla güvenle dolaşılabilmesi senaryosudur.</li>
+<li>Çok fazla özelliğe sahip bir bilgisayar kasasının, gereksiz kurucu parametreleri olmadan adım adım kontrollü sipariş edilmesi senaryosudur.</li>
+<li>Paylaşılan bir konfigürasyon dosyasının tek bir kopyasının tutulması ve her bileşenin buraya güvenle erişebilmesinin sağlanması senaryosudur.</li>
+<li>Seçilen belge türüne göre nesne yaratım işinin üst sınıf yerine alt sınıfların kurucu metotlarına bırakılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">17.</span> "Director" ve "IBuilder" arayüzleri arasındaki orkestrasyonu (üretim sürecini temsilinden ayırmayı) sağlayan tasarım kalıbının temel amacı nedir?
+<ol>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">18.</span> Sisteme yeni entegre edilen kapalı kaynak kodlu bir ödeme kütüphanesinin sunduğu metot adları, bizim sistemimizin beklediği `IOdeme` arayüzündeki metot adlarıyla eşleşmemektedir. Bu kütüphaneyi kodları bozmadan sisteme nasıl dahil ederiz?
+<ol>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">19.</span> Aşağıdaki açıklamalardan hangisi Adapter kalıbının iş alanındaki kullanım nedenini doğru şekilde yansıtmaktadır?
+<ol>
+<li>Farklı işletim sistemlerine özel ve birbiriyle uyumlu arayüz bileşeni ailelerinin tek bir merkezden topluca üretilmesi senaryosudur.</li>
+<li>Devasa bir canavarın sıfırdan yaratılmasının maliyetli olması nedeniyle bellekteki mevcut bir örneğinin kopyalanarak hızla çoğaltılması senaryosudur.</li>
+<li>Çok fazla özelliğe sahip bir bilgisayar kasasının, gereksiz kurucu parametreleri olmadan adım adım kontrollü sipariş edilmesi senaryosudur.</li>
+<li>Yeni alınan XML tabanlı bir kütüphanenin, uygulamanın mevcut JSON arayüzüne kodlar bozulmadan uyumlu şekilde entegre edilmesi senaryosudur.</li>
+<li>Hem şekillerin hem de renklerin sürekli artarak çapraz kombinasyonlarda sınıf patlaması yaratmasını engellemek için ayrılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">20.</span> Önceden tasarlanmış sınıfların "Birlikte Çalışabilirlik" (Interoperability) sorunlarını sarmalama (Wrapping) tekniğiyle çözen yapısal kalıp hangisidir?
+<ol>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">21.</span> Bir kumanda (Remote) ve cihaz (Device) tasarımı yapılacaktır. Kumandalar Basit ve Gelişmiş olarak, cihazlar ise TV ve Radyo olarak sürekli yeni alt sınıflar üretmektedir. Kalıtımla yapılacak tasarımın M x N sınıf patlamasına yol açmasını engellemek için hangi kalıp seçilir?
+<ol>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">22.</span> Hangi senaryo, soyutlama ve uygulamayı (Abstraction and Implementation) iki bağımsız hiyerarşiye ayıran Bridge kalıbının yeteneklerini gösterir?
+<ol>
+<li>Dosya ve klasörlerin aynı arayüz altında toplanarak, kullanıcının bir dosyaya veya klasöre ayrım yapmaksızın komut verebilmesi senaryosudur.</li>
+<li>Hem şekillerin hem de renklerin sürekli artarak çapraz kombinasyonlarda sınıf patlaması yaratmasını engellemek için ayrılması senaryosudur.</li>
+<li>Bir kahve siparişine alt sınıflar oluşturmadan dinamik olarak yeni özelliklerin sarılarak çalışma zamanında fiyatın artırılması senaryosudur.</li>
+<li>Bir ev sinema sistemindeki bileşenlerin karmaşık açılış sırasının, istemci için tek bir tuşun ardına gizlenerek basitleştirilmesi senaryosudur.</li>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">23.</span> "Favor composition over inheritance" felsefesini en derinden uygulayarak, iki farklı eksende genişleyen sınıf hiyerarşileri arasına bir köprü (has-a ilişkisi) kuran yapısal kalıp hangisidir?
+<ol>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">24.</span> Parça-Bütün (Part-Whole) ilişkisine sahip veri hiyerarşilerinde, istemcinin (Client) yaprak bir nesne ile binlerce yaprak barındıran dal nesnesine tamamen aynı arayüzle müdahale edebilmesini sağlayan kalıp hangisidir?
+<ol>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">25.</span> Ağaç yapısı modellemesinde kullanılan Composite kalıbının gücünü en iyi yansıtan kullanım durumu aşağıdakilerden hangisidir?
+<ol>
+<li>Yüksek çözünürlüklü bir görselin, kullanıcı ekranda onu görüntülemek isteyene kadar belleğe yüklenmesinin ve oluşturulmasının ertelenmesi senaryosudur.</li>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Dosya ve klasörlerin aynı arayüz altında toplanarak, kullanıcının bir dosyaya veya klasöre ayrım yapmaksızın komut verebilmesi senaryosudur.</li>
+<li>Metin editöründe yapılan kopyalama ve yapıştırma eylemlerinin birer bağımsız nesneye çevrilerek yığın üzerinde tutulması ve geri alınması senaryosudur.</li>
+<li>Bir borsa uygulamasında hisse fiyatı değiştiği anda, bu hisseyi takip eden tüm grafik modüllerinin anında uyarılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">26.</span> Bir sistemde `Leaf` ve `Composite` nesnelerinin aynı `IComponent` arayüzünü uyguladığı ve `Composite` nesnelerinin içinde çocuk öğeler olarak yine `IComponent` referanslarını tuttuğu mimarinin amacı nedir?
+<ol>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">27.</span> Bir kahve dükkanı uygulamasında temel bir içeceğin üzerine alt sınıf hiyerarşisi oluşturmadan Süt, Şurup, Krema gibi özellikleri çalışma zamanında istenilen sırada ve sayıda ekleyerek fiyata yansıtmak için hangi kalıp uygundur?
+<ol>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-block">
+<div class="q-box"><span class="q-num">28.</span> Decorator kalıbının esneklik felsefesini yansıtan ve alt sınıf patlamasını önleyen temel senaryo aşağıdakilerden hangisidir?
+<ol>
+<li>Uçakların havada birbirleriyle doğrudan konuşmak yerine, tüm iniş ve kalkış izinlerini sadece kontrol kulesi üzerinden yürütmesi senaryosudur.</li>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+<li>Otomat makinesine para atıldığında cihazın farklı davranması, ürün verildiğinde ise tamamen farklı otonom bir duruma geçmesi senaryosudur.</li>
+<li>E-ticaret platformunda müşterinin ödeme sırasında farklı yöntemlerden birini seçerek ödeme algoritmasını anlık ve dinamik olarak değiştirmesi senaryosudur.</li>
+<li>Bir kahve siparişine alt sınıflar oluşturmadan dinamik olarak yeni özelliklerin sarılarak çalışma zamanında fiyatın artırılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">29.</span> Sınıfın orijinal koduna dokunmadan (OCP'ye uyarak), sınıfın sahip olduğu bir arayüzü aynı anda hem uygulayıp (implement) hem de içinde sarmalayan (composition) matruşka benzeri kalıbın amacı nedir?
+<ol>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">30.</span> Çok sayıda sınıftan oluşan ve kendi içinde karmaşık kuralları olan bir kütüphanenin, istemci taraftaki karmaşayı önlemek için tüm işlevlerini tek ve kolay anlaşılır bir arayüz arkasına gizlemesi istenmektedir. Bu kalıp hangisidir?
+<ol>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">31.</span> Aşağıdaki senaryolardan hangisi Facade kalıbının uygulanmasını gerektiren kompleks sistem izolasyonunu örneklendirmektedir?
+<ol>
+<li>Bir ev sinema sistemindeki bileşenlerin karmaşık açılış sırasının, istemci için tek bir tuşun ardına gizlenerek basitleştirilmesi senaryosudur.</li>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+<li>Yüksek çözünürlüklü bir görselin, kullanıcı ekranda onu görüntülemek isteyene kadar belleğe yüklenmesinin ve oluşturulmasının ertelenmesi senaryosudur.</li>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Metin editöründe yapılan kopyalama ve yapıştırma eylemlerinin birer bağımsız nesneye çevrilerek yığın üzerinde tutulması ve geri alınması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">32.</span> Alt sistem sınıflarının hiçbir şekilde bilmediği, sadece istemcilere tek yönlü ve sarmalayıcı bir "ön yüz" sunarak kütüphane bağımlılıklarını azaltan tasarım deseni aşağıdakilerden hangisidir?
+<ol>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">33.</span> Oyundaki bir orman sahnesinde 1 milyon ağaç çizdirilecektir. Her ağacın modeli ve rengi aynı, sadece haritadaki X ve Y koordinatları farklıdır. Bellek yetersizliği (Out of Memory) riskini önlemek için hangi kalıp uygulanmalıdır?
+<ol>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">34.</span> Flyweight kalıbının nesnelerin "Intrinsic" (içsel) ve "Extrinsic" (dışsal) durumlarını ayırma stratejisini en iyi anlatan durum hangisidir?
+<ol>
+<li>Bir borsa uygulamasında hisse fiyatı değiştiği anda, bu hisseyi takip eden tüm grafik modüllerinin anında uyarılması senaryosudur.</li>
+<li>Uçakların havada birbirleriyle doğrudan konuşmak yerine, tüm iniş ve kalkış izinlerini sadece kontrol kulesi üzerinden yürütmesi senaryosudur.</li>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+<li>Otomat makinesine para atıldığında cihazın farklı davranması, ürün verildiğinde ise tamamen farklı otonom bir duruma geçmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">35.</span> Milyonlarca nesne yaratımından kaçınmak için bir "Fabrika" (Factory) havuzundan nesnelerin ortak şablonlarının paylaşıldığı, farklı değerlerin metoda parametre olarak geçildiği kalıp nedir?
+<ol>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">36.</span> Ağır bir resim dosyasının (Örn: 50MB) veritabanından çekilmesi uzun sürmektedir. Uygulama açılırken bu nesnenin hemen yaratılması istenmemekte, sadece kullanıcı resmi görmek istediğinde yaratılması (Lazy Loading) için araya konulan yapısal kalıp hangisidir?
+<ol>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">37.</span> Asıl nesne ile tamamen aynı arayüzü (Interface) uygulayarak, istemciye asıl nesneyle konuşuyormuş hissi veren ancak arka planda geciktirme veya güvenlik kontrolleri yapan kalıp senaryosu hangisidir?
+<ol>
+<li>E-ticaret platformunda müşterinin ödeme sırasında farklı yöntemlerden birini seçerek ödeme algoritmasını anlık ve dinamik olarak değiştirmesi senaryosudur.</li>
+<li>Yüksek çözünürlüklü bir görselin, kullanıcı ekranda onu görüntülemek isteyene kadar belleğe yüklenmesinin ve oluşturulmasının ertelenmesi senaryosudur.</li>
+<li>Bir hastanedeki tüm doktor sınıflarının kodlarına dokunulmadan, dışarıdan yeni bir vergi hesaplama operasyonunun tüm çalışanlara uygulanması senaryosudur.</li>
+<li>Bir veri çıkarma işleminin dosya açma adımlarının sabitlenerek, sadece veri ayrıştırma adımının alt sınıflar tarafından özelleştirilmesi senaryosudur.</li>
+<li>Karmaşık bir ağaç veri yapısı içerisindeki tüm düğümlerin dışarıdan yapısı bilinmeden, standart bir arayüzle sırayla güvenle dolaşılabilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">38.</span> İstemci ile asıl nesne arasına bir "Vekil" koyarak, asıl nesnenin metotlarına giden çağrıları yakalayıp ek yetkilendirme veya önbellekleme (caching) imkanı sunan kalıp hangisidir?
+<ol>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">39.</span> Bir destek talebi önce 1. Seviye asistana gelir, eğer o çözemezse otomatik olarak 2. Seviye uzmana, o da çözemezse 3. Seviye müdüre fırlatılır. Gönderici kimin çözeceğini bilmez. Bu bağımlılık koparıcı kalıp hangisidir?
+<ol>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">40.</span> Her bir düğümün hem isteği işleyebilme (handle) yeteneğine sahip olduğu hem de içeresinde "bir sonraki" (next) düğümün referansını tuttuğu esnek akış senaryosu aşağıdakilerden hangisidir?
+<ol>
+<li>Paylaşılan bir konfigürasyon dosyasının tek bir kopyasının tutulması ve her bileşenin buraya güvenle erişebilmesinin sağlanması senaryosudur.</li>
+<li>Seçilen belge türüne göre nesne yaratım işinin üst sınıf yerine alt sınıfların kurucu metotlarına bırakılması senaryosudur.</li>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Farklı işletim sistemlerine özel ve birbiriyle uyumlu arayüz bileşeni ailelerinin tek bir merkezden topluca üretilmesi senaryosudur.</li>
+<li>Devasa bir canavarın sıfırdan yaratılmasının maliyetli olması nedeniyle bellekteki mevcut bir örneğinin kopyalanarak hızla çoğaltılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">41.</span> Sıkı bağlaşımları kırmak amacıyla, bir eylemin alıcısıyla (receiver) beraber tek bir bağımsız nesneye (execute metodu olan) dönüştürüldüğü ve böylece zamanlamanın/sıraya almanın sağlandığı kalıp nedir?
+<ol>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">42.</span> Invoker (Tetikleyici) nesnesinin alıcıyı (Receiver) bilmeden işlemleri kuyruğa atmasını (Queue) veya geri almasını (Undo/Redo) sağlayan Command kalıbının senaryosu hangisidir?
+<ol>
+<li>Çok fazla özelliğe sahip bir bilgisayar kasasının, gereksiz kurucu parametreleri olmadan adım adım kontrollü sipariş edilmesi senaryosudur.</li>
+<li>Metin editöründe yapılan kopyalama ve yapıştırma eylemlerinin birer bağımsız nesneye çevrilerek yığın üzerinde tutulması ve geri alınması senaryosudur.</li>
+<li>Yeni alınan XML tabanlı bir kütüphanenin, uygulamanın mevcut JSON arayüzüne kodlar bozulmadan uyumlu şekilde entegre edilmesi senaryosudur.</li>
+<li>Hem şekillerin hem de renklerin sürekli artarak çapraz kombinasyonlarda sınıf patlaması yaratmasını engellemek için ayrılması senaryosudur.</li>
+<li>Dosya ve klasörlerin aynı arayüz altında toplanarak, kullanıcının bir dosyaya veya klasöre ayrım yapmaksızın komut verebilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">43.</span> İstemci metot çağrılarını parametreleriyle birlikte kapsülleyerek sıradan bir fonksiyon çağrısını "Nesneye" çeviren davranışsal kalıp aşağıdakilerden hangisidir?
+<ol>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">44.</span> Bir listenin veya ağacın içindeki veri formatı (Array, Linked List vb.) ne olursa olsun, istemcinin dışarıdan sadece `next()` ve `hasNext()` kullanarak elemanlar üzerinde standart gezinebildiği kalıp hangisidir?
+<ol>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">45.</span> Aşağıdakilerden hangisi Iterator (Yineleyici) tasarım kalıbının koleksiyonları dış dünyadan izole eden kullanım amacına örnek bir senaryodur?
+<ol>
+<li>Bir kahve siparişine alt sınıflar oluşturmadan dinamik olarak yeni özelliklerin sarılarak çalışma zamanında fiyatın artırılması senaryosudur.</li>
+<li>Bir ev sinema sistemindeki bileşenlerin karmaşık açılış sırasının, istemci için tek bir tuşun ardına gizlenerek basitleştirilmesi senaryosudur.</li>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+<li>Karmaşık bir ağaç veri yapısı içerisindeki tüm düğümlerin dışarıdan yapısı bilinmeden, standart bir arayüzle sırayla güvenle dolaşılabilmesi senaryosudur.</li>
+<li>Yüksek çözünürlüklü bir görselin, kullanıcı ekranda onu görüntülemek isteyene kadar belleğe yüklenmesinin ve oluşturulmasının ertelenmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">46.</span> Bir sistemdeki nesnelerin (Örn: Doktor, Vezne, Laboratuvar) birbirini doğrudan tanıması ve metodlarını çağırması korkunç bir N x N karmaşası (Spaghetti Code) yaratır. Bu sıkı bağı kırıp, tüm iletişimi tek merkeze toplayan kalıp hangisidir?
+<ol>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">47.</span> Nesnelerin birbirlerine doğrudan referans vermek yerine sadece "Arabulucu" nesneyi bildiği ve mesajları ona ilettiği (Yıldız Topolojisi) kullanım senaryosu hangisidir?
+<ol>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Metin editöründe yapılan kopyalama ve yapıştırma eylemlerinin birer bağımsız nesneye çevrilerek yığın üzerinde tutulması ve geri alınması senaryosudur.</li>
+<li>Uçakların havada birbirleriyle doğrudan konuşmak yerine, tüm iniş ve kalkış izinlerini sadece kontrol kulesi üzerinden yürütmesi senaryosudur.</li>
+<li>Bir borsa uygulamasında hisse fiyatı değiştiği anda, bu hisseyi takip eden tüm grafik modüllerinin anında uyarılması senaryosudur.</li>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-block">
+<div class="q-box"><span class="q-num">48.</span> Nesnenin private özelliklerini dışarıya (public) açmadan (Kapsüllemeyi bozmadan), mevcut anlık durumunun (state) kopyalanıp bir yığın (history) üzerinde tutulmasını ve gerektiğinde geri yüklenmesini (Rollback) sağlayan kalıp hangisidir?
+<ol>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">49.</span> Originator (Üretici), Memento (Hatıra) ve Caretaker (Bakıcı) nesneleri kullanılarak undo işlemlerinin yönetildiği senaryo hangisidir?
+<ol>
+<li>Otomat makinesine para atıldığında cihazın farklı davranması, ürün verildiğinde ise tamamen farklı otonom bir duruma geçmesi senaryosudur.</li>
+<li>E-ticaret platformunda müşterinin ödeme sırasında farklı yöntemlerden birini seçerek ödeme algoritmasını anlık ve dinamik olarak değiştirmesi senaryosudur.</li>
+<li>Bir hastanedeki tüm doktor sınıflarının kodlarına dokunulmadan, dışarıdan yeni bir vergi hesaplama operasyonunun tüm çalışanlara uygulanması senaryosudur.</li>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+<li>Bir veri çıkarma işleminin dosya açma adımlarının sabitlenerek, sadece veri ayrıştırma adımının alt sınıflar tarafından özelleştirilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">50.</span> Bir nesnenin durumunda değişiklik olduğunda (Örn: Veritabanında ürün fiyatı değiştiğinde), bu nesneye abone olan diğer tüm nesnelere (Dinleyiciler) anında ve otomatik bildirim gönderilmesini sağlayan kalıp hangisidir?
+<ol>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">51.</span> Publisher (Yayıncı) sınıfının, Subscriber (Abone) arayüzünü uygulayan nesneleri bir Listede tutarak, "kimin dinlediğini bilmeden" haber (broadcast) yaydığı olay güdümlü senaryo hangisidir?
+<ol>
+<li>Paylaşılan bir konfigürasyon dosyasının tek bir kopyasının tutulması ve her bileşenin buraya güvenle erişebilmesinin sağlanması senaryosudur.</li>
+<li>Seçilen belge türüne göre nesne yaratım işinin üst sınıf yerine alt sınıfların kurucu metotlarına bırakılması senaryosudur.</li>
+<li>Farklı işletim sistemlerine özel ve birbiriyle uyumlu arayüz bileşeni ailelerinin tek bir merkezden topluca üretilmesi senaryosudur.</li>
+<li>Devasa bir canavarın sıfırdan yaratılmasının maliyetli olması nedeniyle bellekteki mevcut bir örneğinin kopyalanarak hızla çoğaltılması senaryosudur.</li>
+<li>Bir borsa uygulamasında hisse fiyatı değiştiği anda, bu hisseyi takip eden tüm grafik modüllerinin anında uyarılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">52.</span> Bir nesnenin içinde bulunduğu duruma (Status) göre davranışının tamamen değiştiği, ancak bu davranış değişimlerinin uzun `if-else` veya `switch-case` blokları yerine durum nesnelerine (State Objects) delege edildiği kalıp hangisidir?
+<ol>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">53.</span> İstemcinin durumu veya geçişleri bilmediği, nesnenin kendi iç kurallarıyla bir durumdan diğerine "otonom" olarak geçtiği senaryo aşağıdakilerden hangisidir?
+<ol>
+<li>Çok fazla özelliğe sahip bir bilgisayar kasasının, gereksiz kurucu parametreleri olmadan adım adım kontrollü sipariş edilmesi senaryosudur.</li>
+<li>Yeni alınan XML tabanlı bir kütüphanenin, uygulamanın mevcut JSON arayüzüne kodlar bozulmadan uyumlu şekilde entegre edilmesi senaryosudur.</li>
+<li>Otomat makinesine para atıldığında cihazın farklı davranması, ürün verildiğinde ise tamamen farklı otonom bir duruma geçmesi senaryosudur.</li>
+<li>Hem şekillerin hem de renklerin sürekli artarak çapraz kombinasyonlarda sınıf patlaması yaratmasını engellemek için ayrılması senaryosudur.</li>
+<li>Dosya ve klasörlerin aynı arayüz altında toplanarak, kullanıcının bir dosyaya veya klasöre ayrım yapmaksızın komut verebilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">54.</span> Aynı problemi çözmek için farklı algoritmaların (Örn: Çeşitli sıralama algoritmaları veya ödeme tipleri) yazılabildiği durumlarda, bu algoritmaları çalışma zamanında (run-time) birbirinin yerine geçebilecek şekilde tasarlayan kalıp hangisidir?
+<ol>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">55.</span> İstemcinin (Client) kullanmak istediği algoritmayı seçerek, Bağlam (Context) nesnesine arayüz üzerinden enjekte ettiği (Dependency Injection) senaryo hangisidir?
+<ol>
+<li>Bir kahve siparişine alt sınıflar oluşturmadan dinamik olarak yeni özelliklerin sarılarak çalışma zamanında fiyatın artırılması senaryosudur.</li>
+<li>Bir ev sinema sistemindeki bileşenlerin karmaşık açılış sırasının, istemci için tek bir tuşun ardına gizlenerek basitleştirilmesi senaryosudur.</li>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+<li>E-ticaret platformunda müşterinin ödeme sırasında farklı yöntemlerden birini seçerek ödeme algoritmasını anlık ve dinamik olarak değiştirmesi senaryosudur.</li>
+<li>Yüksek çözünürlüklü bir görselin, kullanıcı ekranda onu görüntülemek isteyene kadar belleğe yüklenmesinin ve oluşturulmasının ertelenmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">56.</span> Sınıfların kaynak kodlarına hiç dokunmadan (Open/Closed Prensibine tam uyum), birbirlerinden farklı tiplerdeki nesne koleksiyonları üzerinde yeni işlemler ve operasyonlar tanımlanmasını sağlayan kalıp hangisidir?
+<ol>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">57.</span> "Double Dispatch" (Çift Yönlendirme) tekniğini kullanarak, nesnenin önce gelen Ziyaretçiyi kabul etmesi (accept), ardından kendi tipini bildirerek ona özgü işlemi çalıştırması (visit) hangi senaryoda görülür?
+<ol>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Bir hastanedeki tüm doktor sınıflarının kodlarına dokunulmadan, dışarıdan yeni bir vergi hesaplama operasyonunun tüm çalışanlara uygulanması senaryosudur.</li>
+<li>Metin editöründe yapılan kopyalama ve yapıştırma eylemlerinin birer bağımsız nesneye çevrilerek yığın üzerinde tutulması ve geri alınması senaryosudur.</li>
+<li>Uçakların havada birbirleriyle doğrudan konuşmak yerine, tüm iniş ve kalkış izinlerini sadece kontrol kulesi üzerinden yürütmesi senaryosudur.</li>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">58.</span> Bir algoritmanın değişmez iskeletinin (Skeleton) soyut bir üst sınıfta final bir metot olarak tanımlanıp, bazı özel adımların içinin doldurulmasının (override) alt sınıflara bırakıldığı kalıp hangisidir?
+<ol>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">59.</span> "Hollywood Prensibi: Bizi arama, biz seni çağırırız" mantığıyla, üst sınıfın algoritma akışını kontrol ettiği ancak spesifik işleri alt sınıfa delege ettiği senaryo hangisidir?
+<ol>
+<li>Bir veri çıkarma işleminin dosya açma adımlarının sabitlenerek, sadece veri ayrıştırma adımının alt sınıflar tarafından özelleştirilmesi senaryosudur.</li>
+<li>Karmaşık bir ağaç veri yapısı içerisindeki tüm düğümlerin dışarıdan yapısı bilinmeden, standart bir arayüzle sırayla güvenle dolaşılabilmesi senaryosudur.</li>
+<li>Paylaşılan bir konfigürasyon dosyasının tek bir kopyasının tutulması ve her bileşenin buraya güvenle erişebilmesinin sağlanması senaryosudur.</li>
+<li>Seçilen belge türüne göre nesne yaratım işinin üst sınıf yerine alt sınıfların kurucu metotlarına bırakılması senaryosudur.</li>
+<li>Farklı işletim sistemlerine özel ve birbiriyle uyumlu arayüz bileşeni ailelerinin tek bir merkezden topluca üretilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">60.</span> Koleksiyonun veya listenin iç yapısı (Array, Tree, Graph vb.) ne olursa olsun, istemcinin (Client) dışarıdan sadece `next()` ve `hasNext()` gibi standart metotlarla elemanlarda güvenle dolaşabildiği kalıp nedir?
+<ol>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">61.</span> İstemcinin koleksiyonun kendi dizin yönetimiyle (index tracking) uğraşmak yerine veri yapısı üzerinde standart ve güvenli bir tur atmasını (traversal) sağlayan senaryo hangisidir?
+<ol>
+<li>Devasa bir canavarın sıfırdan yaratılmasının maliyetli olması nedeniyle bellekteki mevcut bir örneğinin kopyalanarak hızla çoğaltılması senaryosudur.</li>
+<li>Karmaşık bir ağaç veri yapısı içerisindeki tüm düğümlerin dışarıdan yapısı bilinmeden, standart bir arayüzle sırayla güvenle dolaşılabilmesi senaryosudur.</li>
+<li>Çok fazla özelliğe sahip bir bilgisayar kasasının, gereksiz kurucu parametreleri olmadan adım adım kontrollü sipariş edilmesi senaryosudur.</li>
+<li>Yeni alınan XML tabanlı bir kütüphanenin, uygulamanın mevcut JSON arayüzüne kodlar bozulmadan uyumlu şekilde entegre edilmesi senaryosudur.</li>
+<li>Hem şekillerin hem de renklerin sürekli artarak çapraz kombinasyonlarda sınıf patlaması yaratmasını engellemek için ayrılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">62.</span> Geleneksel if-else bloklarında tip kontrolü (Type Code) yapılıyorsa ve yeni bir tip eklendiğinde mevcut kod değiştirilmek zorunda kalıyorsa (OCP ihlali), bu durumu çalışma zamanı esnekliği ile çözen kalıp nedir?
+<ol>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">63.</span> Bir "E-Ticaret Sepeti" için "Kredi Kartı", "Havale" veya "Kripto" gibi farklı ödeme sınıflarının yaratılıp sepet nesnesine aktarılması ve müşterinin isteğine göre geçiş yapılması durumu hangi kalıbın senaryosudur?
+<ol>
+<li>E-ticaret platformunda müşterinin ödeme sırasında farklı yöntemlerden birini seçerek ödeme algoritmasını anlık ve dinamik olarak değiştirmesi senaryosudur.</li>
+<li>Dosya ve klasörlerin aynı arayüz altında toplanarak, kullanıcının bir dosyaya veya klasöre ayrım yapmaksızın komut verebilmesi senaryosudur.</li>
+<li>Bir kahve siparişine alt sınıflar oluşturmadan dinamik olarak yeni özelliklerin sarılarak çalışma zamanında fiyatın artırılması senaryosudur.</li>
+<li>Bir ev sinema sistemindeki bileşenlerin karmaşık açılış sırasının, istemci için tek bir tuşun ardına gizlenerek basitleştirilmesi senaryosudur.</li>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">64.</span> Bir oyun uygulamasında "Karakter" nesnesinin silahı yoktur (Saldıramaz). Karakter "Kılıç" aldığında kılıcın, "Yay" aldığında yayın hasar formülünü kullanmalıdır. Bunu nesne silinmeden yöneten kalıp hangisidir?
+<ol>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">65.</span> Birden fazla ve birbiriyle uyumsuz kütüphanenin, uygulamanın kullandığı standart bir arayüze (Interface) uydurulması için her kütüphane için ayrı bir çevirici yazıldığı mimari hangisidir?
+<ol>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">66.</span> Sınıf hiyerarşisinde M x N sınıf patlamasını (Örn: 3 Şekil x 4 Renk = 12 Sınıf) engellemek için, Şekil ve Renk hiyerarşilerinin ayrılıp aralarında composition (has-a) bağı kurulan kalıp nedir?
+<ol>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">67.</span> Yaprak (Leaf) ve Düğüm (Node) nesnelerinin aynı temel arayüzü uygulayarak kullanıcının, bu ağaçtaki parçalara ve bütünlere birebir aynı metodlarla komut verebildiği kalıp senaryosu hangisidir?
+<ol>
+<li>Yüksek çözünürlüklü bir görselin, kullanıcı ekranda onu görüntülemek isteyene kadar belleğe yüklenmesinin ve oluşturulmasının ertelenmesi senaryosudur.</li>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Dosya ve klasörlerin aynı arayüz altında toplanarak, kullanıcının bir dosyaya veya klasöre ayrım yapmaksızın komut verebilmesi senaryosudur.</li>
+<li>Metin editöründe yapılan kopyalama ve yapıştırma eylemlerinin birer bağımsız nesneye çevrilerek yığın üzerinde tutulması ve geri alınması senaryosudur.</li>
+<li>Bir borsa uygulamasında hisse fiyatı değiştiği anda, bu hisseyi takip eden tüm grafik modüllerinin anında uyarılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">68.</span> Temel bir nesnenin (Örn: Espresso) özelliklerine çalışma zamanında yeni katmanlar (Örn: Süt, Karamel) sarmalayarak, kalıtım yerine esnek genişleme sağlayan kalıp hangisidir?
+<ol>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">69.</span> Çok karmaşık bir kütüphane veya alt sistem ağının kullanımını istemci (Client) için kolaylaştırmak amacıyla, önüne tek ve sade bir "ön yüz" sınıfı çekilen kalıp senaryosu hangisidir?
+<ol>
+<li>Uçakların havada birbirleriyle doğrudan konuşmak yerine, tüm iniş ve kalkış izinlerini sadece kontrol kulesi üzerinden yürütmesi senaryosudur.</li>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+<li>Bir ev sinema sistemindeki bileşenlerin karmaşık açılış sırasının, istemci için tek bir tuşun ardına gizlenerek basitleştirilmesi senaryosudur.</li>
+<li>Otomat makinesine para atıldığında cihazın farklı davranması, ürün verildiğinde ise tamamen farklı otonom bir duruma geçmesi senaryosudur.</li>
+<li>Bir hastanedeki tüm doktor sınıflarının kodlarına dokunulmadan, dışarıdan yeni bir vergi hesaplama operasyonunun tüm çalışanlara uygulanması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">70.</span> Nesne yaratım maliyeti yüzünden milyarlarca nesnenin (Örn: Oyundaki kurşunlar) ortak dış görünüş veya yapı verilerini tek bir fabrikada (Pool) tutarak RAM kilitlenmesini çözen kalıp nedir?
+<ol>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">71.</span> İstemci ile hedef nesne arasına giren, orijinal nesneyle tamamen aynı arayüzü uygulayıp, orijinal nesneye "erişimi" ve "yaratımı" kontrol eden kalıp hangisidir?
+<ol>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">72.</span> İsteğin bir dizi işleyici (Handler) nesnesi arasında sırayla dolaştırıldığı ve alıcının dinamik olarak seçildiği kalıbın uygulama senaryosu hangisidir?
+<ol>
+<li>Bir veri çıkarma işleminin dosya açma adımlarının sabitlenerek, sadece veri ayrıştırma adımının alt sınıflar tarafından özelleştirilmesi senaryosudur.</li>
+<li>Karmaşık bir ağaç veri yapısı içerisindeki tüm düğümlerin dışarıdan yapısı bilinmeden, standart bir arayüzle sırayla güvenle dolaşılabilmesi senaryosudur.</li>
+<li>Paylaşılan bir konfigürasyon dosyasının tek bir kopyasının tutulması ve her bileşenin buraya güvenle erişebilmesinin sağlanması senaryosudur.</li>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Seçilen belge türüne göre nesne yaratım işinin üst sınıf yerine alt sınıfların kurucu metotlarına bırakılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">73.</span> Metot çağrılarını, eylemi gerçekleştirecek parametrelerle beraber bağımsız "Nesnelere" dönüştürerek kuyruğa atan veya sırayla işlem yapılmasını sağlayan kalıp nedir?
+<ol>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">74.</span> Yayıncı (Publisher) sınıfında bir durum değişikliği olduğunda, kim oldukları bilinmeyen Abone (Subscriber) nesnelerinin tümüne aynı anda (broadcast) bildirim yapan kalıp senaryosu hangisidir?
+<ol>
+<li>Farklı işletim sistemlerine özel ve birbiriyle uyumlu arayüz bileşeni ailelerinin tek bir merkezden topluca üretilmesi senaryosudur.</li>
+<li>Bir borsa uygulamasında hisse fiyatı değiştiği anda, bu hisseyi takip eden tüm grafik modüllerinin anında uyarılması senaryosudur.</li>
+<li>Devasa bir canavarın sıfırdan yaratılmasının maliyetli olması nedeniyle bellekteki mevcut bir örneğinin kopyalanarak hızla çoğaltılması senaryosudur.</li>
+<li>Çok fazla özelliğe sahip bir bilgisayar kasasının, gereksiz kurucu parametreleri olmadan adım adım kontrollü sipariş edilmesi senaryosudur.</li>
+<li>Yeni alınan XML tabanlı bir kütüphanenin, uygulamanın mevcut JSON arayüzüne kodlar bozulmadan uyumlu şekilde entegre edilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">75.</span> Nesneler arası doğrudan M x N (Spaghetti) iletişimi kesip, tüm trafik yönlendirmesini tek bir "Merkezi Hub" (Arabulucu) sınıfın üzerine yükleyerek Loose Coupling sağlayan kalıp hangisidir?
+<ol>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">76.</span> Originator (Yaratıcı) nesnesinin iç değişkenlerini dış dünyaya açmadan, Caretaker (Bakıcı) sınıfının yönettiği bir veri yığınında (History) saklayan kalıp senaryosu hangisidir?
+<ol>
+<li>Hem şekillerin hem de renklerin sürekli artarak çapraz kombinasyonlarda sınıf patlaması yaratmasını engellemek için ayrılması senaryosudur.</li>
+<li>Dosya ve klasörlerin aynı arayüz altında toplanarak, kullanıcının bir dosyaya veya klasöre ayrım yapmaksızın komut verebilmesi senaryosudur.</li>
+<li>Bir kahve siparişine alt sınıflar oluşturmadan dinamik olarak yeni özelliklerin sarılarak çalışma zamanında fiyatın artırılması senaryosudur.</li>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+<li>Bir ev sinema sistemindeki bileşenlerin karmaşık açılış sırasının, istemci için tek bir tuşun ardına gizlenerek basitleştirilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">77.</span> Bir nesnenin durumu (State) değiştikçe (Örn: Boş -> Dolu -> Arızalı), nesnenin davranışının if-else zincirleri olmadan, tamamen yeni bir durum nesnesine otonom olarak bırakıldığı kalıp hangisidir?
+<ol>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">78.</span> Bir uygulamanın orijinal kod hiyerarşisine hiç dokunmadan (Open/Closed Prensibine tam uymak), dışarıdan "Ziyaretçi" sınıfları enjekte ederek "Double Dispatch" tekniğiyle yeni işlemler yaptıran senaryo nedir?
+<ol>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+<li>Yüksek çözünürlüklü bir görselin, kullanıcı ekranda onu görüntülemek isteyene kadar belleğe yüklenmesinin ve oluşturulmasının ertelenmesi senaryosudur.</li>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Bir hastanedeki tüm doktor sınıflarının kodlarına dokunulmadan, dışarıdan yeni bir vergi hesaplama operasyonunun tüm çalışanlara uygulanması senaryosudur.</li>
+<li>Metin editöründe yapılan kopyalama ve yapıştırma eylemlerinin birer bağımsız nesneye çevrilerek yığın üzerinde tutulması ve geri alınması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">79.</span> Birbiriyle uyumlu ürün ailelerinin (Örn: Windows Scrollbar & Windows Button vs Mac Scrollbar & Mac Button) üretiminin istemciden gizlendiği ve tek arayüzden yönetildiği kalıp hangisidir?
+<ol>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">80.</span> Hem karmaşık parametrelere sahip bir nesneyi oluştururken esneklik sağlayan hem de bu süreci Director (Yönetici) ve Builder (İnşacı) arayüzleriyle soyutlayan senaryo hangisidir?
+<ol>
+<li>Çok fazla özelliğe sahip bir bilgisayar kasasının, gereksiz kurucu parametreleri olmadan adım adım kontrollü sipariş edilmesi senaryosudur.</li>
+<li>Uçakların havada birbirleriyle doğrudan konuşmak yerine, tüm iniş ve kalkış izinlerini sadece kontrol kulesi üzerinden yürütmesi senaryosudur.</li>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+<li>Otomat makinesine para atıldığında cihazın farklı davranması, ürün verildiğinde ise tamamen farklı otonom bir duruma geçmesi senaryosudur.</li>
+<li>E-ticaret platformunda müşterinin ödeme sırasında farklı yöntemlerden birini seçerek ödeme algoritmasını anlık ve dinamik olarak değiştirmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-block">
+<div class="q-box"><span class="q-num">81.</span> İstemci kodun sadece Interface üzerinden işlem yaptığı, ancak gerçek üretimin ilgili Concrete (Somut) alt sınıflarca yürütüldüğü, tekil nesne üretim odaklı kalıp hangisidir?
+<ol>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">82.</span> Uygulamanın veritabanı sürücüsü veya sistem konfigürasyonu gibi kritik kaynakların yalnızca bir örneğinin var olmasını zorunlu kılan senaryo hangisidir?
+<ol>
+<li>Bir veri çıkarma işleminin dosya açma adımlarının sabitlenerek, sadece veri ayrıştırma adımının alt sınıflar tarafından özelleştirilmesi senaryosudur.</li>
+<li>Paylaşılan bir konfigürasyon dosyasının tek bir kopyasının tutulması ve her bileşenin buraya güvenle erişebilmesinin sağlanması senaryosudur.</li>
+<li>Karmaşık bir ağaç veri yapısı içerisindeki tüm düğümlerin dışarıdan yapısı bilinmeden, standart bir arayüzle sırayla güvenle dolaşılabilmesi senaryosudur.</li>
+<li>Seçilen belge türüne göre nesne yaratım işinin üst sınıf yerine alt sınıfların kurucu metotlarına bırakılması senaryosudur.</li>
+<li>Farklı işletim sistemlerine özel ve birbiriyle uyumlu arayüz bileşeni ailelerinin tek bir merkezden topluca üretilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">83.</span> Çok sayıda parametre alan `new` anahtar kelimesi ile yazılmış "telescopic constructor" kirliliğini tamamen önleyerek adım adım "fluent" kod sağlayan kalıp nedir?
+<ol>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">84.</span> İki eski kütüphanenin, değişen proje standartlarına ve yeni yazılmış Arayüzlere (Interface) uydurulması için yazılan sarmalayıcı sınıfların kullanım senaryosu hangisidir?
+<ol>
+<li>Devasa bir canavarın sıfırdan yaratılmasının maliyetli olması nedeniyle bellekteki mevcut bir örneğinin kopyalanarak hızla çoğaltılması senaryosudur.</li>
+<li>Çok fazla özelliğe sahip bir bilgisayar kasasının, gereksiz kurucu parametreleri olmadan adım adım kontrollü sipariş edilmesi senaryosudur.</li>
+<li>Yeni alınan XML tabanlı bir kütüphanenin, uygulamanın mevcut JSON arayüzüne kodlar bozulmadan uyumlu şekilde entegre edilmesi senaryosudur.</li>
+<li>Hem şekillerin hem de renklerin sürekli artarak çapraz kombinasyonlarda sınıf patlaması yaratmasını engellemek için ayrılması senaryosudur.</li>
+<li>Dosya ve klasörlerin aynı arayüz altında toplanarak, kullanıcının bir dosyaya veya klasöre ayrım yapmaksızın komut verebilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">85.</span> Uzak bağlantılar veya devasa nesneler için `Virtual Proxy` oluşturularak sistem performansını ve bellek yönetimi stabilitesini sağlayan kalıp hangisidir?
+<ol>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">86.</span> Kullanıcıların "Undo" (Geri Al) işlevini en temiz ve esnek şekilde kullanabilmeleri için GUI (Arayüz) eylemlerinin her birinin Queue yapısına atılmasını sağlayan senaryo hangisidir?
+<ol>
+<li>Bir kahve siparişine alt sınıflar oluşturmadan dinamik olarak yeni özelliklerin sarılarak çalışma zamanında fiyatın artırılması senaryosudur.</li>
+<li>Metin editöründe yapılan kopyalama ve yapıştırma eylemlerinin birer bağımsız nesneye çevrilerek yığın üzerinde tutulması ve geri alınması senaryosudur.</li>
+<li>Bir ev sinema sistemindeki bileşenlerin karmaşık açılış sırasının, istemci için tek bir tuşun ardına gizlenerek basitleştirilmesi senaryosudur.</li>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+<li>Yüksek çözünürlüklü bir görselin, kullanıcı ekranda onu görüntülemek isteyene kadar belleğe yüklenmesinin ve oluşturulmasının ertelenmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">87.</span> Bir sınıfın, iş mantığı içerisine doğrudan if-else doldurulmasını engelleyip, tüm kararları arayüz uygulayan Strategy nesnelerine devreden tasarım kalıbı aşağıdakilerden hangisidir?
+<ol>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">88.</span> Aynı metot imzasına sahip onlarca bileşenin karmaşık hiyerarşisini (Örn: Alt Klasörler ve Dosyalar) istemcinin hiç düşünmeden özyinelemeli çalıştırabildiği senaryo hangisidir?
+<ol>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Bir borsa uygulamasında hisse fiyatı değiştiği anda, bu hisseyi takip eden tüm grafik modüllerinin anında uyarılması senaryosudur.</li>
+<li>Dosya ve klasörlerin aynı arayüz altında toplanarak, kullanıcının bir dosyaya veya klasöre ayrım yapmaksızın komut verebilmesi senaryosudur.</li>
+<li>Uçakların havada birbirleriyle doğrudan konuşmak yerine, tüm iniş ve kalkış izinlerini sadece kontrol kulesi üzerinden yürütmesi senaryosudur.</li>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">89.</span> Üst sınıfın içerisindeki bazı metotların "abstract" bırakılıp, ana algoritmik yürütme sırasının kesinlikle değiştirilmediği (final metodlarla korunduğu) kalıp nedir?
+<ol>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">90.</span> Nesnenin iç durumu değiştiğinde (State) dışarıdan gelen metot çağrılarına tamamen zıt ve yeni tepkiler verebilmesini sağlayan, otonom davranış geçiş senaryosu hangisidir?
+<ol>
+<li>Otomat makinesine para atıldığında cihazın farklı davranması, ürün verildiğinde ise tamamen farklı otonom bir duruma geçmesi senaryosudur.</li>
+<li>E-ticaret platformunda müşterinin ödeme sırasında farklı yöntemlerden birini seçerek ödeme algoritmasını anlık ve dinamik olarak değiştirmesi senaryosudur.</li>
+<li>Bir hastanedeki tüm doktor sınıflarının kodlarına dokunulmadan, dışarıdan yeni bir vergi hesaplama operasyonunun tüm çalışanlara uygulanması senaryosudur.</li>
+<li>Bir veri çıkarma işleminin dosya açma adımlarının sabitlenerek, sadece veri ayrıştırma adımının alt sınıflar tarafından özelleştirilmesi senaryosudur.</li>
+<li>Karmaşık bir ağaç veri yapısı içerisindeki tüm düğümlerin dışarıdan yapısı bilinmeden, standart bir arayüzle sırayla güvenle dolaşılabilmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">91.</span> Nesne kimliğine (Object Identity) dokunmadan, nesneye çalışma zamanında şeffaf bir şekilde yeni yetenekler katan, arayüz uygulayan ancak arayüzü referans olarak da barındıran kalıp hangisidir?
+<ol>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+<li>Strategy kalıbı ile, farklı algoritmalar çalışma zamanında seçilerek, dinamik davranış değişikliği mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">92.</span> "Push" ve "Pull" mekanizmalarını kullanarak yayıncının değiştiğini dinleyicilere aktaran olaya-dayalı (event-driven) mimariyi kurgulayan kalıp tasarımının temel amacı nedir?
+<ol>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Abstract Factory kalıbı ile, uyumlu ürün aileleri üretilerek, üretim tutarlılığı mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">93.</span> Bir algoritma seçiminin (Örn: Zip Sıkıştırma vs Rar Sıkıştırma) statik if-else bloklarına bağlı kalmadan if-else zincirlerini kırmasını sağlayan senaryo hangisidir?
+<ol>
+<li>Paylaşılan bir konfigürasyon dosyasının tek bir kopyasının tutulması ve her bileşenin buraya güvenle erişebilmesinin sağlanması senaryosudur.</li>
+<li>Seçilen belge türüne göre nesne yaratım işinin üst sınıf yerine alt sınıfların kurucu metotlarına bırakılması senaryosudur.</li>
+<li>Farklı işletim sistemlerine özel ve birbiriyle uyumlu arayüz bileşeni ailelerinin tek bir merkezden topluca üretilmesi senaryosudur.</li>
+<li>E-ticaret platformunda müşterinin ödeme sırasında farklı yöntemlerden birini seçerek ödeme algoritmasını anlık ve dinamik olarak değiştirmesi senaryosudur.</li>
+<li>Devasa bir canavarın sıfırdan yaratılmasının maliyetli olması nedeniyle bellekteki mevcut bir örneğinin kopyalanarak hızla çoğaltılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">94.</span> Bir sistemi oluşturan Abstraction ve Implementation sınıflarının iç içe geçerek "Multiple Inheritance" (Çoklu Kalıtım) problemlerine yol açmasını çözen kalıp hangisidir?
+<ol>
+<li>Prototype kalıbı ile, mevcut nesneler bellekten klonlanarak, ağır yaratım maliyetleri mimari olarak güvenceye alınır.</li>
+<li>Builder kalıbı ile, karmaşık nesneler adım adım inşa edilerek, üretim esnekliği mimari olarak güvenceye alınır.</li>
+<li>Bridge kalıbı ile, soyutlama ve gerçekleştirme ayrılarak, sınıf patlaması riski mimari olarak güvenceye alınır.</li>
+<li>Adapter kalıbı ile, uyumsuz arayüzler birbirine dönüştürülerek, eski kodların entegrasyonu mimari olarak güvenceye alınır.</li>
+<li>Composite kalıbı ile, nesneler ağaç yapısında birleştirilerek, parça-bütün ilişkisi şeffaf mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">95.</span> Sadece metotları değil, karmaşık orkestrasyonu da kendi arkasına saklayıp istemcilere yalnızca `startAll()` gibi basit işlemler bırakan senaryo aşağıdakilerden hangisidir?
+<ol>
+<li>Bir ev sinema sistemindeki bileşenlerin karmaşık açılış sırasının, istemci için tek bir tuşun ardına gizlenerek basitleştirilmesi senaryosudur.</li>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+<li>Yüksek çözünürlüklü bir görselin, kullanıcı ekranda onu görüntülemek isteyene kadar belleğe yüklenmesinin ve oluşturulmasının ertelenmesi senaryosudur.</li>
+<li>Çağrı merkezine gelen talebin, uygun asistan bulunana kadar farklı yetki seviyelerindeki personeller arasında sırayla (zincirleme) aktarılması senaryosudur.</li>
+<li>Metin editöründe yapılan kopyalama ve yapıştırma eylemlerinin birer bağımsız nesneye çevrilerek yığın üzerinde tutulması ve geri alınması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">96.</span> Sistem nesneleri arasında var olan "Double Dispatch" tekniği yardımıyla, nesne sınıflarını bozmadan o sınıflara yeni iş mantığı eklenebilmesini (OCP uyarınca) sağlayan kalıp hangisidir?
+<ol>
+<li>Facade kalıbı ile, karmaşık alt sistemler basitleştirilerek, istemci ile sistem izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Flyweight kalıbı ile, değişmez ortak veriler paylaşıma açılarak, devasa bellek tasarrufu mimari olarak güvenceye alınır.</li>
+<li>Proxy kalıbı ile, asıl nesneye erişim denetlenerek, yetkilendirme veya tembel yükleme mimari olarak güvenceye alınır.</li>
+<li>Chain of Responsibility kalıbı ile, istek düğümler arasında iletilerek, gönderici alıcı izolasyonu mimari olarak güvenceye alınır.</li>
+<li>Visitor kalıbı ile, hiyerarşiye çift yönlendirme ile girilerek, sınıfı bozmadan operasyon ekleme mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">97.</span> Çok büyük ve aynı olan nesne referanslarını "Cache" mantığına benzer ancak "Intrinsic/Extrinsic" veri paylaşımı üzerine inşa eden kullanım senaryosu hangisidir?
+<ol>
+<li>Çok fazla özelliğe sahip bir bilgisayar kasasının, gereksiz kurucu parametreleri olmadan adım adım kontrollü sipariş edilmesi senaryosudur.</li>
+<li>Yeni alınan XML tabanlı bir kütüphanenin, uygulamanın mevcut JSON arayüzüne kodlar bozulmadan uyumlu şekilde entegre edilmesi senaryosudur.</li>
+<li>Hem şekillerin hem de renklerin sürekli artarak çapraz kombinasyonlarda sınıf patlaması yaratmasını engellemek için ayrılması senaryosudur.</li>
+<li>Dosya ve klasörlerin aynı arayüz altında toplanarak, kullanıcının bir dosyaya veya klasöre ayrım yapmaksızın komut verebilmesi senaryosudur.</li>
+<li>Orman simülasyonunda milyonlarca ağacın ortak modelinin paylaşılarak bellekte tutulması, sadece koordinatlarının dışarıdan verilerek sistemin rahatlatılması senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">98.</span> Olay dinleyicisi (Listener) nesnelerinin, hedef nesnedeki değişimi dinleyerek kendilerini güncellediği senaryonun en doğru kavramsal karşılığı nedir?
+<ol>
+<li>Command kalıbı ile, eylemler bağımsız nesnelere dönüştürülerek, işlemlerin geri alınabilirliği mimari olarak güvenceye alınır.</li>
+<li>Observer kalıbı ile, durum değişiklikleri abonelere duyurularak, nesneler arası olay senkronizasyonu mimari olarak güvenceye alınır.</li>
+<li>Mediator kalıbı ile, tüm iletişim merkezden yönlendirilerek, nesneler arası spagetti bağlaşım mimari olarak güvenceye alınır.</li>
+<li>Memento kalıbı ile, nesne durumu kapsülleme bozulmadan saklanarak, geçmişe güvenle dönüş mimari olarak güvenceye alınır.</li>
+<li>State kalıbı ile, nesne durumu değiştikçe davranış yenilenerek, if-else zincirlerinin yok edilmesi mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">99.</span> Verilerin şifrelenmesi veya sıkıştırılması işlemlerinin nesnelerin orijinal haline zarar vermeden dış katmanlar olarak sarılmasını sağlayan senaryo hangisidir?
+<ol>
+<li>Bir kahve siparişine alt sınıflar oluşturmadan dinamik olarak yeni özelliklerin sarılarak çalışma zamanında fiyatın artırılması senaryosudur.</li>
+<li>Uçakların havada birbirleriyle doğrudan konuşmak yerine, tüm iniş ve kalkış izinlerini sadece kontrol kulesi üzerinden yürütmesi senaryosudur.</li>
+<li>Karakterin oyunda ölmeden önceki can verilerinin dışarıdan değiştirilemez kapalı bir kapsül halinde güvenle saklanması ve yüklenmesi senaryosudur.</li>
+<li>Otomat makinesine para atıldığında cihazın farklı davranması, ürün verildiğinde ise tamamen farklı otonom bir duruma geçmesi senaryosudur.</li>
+<li>E-ticaret platformunda müşterinin ödeme sırasında farklı yöntemlerden birini seçerek ödeme algoritmasını anlık ve dinamik olarak değiştirmesi senaryosudur.</li>
+</ol></div>
+
+<div class="q-box"><span class="q-num">100.</span> "Has-A" ilişkisini kendi arayüzü ile birleştirip "Matruşka" mantığına benzer sınırsız dış kaplama genişlemesi sağlayan kalıbın nesne yönelimli amacı nedir?
+<ol>
+<li>Template Method kalıbı ile, algoritma iskeleti üstte sabitlenerek, kod tekrarının önlenmesi mimari olarak güvenceye alınır.</li>
+<li>Iterator kalıbı ile, koleksiyonun iç yapısı tamamen gizlenerek, veri üzerinde standart dolaşım mimari olarak güvenceye alınır.</li>
+<li>Singleton kalıbı ile, sınıfın tek kopyası olması sağlanarak, global erişim kontrolü mimari olarak güvenceye alınır.</li>
+<li>Factory Method kalıbı ile, üretim alt sınıflara devredilerek, nesne yaratım esnekliği mimari olarak güvenceye alınır.</li>
+<li>Decorator kalıbı ile, nesnelere çalışma zamanında özellik sarılarak, orijinal kodun korunması mimari olarak güvenceye alınır.</li>
+</ol></div>
+
+</div>
+</body>
+</html>

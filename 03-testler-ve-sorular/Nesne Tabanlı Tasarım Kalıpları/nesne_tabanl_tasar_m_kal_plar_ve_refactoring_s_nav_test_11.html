@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nesne Tabanlı Tasarım Kalıpları, Kod Kusurları ve Refactoring Sınavı - Test 11</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+        .header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+        .columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #000; }
+        .q { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+        .q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+        ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+        li { margin-bottom: 3px; text-align: justify; }
+        pre { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 4px 0; padding: 4px 6px; border: 1px solid #000; background-color: #fff; color: #000; white-space: pre-wrap; word-wrap: break-word; }
+        code { font-family: 'Times New Roman', Times, serif; font-size: 7pt; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin: 5px 0; font-family: 'Times New Roman', Times, serif; font-size: 7pt; }
+        th, td { border: 1px solid #000; padding: 3px; text-align: center; }
+        .svg-container { text-align: center; margin: 5px 0; }
+        .answer-key { column-span: all; margin-top: 40px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        NESNE TABANLI TASARIM KALIPLARI, KOD KUSURLARI (CODE SMELLS), REFACTORING VE UML İLİŞKİLERİ SINAVI (K GRUBU / TEST 11)<br>
+        (Kapsam: Creational, Structural, Behavioral Kalıplar, Code Smells &amp; Refactoring, UML İlişki Gösterimleri) - Soru Sayısı: 50
+    </div>
+
+    <div class="columns">
+
+        <!-- Q1: Structural - Composite (Ans: D) -->
+        <div class="q">
+            <pre>interface BotanicalUnit {
+    double calculateDailyWaterLiters();
+}
+class SingleSpecimen implements BotanicalUnit {
+    private final double liters;
+    public SingleSpecimen(double l) { this.liters = l; }
+    public double calculateDailyWaterLiters() { return liters; }
+}
+class ArboretumSector implements BotanicalUnit {
+    private final List&lt;BotanicalUnit&gt; units = new ArrayList&lt;&gt;();
+    public void addUnit(BotanicalUnit u) { units.add(u); }
+    public double calculateDailyWaterLiters() {
+        double sum = 0.0;
+        for (BotanicalUnit u : units) { sum += u.calculateDailyWaterLiters(); }
+        return sum;
+    }
+}</pre>
+            <p>1. Bir botanik bahçesinin sulama planlama yazılımında tekil ağaçların ve içinde başka alt parseller ile ağaçlar barındıran sektörlerin aynı arayüz üzerinden işlenmesini sağlayan yukarıdaki Java kodu hangi tasarım kalıbını gerçeklemektedir?</p>
+            <ol>
+                <li>Decorator: Temel bir bitki nesnesini aynı arayüzü uygulayan sarmalayıcı sınıfların içine alarak çalışma zamanında ona gübreleme veya ilaçlama gibi dinamik sorumluluklar ekleyen yapısal kalıp.</li>
+                <li>Flyweight: Bahçedeki on binlerce aynı tür fidanın ortak biyolojik özelliklerini paylaşımlı bir nesne havuzunda tutup yalnızca konum verilerini dışarıdan parametre olarak geçerek bellek tasarrufu sağlayan yapısal kalıp.</li>
+                <li>Bridge: Bitki türleri soyutlaması ile damlama veya yağmurlama gibi sulama donanımı gerçeklemelerini iki ayrı sınıf hiyerarşisine ayırıp nesne referansıyla birbirine bağlayan yapısal kalıp.</li>
+                <li>Composite: Tekil nesneleri ve nesne gruplarını ağaç yapısında birleştirerek parça-bütün hiyerarşilerini temsil eden ve istemcinin her iki yapıya tek tip arayüzle davranmasını sağlayan yapısal kalıp.</li>
+                <li>Facade: Bahçedeki nem sensörü, su pompası, vana sürücüsü ve gübre karıştırıcı gibi karmaşık alt sistemleri tek bir üst seviye başlatma metodunun arkasına gizleyen yapısal kalıp.</li>
+            </ol>
+        </div>
+
+        <!-- Q2: Code Smell - Long Method / Replace Template with Query (Ans: B) -->
+        <div class="q">
+            <pre>public class HaliDokumaMaliyeti {
+    private double dokumaAlaniM2;
+    private double metrekareIplikBedeli;
+
+    public double satisFiyatiBelirle() {
+        double hamIplikGideri = dokumaAlaniM2 * metrekareIplikBedeli;
+        if (hamIplikGideri &gt; 12000.0) {
+            return hamIplikGideri * 1.35;
+        } else {
+            return hamIplikGideri * 1.50;
+        }
+    }
+}</pre>
+            <p>2. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Decompose Conditional</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Replace Template with Query</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Data Value with Object</li>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Extract Method</li>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Preserve Whole Object</li>
+            </ol>
+        </div>
+
+        <!-- Q3: Behavioral - Strategy (Ans: A) -->
+        <div class="q">
+            <p>3. Okyanus aşırı yük gemilerinin rota planlama yazılımında kaptan; hava durumuna ve teslimat aciliyetine göre çalışma zamanında 'Minimum Yakıt Tüketimi Rotası', 'Fırtınadan Kaçınma Rotası' veya 'En Kısa Süre Rotası' hesaplama yöntemlerinden birini seçebilmektedir. Rota motoru sınıfının içine tüm hesaplama formüllerini gömmek yerine bu algoritmaların birbirinin yerine takılabilir sınıflar olarak tasarlanması hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Strategy: Bir algoritma ailesini ortak bir arayüz altında ayrı sınıflarda kapsülleyerek, istemci kodda koşul blokları oluşturmadan bu algoritmaların çalışma zamanında birbirinin yerine kullanılmasını sağlamak.</li>
+                <li>Template Method: Okyanus rotası hesaplama sürecinin ana iskeletini soyut bir üst sınıfta sabitleyip, akış sırasını değiştirmeden yalnızca belirli ara adımların alt sınıflarda ezilmesine izin vermek.</li>
+                <li>State: Geminin 'Limanda', 'Açık Denizde' veya 'Acil Durumda' gibi iç durumları değiştikçe üzerinde çağrılan metotların davranışını ve durum geçişlerini durum sınıfları aracılığıyla yönetmek.</li>
+                <li>Command: Kaptanın verdiği rota değiştirme ve hız ayarlama talimatlarını hedef makine alıcısıyla birlikte bağımsız nesnelere dönüştürüp bir kuyruğa almak ve gerektiğinde geri alınabilir kılmak.</li>
+                <li>Visitor: Gemideki farklı yakıt tankı ve kargo ambarı sınıflarının iç yapısını değiştirmeden bu nesneler üzerinde dışarıdan yeni denge ve maliyet hesaplama operasyonları tanımlamak.</li>
+            </ol>
+        </div>
+
+        <!-- Q4: UML - Generalization & Realization (Ans: E) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="290" height="76" viewBox="0 0 290 76">
+                    <rect x="4" y="38" width="66" height="28" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="37" y="55" font-family="Times New Roman" font-size="7" text-anchor="middle">RescueHelicopter</text>
+                    <line x1="70" y1="52" x2="92" y2="52" stroke="#000" stroke-width="1.2"/>
+                    <polygon points="92,47 100,52 92,57" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <rect x="100" y="38" width="48" height="28" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="124" y="55" font-family="Times New Roman" font-size="7.5" text-anchor="middle">Aircraft</text>
+                    <text x="82" y="28" font-family="Times New Roman" font-size="8.5" font-weight="bold" text-anchor="middle">(I)</text>
+
+                    <rect x="155" y="38" width="62" height="28" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="186" y="55" font-family="Times New Roman" font-size="7" text-anchor="middle">RescueHelicopter</text>
+                    <line x1="217" y1="52" x2="233" y2="52" stroke="#000" stroke-width="1.2" stroke-dasharray="3,2"/>
+                    <polygon points="233,47 241,52 233,57" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <rect x="241" y="34" width="46" height="34" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="264" y="45" font-family="Times New Roman" font-size="6" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+                    <text x="264" y="59" font-family="Times New Roman" font-size="6.8" text-anchor="middle">NightVision</text>
+                    <text x="225" y="28" font-family="Times New Roman" font-size="8.5" font-weight="bold" text-anchor="middle">(II)</text>
+                </svg>
+            </div>
+            <p>4. Yukarıdaki UML sınıf diyagramında <code>RescueHelicopter</code> sınıfı için gösterilen (I) ve (II) numaralı ilişki türleri sırasıyla aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>(I) Realization (Gerçekleme) — (II) Generalization (Genelleme) veya Inheritance (Kalıtım)</li>
+                <li>(I) Association (Ortaklık) — (II) Dependency (Bağımlılık)</li>
+                <li>(I) Composition (Kompozisyon) — (II) Realization (Gerçekleme)</li>
+                <li>(I) Aggregation (Birleşme) — (II) Dependency (Bağımlılık)</li>
+                <li>(I) Generalization (Genelleme) veya Inheritance (Kalıtım) — (II) Realization (Gerçekleme)</li>
+            </ol>
+        </div>
+
+        <!-- Q5: Creational - Factory Method (Ans: C) -->
+        <div class="q">
+            <pre>public abstract class GlassFurnaceController {
+    public void shapeVessel(double tempCelsius) {
+        BlowpipeTool tool = createBlowpipe();
+        tool.blowMoltenGlass(tempCelsius);
+    }
+    protected abstract BlowpipeTool createBlowpipe();
+}
+public class MuranoGlassController extends GlassFurnaceController {
+    protected BlowpipeTool createBlowpipe() { return new ArtisanalSteelBlowpipe(); }
+}
+public class LabGlassController extends GlassFurnaceController {
+    protected BlowpipeTool createBlowpipe() { return new PrecisionQuartzBlowpipe(); }
+}</pre>
+            <p>5. Cam üretim atölyesi kontrol yazılımında üfleme aparatı nesnesinin oluşturulmasını soyut bir üretim metoduna devredip somut nesne seçiminin alt sınıflarda yapılmasını sağlayan yukarıdaki Java kodu hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Abstract Factory Method: Birbiriyle uyumlu fırın, üfleme borusu ve tavlama tepsisi nesne ailelerini somut sınıfları belirtmeden tek bir soyut fabrika arayüzü üzerinden üretmek.</li>
+                <li>Builder: Çok sayıda zorunlu ve isteğe bağlı sıcaklık ile şekillendirme adımına sahip karmaşık bir cam ürün nesnesini zincirleme kurulum metotlarıyla adım adım inşa etmek.</li>
+                <li>Factory Method: Nesne oluşturmak için üst sınıfta soyut bir metot arayüzü tanımlayıp, hangi somut ürün sınıfının örnekleneceğine alt sınıfların karar vermesini sağlamak.</li>
+                <li>Prototype: Önceden yüksek işlemci maliyetiyle hesaplanmış kalıp ve üfleme aparatı nesnesini sıfırdan örneklemek yerine bellekte mevcut örneğini klonlayarak çoğaltmak.</li>
+                <li>Singleton: Atölye kontrol sisteminde tüm fırın hatlarının aynı üfleme aracı örneğini paylaşması için bellekte yalnızca tek bir nesne oluşturulmasını garanti altına almak.</li>
+            </ol>
+        </div>
+
+        <!-- Q6: Code Smell - Feature Envy / Move Method (Ans: E) -->
+        <div class="q">
+            <pre>public class BalHasatMakbuzu {
+    private String makbuzSeriNo;
+
+    public double tahminiBalVerimiKg(KovanVerisi kovan) {
+        double aktifCerCevresi = kovan.getDoluCerceveSayisi() * kovan.getCerceveBasiBalKg();
+        double polenKaybi = kovan.isOgulVerdiMi() ? aktifCerCevresi * 0.18 : 0.0;
+        return (aktifCerCevresi - polenKaybi) * kovan.getRakimVerimKatsayisi();
+    }
+}</pre>
+            <p>6. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Preserve Whole Object</li>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Pull Up Method</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Data Value with Object</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Subclass</li>
+                <li>Kod Kusuru: Feature Envy — Refactoring Yöntemi: Move Method</li>
+            </ol>
+        </div>
+
+        <!-- Q7: Behavioral - Command (Ans: B) -->
+        <div class="q">
+            <pre>interface StageRiggingAction {
+    void execute();
+    void undo();
+}
+class LowerChandelierAction implements StageRiggingAction {
+    private final WinchMotor motor;
+    private final double targetMeters;
+    public LowerChandelierAction(WinchMotor m, double t) { this.motor = m; this.targetMeters = t; }
+    public void execute() { motor.lowerBy(targetMeters); }
+    public void undo() { motor.raiseBy(targetMeters); }
+}</pre>
+            <p>7. Opera sahnesi mekanik vinç kontrol yazılımında dekor hareket talimatlarını bağımsız nesnelere dönüştürerek gösteri senaryo kuyruğuna almayı, loglamayı ve acil durumda geri almayı sağlayan yukarıdaki Java kodu hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Memento: Vinç motorunun tüm iç durum verilerini kapsüllemeyi bozmadan harici bir anlık görüntü nesnesinde saklayıp gerektiğinde nesneyi önceki haline geri döndürmek.</li>
+                <li>Command: Bir isteği hedef alıcısı ve parametreleriyle birlikte bağımsız bir nesne olarak kapsülleyerek isteklerin kuyruğa alınmasını, kayıt altına alınmasını ve geri alınabilmesini sağlamak.</li>
+                <li>Chain of Responsibility: Sahne mekanik komutlarını ağırlık, güvenlik ve hız sınırları denetimi yapan bir nesne zinciri boyunca aktararak uygun halkanın işlemesini sağlamak.</li>
+                <li>State: Vinç motorunun 'Beklemede', 'İnişte' ve 'Kilitli' durumlarına göre hareket çağrılarına verdiği tepkileri durum sınıfları aracılığıyla dinamik olarak değiştirmek.</li>
+                <li>Mediator: Sahnedeki tüm vinç motorları, ışık köprüleri ve perde sürücülerinin doğrudan haberleşmesini engelleyip koordinasyonu tek bir merkezi nesnede toplamak.</li>
+            </ol>
+        </div>
+
+        <!-- Q8: Structural - Flyweight (Ans: D) -->
+        <div class="q">
+            <p>8. Bir arkeolojik hava fotoğrafı haritalama uygulamasında ekranda aynı anda 750.000 adet kazı buluntu işareti çizilmektedir. Yalnızca 8 farklı dönem kategorisi bulunmasına rağmen her işaret nesnesinin içinde yüksek çözünürlüklü vektör sembolünü ve renk paletini ayrı ayrı saklamak belleği tüketmektedir. Sabit sembol verilerini ortak bir havuzda paylaşıp her buluntunun yalnızca kazı ızgara koordinatlarını dışarıdan parametre olarak geçmek hangi tasarım kalıbıyla sağlanır?</p>
+            <ol>
+                <li>Proxy: Ekranda o an görünmeyen kazı bölgelerindeki ağır buluntu sembollerinin yüklenmesini kullanıcı o bölgeye yakınlaşana kadar geciktiren bir vekil nesne kullanmak.</li>
+                <li>Prototype: İlk oluşturulan dönem sembolü nesnesini her yeni kazı buluntusu için bellekte kopyalayarak yapıcı metot üzerindeki işlemci kurulum maliyetini azaltmak.</li>
+                <li>Composite: Tekil kazı buluntularını açma, sektör ve höyük grupları altında ağaç yapısında birleştirerek hepsine aynı arayüz üzerinden sorgu gönderilmesini sağlamak.</li>
+                <li>Flyweight: Yüz binlerce ince taneli nesnenin değişmeyen ortak içsel verilerini paylaşımlı nesnelerde tutarak ve değişken dışsal verileri dışarıdan ileterek RAM kullanımını minimize etmek.</li>
+                <li>Singleton: Harita üzerindeki tüm kazı dönem sembollerini ve koordinat çizim kurallarını sistem genelinde yalnızca tek bir nesne örneğinde toplayıp global erişim sunmak.</li>
+            </ol>
+        </div>
+
+        <!-- Q9: Code Smell - Primitive Obsession / Replace Type Code with Subclass (Ans: A) -->
+        <div class="q">
+            <pre>public class TeleferikKabini {
+    public static final int STANDART = 1;
+    public static final int PANORAMIK = 2;
+    public static final int VIP_CAM = 3;
+    private final int kabinSinifi;
+
+    public TeleferikKabini(int kabinSinifi) {
+        this.kabinSinifi = kabinSinifi;
+    }
+
+    public double maksimumHizMs() {
+        if (kabinSinifi == VIP_CAM) return 4.5;
+        if (kabinSinifi == PANORAMIK) return 5.2;
+        return 6.0;
+    }
+}</pre>
+            <p>9. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with Subclass</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with Class</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with State/Strategy</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Decompose Conditional</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Subclass</li>
+            </ol>
+        </div>
+
+        <!-- Q10: Behavioral - Mediator (Ans: C) -->
+        <div class="q">
+            <p>10. Orman yangını erken müdahale sisteminde; Termal Gözetleme Dronu, Yangın Söndürme Uçağı, Kara Ekibi Telsizi ve Kule Uyarı Sireni birbirleriyle doğrudan haberleştiğinde her yeni birim eklendiğinde karmaşık bir bağımlılık ağı oluşmaktadır. Tüm bu birimlerin birbirlerinin referanslarını bilmeden yalnızca merkezi bir <code>ForestDispatchCenter</code> nesnesiyle iletişim kurup eşgüdüm sağlaması hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Observer: Bir yangın sensöründe sıcaklık yükseldiğinde kendisine abone olan tüm drone, uçak ve siren birimlerine tek yönlü otomatik olay bildirimi gönderilmesini sağlamak.</li>
+                <li>Facade: Drone, uçak, telsiz ve siren alt sistemlerinin karmaşık başlangıç çağrılarını operatör için tek bir basitleştirilmiş başlatma metodunun arkasına gizlemek.</li>
+                <li>Mediator: Çok sayıdaki bileşenin birbirleriyle doğrudan haberleşmesini engelleyerek aralarındaki karmaşık etkileşim trafiğini merkezi bir arabulucu nesne üzerinden koordine etmek.</li>
+                <li>Chain of Responsibility: Yangın ihbar paketini önce drone, ardından kara ekibi ve son olarak uçak halkasından geçirerek yetkili olan ilk birimin müdahale etmesini sağlamak.</li>
+                <li>Bridge: Yangın müdahale görev soyutlaması ile hava veya kara araçlarının haberleşme donanımı gerçeklemesini iki ayrı hiyerarşiye ayırarak bağımsız geliştirmek.</li>
+            </ol>
+        </div>
+
+        <!-- Q11: Code Smell - Large Class / Extract Class (Ans: B) -->
+        <div class="q">
+            <pre>public class AricilikIsletmeKaydi {
+    private String isletmeRuhsatNo;
+    private int toplamKovanSayisi;
+    private String ariciAdSoyad;
+    private String ariciTcNo;
+    private String ariciCepTelefonu;
+    private String sogukDepoAdresi;
+    private double sogukDepoKapasiteTon;
+    private double sogukDepoHedefSicaklik;
+}</pre>
+            <p>11. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Duplicate Observed Data</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Class</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Array with Object</li>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Introduce Parameter List</li>
+                <li>Kod Kusuru: Feature Envy — Refactoring Yöntemi: Move Method</li>
+            </ol>
+        </div>
+
+        <!-- Q12: Creational - Builder (Ans: E) -->
+        <div class="q">
+            <pre>AstrophotographySession session = new AstrophotographySession.SessionBuilder("M31-Andromeda", 300)
+        .withFilterWheel("H-Alpha")
+        .withSensorCoolingCelsius(-20)
+        .withAutoGuidingEnabled(true)
+        .withDitherIntervalFrames(5)
+        .build();</pre>
+            <p>12. Gözlemevi astrofotoğrafçılık yazılımında çok sayıda zorunlu ve isteğe bağlı pozlama parametresi barındıran <code>AstrophotographySession</code> nesnesinin okunabilir adımlarla oluşturulmasını sağlayan yukarıdaki Java kodu hangi yaratımsal tasarım kalıbına aittir?</p>
+            <ol>
+                <li>Factory Method: Hangi somut gözlem oturumu alt sınıfının örnekleneceğine soyut üretim metodunu ezen alt sınıfların karar vermesini sağlayan kalıp.</li>
+                <li>Prototype: Varsayılan bir gözlem oturumu nesnesini bellekte klonlayıp yalnızca birkaç pozlama parametresini değiştirerek yeni oturum örnekleri üreten kalıp.</li>
+                <li>Abstract Factory Method: Birbiriyle uyumlu teleskop, filtre tekeri ve soğutmalı kamera nesne ailelerini somut sınıfları belirtmeden tek bir soyut fabrika üzerinden üreten kalıp.</li>
+                <li>Singleton: Gözlemevi kontrol yazılımında aynı anda birden fazla pozlama çakışması yaşanmaması için bellekte yalnızca tek bir oturum nesnesine izin veren kalıp.</li>
+                <li>Builder: Karmaşık bir nesnenin yapım sürecini iç gösteriminden ayırarak aynı inşa adımlarıyla farklı konfigürasyonlarda nesneler oluşturulmasını sağlayan kalıp.</li>
+            </ol>
+        </div>
+
+        <!-- Q13: Structural - Proxy (Ans: C) -->
+        <div class="q">
+            <pre>interface RareManuscript {
+    byte[] fetchHighResPage(int pageNumber, Researcher user);
+}
+class VaultManuscript implements RareManuscript {
+    public byte[] fetchHighResPage(int p, Researcher u) { return loadGigabyteScan(p); }
+}
+class ManuscriptAccessProxy implements RareManuscript {
+    private VaultManuscript realManuscript;
+    public byte[] fetchHighResPage(int pageNumber, Researcher user) {
+        if (!user.hasArchivalPermit()) throw new SecurityException("İzin gerekli!");
+        if (realManuscript == null) realManuscript = new VaultManuscript();
+        return realManuscript.fetchHighResPage(pageNumber, user);
+    }
+}</pre>
+            <p>13. El yazması dijital arşiv sisteminde yüksek boyutlu tarama nesnesinin oluşturulmasını geciktiren ve araştırmacı iznini denetleyen yukarıdaki Java kodu hangi tasarım kalıbını örneklemektedir?</p>
+            <ol>
+                <li>Decorator: Gerçek el yazması nesnesini aynı arayüzlü sarmalayıcılar içine alarak ona çalışma zamanında filigran ekleme veya renk iyileştirme gibi yeni davranışlar kazandırmak.</li>
+                <li>Adapter: Eski mikrofilm tarayıcı kütüphanesinin uyumsuz arayüzünü mevcut dijital arşiv sisteminin beklediği <code>RareManuscript</code> arayüzüne dönüştürmek.</li>
+                <li>Proxy: Gerçek nesneyle aynı arayüzü gerçekleyen bir vekil sınıf kullanarak nesnenin yüklenmesini geciktirmek ve ona olan erişimi yetkilendirme kurallarıyla kontrol etmek.</li>
+                <li>Facade: Arşiv yetkilendirme, tarama okuma ve görüntü önbellekleme alt sistemlerini tek bir basitleştirilmiş arama sınıfı arkasına gizleyerek kullanımı kolaylaştırmak.</li>
+                <li>Flyweight: Binlerce el yazması sayfasının ortak parşömen dokusu ve yazı tipi verilerini tek bir bellek havuzunda paylaşarak sistem kaynak tüketimini azaltmak.</li>
+            </ol>
+        </div>
+
+        <!-- Q14: UML - Association & Dependency (Ans: A) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="285" height="60" viewBox="0 0 285 60">
+                    <rect x="4" y="14" width="76" height="30" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="42" y="32" font-family="Times New Roman" font-size="7.5" text-anchor="middle">LighthouseKeeper</text>
+
+                    <line x1="80" y1="29" x2="108" y2="29" stroke="#000" stroke-width="1.2"/>
+                    <polyline points="102,24 108,29 102,34" fill="none" stroke="#000" stroke-width="1.2"/>
+                    <text x="94" y="20" font-family="Times New Roman" font-size="8" font-weight="bold" text-anchor="middle">(1)</text>
+
+                    <rect x="110" y="14" width="66" height="30" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="143" y="32" font-family="Times New Roman" font-size="7.5" text-anchor="middle">FresnelLens</text>
+
+                    <line x1="176" y1="29" x2="206" y2="29" stroke="#000" stroke-width="1.2" stroke-dasharray="3,2"/>
+                    <polyline points="200,24 206,29 200,34" fill="none" stroke="#000" stroke-width="1.2"/>
+                    <text x="191" y="20" font-family="Times New Roman" font-size="8" font-weight="bold" text-anchor="middle">(2)</text>
+
+                    <rect x="208" y="14" width="72" height="30" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="244" y="32" font-family="Times New Roman" font-size="7.5" text-anchor="middle">FogDensityTable</text>
+                </svg>
+            </div>
+            <p>14. Yukarıdaki UML sınıf diyagramında <code>LighthouseKeeper</code> ile <code>FresnelLens</code> arasında yer alan (1) numaralı ilişki ve <code>FresnelLens</code> ile <code>FogDensityTable</code> arasında yer alan (2) numaralı ilişki sırasıyla aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>(1) Association (Ortaklık) — (2) Dependency (Bağımlılık)</li>
+                <li>(1) Dependency (Bağımlılık) — (2) Association (Ortaklık)</li>
+                <li>(1) Aggregation (Birleşme) — (2) Composition (Kompozisyon)</li>
+                <li>(1) Generalization (Genelleme) — (2) Realization (Gerçekleme)</li>
+                <li>(1) Composition (Kompozisyon) — (2) Dependency (Bağımlılık)</li>
+            </ol>
+        </div>
+
+        <!-- Q15: Code Smell - Duplicate Code / Form Template Method (Ans: D) -->
+        <div class="q">
+            <pre>public abstract class TasOcagiKesim { }
+
+public class MermerOcagiKesim extends TasOcagiKesim {
+    public double blokKesimiTamamla(KayaBloku b) {
+        elmasTelGerginligiKontrolEt(b);
+        double kesimSuresi = b.getKesitAlaniM2() * 1.15;
+        return sogutmaSuyuKapatVeRaporla(b, kesimSuresi);
+    }
+}
+public class GranitOcagiKesim extends TasOcagiKesim {
+    public double blokKesimiTamamla(KayaBloku b) {
+        elmasTelGerginligiKontrolEt(b);
+        double kesimSuresi = b.getKesitAlaniM2() * 2.85 + b.getKuvarsOrani() * 0.4;
+        return sogutmaSuyuKapatVeRaporla(b, kesimSuresi);
+    }
+}</pre>
+            <p>15. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Pull Up Method</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Decompose Conditional</li>
+                <li>Kod Kusuru: Feature Envy — Refactoring Yöntemi: Move Method</li>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Form Template Method</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Subclass</li>
+            </ol>
+        </div>
+
+        <!-- Q16: Behavioral - Memento (Ans: C) -->
+        <div class="q">
+            <pre>public class AcousticsMemento {
+    private final double[] eqBandsDb;
+    public AcousticsMemento(double[] bands) { this.eqBandsDb = bands.clone(); }
+    protected double[] getSavedBands() { return eqBandsDb.clone(); }
+}
+public class ConcertHallConsole {
+    private double[] eqBandsDb = new double[31];
+    public AcousticsMemento savePreset() { return new AcousticsMemento(eqBandsDb); }
+    public void restorePreset(AcousticsMemento m) { this.eqBandsDb = m.getSavedBands(); }
+}</pre>
+            <p>16. Konser salonu akustik mikser yazılımında ses mühendisinin yaptığı denemeler başarısız olduğunda, mikserin private frekans bandı ayarlarını dış dünyaya açmadan önceki güvenli haline döndüren yukarıdaki Java kodu hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Command: Mikser üzerindeki her bir ses seviyesi değişikliğini alıcı nesne ve artış miktarıyla birlikte ayrı komut nesnelerine dönüştürerek bir işlem kuyruğunda yürütmek.</li>
+                <li>Prototype: Mevcut konser salonu konsol nesnesinin tüm donanım bağlantılarıyla birlikte bellekte yeni bir kopyasını üreterek ikinci bir salon örneği oluşturmak.</li>
+                <li>Memento: Kapsülleme ilkesini ihlal etmeden bir nesnenin o anki iç durumunu yakalayıp harici bir nesnede saklamak ve gerektiğinde nesneyi bu duruma geri döndürmek.</li>
+                <li>State: Mikserin 'Ses Provası', 'Canlı Konser' ve 'Bakım' çalışma modlarına göre buton tepkilerini durum sınıfları aracılığıyla dinamik olarak değiştirmek.</li>
+                <li>Observer: Mikser frekans bantlarında bir ayar değişikliği yapıldığında kayıtlı tüm sahne monitörlerine ve akustik ekranlarına otomatik olarak güncelleme iletmek.</li>
+            </ol>
+        </div>
+
+        <!-- Q17: Code Smell - Long Parameter List / Preserve Whole Object (Ans: E) -->
+        <div class="q">
+            <pre>public class HidroponikBeslemeServisi {
+    public void besinKarisimiUygula(BesinTankiOlcumu olcum, DozajPompasi pompa) {
+        double iletkenlik = olcum.getEcDegeri();
+        double asitlik = olcum.getPhSeviyesi();
+        double suSicakligi = olcum.getSicaklikDerece();
+        double cozunmusOksijen = olcum.getOksijenOrani();
+        pompa.dozajAyarla(iletkenlik, asitlik, suSicakligi, cozunmusOksijen);
+    }
+}</pre>
+            <p>17. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Introduce Parameter List</li>
+                <li>Kod Kusuru: Feature Envy — Refactoring Yöntemi: Move Method</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Replace Template with Query</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Data Value with Object</li>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Preserve Whole Object</li>
+            </ol>
+        </div>
+
+        <!-- Q18: Structural - Adapter (Ans: A) -->
+        <div class="q">
+            <pre>interface DigitalTrackSignal {
+    boolean isBlockClear();
+}
+class MechanicalSemaphoreArm {
+    public int getBladeAngleDegrees() { return 45; }
+}
+class SemaphoreSignalAdapter implements DigitalTrackSignal {
+    private final MechanicalSemaphoreArm semaphore;
+    public SemaphoreSignalAdapter(MechanicalSemaphoreArm s) { this.semaphore = s; }
+    public boolean isBlockClear() {
+        return semaphore.getBladeAngleDegrees() == 45;
+    }
+}</pre>
+            <p>18. Tarihi bir demiryolu hattının dijital sinyalizasyon sistemine entegre edilmesinde, mevcut mekanik kolun açı değerini sistemin beklediği <code>DigitalTrackSignal</code> arayüzüne dönüştüren yukarıdaki Java kodu hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Adapter: Mevcut bir sınıfın uyumsuz arayüzünü istemcinin beklediği hedef arayüze dönüştürerek iki farklı arayüzlü sınıfın kaynak kodları değiştirilmeden birlikte çalışmasını sağlamak.</li>
+                <li>Bridge: Demiryolu sinyalizasyon soyutlaması ile farklı üreticilerin donanım gerçeklemelerini baştan iki ayrı sınıf hiyerarşisine ayırarak bağımsız geliştirilmelerini sağlamak.</li>
+                <li>Proxy: Gerçek mekanik sinyal nesnesiyle aynı arayüzü gerçekleyen bir vekil sınıf kullanarak sinyale olan ağ erişimini güvenlik denetiminden geçirmek veya önbelleğe almak.</li>
+                <li>Decorator: Mevcut bir sinyal nesnesini aynı arayüzlü sarmalayıcılar içine alarak ona çalışma zamanında sesli uyarı veya uzaktan loglama gibi yeni sorumluluklar eklemek.</li>
+                <li>Facade: Demiryolu hattındaki sinyal, makas motoru ve hemzemin bariyer alt sistemlerinin tamamını tek bir basitleştirilmiş kontrol metodu arkasına gizlemek.</li>
+            </ol>
+        </div>
+
+        <!-- Q19: Behavioral - Visitor (Ans: D) -->
+        <div class="q">
+            <p>19. Bir açık hava antik kent koruma yazılımında <code>AqueductArch</code> (Su Kemeri), <code>MosaicFloor</code> (Mozaik Taban) ve <code>AmphitheaterTier</code> (Amfi Tiyatro Basamağı) sınıfları yer almaktadır. Bu tarihi yapı sınıflarının kaynak kodlarını hiç değiştirmeden ve yeni metotlarla şişirmeden; tüm yapı nesneleri üzerinde 'Deprem Risk Analizi', 'UNESCO Katalog Raporu' ve 'Yıllık Restorasyon Bütçesi' gibi yeni işlemlerin dışarıdan tanımlanmasını sağlayan tasarım kalıbı hangisidir?</p>
+            <ol>
+                <li>Iterator: Antik kent envanterindeki farklı veri yapılarında saklanan yapı nesnelerinin iç temsilini açığa çıkarmadan elemanlara sırayla erişim sağlamak.</li>
+                <li>Composite: Tekil mimari parçaları ve birden fazla yapıyı kapsayan ören yeri bölgelerini ağaç hiyerarşisinde birleştirerek hepsine tek tip arayüzle işlem uygulamak.</li>
+                <li>Decorator: Mevcut tarihi yapı nesnelerini sarmalayıcı sınıfların içine alarak çalışma zamanında onlara dinamik koruma ve ölçüm sorumlulukları eklemek.</li>
+                <li>Visitor: Nesne yapısını oluşturan sınıfları değiştirmeden, çift yönlü dağıtım mekanizması aracılığıyla bu sınıflar üzerinde dışarıdan yeni operasyonlar tanımlamak.</li>
+                <li>Strategy: Tarihi yapıların restorasyon bütçesini hesaplayan farklı maliyet algoritmalarını ayrı sınıflarda kapsülleyip çalışma zamanında birbirinin yerine değiştirmek.</li>
+            </ol>
+        </div>
+
+        <!-- Q20: Code Smell - Primitive Obsession / Replace Array with Object (Ans: B) -->
+        <div class="q">
+            <pre>public class FenerKayitDefteri {
+    public void seyirUyarisiYazdir() {
+        String[] fenerBilgisi = new String[3];
+        fenerBilgisi[0] = "TR-EGE-042";
+        fenerBilgisi[1] = "12.5";
+        fenerBilgisi[2] = "18";
+        System.out.println("Kod:" + fenerBilgisi[0] + " PeriyotSn:" + fenerBilgisi[1] + " MenzilMil:" + fenerBilgisi[2]);
+    }
+}</pre>
+            <p>20. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with Class</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Array with Object</li>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Introduce Parameter List</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Class</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Replace Template with Query</li>
+            </ol>
+        </div>
+
+        <!-- Q21: Behavioral - State (Ans: E) -->
+        <div class="q">
+            <pre>interface RoasterDrumState {
+    void adjustBurner(IndustrialRoaster r);
+    void openDischargeDoor(IndustrialRoaster r);
+}
+class FirstCrackRoastState implements RoasterDrumState {
+    public void adjustBurner(IndustrialRoaster r) { r.reduceGasFlame(20); }
+    public void openDischargeDoor(IndustrialRoaster r) {
+        r.dropBeansToCoolingTray();
+        r.setState(new CoolingTrayState());
+    }
+}</pre>
+            <p>21. Endüstriyel bir kuruyemiş ve çekirdek kavurma tamburunun 'Ön Isıtma', 'İlk Çatlama' ve 'Soğutma Tepsisi' evrelerine göre brülör ve kapak davranışlarını dinamik olarak değiştiren yukarıdaki Java kodu hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Strategy: Operatörün dışarıdan seçimine bağlı olarak farklı kavurma profili algoritmalarını birbirinden bağımsız sınıflarda kapsülleyip tambura enjekte etmek.</li>
+                <li>Template Method: Kavurma sürecindeki tüm adımların sabit akış sırasını üst sınıfta tanımlayıp yalnızca sıcaklık eğrisi adımını alt sınıflarda özelleştirmek.</li>
+                <li>Command: Brülör kısma ve kapak açma işlemlerini bağımsız nesnelere dönüştürerek zamanlayıcı kuyruğuna almak ve gerektiğinde geri alınabilir kılmak.</li>
+                <li>Chain of Responsibility: Sıcaklık kontrol isteğini bir dizi güvenlik işleyicisi boyunca aktararak isteği ele alacak ilk uygun halkanın devreye girmesini sağlamak.</li>
+                <li>State: Nesnenin iç durumu değiştikçe davranışının da sanki sınıfı değişmiş gibi dinamik olarak değişmesini ve durum geçişlerinin durum sınıflarınca yönetilmesini sağlamak.</li>
+            </ol>
+        </div>
+
+        <!-- Q22: Code Smell - Divergent Change (Ans: A) -->
+        <div class="q">
+            <pre>public class KooperatifSutServisi {
+    public void mysqlVeritabaninaYaz(SutTeslimati t) { }
+    public String eMustahsilXmlOlustur(SutTeslimati t) { return "&lt;xml/&gt;"; }
+    public double yagOraniPrimiHesapla(SutTeslimati t) { return 0.0; }
+    public void whatsappApiBildirimAt(SutTeslimati t) { }
+}</pre>
+            <p>22. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemleri aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Divergent Change and Shotgun Surgery — Refactoring Yöntemleri: Extract Class ve Move Method/Move Field</li>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemleri: Extract Method ve Pull Up Method</li>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemleri: Introduce Parameter List ve Preserve Whole Object</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemleri: Replace Data Value with Object ve Replace Array with Object</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemleri: Decompose Conditional ve Replace Template with Query</li>
+            </ol>
+        </div>
+
+        <!-- Q23: Creational - Abstract Factory Method (Ans: D) -->
+        <div class="q">
+            <p>23. Kutup araştırmaları lojistik yazılımında görev bölgesine göre ('Arktik Deniz Buzu Kiti' veya 'Antarktika Yüksek Plato Kiti') birbiriyle tam uyumlu çalışacak <code>InsulatedShelter</code> (Yalıtımlı Barınak), <code>SnowVehicle</code> (Kar Aracı) ve <code>ThermalSuit</code> (Isıl Giysi) nesne ailelerinin, istemci kodun somut ekipman sınıflarına doğrudan bağımlı olmadan üretilmesi gerekmektedir. Bu gereksinimi karşılayan yaratımsal tasarım kalıbı hangisidir?</p>
+            <ol>
+                <li>Factory Method: Tek bir ekipman türünün üretimini soyut bir üretim metoduna devredip hangi somut alt sınıfın örnekleneceğine alt sınıfların karar vermesini sağlamak.</li>
+                <li>Builder: Çok sayıda zorunlu ve isteğe bağlı bileşen barındıran karmaşık bir keşif aracı nesnesini zincirleme kurulum metotlarıyla adım adım inşa etmek.</li>
+                <li>Prototype: Önceden maliyetli teknik hesaplamalarla hazırlanmış bir kutup barınağı nesnesini sıfırdan üretmek yerine bellekte klonlayarak yeni örnekler çoğaltmak.</li>
+                <li>Abstract Factory Method: Birbiriyle ilişkili veya bağımlı nesne ailelerini, istemcinin somut ürün sınıflarını bilmesine gerek kalmadan ortak bir soyut fabrika arayüzüyle üretmek.</li>
+                <li>Singleton: Kutup araştırma üssünde ekipman envanterini yöneten sınıfın uygulama boyunca yalnızca tek bir nesne örneğine sahip olmasını garanti altına almak.</li>
+            </ol>
+        </div>
+
+        <!-- Q24: Structural - Bridge (Ans: B) -->
+        <div class="q">
+            <pre>interface LaserBeamSource {
+    void firePulse(double powerWatts, double durationMs);
+}
+class FiberLaserSource implements LaserBeamSource {
+    public void firePulse(double p, double d) { System.out.println("Fiber lazer atışı"); }
+}
+abstract class EngravingJob {
+    protected final LaserBeamSource source;
+    protected EngravingJob(LaserBeamSource s) { this.source = s; }
+    public abstract void executePattern();
+}</pre>
+            <p>24. Endüstriyel lazer kazıma yazılımında desen türleri (<code>EngravingJob</code>) ile lazer donanım kaynaklarını (<code>LaserBeamSource</code>) birbirinden ayırıp her iki hiyerarşinin bağımsız geliştirilmesini sağlayan yukarıdaki Java kodu hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Adapter: Mevcut bir desen sınıfının uyumsuz arayüzünü eski bir lazer donanım sürücüsünün beklediği hedef arayüze sonradan dönüştürerek bağlamak.</li>
+                <li>Bridge: Soyutlama hiyerarşisini gerçekleme hiyerarşisinden ayırıp iki katmanı nesne kompozisyonuyla bağlayarak her ikisinin birbirinden bağımsız genişletilebilmesini sağlamak.</li>
+                <li>Decorator: Temel bir kazıma işi nesnesini aynı arayüzü uygulayan sarmalayıcı sınıflar içine yerleştirerek çalışma zamanında ona dinamik sorumluluklar eklemek.</li>
+                <li>Proxy: Gerçek lazer kaynağı nesnesiyle aynı arayüzü gerçekleyen bir vekil sınıf kullanarak donanıma gelen ateşleme isteklerini güvenlik denetiminden geçirmek.</li>
+                <li>Facade: Lazer kaynağı, soğutma ünitesi ve eksen motorlarını tek bir başlatma metodu arkasına gizleyerek operatöre sadeleştirilmiş bir cephe sunmak.</li>
+            </ol>
+        </div>
+
+        <!-- Q25: Code Smell - Long Method / Decompose Conditional (Ans: C) -->
+        <div class="q">
+            <pre>public class TeleferikRuzgarDenetimi {
+    public double isletmeHiziHesapla(HavaOlcumu h, HatDurumu d) {
+        double hiz;
+        if ((h.getAnlikRuzgarKmSaat() &gt; 55.0 &amp;&amp; h.getHamleFarki() &gt; 15.0)
+                || h.isBuzlanmaRiskiVar()
+                || d.getAktifKabinSayisi() &gt; d.getFirtinaKabinLimiti()) {
+            hiz = Math.max(1.5, d.getNominalHiz() * 0.45 - (h.getAnlikRuzgarKmSaat() * 0.02));
+        } else {
+            hiz = d.getNominalHiz() * (d.isYogunSaat() ? 1.0 : 0.85);
+        }
+        return hiz;
+    }
+}</pre>
+            <p>25. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Preserve Whole Object</li>
+                <li>Kod Kusuru: Feature Envy — Refactoring Yöntemi: Move Method</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Decompose Conditional</li>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Form Template Method</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with State/Strategy</li>
+            </ol>
+        </div>
+
+        <!-- Q26: UML - Aggregation & Composition (Ans: A) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="285" height="62" viewBox="0 0 285 62">
+                    <rect x="4" y="15" width="70" height="30" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="39" y="33" font-family="Times New Roman" font-size="7.5" text-anchor="middle">CableCarLine</text>
+
+                    <polygon points="74,30 81,25 88,30 81,35" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <line x1="88" y1="30" x2="108" y2="30" stroke="#000" stroke-width="1.2"/>
+                    <text x="94" y="20" font-family="Times New Roman" font-size="8" font-weight="bold" text-anchor="middle">(1)</text>
+
+                    <rect x="108" y="15" width="66" height="30" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="141" y="33" font-family="Times New Roman" font-size="7.5" text-anchor="middle">GondolaCabin</text>
+
+                    <polygon points="174,30 181,25 188,30 181,35" fill="#000" stroke="#000" stroke-width="1.2"/>
+                    <line x1="188" y1="30" x2="208" y2="30" stroke="#000" stroke-width="1.2"/>
+                    <text x="194" y="20" font-family="Times New Roman" font-size="8" font-weight="bold" text-anchor="middle">(2)</text>
+
+                    <rect x="208" y="15" width="72" height="30" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="244" y="33" font-family="Times New Roman" font-size="7.5" text-anchor="middle">SafetyClamp</text>
+                </svg>
+            </div>
+            <p>26. Yukarıdaki UML sınıf diyagramında <code>CableCarLine</code> ile <code>GondolaCabin</code> arasında yer alan (1) numaralı ilişki ve <code>GondolaCabin</code> ile <code>SafetyClamp</code> arasında yer alan (2) numaralı ilişki sırasıyla aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>(1) Aggregation (Birleşme) — (2) Composition (Kompozisyon)</li>
+                <li>(1) Composition (Kompozisyon) — (2) Aggregation (Birleşme)</li>
+                <li>(1) Association (Ortaklık) — (2) Dependency (Bağımlılık)</li>
+                <li>(1) Generalization (Genelleme) — (2) Realization (Gerçekleme)</li>
+                <li>(1) Dependency (Bağımlılık) — (2) Composition (Kompozisyon)</li>
+            </ol>
+        </div>
+
+        <!-- Q27: Behavioral - Observer (Ans: D) -->
+        <div class="q">
+            <p>27. Yaban hayatı göç izleme merkezinde göçmen kuşlara takılan uydu vericisi nesnesi, yeni bir GPS koordinatı aldığında; Koruma Görevlisi Paneli, Veteriner Acil Uyarı Uygulaması ve Üniversite Araştırma Arşivi nesnelerinin tamamının anında güncellenmesi gerekmektedir. Verici sınıfının kendisine bağlı dinleyici sınıfların somut detaylarına sıkı bağımlılık kurmadan yeni aboneliklere açık kalabilmesi için hangi tasarım kalıbı kullanılmalıdır?</p>
+            <ol>
+                <li>Mediator: Verici cihaz, koruma paneli ve veteriner uygulamasının birbirleriyle doğrudan konuşmasını engelleyip tüm çift yönlü iletişimi tek bir merkezi arabulucuda toplamak.</li>
+                <li>Chain of Responsibility: GPS koordinat paketini sırasıyla koruma paneli, veteriner servisi ve araştırma arşivi halkalarından geçirerek yalnızca yetkili ilk halkanın işlemesini sağlamak.</li>
+                <li>Command: Konum güncellemesi geldiğinde yapılacak uyarı ve arşivleme işlemlerini bağımsız nesneler olarak kapsülleyip bir kuyruğa almak ve geri alınabilir kılmak.</li>
+                <li>Observer: Verici nesnesi ile dinleyici birimler arasında bir-e-çok bağımlılık kurarak, vericinin durumu değiştiğinde ona abone olan tüm nesnelerin otomatik olarak bilgilendirilmesini sağlamak.</li>
+                <li>Iterator: Araştırma arşivindeki farklı veri yapılarında tutulan göç kayıtlarının iç tasarımını açığa çıkarmadan elemanlara standart bir arayüzle sırayla erişmek.</li>
+            </ol>
+        </div>
+
+        <!-- Q28: Code Smell - Large Class / Duplicate Observed Data (Ans: E) -->
+        <div class="q">
+            <pre>public class SeramikFirinEkrani extends JFrame {
+    private JTextField txtDerece = new JTextField();
+    private JLabel lblEvre = new JLabel();
+    private double icSicaklik;
+    private double hedefSicaklik = 1080.0;
+
+    public void sicaklikDegisti(double yeniDerece) {
+        this.icSicaklik = yeniDerece;
+        this.txtDerece.setText(String.valueOf(this.icSicaklik));
+        this.lblEvre.setText(this.icSicaklik &gt;= hedefSicaklik ? "PİŞİRME TAMAM" : "ISINIYOR");
+    }
+}</pre>
+            <p>28. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Subclass</li>
+                <li>Kod Kusuru: Feature Envy — Refactoring Yöntemi: Move Method</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Decompose Conditional</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Data Value with Object</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Duplicate Observed Data</li>
+            </ol>
+        </div>
+
+        <!-- Q29: Creational - Singleton (Ans: B) -->
+        <div class="q">
+            <p>29. Yaratımsal (Creational) tasarım kalıplarından "Singleton" kalıbının kullanım amacına en uygun gerçek hayat yazılım senaryosu aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Bir denizaltı fiber kablo tamir gemisinde önceden hazırlanmış karmaşık bir okyanus tabanı harita nesnesinin her dalış görevi için bellekte klonlanarak hızlıca çoğaltılması.</li>
+                <li>Bir denizaltı haberleşme istasyonunda tüm optik tekrarlayıcıların milisaniye hassasiyetinde eşzamanlı çalışmasını yöneten <code>MasterOpticalSyncClock</code> sınıfının uygulama boyunca yalnızca tek bir örneğine izin verilip global erişim sunulması.</li>
+                <li>Bir denizaltı kablo onarım yazılımında seçilen kablo standardına (Atlas veya Pasifik Serisi) göre birbiriyle uyumlu ek kutusu ve yalıtım kılıfı nesne ailesinin soyut fabrikadan üretilmesi.</li>
+                <li>Bir denizaltı keşif aracında sonar, kamera, hidrolik kol ve ışık alt sistemlerinin karmaşık başlatma sıralamasının operatör için tek bir <code>beginRepairDive()</code> metodu arkasına gizlenmesi.</li>
+                <li>Bir denizaltı sensör ağında tekil basınç sensörleri ile birden fazla sensörden oluşan gövde dizilerinin aynı arayüz üzerinden ağaç hiyerarşisi halinde sorgulanması.</li>
+            </ol>
+        </div>
+
+        <!-- Q30: Code Smell - Primitive Obsession / Replace Data Value with Object (Ans: C) -->
+        <div class="q">
+            <pre>public class LimanRezervasyonu {
+    private String musteriUnvani;
+    private String konteynerBicKodu;
+
+    public boolean bicKoduGecerliMi() {
+        return konteynerBicKodu != null &amp;&amp; konteynerBicKodu.matches("^[A-Z]{4}[0-9]{7}$");
+    }
+    public String getSahipOnEki() {
+        return konteynerBicKodu.substring(0, 4);
+    }
+}</pre>
+            <p>30. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Feature Envy — Refactoring Yöntemi: Move Method</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with Class</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Data Value with Object</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Replace Template with Query</li>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Extract Method</li>
+            </ol>
+        </div>
+
+        <!-- Q31: Behavioral - Chain of Responsibility (Ans: A) -->
+        <div class="q">
+            <pre>public abstract class RunwayClearanceStep {
+    protected RunwayClearanceStep nextStep;
+    public void setNext(RunwayClearanceStep next) { this.nextStep = next; }
+    public abstract boolean approveLanding(RunwayTelemetry data);
+}
+public class BrakingFrictionStep extends RunwayClearanceStep {
+    public boolean approveLanding(RunwayTelemetry data) {
+        if (data.getFrictionCoefficient() &lt; 0.35) return false;
+        return (nextStep == null) || nextStep.approveLanding(data);
+    }
+}</pre>
+            <p>31. Havalimanı pist iniş güvenliği yazılımında telemetri verisini sırasıyla frenleme sürtünmesi, kar kalınlığı ve görüş mesafesi denetimlerinden geçirerek uygunsuzluk durumunda akışı kesen yukarıdaki Java kodu hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Chain of Responsibility: İsteği gönderen ile işleyiciler arasındaki bağımlılığı kaldırarak, isteğin işleyebilecek nesnelerden oluşan bir zincir boyunca sırayla iletilmesini sağlamak.</li>
+                <li>Template Method: Pist güvenlik değerlendirmesinin tüm adımlarını soyut bir üst sınıfta sabit sırayla tanımlayıp değişen ölçüm adımlarını alt sınıfların ezmesine bırakmak.</li>
+                <li>State: Pistin 'Kuru', 'Buzlu' ve 'Kapalı' durumlarına göre üzerinde çağrılan iniş izni metodunun davranışını durum sınıfları aracılığıyla dinamik değiştirmek.</li>
+                <li>Mediator: Sürtünme sensörü, kar kalınlığı ölçeri ve kule ekranı arasındaki çok yönlü iletişimi tek bir merkezi arabulucu nesne üzerinden koordine etmek.</li>
+                <li>Decorator: Temel bir pist kontrol nesnesini aynı arayüzlü sarmalayıcılar içine alarak çalışma zamanında ona dinamik olarak yeni denetim davranışları eklemek.</li>
+            </ol>
+        </div>
+
+        <!-- Q32: Structural - Decorator (Ans: D) -->
+        <div class="q">
+            <p>32. Canlı radyo yayıncılığı ses işleme yazılımında temel <code>AudioBroadcast</code> akışı yalnızca ham mikrofon sinyalini iletmektedir. Stüdyo teknisyeninin yayını kesmeden çalışma zamanında bu temel ses akışının üzerine dilediği sırada ve kombinasyonda <code>NoiseGate</code> (Gürültü Kapısı), <code>StereoWidener</code> (Stereo Genişletici) ve <code>DynamicCompressor</code> (Dinamik Sıkıştırıcı) katmanlarını sarmalayarak ekleyebilmesi hangi tasarım kalıbıyla sağlanır?</p>
+            <ol>
+                <li>Adapter: Eski bir analog radyo mikserinin uyumsuz arayüzünü yeni dijital yayın yazılımının beklediği <code>AudioBroadcast</code> arayüzüne dönüştürerek uyumlu kılmak.</li>
+                <li>Composite: Tekil ses kanalları ile birden fazla kanaldan oluşan yayın gruplarını ağaç yapısında birleştirerek hepsine tek tip arayüzle ses düzeyi komutu göndermek.</li>
+                <li>Proxy: Gerçek ses yayını nesnesiyle aynı arayüzü gerçekleyen bir vekil sınıf kullanarak yayın akışına yetkisiz erişimleri engellemek veya bağlantıyı geciktirmek.</li>
+                <li>Decorator: Temel nesneyi aynı arayüzü gerçekleyen sarmalayıcı sınıflar içine yerleştirerek kalıtıma gerek kalmadan çalışma zamanında dinamik sorumluluklar eklemek.</li>
+                <li>Flyweight: Yayın arşivindeki binlerce ses klibinin ortak kodlayıcı ve meta-veri nesnelerini tek bir havuzda paylaşarak sunucunun bellek tüketimini düşürmek.</li>
+            </ol>
+        </div>
+
+        <!-- Q33: Code Smell - Duplicate Code / Pull Up Method (Ans: B) -->
+        <div class="q">
+            <pre>public abstract class DemiryoluKopru {
+    protected String kopruKodu;
+    protected double aciklikMetre;
+    protected double birimMuayeneMaliyeti;
+}
+public class CelikKafesKopru extends DemiryoluKopru {
+    public double yillikMuayeneButcesi() {
+        return aciklikMetre * birimMuayeneMaliyeti + 18500.0;
+    }
+}
+public class OngermeliBetonKopru extends DemiryoluKopru {
+    public double yillikMuayeneButcesi() {
+        return aciklikMetre * birimMuayeneMaliyeti + 18500.0;
+    }
+}</pre>
+            <p>33. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Form Template Method</li>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Pull Up Method</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Subclass</li>
+                <li>Kod Kusuru: Feature Envy — Refactoring Yöntemi: Move Method</li>
+                <li>Kod Kusuru: Divergent Change and Shotgun Surgery — Refactoring Yöntemi: Extract Class</li>
+            </ol>
+        </div>
+
+        <!-- Q34: Behavioral - Iterator (Ans: C) -->
+        <div class="q">
+            <p>34. Bir mineraloji müzesi envanter uygulamasında 'Silikat Mineralleri' bir Kırmızı-Siyah Ağaçta (Red-Black Tree), 'Oksit Mineralleri' ise bir Hash Tablosunda saklanmaktadır. Sergi planlama ekranının bu koleksiyonların arka plandaki düğüm veya kova yapılarını bilmesine gerek kalmadan, her iki koleksiyondaki taş örneklerini ortak <code>hasNext()</code> ve <code>next()</code> metotlarıyla sırayla dolaşabilmesi hangi tasarım kalıbıyla sağlanır?</p>
+            <ol>
+                <li>Visitor: Farklı mineral sınıflarının yapısını değiştirmeden envanter elemanları üzerinde dışarıdan yeni sertlik ve radyasyon analizi operasyonları tanımlamak.</li>
+                <li>Composite: Tekil mineral taşları ile vitrin ve salon koleksiyonlarını ağaç yapısında birleştirerek istemcinin parça ve bütün nesnelere aynı şekilde davranmasını sağlamak.</li>
+                <li>Iterator: Karmaşık koleksiyonların iç veri yapısını istemciye açığa çıkarmadan elemanlarına standart bir arayüz üzerinden sıralı erişim sağlamak.</li>
+                <li>Mediator: Koleksiyon depoları ile sergi planlama ekranı arasındaki çok yönlü iletişim trafiğini tek bir merkezi arabulucu nesne üzerinden yönetmek.</li>
+                <li>Facade: Mineral veritabanı, ağaç indeksleyici ve raporlama alt sistemlerinin tamamını tek bir basitleştirilmiş arama metodunun arkasına gizlemek.</li>
+            </ol>
+        </div>
+
+        <!-- Q35: Code Smell - Long Parameter List / Introduce Parameter List (Ans: E) -->
+        <div class="q">
+            <pre>public class OrmanYanginAnalizServisi {
+    public double riskIndeksiHesapla(double enlem, double boylam, double bagilNemYuzde,
+                                     double ruzgarHiziKmSaat, int yagissizGunSayisi,
+                                     String hakimAgacTuru, LocalDate olcumTarihi) {
+        return 0.0;
+    }
+}</pre>
+            <p>35. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Preserve Whole Object</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Replace Method with Method Object</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Class</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Array with Object</li>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Introduce Parameter List</li>
+            </ol>
+        </div>
+
+        <!-- Q36: Structural - Facade (Ans: B) -->
+        <div class="q">
+            <pre>public class ObservatoryAutomationHub {
+    private final DomeShutterMotor shutter = new DomeShutterMotor();
+    private final MirrorDewHeater dewHeater = new MirrorDewHeater();
+    private final EquatorialMount mount = new EquatorialMount();
+    private final CcdSensorCooler cooler = new CcdSensorCooler();
+
+    public void startNightObservation(String celestialTarget) {
+        dewHeater.stabilizeTemperature();
+        shutter.openSlitFully();
+        cooler.coolSensorTo(-25);
+        mount.slewAndTrack(celestialTarget);
+    }
+}</pre>
+            <p>36. Astronomik gözlemevinde kubbe kapağı, çiy ısıtıcı, kundak motoru ve sensör soğutucu gibi karmaşık alt sistem sınıflarının kullanımını istemci için tek bir metotta basitleştiren yukarıdaki Java kodu hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Mediator: Kubbe kapağı, ısıtıcı ve soğutucu nesnelerinin birbirleriyle doğrudan etkileşime girmesini engelleyip tüm çift yönlü olay akışını merkezi bir nesnede koordine etmek.</li>
+                <li>Facade: Bir alt sistemdeki çok sayıda karmaşık sınıfın önüne basitleştirilmiş ve birleştirilmiş tek bir üst seviye arayüz sunarak istemcinin alt sisteme bağımlılığını azaltmak.</li>
+                <li>Adapter: Eski bir gözlemevi kundak motorunun uyumsuz arayüzünü yeni gözlem yazılımının beklediği standart bir yönlendirme arayüzüne dönüştürmek.</li>
+                <li>Bridge: Gözlem görevi soyutlaması ile farklı kubbe ve kamera donanımlarının gerçeklemesini iki ayrı sınıf hiyerarşisine ayırarak bağımsız geliştirmek.</li>
+                <li>Builder: Çok sayıda zorunlu ve isteğe bağlı bileşene sahip karmaşık bir gözlem oturumu nesnesini zincirleme kurulum adımlarıyla inşa etmek.</li>
+            </ol>
+        </div>
+
+        <!-- Q37: Code Smell - Primitive Obsession / Replace Type Code with State/Strategy (Ans: A) -->
+        <div class="q">
+            <pre>public class OtoyolGecisAbonesi {
+    public static final int BIREYSEL = 0;
+    public static final int FILO = 1;
+    public static final int AGIR_VASITA = 2;
+    private int tarifeSinifi;
+
+    public void setTarifeSinifi(int yeniSinif) {
+        this.tarifeSinifi = yeniSinif;
+    }
+
+    public double gecisIndirimOrani() {
+        if (tarifeSinifi == FILO) return 0.15;
+        if (tarifeSinifi == AGIR_VASITA) return 0.08;
+        return 0.0;
+    }
+}</pre>
+            <p>37. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with State/Strategy</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with Subclass</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with Class</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Subclass</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Decompose Conditional</li>
+            </ol>
+        </div>
+
+        <!-- Q38: Creational - Prototype (Ans: C) -->
+        <div class="q">
+            <pre>public class ViolinAcousticModel implements Cloneable {
+    private String spruceWoodOrigin;
+    private double[] resonanceSpectrumHz;
+
+    public ViolinAcousticModel(String origin, double[] spectrum) {
+        this.spruceWoodOrigin = origin;
+        this.resonanceSpectrumHz = spectrum;
+    }
+    @Override
+    public ViolinAcousticModel clone() {
+        try {
+            ViolinAcousticModel copy = (ViolinAcousticModel) super.clone();
+            copy.resonanceSpectrumHz = this.resonanceSpectrumHz.clone();
+            return copy;
+        } catch (CloneNotSupportedException e) { throw new AssertionError(); }
+    }
+}</pre>
+            <p>38. Lütiye (keman yapım) akustik simülasyon yazılımında ağır sonlu elemanlar analizleriyle elde edilen rezonans spektrumu modelini her yeni varyasyon denemesinde sıfırdan hesaplamak yerine mevcut örneği kopyalayarak çoğaltan yukarıdaki Java kodu hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Singleton: Akustik rezonans modelinin bellekte yalnızca tek bir örneğinin oluşturulmasını garanti ederek tüm atölye modüllerinin aynı nesneye erişmesini sağlamak.</li>
+                <li>Builder: Çok sayıda zorunlu ve isteğe bağlı ahşap ve cila parametresi içeren keman modelini zincirleme kurulum metotlarıyla adım adım inşa etmek.</li>
+                <li>Prototype: Oluşturulması maliyetli olan bir nesneyi sıfırdan hesaplamak yerine bellekteki mevcut bir prototip örneğini klonlayarak yeni nesneler üretmek.</li>
+                <li>Factory Method: Hangi somut keman modeli alt sınıfının örnekleneceğine üst sınıftaki soyut üretim metodunu ezen alt sınıfların karar vermesini sağlamak.</li>
+                <li>Memento: Keman modelinin private akustik ayarlarını kapsüllemeyi bozmadan harici bir durum nesnesinde saklayıp sonradan geri yüklemek.</li>
+            </ol>
+        </div>
+
+        <!-- Q39: Code Smell - Large Class / Extract Subclass (Ans: E) -->
+        <div class="q">
+            <pre>public class KargoKamyonu {
+    private String plakaNo;
+    private double tasimaKapasitesiTon;
+    private String yakitTuru;
+    private double tankerBasincBar;
+    private String kimyasalTahliyeValfTipi;
+    private String adrTehlikeliMaddeSertifikaNo;
+}</pre>
+            <p>39. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Duplicate Observed Data</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Data Value with Object</li>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Introduce Parameter List</li>
+                <li>Kod Kusuru: Feature Envy — Refactoring Yöntemi: Move Method</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Subclass</li>
+            </ol>
+        </div>
+
+        <!-- Q40: Behavioral - Template Method (Ans: D) -->
+        <div class="q">
+            <pre>public abstract class DairyCheeseLine {
+    public final void produceBatch() {
+        pasteurizeMilk();
+        inoculateCulture();
+        pressAndSaltCurd();
+        ageInCellar();
+    }
+    private void pasteurizeMilk() { System.out.println("Süt pastörize edildi."); }
+    protected abstract void inoculateCulture();
+    protected abstract void pressAndSaltCurd();
+    protected void ageInCellar() { System.out.println("Standart olgunlaştırma."); }
+}</pre>
+            <p>40. Mandıra üretim otomasyonunda peynir yapım sürecinin temel akış sırasını üst sınıfta sabitleyip, yalnızca maya ekleme ve baskılama adımlarının 'Tulum' ve 'Kaşar' alt sınıflarında özelleştirilmesini sağlayan yukarıdaki Java kodu hangi tasarım kalıbıdır?</p>
+            <ol>
+                <li>Strategy: Tüm peynir üretim hattını tek parça halinde ayrı strateji sınıflarına ayırıp istemcinin çalışma zamanında tüm algoritmayı değiştirmesini sağlamak.</li>
+                <li>Factory Method: Hangi somut peynir ürünü nesnesinin örnekleneceğine üst sınıftaki soyut üretim metodunu ezen alt sınıfların karar vermesini sağlamak.</li>
+                <li>Builder: Peynir partisi nesnesinin bileşenlerini ve kalite ölçümlerini karmaşık yapıcı metotlar yerine adım adım zincirleme çağrılarla inşa etmek.</li>
+                <li>Template Method: Bir işlemin algoritma iskeletini üst sınıfta tanımlayıp, genel akış yapısını değiştirmeden belirli adımların alt sınıflarda yeniden tanımlanmasını sağlamak.</li>
+                <li>Chain of Responsibility: Süt partisini pastörizasyon, mayalama ve baskılama halkalarından oluşan gevşek bağlı bir nesne zinciri boyunca sırayla iletmek.</li>
+            </ol>
+        </div>
+
+        <!-- Q41: Code Smell - Long Method / Replace Method with Method Object (Ans: C) -->
+        <div class="q">
+            <pre>public class BarajTurbinVerimMotoru {
+    public double netUretimHesapla(Turbin t, double debiM3Sn, double netDusuMetre, double suYogunlugu) {
+        double bruttGucKw = (suYogunlugu * 9.81 * debiM3Sn * netDusuMetre) / 1000.0;
+        double boruSurtunmeKaybi = Math.pow(debiM3Sn, 2) * t.getCebriBoruKatsayisi();
+        double etkinGuc = Math.max(0.0, bruttGucKw - boruSurtunmeKaybi);
+        double kavitasyonFaktoru = (netDusuMetre &gt; 120.0) ? 0.94 : 0.98;
+        double mekanikGuc = etkinGuc * t.getCarkVerimi() * kavitasyonFaktoru;
+        double jeneratorBakirKaybi = mekanikGuc * t.getSargiDirencPayi();
+        double trafoKaybi = (mekanikGuc - jeneratorBakirKaybi) * 0.015;
+        return (mekanikGuc - jeneratorBakirKaybi - trafoKaybi) * t.getCalismaSaati();
+    }
+}</pre>
+            <p>41. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Decompose Conditional</li>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Preserve Whole Object</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemi: Replace Method with Method Object</li>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Form Template Method</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Array with Object</li>
+            </ol>
+        </div>
+
+        <!-- Q42: UML - Java Code to UML Relationships (Ans: A) -->
+        <div class="q">
+            <pre>public class BotanicalConservatory {
+    private final ClimateControlCore climateCore = new ClimateControlCore();
+    private List&lt;VisitingBotanist&gt; researchers;
+
+    public BotanicalConservatory(List&lt;VisitingBotanist&gt; externalResearchers) {
+        this.researchers = externalResearchers;
+    }
+    public void calibrateSoilBed(SoilPhMeter portableMeter) {
+        portableMeter.measure(this.climateCore);
+    }
+}</pre>
+            <p>42. Yukarıdaki Java kodunda <code>BotanicalConservatory</code> sınıfının; kendi içinde oluşturup yaşam döngüsünü yönettiği <code>ClimateControlCore</code> ile ilişkisi (I), dışarıdan bağımsız olarak enjekte edilen <code>VisitingBotanist</code> listesi ile ilişkisi (II) ve yalnızca metot parametresi olarak kullandığı <code>SoilPhMeter</code> ile ilişkisi (III) UML diyagramında sırasıyla hangileridir?</p>
+            <ol>
+                <li>(I) Composition (Kompozisyon) — (II) Aggregation (Birleşme) — (III) Dependency (Bağımlılık)</li>
+                <li>(I) Aggregation (Birleşme) — (II) Composition (Kompozisyon) — (III) Association (Ortaklık)</li>
+                <li>(I) Association (Ortaklık) — (II) Dependency (Bağımlılık) — (III) Realization (Gerçekleme)</li>
+                <li>(I) Generalization (Genelleme) — (II) Aggregation (Birleşme) — (III) Realization (Gerçekleme)</li>
+                <li>(I) Composition (Kompozisyon) — (II) Dependency (Bağımlılık) — (III) Inheritance (Kalıtım)</li>
+            </ol>
+        </div>
+
+        <!-- Q43: Code Smell - Primitive Obsession / Replace Type Code with Class (Ans: E) -->
+        <div class="q">
+            <pre>public class HaliIplikPartisi {
+    public static final int YUN = 1;
+    public static final int IPEK = 2;
+    public static final int PAMUK = 3;
+    private int hammaddeKodu;
+
+    public HaliIplikPartisi(int hammaddeKodu) {
+        this.hammaddeKodu = hammaddeKodu;
+    }
+    public int getHammaddeKodu() {
+        return hammaddeKodu;
+    }
+}</pre>
+            <p>43. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with Subclass</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with State/Strategy</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Data Value with Object</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Class</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemi: Replace Type Code with Class</li>
+            </ol>
+        </div>
+
+        <!-- Q44: Structural Comparison - Bridge vs Adapter vs Facade (Ans: D) -->
+        <div class="q">
+            <p>44. Yapısal (Structural) tasarım kalıplarından "Bridge", "Adapter" ve "Facade" kalıplarının tasarım zamanındaki kullanım niyetleri ve arayüz rolleri karşılaştırıldığında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Adapter yeni tasarlanan bir sistemde soyutlama ile gerçeklemeyi iki hiyerarşiye ayırır; Bridge karmaşık bir alt sistem için tek bir sade arayüz tanımlar; Facade ise mevcut uyumsuz bir sınıfın arayüzünü dönüştürür.</li>
+                <li>Bridge nesnelere çalışma zamanında sarmalayıcılarla dinamik davranış ekler; Adapter gerçek nesneye erişimi güvenlik amacıyla sınırlandırır; Facade ise nesneleri ağaç yapısında parça-bütün olarak gruplar.</li>
+                <li>Facade yalnızca iki mevcut sınıf arasındaki uyumsuz metot imzalarını eşleştirir; Bridge nesnelerin ortak verilerini paylaşarak RAM tasarrufu sağlar; Adapter ise sistem genelinde tekil nesne üretir.</li>
+                <li>Bridge tasarımın başında soyutlama ile gerçeklemenin birbirinden bağımsız değişebilmesini sağlar; Adapter sonradan bir araya getirilen uyumsuz arayüzleri birbirine dönüştürür; Facade ise karmaşık bir alt sistem için yeni ve sadeleştirilmiş bir arayüz sunar.</li>
+                <li>Her üç kalıp da yalnızca kalıtım hiyerarşisi üzerinden çalışır, nesne kompozisyonu kullanmaz ve istemcinin alt sistem sınıflarıyla olan arayüzünü değiştirmeden aynen korur.</li>
+            </ol>
+        </div>
+
+        <!-- Q45: Code Smell - Duplicate Code / Extract Method (Ans: B) -->
+        <div class="q">
+            <pre>public class TiyatroGiseYazici {
+    public void oyunBiletiBas(Oyun o, String koltuk) {
+        System.out.println("====================================");
+        System.out.println("DEVLET TİYATROLARI BÜYÜK SAHNE");
+        System.out.println("Oyun: " + o.getAd() + " - " + o.getPerdeSaati());
+        System.out.println("====================================");
+        System.out.println("Koltuk: " + koltuk);
+    }
+    public void davetiyeBas(Oyun o, String protokolUnvani) {
+        System.out.println("====================================");
+        System.out.println("DEVLET TİYATROLARI BÜYÜK SAHNE");
+        System.out.println("Oyun: " + o.getAd() + " - " + o.getPerdeSaati());
+        System.out.println("====================================");
+        System.out.println("Protokol: " + protokolUnvani);
+    }
+}</pre>
+            <p>45. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemi aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Pull Up Method</li>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Extract Method</li>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemi: Form Template Method</li>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemi: Preserve Whole Object</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemi: Extract Class</li>
+            </ol>
+        </div>
+
+        <!-- Q46: Behavioral Comparison - Mediator vs Observer vs Chain of Responsibility (Ans: D) -->
+        <div class="q">
+            <p>46. Davranışsal (Behavioral) tasarım kalıplarından "Mediator", "Observer" ve "Chain of Responsibility" kalıplarının nesneler arasındaki iletişim ve sorumluluk akışı karşılaştırıldığında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Observer çok sayıdaki nesnenin çift yönlü iletişimini tek bir merkezde toplar; Mediator bir isteği işleyebilecek nesneler zinciri boyunca sırayla aktarır; Chain of Responsibility ise durum değişikliğini tüm abonelere eşzamanlı yayınlar.</li>
+                <li>Chain of Responsibility bir nesnenin önceki durumunu geri yüklemek üzere kaydeder; Observer bir isteği geri alınabilir nesne olarak kuyruğa alır; Mediator ise koleksiyon elemanları üzerinde sırayla gezinmeyi sağlar.</li>
+                <li>Her üç kalıp da isteği gönderen nesnenin tüm alıcı somut sınıfları doğrudan tanımasını zorunlu kılar ve aralarındaki bağımlılığı kalıtım hiyerarşisiyle sıkılaştırır.</li>
+                <li>Chain of Responsibility isteği bir işleyici zinciri boyunca işlenene kadar sırayla iletir; Mediator bileşenler arası çok yönlü iletişimi merkezi bir arabulucu üzerinden koordine eder; Observer ise bir yayıncının durumu değiştiğinde abone olan tüm dinleyicilere otomatik bildirim gönderir.</li>
+                <li>Mediator bir algoritmanın iskeletini üst sınıfta sabitleyip alt adımları alt sınıflara bırakır; Observer çalışma zamanında strateji değiştirir; Chain of Responsibility ise sınıflara dışarıdan yeni operasyonlar ekler.</li>
+            </ol>
+        </div>
+
+        <!-- Q47: Code Smell - Shotgun Surgery (Divergent Change & Shotgun Surgery) (Ans: C) -->
+        <div class="q">
+            <pre>public class KutuphaneUyeKayit {
+    public String personelGrubuBul(String sicilKodu) {
+        return sicilKodu.substring(0, 3);
+    }
+}
+public class SporSalonuGecis {
+    public int girisYiliCoz(String sicilKodu) {
+        return Integer.parseInt(sicilKodu.substring(4, 8));
+    }
+}
+public class KampusOtopark {
+    public boolean kontrolHanesiDogrula(String sicilKodu) {
+        return sicilKodu.length() == 13 &amp;&amp; sicilKodu.charAt(12) == 'X';
+    }
+}</pre>
+            <p>47. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve bu kusuru gidermek için uygulanması gereken en uygun Refactoring yöntemleri aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemleri: Introduce Parameter List ve Preserve Whole Object</li>
+                <li>Kod Kusuru: Long Method — Refactoring Yöntemleri: Decompose Conditional ve Replace Template with Query</li>
+                <li>Kod Kusuru: Divergent Change and Shotgun Surgery — Refactoring Yöntemleri: Extract Class ve Move Method/Move Field</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemleri: Replace Type Code with Subclass ve Replace Array with Object</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemleri: Extract Subclass ve Duplicate Observed Data</li>
+            </ol>
+        </div>
+
+        <!-- Q48: Code Smell - Feature Envy / Extract Method & Move Method (Ans: B) -->
+        <div class="q">
+            <pre>public class NakliyeTeklifFormu {
+    private double kdvOrani = 0.20;
+    private double sabitHizmetBedeli;
+
+    public double teklifTutariHesapla(PaletOzellikleri palet) {
+        double hacimM3 = palet.getEnMetre() * palet.getBoyMetre() * palet.getYukseklikMetre();
+        double hacimselAgirlik = hacimM3 * palet.getDesiCarpani();
+        double yukBedeli = Math.max(palet.getBrutAgirlikKg(), hacimselAgirlik) * palet.getKgBirimFiyati();
+        return (sabitHizmetBedeli + yukBedeli) * (1.0 + kdvOrani);
+    }
+}</pre>
+            <p>48. Yukarıda verilen Java kod parçasında bulunan kod kusuru (Code Smell) ve dökümanda bu kusuru gidermek için belirtilen Refactoring yöntemleri aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Kod Kusuru: Duplicate Code — Refactoring Yöntemleri: Pull Up Method ve Form Template Method</li>
+                <li>Kod Kusuru: Feature Envy — Refactoring Yöntemleri: Extract Method ve Move Method</li>
+                <li>Kod Kusuru: Long Parameter List — Refactoring Yöntemleri: Introduce Parameter List ve Preserve Whole Object</li>
+                <li>Kod Kusuru: Large Class (God Class) — Refactoring Yöntemleri: Extract Subclass ve Duplicate Observed Data</li>
+                <li>Kod Kusuru: Primitive Obsession — Refactoring Yöntemleri: Replace Type Code with Class ve Replace Array with Object</li>
+            </ol>
+        </div>
+
+        <!-- Q49: UML + Pattern Diagram - Decorator (Ans: E) -->
+        <div class="q">
+            <div class="svg-container">
+                <svg width="265" height="86" viewBox="0 0 265 86">
+                    <rect x="75" y="4" width="95" height="28" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="122" y="14" font-family="Times New Roman" font-size="6.5" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+                    <text x="122" y="26" font-family="Times New Roman" font-size="8.5" text-anchor="middle">DataStream</text>
+
+                    <rect x="12" y="56" width="84" height="24" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="54" y="71" font-family="Times New Roman" font-size="8" text-anchor="middle">SocketStream</text>
+
+                    <rect x="135" y="56" width="94" height="24" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <text x="182" y="71" font-family="Times New Roman" font-size="8" text-anchor="middle">StreamWrapper</text>
+
+                    <line x1="54" y1="56" x2="104" y2="32" stroke="#000" stroke-width="1.2" stroke-dasharray="3,2"/>
+                    <polygon points="100,36 107,32 100,30" fill="#fff" stroke="#000" stroke-width="1"/>
+
+                    <line x1="182" y1="56" x2="140" y2="32" stroke="#000" stroke-width="1.2" stroke-dasharray="3,2"/>
+                    <polygon points="145,30 138,32 144,36" fill="#fff" stroke="#000" stroke-width="1"/>
+
+                    <polygon points="229,68 236,64 243,68 236,72" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                    <polyline points="243,68 254,68 254,18 170,18" fill="none" stroke="#000" stroke-width="1.2"/>
+                </svg>
+            </div>
+            <p>49. Yukarıdaki UML sınıf diyagramında <code>SocketStream</code> ve <code>StreamWrapper</code> sınıfları <code>DataStream</code> arayüzünü kesikli üçgen okla uygulamakta, ayrıca <code>StreamWrapper</code> kendi içinde bir <code>DataStream</code> nesnesini içi boş eşkenar dörtgenle sarmalamaktadır. Diyagramdaki iki UML ilişki türü ve temsil edilen yapısal tasarım kalıbı hangi seçenekte doğru verilmiştir?</p>
+            <ol>
+                <li>UML İlişkileri: Generalization (Genelleme) ve Composition (Kompozisyon) — Tasarım Kalıbı: Bridge</li>
+                <li>UML İlişkileri: Dependency (Bağımlılık) ve Association (Ortaklık) — Tasarım Kalıbı: Adapter</li>
+                <li>UML İlişkileri: Association (Ortaklık) ve Composition (Kompozisyon) — Tasarım Kalıbı: Facade</li>
+                <li>UML İlişkileri: Generalization (Genelleme) ve Dependency (Bağımlılık) — Tasarım Kalıbı: Flyweight</li>
+                <li>UML İlişkileri: Realization (Gerçekleme) ve Aggregation (Birleşme) — Tasarım Kalıbı: Decorator</li>
+            </ol>
+        </div>
+
+        <!-- Q50: Creational Comparison - Factory Method vs Abstract Factory Method vs Builder (Ans: A) -->
+        <div class="q">
+            <p>50. Yaratımsal (Creational) tasarım kalıplarından "Factory Method", "Abstract Factory Method" ve "Builder" kalıplarının nesne oluşturma yaklaşımları karşılaştırıldığında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Factory Method tek bir ürünün üretim kararını kalıtımla alt sınıflara bırakır; Abstract Factory Method birbiriyle uyumlu birden fazla ürün ailesini üretir; Builder ise karmaşık tek bir nesneyi parça parça ve adım adım inşa eder.</li>
+                <li>Builder yalnızca bellekte tek bir nesne örneği oluşturulmasını garanti eder; Factory Method mevcut nesneleri klonlayarak çoğaltır; Abstract Factory Method ise karmaşık bir nesneyi zincirleme adımlarla inşa eder.</li>
+                <li>Abstract Factory Method tek bir soyut metot üzerinden kalıtımla tekil ürün üretir; Factory Method birbiriyle ilişkili ürün aileleri oluşturur; Builder ise uyumsuz iki sınıfın arayüzünü birbirine dönüştürür.</li>
+                <li>Factory Method nesnelerin ortak verilerini paylaşarak RAM tasarrufu sağlar; Builder alt sistemleri tek bir cephede gizler; Abstract Factory Method ise çalışma zamanında nesnelere dinamik davranış ekler.</li>
+                <li>Her üç kalıp da yalnızca mevcut bir nesne örneğini bellekte klonlama (deep copy) mekanizmasına dayanır ve hiçbirinde soyut arayüz veya adım adım kurulum süreci kullanılmaz.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="answer-key">
+        <h2 style="text-align: center; font-size: 9pt; margin: 0 0 8px 0;">CEVAP ANAHTARI</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td>1. D</td><td>11. B</td><td>21. E</td><td>31. A</td><td>41. C</td>
+            </tr>
+            <tr>
+                <td>2. B</td><td>12. E</td><td>22. A</td><td>32. D</td><td>42. A</td>
+            </tr>
+            <tr>
+                <td>3. A</td><td>13. C</td><td>23. D</td><td>33. B</td><td>43. E</td>
+            </tr>
+            <tr>
+                <td>4. E</td><td>14. A</td><td>24. B</td><td>34. C</td><td>44. D</td>
+            </tr>
+            <tr>
+                <td>5. C</td><td>15. D</td><td>25. C</td><td>35. E</td><td>45. B</td>
+            </tr>
+            <tr>
+                <td>6. E</td><td>16. C</td><td>26. A</td><td>36. B</td><td>46. D</td>
+            </tr>
+            <tr>
+                <td>7. B</td><td>17. E</td><td>27. D</td><td>37. A</td><td>47. C</td>
+            </tr>
+            <tr>
+                <td>8. D</td><td>18. A</td><td>28. E</td><td>38. C</td><td>48. B</td>
+            </tr>
+            <tr>
+                <td>9. A</td><td>19. D</td><td>29. B</td><td>39. E</td><td>49. E</td>
+            </tr>
+            <tr>
+                <td>10. C</td><td>20. B</td><td>30. C</td><td>40. D</td><td>50. A</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

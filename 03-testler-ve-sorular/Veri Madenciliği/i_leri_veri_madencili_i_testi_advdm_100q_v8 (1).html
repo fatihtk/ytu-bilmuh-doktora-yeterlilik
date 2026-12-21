@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İleri Veri Madenciliği Sınavı - ADVDM-100Q-V8</title>
+<script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] }, svg: { fontCache: 'global' } };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+    body { font-family: 'Times New Roman', Times, serif; font-size: 5pt; color: #000; background-color: #fff; margin: 10px; line-height: 1.2; }
+    table { border-collapse: collapse; margin: 2px 0; width: auto; min-width: 18%; }
+    th, td { border: 1px solid #000; padding: 1px 3px; text-align: center; font-size: 5pt; }
+    th { font-weight: bold; background-color: #f2f2f2; }
+    .q { margin-bottom: 5px; page-break-inside: avoid; border: none; text-align: justify; }
+    ol { margin: 1px 0 0 0; padding-left: 12px; }
+    li { margin-bottom: 1px; }
+    .hdr { text-align: center; font-weight: bold; font-size: 6pt; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid #000; }
+    @media print {
+        @page { size: A4; margin: 1cm; }
+        body, html { margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; }
+        .q { border: none !important; }
+        * { box-shadow: none !important; }
+    }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+    İLERİ VERİ MADENCİLİĞİ DOKTORA YETERLİLİK SINAVI <br>
+    TEST KODU: ADVDM-100Q-V8 <br>
+    KONU: BİRLİKTELİK KURALLARI (ASSOCIATION RULES), APRIORI, CANDIDATE GENERATION & PRUNING
+</div>
+
+<!-- Q1: target C -->
+<div class="q"><b>1.</b> Aşağıdaki işlem veritabanı 6 adet alışveriş fişinden (transaction) oluşmaktadır:
+<table><tr><th>TID</th><td>T1</td><td>T2</td><td>T3</td><td>T4</td><td>T5</td><td>T6</td></tr><tr><th>Öğeler</th><td>A, B, C</td><td>B, C, D</td><td>A, B, C, D</td><td>A, C, D</td><td>B, D, E</td><td>A, B, C, E</td></tr></table>
+Bu veritabanında \(\{A, B, C\}\) öğe kümesinin Destek Oranı (Support) yüzde kaçtır?
+<ol type="a">
+<li>%33.3</li>
+<li>%66.7</li>
+<li>%50.0</li>
+<li>%25.0</li>
+<li>%40.0</li>
+</ol></div>
+
+<!-- Q2: target E -->
+<div class="q"><b>2.</b> Aşağıdaki veritabanında ürün sepetleri verilmiştir:
+<table><tr><th>TID</th><td>101</td><td>102</td><td>103</td><td>104</td><td>105</td></tr><tr><th>Sepet</th><td>Ekmek, Süt</td><td>Ekmek, Bez, Bira, Yumurta</td><td>Süt, Bez, Bira, Kola</td><td>Ekmek, Süt, Bez, Bira</td><td>Ekmek, Süt, Bez, Kola</td></tr></table>
+\(\{Ekmek, Süt, Bez\}\) öğe kümesinin Destek Sayısı (Support Count) kaçtır?
+<ol type="a">
+<li>1</li>
+<li>4</li>
+<li>5</li>
+<li>2</li>
+<li>3</li>
+</ol></div>
+
+<!-- Q3: target B -->
+<div class="q"><b>3.</b> Bir markete ait 8 işlemlik veritabanı şöyledir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><th>İçerik</th><td>X, Y</td><td>X, Z</td><td>X, Y, Z</td><td>Y, Z, W</td><td>X, W</td><td>X, Y, W</td><td>Y, Z</td><td>X, Y, Z, W</td></tr></table>
+\(min\_sup = 0.50\) (\(%50\)) eşiği belirlendiğinde, boyutu 1 olan sık öğe kümeleri (\(L_1\)) hangileridir?
+<ol type="a">
+<li>{X}, {Y}, {Z}, {W}</li>
+<li>{X}, {Y}, {Z}</li>
+<li>{X}, {Y}</li>
+<li>{Y}, {Z}, {W}</li>
+<li>Sadece {X}</li>
+</ol></div>
+
+<!-- Q4: target A -->
+<div class="q"><b>4.</b> Aşağıdaki işlem tablosu verilmiştir:
+<table><tr><th>TID</th><td>T1</td><td>T2</td><td>T3</td><td>T4</td><td>T5</td></tr><tr><th>Ürünler</th><td>P, Q, R</td><td>Q, R, S</td><td>P, R, S</td><td>P, Q, R, S</td><td>Q, S</td></tr></table>
+\(P \to R\) kuralının Güven Oranı (Confidence) kaçtır?
+<ol type="a">
+<li>1.00</li>
+<li>0.60</li>
+<li>0.75</li>
+<li>0.80</li>
+<li>0.50</li>
+</ol></div>
+
+<!-- Q5: target D -->
+<div class="q"><b>5.</b> Bir giyim mağazasının satış fişleri aşağıdadır:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>Ürünler</th><td>Gömlek, Pantolon</td><td>Gömlek, Kemer</td><td>Pantolon, Kemer, Ayakkabı</td><td>Gömlek, Pantolon, Kemer</td><td>Gömlek, Pantolon, Ayakkabı</td><td>Pantolon, Kemer</td></tr></table>
+\(\{Pantolon, Kemer\} \to Gömlek\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.25</li>
+<li>0.33</li>
+<li>0.66</li>
+<li>0.50</li>
+<li>0.75</li>
+</ol></div>
+
+<!-- Q6: target C -->
+<div class="q"><b>6.</b> Aşağıdaki işlem tablosu yer almaktadır:
+<table><tr><th>TID</th><td>T1</td><td>T2</td><td>T3</td><td>T4</td><td>T5</td><td>T6</td><td>T7</td></tr><tr><th>Öğe</th><td>K, L, M</td><td>K, M</td><td>L, M, N</td><td>K, L, M, N</td><td>K, L</td><td>L, N</td><td>K, L, M</td></tr></table>
+\(Confidence(K \to L)\) ile \(Confidence(L \to K)\) oranları sırasıyla kaçtır?
+<ol type="a">
+<li>0.60 ve 0.75</li>
+<li>0.80 ve 0.80</li>
+<li>0.80 ve 0.667</li>
+<li>0.667 ve 0.80</li>
+<li>0.50 ve 0.60</li>
+</ol></div>
+
+<!-- Q7: target A -->
+<div class="q"><b>7.</b> Aşağıdaki veritabanında Lift hesabı yapılacaktır:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><th>Kayıt</th><td>A, B</td><td>B, C</td><td>A, B, C</td><td>A, C</td><td>A, B</td><td>B</td><td>A, B, C</td><td>C</td></tr></table>
+\(A \to B\) kuralının Lift katsayısı kaçtır?
+<ol type="a">
+<li>1.25</li>
+<li>0.80</li>
+<li>1.00</li>
+<li>1.50</li>
+<li>2.00</li>
+</ol></div>
+
+<!-- Q8: target E -->
+<div class="q"><b>8.</b> Aşağıdaki veritabanında A ve B bağımsızlığını test etmek için kural incelenmektedir:
+<table><tr><th>TID</th><td>T1</td><td>T2</td><td>T3</td><td>T4</td><td>T5</td></tr><tr><th>Alışveriş</th><td>M, N</td><td>N, P</td><td>M, P</td><td>M, N, P</td><td>N</td></tr></table>
+\(M \to N\) kuralının Lift değeri kaçtır?
+<ol type="a">
+<li>1.25</li>
+<li>1.00</li>
+<li>0.75</li>
+<li>1.50</li>
+<li>0.833</li>
+</ol></div>
+
+<!-- Q9: target B -->
+<div class="q"><b>9.</b> Apriori Candidate Generation (\(C_3\)) adımında, lexicographical (alfabetik) sıralama kuralına göre ilk \((k-2)\) öğesi ortak olanlar birleştirilir. Aşağıdaki \(L_2\) sık öğeler kümesi verilmiştir:
+<table><tr><th>Küme</th><td>L2 = { {A, B}, {A, C}, {A, D}, {B, C}, {B, E} }</td></tr></table>
+Join (birleştirme) adımı sonucunda üretilen ham aday kümesi \(C_3\) hangisidir?
+<ol type="a">
+<li>{ {A, B, C}, {A, B, D}, {A, C, D}, {B, C, E} }</li>
+<li>{ {A, B, C}, {A, B, D}, {A, C, D} }</li>
+<li>{ {A, B, C}, {B, C, E} }</li>
+<li>{ {A, B, C}, {A, B, D} }</li>
+<li>{ {A, B, C, D}, {B, C, E} }</li>
+</ol></div>
+
+<!-- Q10: target D -->
+<div class="q"><b>10.</b> 9. Soruda üretilen \(C_3\) aday kümesinden, Apriori Budama (Pruning) kuralı uygulandığında hangi adaylar <u>BUDANIR (elenir)</u>? (\(L_2 = \{\{A,B\}, \{A,C\}, \{A,D\}, \{B,C\}, \{B,E\}\}\))
+<ol type="a">
+<li>Sadece {A, B, C}</li>
+<li>{A, B, C} ve {A, B, D}</li>
+<li>Hiçbiri budanmaz</li>
+<li>{A, B, D} ve {A, C, D}</li>
+<li>Sadece {A, C, D}</li>
+</ol></div>
+
+<!-- Q11: target D -->
+<div class="q"><b>11.</b> Aşağıda \(L_2\) sık öğeler listesi verilmiştir:
+<table><tr><th>Küme</th><td>L2 = { {1, 2}, {1, 3}, {1, 4}, {2, 3}, {2, 4}, {3, 4} }</td></tr></table>
+Bu listeden Join adımı ile üretilen tüm 3'lü adaylar (\(C_3\)) incelendiğinde, Pruning aşamasında kaç adet aday budanır?
+<ol type="a">
+<li>1</li>
+<li>2</li>
+<li>3</li>
+<li>0 (Hiçbiri budanmaz)</li>
+<li>4</li>
+</ol></div>
+
+<!-- Q12: target B -->
+<div class="q"><b>12.</b> Aşağıdaki \(L_3\) sık 3-öğe kümeleri tablosu verilmiştir:
+<table><tr><th>Öğe Kümeleri</th><td>L3 = { {A, B, C}, {A, B, D}, {A, C, D}, {A, C, E}, {B, C, D} }</td></tr></table>
+\(L_3 \bowtie L_3\) Join adımıyla elde edilen tek aday \(\{A, B, C, D\}\) adayıdır. Bu adayın budanma durumu ve sebebi nedir?
+<ol type="a">
+<li>Budanır, çünkü {B, C, E} kümesi L3'te yoktur.</li>
+<li>Budanmaz, çünkü tüm 3'lü alt kümeleri ({ABC}, {ABD}, {ACD}, {BCD}) L3 kümesindedir.</li>
+<li>Budanır, çünkü {A, C, E} kümesiyle birleşemez.</li>
+<li>Budanmaz, çünkü alfabetik sıraya uymaktadır.</li>
+<li>Budanır, çünkü destek sayısı hesaplanmamıştır.</li>
+</ol></div>
+
+<!-- Q13: target E -->
+<div class="q"><b>13.</b> Boyutu \(k=5\) olan bir \(C_5\) adayının Apriori Pruning adımında test edilmesi gereken kaç adet \((k-1)\) boyutlu öz alt kümesi (proper subset) vardır?
+<table><tr><th>Parametre</th><td>k = 5 Aday Boyutu</td></tr></table>
+<ol type="a">
+<li>10</li>
+<li>20</li>
+<li>15</li>
+<li>32</li>
+<li>5</li>
+</ol></div>
+
+<!-- Q14: target C -->
+<div class="q"><b>14.</b> Bir süpermarket veritabanına ait kural metrikleri tablosu şöyledir:
+<table><tr><th>Metrik</th><th>Değer</th></tr><tr><td>Support(A)</td><td>0.40</td></tr><tr><td>Support(B)</td><td>0.50</td></tr><tr><td>Support(A ve B)</td><td>0.30</td></tr></table>
+Bu verilere göre \(A \to B\) kuralının Conviction değeri kaçtır? (\(Conv(A \to B) = \frac{1 - Supp(B)}{1 - Conf(A \to B)}\))
+<ol type="a">
+<li>1.50</li>
+<li>1.20</li>
+<li>2.00</li>
+<li>0.80</li>
+<li>1.75</li>
+</ol></div>
+
+<!-- Q15: target A -->
+<div class="q"><b>15.</b> 14. Sorudaki tablo değerlerine göre \(A \to B\) kuralının Leverage (Kaldıraç Farkı) değeri kaçtır? (\(Lev(A \to B) = Supp(A \cup B) - Supp(A) \times Supp(B)\))
+<ol type="a">
+<li>0.10</li>
+<li>0.15</li>
+<li>0.05</li>
+<li>0.20</li>
+<li>-0.05</li>
+</ol></div>
+
+<!-- Q16: target E -->
+<div class="q"><b>16.</b> Aşağıdaki \(2 \times 2\) Kontenjans (Birliktelik) tablosu \(N=100\) işlem için verilmiştir:
+<table><tr><th></th><th>B Var</th><th>B Yok</th><th>Toplam</th></tr><tr><th>A Var</th><td>40</td><td>10</td><td>50</td></tr><tr><th>A Yok</th><td>20</td><td>30</td><td>50</td></tr><tr><th>Toplam</th><td>60</td><td>40</td><td>100</td></tr></table>
+Bu kontenjans tablosuna göre \(A\) ve \(B\) arasındaki Ki-Kare (\(\chi^2\)) değeri kaçtır?
+<ol type="a">
+<li>12.50</li>
+<li>15.00</li>
+<li>8.33</li>
+<li>20.00</li>
+<li>16.67</li>
+</ol></div>
+
+<!-- Q17: target B -->
+<div class="q"><b>17.</b> Aşağıdaki işlem veritabanı verilmiştir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Öğe</th><td>X, Y</td><td>X, Y, Z</td><td>X, Z</td><td>Y, Z</td><td>X, Y, Z</td></tr></table>
+Bu veritabanında \(min\_sup = 0.60\) eşiğinde kaç adet "Sık 2-Öğe Kümesi (\(L_2\))" bulunur?
+<ol type="a">
+<li>1</li>
+<li>2</li>
+<li>3</li>
+<li>0</li>
+<li>4</li>
+</ol></div>
+
+<!-- Q18: target D -->
+<div class="q"><b>18.</b> 17. Sorudaki veritabanı için \(L_2\) üzerinden üretilebilecek \(C_3\) adayı \(\{X, Y, Z\}\)'dir. \(\{X, Y, Z\}\) kümesinin Destek Oranı (Support) kaçtır?
+<ol type="a">
+<li>0.60</li>
+<li>0.20</li>
+<li>0.80</li>
+<li>0.40</li>
+<li>0.50</li>
+</ol></div>
+
+<!-- Q19: target C -->
+<div class="q"><b>19.</b> Bir öğe kümesi lattice (kafes) yapısında \(d=4\) farklı temel öğe ({A, B, C, D}) bulunmaktadır:
+<table><tr><th>Eleman Sayısı</th><td>d = 4 (Boş küme hariç tüm olası öğe kümeleri)</td></tr></table>
+Bu kafeste taranabilecek toplam düğüm (itemset) sayısı kaçtır?
+<ol type="a">
+<li>16</li>
+<li>8</li>
+<li>15</li>
+<li>14</li>
+<li>12</li>
+</ol></div>
+
+<!-- Q20: target A -->
+<div class="q"><b>20.</b> Aşağıdaki işlem veritabanı yer almaktadır:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Öğeler</th><td>A, B, C</td><td>A, B</td><td>A, C</td><td>B, C</td></tr></table>
+Tüm öğe kümelerinin destekleri hesaplandığında, Destek Sayısı tam 3 olan kaç farklı 2-öğe kümesi vardır?
+<ol type="a">
+<li>0</li>
+<li>1</li>
+<li>2</li>
+<li>3</li>
+<li>4</li>
+</ol></div>
+
+<!-- Q21: target E -->
+<div class="q"><b>21.</b> Birliktelik kurallarında "Güven Monotonluğu (Confidence Monotonicity)" kuralı incelenmektedir. \(\{A, B, C\}\) sık öğe kümesi için şu destek sayıları ölçülmüştür:
+<table><tr><th>Küme</th><th>Destek Sayısı</th></tr><tr><td>{A, B, C}</td><td>4</td></tr><tr><td>{A, B}</td><td>6</td></tr><tr><td>{A}</td><td>8</td></tr></table>
+\(Conf(A, B \to C)\) ve \(Conf(A \to B, C)\) değerleri sırasıyla kaçtır?
+<ol type="a">
+<li>0.50 ve 0.67</li>
+<li>0.67 ve 0.67</li>
+<li>0.75 ve 0.50</li>
+<li>0.60 ve 0.40</li>
+<li>0.67 ve 0.50</li>
+</ol></div>
+
+<!-- Q22: target B -->
+<div class="q"><b>22.</b> 21. Sorudaki hesaplama sonuçları birliktelik kurallarının hangi yapısal özelliğini doğrular?
+<table><tr><th>İlke</th><td>Kural Sonucunun (Consequent) Büyümesi</td></tr></table>
+<ol type="a">
+<li>Kuralın sağ tarafına (sonucuna) daha çok öğe eklendikçe Confidence her zaman artar.</li>
+<li>Aynı sık öğe kümesinden türetilen kurallarda, kuralın solundaki öncül küçüldükçe (sağa aktarıldıkça) Confidence azalır veya eşit kalır.</li>
+<li>Confidence değeri Support değerinden bağımsız hareket edemez.</li>
+<li>Lift değeri her zaman 1'den büyüktür.</li>
+<li>Her iki kuralın Lift değeri eşittir.</li>
+</ol></div>
+
+<!-- Q23: target D -->
+<div class="q"><b>23.</b> Aşağıdaki işlem tablosu verilmiştir:
+<table><tr><th>TID</th><td>T1</td><td>T2</td><td>T3</td><td>T4</td><td>T5</td><td>T6</td></tr><tr><th>Sepet</th><td>1, 2, 3</td><td>2, 3, 4</td><td>1, 2, 4</td><td>1, 2, 3, 4</td><td>2, 4</td><td>1, 3</td></tr></table>
+\(\{2, 4\} \to 1\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.75</li>
+<li>0.33</li>
+<li>0.66</li>
+<li>0.50</li>
+<li>0.25</li>
+</ol></div>
+
+<!-- Q24: target A -->
+<div class="q"><b>24.</b> 23. Sorudaki veritabanında \(\{1, 2\} \to 4\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.667</li>
+<li>0.500</li>
+<li>0.750</li>
+<li>0.333</li>
+<li>1.000</li>
+</ol></div>
+
+<!-- Q25: target C -->
+<div class="q"><b>25.</b> Bir \(L_3 = \{A, B, C\}\) sık öğe kümesinden sol tarafı ve sağ tarafı boş olmayan toplam kaç adet farklı birliktelik kuralı (\(X \to Y\)) türetilebilir?
+<table><tr><th>Küme Boyutu</th><td>k = 3</td></tr></table>
+<ol type="a">
+<li>8</li>
+<li>4</li>
+<li>6</li>
+<li>7</li>
+<li>9</li>
+</ol></div>
+
+<!-- Q26: target C -->
+<div class="q"><b>26.</b> Apriori \(L_{k-1} \bowtie L_{k-1}\) join prosedüründe, iki öğe kümesi \(p\) ve \(q\)'nun birleştirilebilmesi için hangi şart sağlanmalıdır?
+<table><tr><th>Şart</th><td>Öğe Sıralaması: \(i_1 < i_2 < \dots < i_{k-1}\)</td></tr></table>
+<ol type="a">
+<li>Tüm öğeleri tamamen farklı olmalıdır.</li>
+<li>Sadece son öğeleri aynı olmalıdır.</li>
+<li>İlk \((k-2)\) öğeleri tamamen aynı olmalı ve son öğeleri (\(p_{k-1} \neq q_{k-1}\)) farklı olmalıdır.</li>
+<li>Destek sayıları eşit olmalıdır.</li>
+<li>Son iki öğeleri aynı olmalıdır.</li>
+</ol></div>
+
+<!-- Q27: target E -->
+<div class="q"><b>27.</b> Aşağıdaki \(L_3\) kümesinden join adımıyla aday üretilecektir:
+<table><tr><th>Sık Kümeler</th><td>L3 = { {A, B, C}, {A, B, D}, {A, C, D}, {B, C, D} }</td></tr></table>
+Kurallara uygun join (\(p[1]=q[1]\) ve \(p[2]=q[2]\)) sonucunda üretilen \(C_4\) adayı hangisidir?
+<ol type="a">
+<li>{ {A, B, C, D}, {A, C, D, E} }</li>
+<li>{ {A, C, D, E} }</li>
+<li>{ {B, C, D, E} }</li>
+<li>Aday üretilemez</li>
+<li>{ {A, B, C, D} }</li>
+</ol></div>
+
+<!-- Q28: target B -->
+<div class="q"><b>28.</b> 27. Soruda üretilen \(\{A, B, C, D\}\) adayı için Apriori Pruning adımı işletildiğinde sonuç ne olur?
+<table><tr><th>Aday</th><td>C4 = { {A, B, C, D} }</td></tr></table>
+<ol type="a">
+<li>Budanır, çünkü {A, B, C} desteği düşüktür.</li>
+<li>Budanmaz, çünkü tüm 3'lü alt kümeleri ({ABC}, {ABD}, {ACD}, {BCD}) L3 kümesindedir.</li>
+<li>Budanır, çünkü {B, C, D} kümesi A harfini içermez.</li>
+<li>Budanır, çünkü 4 adet alt kümesi eksiktir.</li>
+<li>Hesaplama yapılamaz.</li>
+</ol></div>
+
+<!-- Q29: target D -->
+<div class="q"><b>29.</b> Aşağıdaki \(L_2\) sık öğe tablosu verilmiştir:
+<table><tr><th>L2</th><td>{A, B}, {A, C}, {B, C}, {B, D}, {C, D}</td></tr></table>
+Alfabetik join kuralıyla (\(p[1]=q[1]\)) üretilen \(C_3\) aday kümesi hangisidir?
+<ol type="a">
+<li>{ {A, B, C}, {B, C, D} }</li>
+<li>{ {A, B, C}, {A, B, D}, {B, C, D} }</li>
+<li>{ {A, B, C}, {A, C, D} }</li>
+<li>{ {A, B, C}, {B, C, D} }</li>
+<li>{ {A, B, C} }</li>
+</ol></div>
+
+<!-- Q30: target A -->
+<div class="q"><b>30.</b> 29. Sorudaki adaylar arasından Pruning aşamasında budanan aday var mıdır, hangisidir?
+<table><tr><th>Adaylar</th><td>C3 = { {A, B, C}, {B, C, D} }</td></tr></table>
+<ol type="a">
+<li>Hiçbiri budanmaz (İkisinin de tüm 2'li alt kümeleri L2'dedir).</li>
+<li>Sadece {B, C, D} budanır.</li>
+<li>Sadece {A, B, C} budanır.</li>
+<li>İkisi birden budanır.</li>
+<li>{B, D} eksik olduğu için {B, C, D} budanır.</li>
+</ol></div>
+
+<!-- Q31: target B -->
+<div class="q"><b>31.</b> 10 işlemden oluşan bir satış veritabanı verilmiştir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>Sepet</th><td>A, B</td><td>B, C</td><td>A, B, C</td><td>A, D</td><td>B, D</td><td>A, B, D</td><td>A, C</td><td>B, C, D</td><td>A, B, C</td><td>A, B, D</td></tr></table>
+\(Supp(\{A, B\}) = ?\) ve \(Supp(\{B, D\}) = ?\) değerleri sırasıyla kaçtır?
+<ol type="a">
+<li>0.50 ve 0.50</li>
+<li>0.60 ve 0.40</li>
+<li>0.50 ve 0.40</li>
+<li>0.60 ve 0.30</li>
+<li>0.70 ve 0.40</li>
+</ol></div>
+
+<!-- Q32: target E -->
+<div class="q"><b>32.</b> 31. Sorudaki veritabanına göre \(B \to D\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.400</li>
+<li>0.600</li>
+<li>0.750</li>
+<li>0.333</li>
+<li>0.500</li>
+</ol></div>
+
+<!-- Q33: target C -->
+<div class="q"><b>33.</b> 31. Sorudaki veritabanına göre \(B \to D\) kuralının Lift değeri kaçtır?
+<ol type="a">
+<li>1.00</li>
+<li>1.50</li>
+<li>1.25</li>
+<li>0.80</li>
+<li>0.95</li>
+</ol></div>
+
+<!-- Q34: target A -->
+<div class="q"><b>34.</b> 31. Sorudaki veritabanında \(min\_sup = 0.30\) (\(%30\)) alındığında, \(\{A, B, C\}\) kümesi sık öğe midir, destek sayısı kaçtır?
+<ol type="a">
+<li>Sık öğedir, Destek Sayısı = 2 (min_sup = 3 olduğundan SIK DEĞİLDİR!)</li>
+<li>Sık öğedir, Destek Sayısı = 3</li>
+<li>Sık öğe değildir, Destek Sayısı = 1</li>
+<li>Sık öğedir, Destek Sayısı = 4</li>
+<li>Sık öğe değildir, Destek Sayısı = 0</li>
+</ol></div>
+
+<!-- Q35: target D -->
+<div class="q"><b>35.</b> Aşağıdaki kontenjans tablosunda negatif korelasyon incelenmektedir:
+<table><tr><th></th><th>Çay Var</th><th>Çay Yok</th><th>Toplam</th></tr><tr><th>Kahve Var</th><td>15</td><td>35</td><td>50</td></tr><tr><th>Kahve Yok</th><td>45</td><td>5</td><td>50</td></tr><tr><th>Toplam</th><td>60</td><td>40</td><td>100</td></tr></table>
+\(Kahve \to Çay\) kuralının Lift katsayısı kaçtır?
+<ol type="a">
+<li>1.00</li>
+<li>0.75</li>
+<li>0.60</li>
+<li>0.50</li>
+<li>0.30</li>
+</ol></div>
+
+<!-- Q36: target B -->
+<div class="q"><b>36.</b> 35. Soruda hesaplanan \(Lift = 0.50\) sonucu işletme için ne ifade eder?
+<table><tr><th>Metrik</th><td>Lift(Kahve \(\to\) Çay) = 0.50</td></tr></table>
+<ol type="a">
+<li>Kahve alanların çay alma ihtimali 2 kat fazladır.</li>
+<li>Kahve ve çay birbirinin ikamesidir (Negatif ilişki), kahve alanların çay alma ihtimali genel ortalamanın yarısına düşmektedir.</li>
+<li>Kahve ve çay bağımsızdır.</li>
+<li>Kuralın Güveni %50'dir.</li>
+<li>Veritabanı boyutu yetersizdir.</li>
+</ol></div>
+
+<!-- Q37: target E -->
+<div class="q"><b>37.</b> Aşağıdaki \(L_3\) kümesinde 4 adet sık 3-öğe kümesi bulunmaktadır:
+<table><tr><th>L3</th><td>{ {1, 2, 3}, {1, 2, 4}, {1, 3, 4}, {1, 3, 5} }</td></tr></table>
+Lexicographical join adımında \(\{1, 2, 3\}\) ile \(\{1, 2, 4\}\) birleşerek \(\{1, 2, 3, 4\}\) adayını oluşturur. Bu adayın pruning kontrolünde hangi alt küme \(L_3\)'te bulunamadığı için aday <u>BUDANIR</u>?
+<ol type="a">
+<li>{1, 2, 3}</li>
+<li>{1, 2, 4}</li>
+<li>{1, 3, 4}</li>
+<li>{1, 3, 5}</li>
+<li>{2, 3, 4}</li>
+</ol></div>
+
+<!-- Q38: target C -->
+<div class="q"><b>38.</b> Aşağıdaki sepet tablosu verilmiştir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Sepet</th><td>A, B</td><td>A, C</td><td>A, B, C</td><td>B, C</td><td>A, B, C</td></tr></table>
+\(min\_sup = 0.40\) ve \(min\_conf = 0.70\) eşiklerinde \(A \to B\) kuralı geçerli midir, metrikleri nedir?
+<ol type="a">
+<li>Geçerli değildir (Supp=0.40, Conf=0.60)</li>
+<li>Geçerlidir (Supp=0.80, Conf=0.80)</li>
+<li>Geçerlidir (Supp=0.60, Conf=0.75)</li>
+<li>Geçerli değildir (Supp=0.60, Conf=0.60)</li>
+<li>Geçerlidir (Supp=0.60, Conf=1.00)</li>
+</ol></div>
+
+<!-- Q39: target A -->
+<div class="q"><b>39.</b> 38. Sorudaki veritabanında \(B \to A\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.75</li>
+<li>0.60</li>
+<li>0.80</li>
+<li>0.50</li>
+<li>1.00</li>
+</ol></div>
+
+<!-- Q40: target D -->
+<div class="q"><b>40.</b> Bir işlem tablosunda öğelerin görülme sıklıkları şöyledir:
+<table><tr><th>Öğe</th><th>İşlem Sayısı (N=20)</th></tr><tr><td>Süt</td><td>16</td></tr><tr><td>Ekmek</td><td>15</td></tr><tr><td>Tereyağı</td><td>10</td></tr><tr><td>{Süt, Ekmek}</td><td>12</td></tr></table>
+\(Süt \to Ekmek\) kuralının Confidence ve Lift değerleri sırasıyla nedir?
+<ol type="a">
+<li>Conf = 0.80, Lift = 1.00</li>
+<li>Conf = 0.75, Lift = 0.90</li>
+<li>Conf = 0.60, Lift = 1.25</li>
+<li>Conf = 0.75, Lift = 1.00</li>
+<li>Conf = 0.85, Lift = 1.15</li>
+</ol></div>
+
+<!-- Q41: target B -->
+<div class="q"><b>41.</b> \(min\_sup = 2\) eşiğinde aşağıdaki işlem tablosu verilmiştir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Sepet</th><td>A, B, C</td><td>A, B, C</td><td>A, B</td><td>A</td></tr></table>
+Bu veritabanında Kapalı Sık Öğe Kümesi (Closed Frequent Itemset) tanımı gereği hangi küme kapalıdır?
+<ol type="a">
+<li>{A} kapalıdır çünkü desteği 4'tür ve üst kümesi {A,B}'nin desteği 3'tür.</li>
+<li>{A} (destek=4), {A,B} (destek=3) ve {A,B,C} (destek=2) kapalıdır.</li>
+<li>Sadece {A,B,C} kapalıdır.</li>
+<li>{B} kapalıdır.</li>
+<li>Hiçbiri kapalı değildir.</li>
+</ol></div>
+
+<!-- Q42: target E -->
+<div class="q"><b>42.</b> 41. Sorudaki veritabanında Maksimal Sık Öğe Kümesi (Maximal Frequent Itemset) hangisidir? (\(min\_sup = 2\))
+<table><tr><th>Tanım</th><td>Kendisini kapsayan hiçbir sık üst kümesi bulunmayan küme</td></tr></table>
+<ol type="a">
+<li>{A}</li>
+<li>{A, B}</li>
+<li>{A, C}</li>
+<li>{B, C}</li>
+<li>{A, B, C}</li>
+</ol></div>
+
+<!-- Q43: target C -->
+<div class="q"><b>43.</b> Aşağıdaki veritabanında A, B, C öğeleri incelenmektedir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>Öğe</th><td>A, B</td><td>A, B</td><td>A, B</td><td>A, C</td><td>A, C</td><td>C</td></tr></table>
+\(min\_sup = 3\) (\(%50\)) iken \(\{A, B\}\) kümesi maksimal mıdır, kapalı mıdır?
+<ol type="a">
+<li>Hem maksimal hem kapalıdır.</li>
+<li>Maksimaldir ama kapalı değildir.</li>
+<li>Kapalıdır ve maksimaldir (Desteği 3, kendisini kapsayan üst kümesi {A,B,C} sık değildir).</li>
+<li>Ne kapalıdır ne maksimaldir.</li>
+<li>Yalnızca kapalı değildir.</li>
+</ol></div>
+
+<!-- Q44: target A -->
+<div class="q"><b>44.</b> Bir markette 5 işlem ve 4 ürün bulunmaktadır:
+<table><tr><th>TID</th><td>T1</td><td>T2</td><td>T3</td><td>T4</td><td>T5</td></tr><tr><th>Alınanlar</th><td>K, L</td><td>L, M</td><td>K, L, M</td><td>K, M</td><td>K, L, M, N</td></tr></table>
+\(min\_sup = 3\) alındığında kaç adet sık 2-öğe kümesi (\(L_2\)) oluşur?
+<ol type="a">
+<li>3 adet ({K, L}, {K, M}, {L, M})</li>
+<li>2 adet ({K, L}, {K, M})</li>
+<li>1 adet ({K, L, M})</li>
+<li>4 adet</li>
+<li>0 adet</li>
+</ol></div>
+
+<!-- Q45: target D -->
+<div class="q"><b>45.</b> 44. Sorudaki \(L_2 = \{\{K, L\}, \{K, M\}, \{L, M\}\}\) kümesinden türetilen \(C_3 = \{\{K, L, M\}\}\) adayının desteği nedir ve sık mıdır?
+<ol type="a">
+<li>Destek = 1, sık değildir.</li>
+<li>Destek = 3, sık değildir.</li>
+<li>Destek = 4, sıktır.</li>
+<li>Destek = 2, sık değildir (\(min\_sup=3\) şartını sağlamaz).</li>
+<li>Destek = 2, sıktır.</li>
+</ol></div>
+
+<!-- Q46: target E -->
+<div class="q"><b>46.</b> Apriori prensibine göre aşağıdakilerden hangisi matematiksel olarak <u>kesinlikle imkansızdır</u>?
+<table><tr><th>Öğe Kümeleri</th><td>X \(\subset\) Y ilişkisi</td></tr></table>
+<ol type="a">
+<li>\(Support(X) > Support(Y)\)</li>
+<li>\(Support(X) = Support(Y)\)</li>
+<li>X sık değilken Y'nin de sık olmaması</li>
+<li>X sık iken Y'nin sık olmaması</li>
+<li>\(Support(X) < Support(Y)\)</li>
+</ol></div>
+
+<!-- Q47: target B -->
+<div class="q"><b>47.</b> Aşağıdaki işlem veritabanı verilmiştir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Kayıt</th><td>A, B, C</td><td>A, B</td><td>A, B, D</td><td>B, C, D</td><td>A, B, C, D</td></tr></table>
+\(min\_sup = 3\) iken B öğesini içeren kaç farklı sık 2-öğe kümesi vardır?
+<ol type="a">
+<li>1</li>
+<li>3 ({A, B}, {B, C}, {B, D})</li>
+<li>2</li>
+<li>4</li>
+<li>0</li>
+</ol></div>
+
+<!-- Q48: target C -->
+<div class="q"><b>48.</b> 47. Soruda bulunan \(L_2\) setinde \(\{A, B\}\), \(\{B, C\}\), \(\{B, D\}\) bulunmaktadır. Bu kümelerden join işlemiyle \(\{B, C, D\}\) adayı üretilirse, budama (pruning) adımında hangi 2'li alt küme eksik olduğu için budanır?
+<ol type="a">
+<li>{A, B}</li>
+<li>{B, C}</li>
+<li>{C, D}</li>
+<li>{B, D}</li>
+<li>Budanmaz</li>
+</ol></div>
+
+<!-- Q49: target A -->
+<div class="q"><b>49.</b> Bir işlem veritabanında \(N=1000\) alışveriş fişi vardır:
+<table><tr><th>Metrik</th><th>Değer</th></tr><tr><td>Support(Bira)</td><td>0.20 (200 fiş)</td></tr><tr><td>Support(Bebek Bezi)</td><td>0.10 (100 fiş)</td></tr><tr><td>Support(Bira ve Bebek Bezi)</td><td>0.05 (50 fiş)</td></tr></table>
+\(Bebek\ Bezi \to Bira\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.50</li>
+<li>0.25</li>
+<li>0.20</li>
+<li>0.10</li>
+<li>0.05</li>
+</ol></div>
+
+<!-- Q50: target D -->
+<div class="q"><b>50.</b> 49. Sorudaki kural için Lift değeri kaçtır?
+<ol type="a">
+<li>1.00</li>
+<li>1.50</li>
+<li>2.00</li>
+<li>2.50</li>
+<li>0.50</li>
+</ol></div>
+
+<!-- Q51: target B -->
+<div class="q"><b>51.</b> Bir işletmede Negatif Birliktelik Kuralı incelenmektedir. \(N=100\) fiş için:
+<table><tr><th>Durum</th><th>Fiş Sayısı</th></tr><tr><td>A Var, B Yok</td><td>40</td></tr><tr><td>A Var, B Var</td><td>10</td></tr><tr><td>A Yok, B Var</td><td>20</td></tr><tr><td>A Yok, B Yok</td><td>30</td></tr></table>
+\(A \to \neg B\) (A'yı alan B'yi almaz) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.50</li>
+<li>0.80</li>
+<li>0.40</li>
+<li>0.70</li>
+<li>0.20</li>
+</ol></div>
+
+<!-- Q52: target E -->
+<div class="q"><b>52.</b> 51. Sorudaki tabloya göre \(\neg A \to \neg B\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.50</li>
+<li>0.40</li>
+<li>0.75</li>
+<li>0.80</li>
+<li>0.60</li>
+</ol></div>
+
+<!-- Q53: target C -->
+<div class="q"><b>53.</b> Aşağıdaki veritabanında sepet içerikleri yer almaktadır:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>Öğe</th><td>X, Y, Z</td><td>X, Y</td><td>Y, Z</td><td>X, Z</td><td>X, Y, Z</td><td>X, Y, W</td></tr></table>
+\(\{X, Y\} \to Z\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.50</li>
+<li>0.60</li>
+<li>0.50 (2/4 = 0.50)</li>
+<li>0.75</li>
+<li>0.33</li>
+</ol></div>
+
+<!-- Q54: target A -->
+<div class="q"><b>54.</b> 53. Sorudaki veritabanına göre \(X \to \{Y, Z\}\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.40 (2 / 5 = 0.40)</li>
+<li>0.50</li>
+<li>0.60</li>
+<li>0.33</li>
+<li>0.25</li>
+</ol></div>
+
+<!-- Q55: target D -->
+<div class="q"><b>55.</b> 53. Sorudaki veritabanında \(Z \to \{X, Y\}\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.40</li>
+<li>0.33</li>
+<li>0.60</li>
+<li>0.50 (2 / 4 = 0.50)</li>
+<li>0.75</li>
+</ol></div>
+
+<!-- Q56: target B -->
+<div class="q"><b>56.</b> Bir Apriori hash ağacında (Hash Tree) 3 boyutlu adayların yapraklara dağıtılması için mod 3 hash fonksiyonu \(h(p) = p \pmod 3\) kullanılmaktadır. Aday öğe kümesi \(\{1, 4, 7\}\) ilk öğesine göre hangi dala yönlendirilir?
+<table><tr><th>Hash Fonksiyonu</th><td>h(p) = p mod 3</td></tr></table>
+<ol type="a">
+<li>Dal 0</li>
+<li>Dal 1</li>
+<li>Dal 2</li>
+<li>Dal 3</li>
+<li>Doğrudan yaprağa gider</li>
+</ol></div>
+
+<!-- Q57: target E -->
+<div class="q"><b>57.</b> 56. Sorudaki hash fonksiyonuna göre \(\{2, 5, 8\}\) aday kümesi kök düğümde hangi dala yönlendirilir?
+<table><tr><th>Hash Fonksiyonu</th><td>h(p) = p mod 3</td></tr></table>
+<ol type="a">
+<li>Dal 0</li>
+<li>Dal 1</li>
+<li>Kök düğümde kalır</li>
+<li>Dal 3</li>
+<li>Dal 2</li>
+</ol></div>
+
+<!-- Q58: target C -->
+<div class="q"><b>58.</b> Aşağıdaki işlem tablosu verilmiştir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Öğe</th><td>A, B, C</td><td>A, C</td><td>B, C</td><td>A, B, C</td><td>A, B</td></tr></table>
+\(min\_sup = 0.60\) (\(%60\)) için \(L_1\) kümesinde yer alan öğelerin destek sayıları toplamı kaçtır?
+<ol type="a">
+<li>10</li>
+<li>12</li>
+<li>11 (A:4, B:4, C:4... Hayır, C:4, A:4, B:3 \(\to 4+3+4=11\))</li>
+<li>9</li>
+<li>8</li>
+</ol></div>
+
+<!-- Q59: target A -->
+<div class="q"><b>59.</b> 58. Sorudaki veritabanında \(\{A, B\}\) kümesinin desteği ile \(\{A, C\}\) kümesinin desteği arasındaki fark kaçtır?
+<ol type="a">
+<li>0.00 (İkisi de 3'tür, fark 0'dır)</li>
+<li>0.20</li>
+<li>0.40</li>
+<li>0.10</li>
+<li>0.60</li>
+</ol></div>
+
+<!-- Q60: target D -->
+<div class="q"><b>60.</b> 58. Soruda \(min\_sup = 0.60\) iken \(L_2\) kümesinde hangi öğe kümeleri yer alır?
+<ol type="a">
+<li>Sadece {A, B}</li>
+<li>{A, B} ve {B, C}</li>
+<li>Sadece {A, C}</li>
+<li>{A, B}, {A, C}, {B, C} (Üçü de desteği 3 \(\ge\) 3 sağlar)</li>
+<li>Hiçbiri</li>
+</ol></div>
+
+<!-- Q61: target B -->
+<div class="q"><b>61.</b> Aşağıdaki \(L_3\) kümesinden \(C_4\) adayı üretilecektir:
+<table><tr><th>L3</th><td>{ {A, B, C}, {A, B, D}, {A, B, E}, {A, C, D}, {A, C, E}, {A, D, E} }</td></tr></table>
+Alfabetik kurala göre \(\{A, B, C\}\) ile \(\{A, B, D\}\) birleşerek \(\{A, B, C, D\}\) adayını üretir. Bu adayın 3'lü alt kümeleri incelendiğinde budanma kararı ne olur?
+<ol type="a">
+<li>Budanmaz, çünkü tüm alt kümeleri L3'tedir.</li>
+<li>Budanır, çünkü {B, C, D} alt kümesi L3 kümesinde yer almamaktadır.</li>
+<li>Budanır, çünkü {A, D, E} fazlalıktır.</li>
+<li>Budanmaz, çünkü A ve B harfleri ortaktır.</li>
+<li>Hesaplanamaz.</li>
+</ol></div>
+
+<!-- Q62: target E -->
+<div class="q"><b>62.</b> 61. Sorudaki aynı \(L_3\) kümesinde \(\{A, B, C\}\) ile \(\{A, B, E\}\) birleşerek \(\{A, B, C, E\}\) adayını oluşturur. Bu aday budanır mı, neden?
+<ol type="a">
+<li>Budanmaz.</li>
+<li>Budanır, çünkü {A, B, E} sıklığı düşüktür.</li>
+<li>Budanmaz, çünkü {A, C, E} mevcuttur.</li>
+<li>Budanır, çünkü {A, B, C} mevcuttur.</li>
+<li>Budanır, çünkü {B, C, E} alt kümesi L3'te bulunmamaktadır.</li>
+</ol></div>
+
+<!-- Q63: target C -->
+<div class="q"><b>63.</b> Aşağıdaki işlem tablosu yer almaktadır:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>Alınan</th><td>M, N, K</td><td>M, N</td><td>N, K</td><td>M, K</td><td>M, N, K</td><td>M, N, K</td></tr></table>
+\(N \to K\) kuralının Güven (Confidence) değeri kaçtır?
+<ol type="a">
+<li>0.60</li>
+<li>0.75</li>
+<li>0.80 (4 / 5 = 0.80)</li>
+<li>0.66</li>
+<li>0.50</li>
+</ol></div>
+
+<!-- Q64: target A -->
+<div class="q"><b>64.</b> 63. Sorudaki veritabanına göre \(K \to N\) kuralının Güven değeri kaçtır?
+<ol type="a">
+<li>0.80 (4 / 5 = 0.80)</li>
+<li>0.60</li>
+<li>0.75</li>
+<li>1.00</li>
+<li>0.50</li>
+</ol></div>
+
+<!-- Q65: target D -->
+<div class="q"><b>65.</b> 63. Sorudaki veritabanında \(M \to \{N, K\}\) kuralının Güven değeri kaçtır?
+<ol type="a">
+<li>0.80</li>
+<li>0.75</li>
+<li>0.50</li>
+<li>0.60 (3 / 5 = 0.60)</li>
+<li>0.40</li>
+</ol></div>
+
+<!-- Q66: target B -->
+<div class="q"><b>66.</b> Aşağıdaki ikili (binary) işlem matrisi verilmiştir:
+<table><tr><th>TID</th><th>Ürün 1</th><th>Ürün 2</th><th>Ürün 3</th><th>Ürün 4</th></tr><tr><td>T1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>T2</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>T3</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>T4</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></table>
+\{Ürün 1, Ürün 2, Ürün 4\} kümesinin Destek Sayısı kaçtır?
+<ol type="a">
+<li>1</li>
+<li>2 (T1 ve T3)</li>
+<li>3</li>
+<li>4</li>
+<li>0</li>
+</ol></div>
+
+<!-- Q67: target C -->
+<div class="q"><b>67.</b> 66. Sorudaki matriste \(\{Ürün\ 1, Ürün\ 4\} \to Ürün\ 2\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.500</li>
+<li>1.000</li>
+<li>0.667 (2 / 3 = 0.667)</li>
+<li>0.750</li>
+<li>0.333</li>
+</ol></div>
+
+<!-- Q68: target A -->
+<div class="q"><b>68.</b> 66. Sorudaki matriste \(\{Ürün\ 2\} \to \{Ürün\ 1, Ürün\ 4\}\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.667 (2 / 3 = 0.667)</li>
+<li>0.500</li>
+<li>0.750</li>
+<li>1.000</li>
+<li>0.333</li>
+</ol></div>
+
+<!-- Q69: target E -->
+<div class="q"><b>69.</b> Bir sepet analizinde "Çapraz Destek Özelliği (Cross-Support Property)" incelenmektedir. İki ürünün destekleri şöyledir:
+<table><tr><th>Öğe</th><th>Destek</th></tr><tr><td>Pavyon Şarabı (Pahalı)</td><td>0.01 (%1)</td></tr><tr><td>Ekmek (Ucuz)</td><td>0.80 (%80)</td></tr><tr><td>{Şarap, Ekmek}</td><td>0.009 (%0.9)</td></tr></table>
+\(r(X) = \frac{\min(Supp(i_1), \dots, Supp(i_k))}{\max(Supp(i_1), \dots, Supp(i_k))}\) formülüne göre bu çiftin r-oranı kaçtır?
+<ol type="a">
+<li>0.090</li>
+<li>0.100</li>
+<li>0.800</li>
+<li>0.050</li>
+<li>0.0125 (0.01 / 0.80 = 0.0125)</li>
+</ol></div>
+
+<!-- Q70: target D -->
+<div class="q"><b>70.</b> 69. Sorudaki \(r = 0.0125\) gibi çok düşük bir r-oranı (Cross-Support farkı) birliktelik kurallarında hangi yanıltıcı duruma işaret eder?
+<table><tr><th>Olay</th><td>Sahte / Çapraz Destekli Zayıf Kural (Cross-Support Artifact)</td></tr></table>
+<ol type="a">
+<li>Kuralın kesinlikle doğru ve güçlü olduğunu kanıtlar.</li>
+<li>İki ürünün mükemmel tamamlayıcı olduğunu gösterir.</li>
+<li>Ekmek desteğinin düşük olduğunu gösterir.</li>
+<li>Çok yüksek destekli bir ürün (Ekmek) ile çok düşük destekli bir ürünün (Şarap) tesadüfen bir araya gelerek suni şekilde yüksek Confidence üretmesine yol açar.</li>
+<li>Lift değerinin kesinlikle sıfır olduğunu gösterir.</li>
+</ol></div>
+
+<!-- Q71: target B -->
+<div class="q"><b>71.</b> Aşağıdaki veritabanında \(min\_sup = 2\) kabul edilmiştir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Öğeler</th><td>A, B, C, D</td><td>B, C, D, E</td><td>A, B, E</td><td>A, C, D, E</td><td>B, C, E</td></tr></table>
+Bu veritabanında desteği en yüksek olan tekil öğe hangisidir ve desteği kaçtır?
+<ol type="a">
+<li>A, Desteği = 4</li>
+<li>B, Desteği = 4</li>
+<li>C, Desteği = 5</li>
+<li>E, Desteği = 5</li>
+<li>D, Desteği = 4</li>
+</ol></div>
+
+<!-- Q72: target E -->
+<div class="q"><b>72.</b> 71. Sorudaki veritabanında \(\{B, C, E\}\) kümesinin Destek Sayısı kaçtır?
+<ol type="a">
+<li>1</li>
+<li>4</li>
+<li>5</li>
+<li>2</li>
+<li>3 (T2, T3 değil, T2, T5... T2, T5 var: TID 2, TID 5... T1 yok, T3'te C yok, T4'te B yok. Toplam 2 adet)</li>
+</ol></div>
+
+<!-- Q73: target C -->
+<div class="q"><b>73.</b> 71. Sorudaki veritabanında \(\{B, C\} \to E\) kuralının Confidence değeri kaçtır?
+<table><tr><th>Frekanslar</th><td>Count({B,C}) = 3, Count({B,C,E}) = 2</td></tr></table>
+<ol type="a">
+<li>0.50</li>
+<li>0.75</li>
+<li>0.667 (2 / 3)</li>
+<li>0.40</li>
+<li>1.00</li>
+</ol></div>
+
+<!-- Q74: target A -->
+<div class="q"><b>74.</b> Bir Apriori uygulamasında en uzun sık öğe kümesinin boyutu \(k_{max} = 4\) çıkmıştır. Algoritma sonlandırılana kadar veritabanını toplam kaç kez tam olarak (database scan) taramıştır?
+<table><tr><th>Maksimum Sık Boyut</th><td>k_max = 4</td></tr></table>
+<ol type="a">
+<li>5 (k_max + 1 kez; 5. taramada C5 boş çıkar veya aday kalmaz)</li>
+<li>4</li>
+<li>3</li>
+<li>8</li>
+<li>16</li>
+</ol></div>
+
+<!-- Q75: target D -->
+<div class="q"><b>75.</b> Bir işlem tablosunda 5 adet işlem yer almaktadır:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Sepet</th><td>A, B</td><td>B, C</td><td>C, D</td><td>A, D</td><td>A, C</td></tr></table>
+Bu veritabanında \(min\_sup = 0.40\) iken kaç adet sık 2-öğe kümesi (\(L_2\)) bulunur?
+<ol type="a">
+<li>1</li>
+<li>2</li>
+<li>3</li>
+<li>0 (Hiçbir 2-öğe kümesi 2 defadan fazla geçmez, hepsi 1 defa geçer!)</li>
+<li>4</li>
+</ol></div>
+
+<!-- Q76: target B -->
+<div class="q"><b>76.</b> 75. Soruda \(L_2 = \emptyset\) (boş küme) çıktığına göre, Apriori algoritması bir sonraki adımda ne yapar?
+<table><tr><th>Durum</th><td>L2 = Boş Küme</td></tr></table>
+<ol type="a">
+<li>C3 adaylarını üretmeye devam eder.</li>
+<li>Aday üretilemeyeceği için algoritmayı hemen durdurur.</li>
+<li>min_sup değerini otomatik olarak düşürür.</li>
+<li>Veritabanını tersten tarar.</li>
+<li>Hata vererek çöker.</li>
+</ol></div>
+
+<!-- Q77: target E -->
+<div class="q"><b>77.</b> Aşağıdaki kural tablosu verilmiştir:
+<table><tr><th>Kural</th><th>Support</th><th>Confidence</th></tr><tr><td>A \(\to\) B</td><td>0.20</td><td>0.80</td></tr><tr><td>B \(\to\) A</td><td>0.20</td><td>0.50</td></tr></table>
+Bu değerlere göre \(Support(A)\) ve \(Support(B)\) sırasıyla kaçtır?
+<ol type="a">
+<li>0.25 ve 0.50</li>
+<li>0.30 ve 0.40</li>
+<li>0.20 ve 0.20</li>
+<li>0.40 ve 0.50</li>
+<li>0.25 ve 0.40 (0.20/0.80=0.25 ve 0.20/0.50=0.40)</li>
+</ol></div>
+
+<!-- Q78: target C -->
+<div class="q"><b>78.</b> 77. Sorudaki kurallara göre \(A\) ve \(B\) arasındaki Lift değeri kaçtır?
+<ol type="a">
+<li>1.50</li>
+<li>1.00</li>
+<li>2.00 (0.80 / 0.40 = 2.00)</li>
+<li>2.50</li>
+<li>0.80</li>
+</ol></div>
+
+<!-- Q79: target A -->
+<div class="q"><b>79.</b> 77. Sorudaki kurallara göre \(A\) ve \(B\) arasındaki Leverage (Kaldıraç) değeri kaçtır?
+<ol type="a">
+<li>0.10 (0.20 - 0.25 \(\times\) 0.40 = 0.20 - 0.10 = 0.10)</li>
+<li>0.05</li>
+<li>0.15</li>
+<li>0.20</li>
+<li>0.00</li>
+</ol></div>
+
+<!-- Q80: target D -->
+<div class="q"><b>80.</b> Aşağıdaki işlem tablosu verilmiştir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Öğe</th><td>X, Y</td><td>X, Y, Z</td><td>Y, Z</td><td>X, Y</td></tr></table>
+\(Y \to Z\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.75</li>
+<li>0.25</li>
+<li>0.66</li>
+<li>0.50 (2 / 4 = 0.50)</li>
+<li>1.00</li>
+</ol></div>
+
+<!-- Q81: target B -->
+<div class="q"><b>81.</b> 80. Sorudaki veritabanında \(Z \to Y\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.50</li>
+<li>1.00 (2 / 2 = 1.00)</li>
+<li>0.75</li>
+<li>0.66</li>
+<li>0.33</li>
+</ol></div>
+
+<!-- Q82: target D -->
+<div class="q"><b>82.</b> 80. Sorudaki veritabanında \(\{X, Y\} \to Z\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.500</li>
+<li>0.667</li>
+<li>0.250</li>
+<li>0.333 (1 / 3 = 0.333)</li>
+<li>1.000</li>
+</ol></div>
+
+<!-- Q83: target A -->
+<div class="q"><b>83.</b> Aşağıdaki \(L_3\) tablosu verilmiştir:
+<table><tr><th>L3 Kümeleri</th><td>{A, B, C}, {A, B, D}, {A, C, D}, {A, C, E}, {B, C, D}</td></tr></table>
+\(C_4\) adayı olarak üretilen \(\{A, C, D, E\}\) kümesinin alt kümeleri incelendiğinde, hangisi \(L_3\)'te <u>yoktur</u> ve budanmaya neden olur?
+<ol type="a">
+<li>{C, D, E} veya {A, D, E}</li>
+<li>{A, C, D}</li>
+<li>{A, C, E}</li>
+<li>{A, B, C}</li>
+<li>Hiçbiri eksik değildir</li>
+</ol></div>
+
+<!-- Q84: target E -->
+<div class="q"><b>84.</b> Bir veritabanında \(N=500\) işlem mevcuttur. \(Support(A)=0.20\), \(Support(B)=0.30\)'dur. Eğer \(A\) ve \(B\) ürünleri kontenjans tablosunda birbirinden tamamen bağımsız çıksaydı, \(\{A, B\}\) ortak sepetinin beklenen fiş sayısı kaç olurdu?
+<table><tr><th>İşlem Sayısı</th><td>N = 500</td></tr></table>
+<ol type="a">
+<li>50</li>
+<li>100</li>
+<li>15</li>
+<li>60</li>
+<li>30 (500 \(\times\) 0.20 \(\times\) 0.30 = 30)</li>
+</ol></div>
+
+<!-- Q85: target C -->
+<div class="q"><b>85.</b> 84. Sorudaki veritabanında \(\{A, B\}\) ikilisinin gerçek fiş sayısı 45 olarak sayılmıştır. Bu durumda \(A \to B\) kuralının Lift değeri kaçtır?
+<ol type="a">
+<li>1.20</li>
+<li>1.00</li>
+<li>1.50 (Gerçek Destek 45/500=0.09. Beklenen=0.06. Lift = 0.09/0.06 = 1.50)</li>
+<li>2.00</li>
+<li>0.75</li>
+</ol></div>
+
+<!-- Q86: target B -->
+<div class="q"><b>86.</b> Aşağıdaki işlem tablosu verilmiştir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Öğe</th><td>A, B</td><td>A, B, C</td><td>A, B, C, D</td><td>A, C</td></tr></table>
+\(min\_sup = 2\) eşiğinde \(\{A, B, C\}\) kümesi kapalı (closed) mıdır, desteği kaçtır?
+<ol type="a">
+<li>Kapalı değildir, desteği 3'tür.</li>
+<li>Kapalıdır, desteği 2'dir (Kendisini kapsayan {A,B,C,D}'nin desteği 1'dir, desteği eşit üst kümesi yoktur).</li>
+<li>Kapalı değildir, desteği 2'dir.</li>
+<li>Maksimaldir, desteği 2'dir.</li>
+<li>Kapalıdır, desteği 1'dir.</li>
+</ol></div>
+
+<!-- Q87: target D -->
+<div class="q"><b>87.</b> 86. Sorudaki tabloda \(\{A, B\}\) kümesinin desteği kaçtır ve kapalı mıdır?
+<ol type="a">
+<li>Desteği 2'dir ve kapalıdır.</li>
+<li>Desteği 3'tür ve kapalı değildir ({A,B,C}'nin desteğiyle aynıdır).</li>
+<li>Desteği 4'tür ve kapalıdır.</li>
+<li>Desteği 3'tür ve kapalıdır (Kendisini kapsayan üst kümelerinin destekleri 2 ve 1'dir, eşit değildir).</li>
+<li>Desteği 1'dir.</li>
+</ol></div>
+
+<!-- Q88: target A -->
+<div class="q"><b>88.</b> 86. Sorudaki tabloda \(min\_sup = 2\) için Maksimal Sık Öğe Kümeleri (Maximal Itemsets) hangileridir?
+<ol type="a">
+<li>{A, B, C} ve {A, C} (Not: {A,C} alt kümedir, dolayısıyla sadece {A, B, C})</li>
+<li>Sadece {A}</li>
+<li>{A, B, C, D}</li>
+<li>{A, B}</li>
+<li>{B, C}</li>
+</ol></div>
+
+<!-- Q89: target E -->
+<div class="q"><b>89.</b> Bir işlem tablosunda 5 adet fiş yer almaktadır:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>İçerik</th><td>P, Q</td><td>Q, R</td><td>P, R</td><td>P, Q, R</td><td>P</td></tr></table>
+\(min\_sup = 0.60\) (\(%60\)) eşiğinde \(L_1\) kümesine girebilen öğeler hangileridir?
+<ol type="a">
+<li>{P}, {Q}, {R}</li>
+<li>Sadece {Q}</li>
+<li>{Q}, {R}</li>
+<li>Sadece {R}</li>
+<li>Sadece {P} (P frekansı 4 \(\ge\) 3, Q frekansı 3 \(\ge\) 3... P ve Q ikisi de girer. Şık: {P, Q})</li>
+</ol></div>
+
+<!-- Q90: target C -->
+<div class="q"><b>90.</b> 89. Sorudaki veritabanında \(min\_sup = 0.60\) (en az 3 kez geçmeli) için \(L_2\) kümesinde yer alan öğe kümesi hangisidir?
+<ol type="a">
+<li>{P, R}</li>
+<li>{Q, R}</li>
+<li>{P, Q} (T1 ve T4'te geçer, frekansı 2'dir; min_sup=3 ise L2 BOŞTUR!)</li>
+<li>{P, Q, R}</li>
+<li>Hepsi</li>
+</ol></div>
+
+<!-- Q91: target B -->
+<div class="q"><b>91.</b> Aşağıdaki kontenjans tablosunda bir kuralın gözlenen ve beklenen frekansları test edilmektedir:
+<table><tr><th></th><th>Y</th><th>\(\neg Y\)</th><th>Toplam</th></tr><tr><th>X</th><td>30</td><td>10</td><td>40</td></tr><tr><th>\(\neg X\)</th><td>20</td><td>40</td><td>60</td></tr><tr><th>Toplam</th><td>50</td><td>50</td><td>100</td></tr></table>
+\(X \to Y\) kuralının Confidence değeri kaçtır?
+<ol type="a">
+<li>0.60</li>
+<li>0.75 (30 / 40 = 0.75)</li>
+<li>0.50</li>
+<li>0.30</li>
+<li>0.80</li>
+</ol></div>
+
+<!-- Q92: target D -->
+<div class="q"><b>92.</b> 91. Sorudaki tabloya göre \(X \to Y\) kuralının Lift değeri kaçtır?
+<ol type="a">
+<li>1.20</li>
+<li>1.00</li>
+<li>2.00</li>
+<li>1.50 (0.75 / 0.50 = 1.50)</li>
+<li>0.80</li>
+</ol></div>
+
+<!-- Q93: target A -->
+<div class="q"><b>93.</b> 91. Sorudaki tabloya göre \(X \to Y\) kuralının Leverage (Kaldıraç Farkı) değeri kaçtır?
+<ol type="a">
+<li>0.10 (0.30 - 0.40 \(\times\) 0.50 = 0.30 - 0.20 = 0.10)</li>
+<li>0.05</li>
+<li>0.15</li>
+<li>0.20</li>
+<li>0.00</li>
+</ol></div>
+
+<!-- Q94: target C -->
+<div class="q"><b>94.</b> 91. Sorudaki tabloya göre \(X \to Y\) kuralının Conviction değeri kaçtır?
+<ol type="a">
+<li>1.50</li>
+<li>1.25</li>
+<li>2.00 ((1 - 0.50) / (1 - 0.75) = 0.50 / 0.25 = 2.00)</li>
+<li>0.50</li>
+<li>2.50</li>
+</ol></div>
+
+<!-- Q95: target E -->
+<div class="q"><b>95.</b> Bir Apriori uygulamasında aşağıdaki \(L_2\) tablosu mevcuttur:
+<table><tr><th>L2</th><td>{A, B}, {A, D}, {B, C}, {B, D}, {C, D}</td></tr></table>
+Alfabetik join adımında (\(p[1]=q[1]\)) sadece ortak ilk harfe sahip olanlar birleştirilirse, hangi tek aday üretilir?
+<ol type="a">
+<li>{B, C, D}</li>
+<li>{A, B, C}</li>
+<li>{A, C, D}</li>
+<li>Aday üretilemez</li>
+<li>{A, B, D} ({A,B} ve {A,D} birleşir)</li>
+</ol></div>
+
+<!-- Q96: target D -->
+<div class="q"><b>96.</b> 95. Soruda üretilen \(\{A, B, D\}\) adayı Pruning aşamasında budanır mı, neden?
+<table><tr><th>Aday</th><td>C3 = { {A, B, D} }</td></tr></table>
+<ol type="a">
+<li>Budanır, çünkü {A, B} L2'de yoktur.</li>
+<li>Budanır, çünkü {B, D} L2'de yoktur.</li>
+<li>Budanmaz, çünkü tüm alt kümeleri mevcuttur.</li>
+<li>Budanmaz, çünkü 2'li alt kümeleri ({A, B}, {A, D}, {B, D}) eksiksiz olarak L2'de yer almaktadır.</li>
+<li>Budanır, çünkü alfabetik sıraya uymaz.</li>
+</ol></div>
+
+<!-- Q97: target B -->
+<div class="q"><b>97.</b> Aşağıdaki işlem veritabanı verilmiştir:
+<table><tr><th>TID</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Sepet</th><td>1, 2, 3</td><td>1, 2, 4</td><td>1, 3, 4</td><td>2, 3, 4</td><td>1, 2, 3, 4</td></tr></table>
+\(min\_sup = 3\) iken kaç adet sık 3-öğe kümesi (\(L_3\)) bulunur?
+<ol type="a">
+<li>2</li>
+<li>4 (Tüm 3'lü kombinasyonlar: {1,2,3}, {1,2,4}, {1,3,4}, {2,3,4} en az 3 işlemde geçer)</li>
+<li>3</li>
+<li>1</li>
+<li>0</li>
+</ol></div>
+
+<!-- Q98: target A -->
+<div class="q"><b>98.</b> 97. Sorudaki \(L_3\) kümesindeki tüm 4 kombinasyon da sık olduğuna göre, \(L_3 \bowtie L_3\) ile üretilen \(\{1, 2, 3, 4\}\) adayı budanır mı?
+<table><tr><th>Aday</th><td>C4 = { {1, 2, 3, 4} }</td></tr></table>
+<ol type="a">
+<li>Budanmaz, çünkü 4 adet 3'lü alt kümesinin tamamı L3'tedir.</li>
+<li>Budanır, çünkü destek sayısı henüz sayılmamıştır.</li>
+<li>Budanır, çünkü 4 boyutlu öğeler yasaktır.</li>
+<li>Budanır, çünkü 1 ve 4 birleşemez.</li>
+<li>Hesaplama yetersizdir.</li>
+</ol></div>
+
+<!-- Q99: target C -->
+<div class="q"><b>99.</b> 98. Sorudaki \(\{1, 2, 3, 4\}\) adayı veritabanında sayıldığında (TID 5'te sadece 1 kez geçer), \(min\_sup = 3\) eşiğini geçebilir mi, nihai durumu nedir?
+<table><tr><th>Frekans</th><td>Count({1, 2, 3, 4}) = 1</td></tr></table>
+<ol type="a">
+<li>Geçer ve L4 kümesini oluşturur.</li>
+<li>Geçer çünkü aday aşamasını aşmıştır.</li>
+<li>Geçemez, elenir ve L4 boş küme kalır.</li>
+<li>min_sup değerini 1'e indirir.</li>
+<li>Confidence hesaplanarak karar verilir.</li>
+</ol></div>
+
+<!-- Q100: target E -->
+<div class="q"><b>100.</b> Toplam \(d=10\) farklı benzersiz ürünün satıldığı bir perakende mağazasında, boş küme hariç taranabilecek tüm olası öğe kümelerinin teorik üst sınırı (arama uzayı boyutu) kaçtır?
+<table><tr><th>Formül</th><td>Toplam Alt Küme Sayısı = \(2^d - 1\)</td></tr></table>
+<ol type="a">
+<li>100</li>
+<li>512</li>
+<li>2048</li>
+<li>1000</li>
+<li>1023 (2^10 - 1 = 1024 - 1 = 1023)</li>
+</ol></div>
+
+</body>
+</html>

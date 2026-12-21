@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazılım Test ve Kalite Teknikleri - Çalışma Dökümanı</title>
+    <style>
+        /* Zorunlu tutulan font ve boyut ayarları */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 8pt;
+            line-height: 1.5;
+            color: #000;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 { font-size: 16pt; text-align: center; color: #1a365d; border-bottom: 2px solid #1a365d; padding-bottom: 10px; margin-bottom: 20px;}
+        h2 { font-size: 14pt; color: #2b6cb0; margin-top: 25px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px;}
+        h3 { font-size: 12pt; color: #2c5282; margin-top: 15px;}
+        h4 { font-size: 10pt; color: #2a4365; font-style: italic;}
+
+        p { text-align: justify; margin-bottom: 10px; }
+        ul, ol { margin-bottom: 10px; padding-left: 20px; }
+        li { margin-bottom: 5px; }
+
+        /* Vurgular ve Kutular */
+        .highlight { background-color: #ebf8ff; border-left: 4px solid #3182ce; padding: 10px; margin: 10px 0; }
+        .warning { background-color: #fffaf0; border-left: 4px solid #dd6b20; padding: 10px; margin: 10px 0; }
+        
+        /* Tablo Stilleri */
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #cbd5e0; padding: 8px; text-align: left; }
+        th { background-color: #edf2f7; font-weight: bold; }
+
+        /* Görsel Konteynerları */
+        .visual-container { display: flex; flex-direction: column; align-items: center; margin: 20px 0; padding: 15px; background: #f8fafc; border: 1px dashed #cbd5e0;}
+        .visual-caption { font-style: italic; margin-top: 10px; text-align: center; font-weight: bold; }
+
+        /* Özel Şekiller (CSS) */
+        .layer-pyramid { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .layer { display: flex; justify-content: center; align-items: center; background: #3182ce; color: white; font-weight: bold; padding: 5px; }
+        .layer-1 { width: 300px; background: #2b6cb0;}
+        .layer-2 { width: 250px; background: #3182ce;}
+        .layer-3 { width: 200px; background: #4299e1;}
+        .layer-4 { width: 150px; background: #63b3ed;}
+
+        .code-block { background: #1a202c; color: #a0aec0; padding: 15px; font-family: 'Courier New', Courier, monospace; font-size: 8pt; overflow-x: auto; border-radius: 4px;}
+        .code-comment { color: #48bb78; }
+        .code-keyword { color: #f6ad55; }
+        
+        /* Matris Stilleri */
+        .matrix { display: grid; grid-template-columns: 50px 1fr 1fr; grid-template-rows: 50px 1fr 1fr; gap: 2px; text-align: center; max-width: 600px; margin: auto;}
+        .m-header { font-weight: bold; background: #e2e8f0; display: flex; align-items: center; justify-content: center;}
+        .m-high-high { background: #fed7d7; padding: 10px;}
+        .m-high-low { background: #feebc8; padding: 10px;}
+        .m-low-high { background: #feebc8; padding: 10px;}
+        .m-low-low { background: #c6f6d5; padding: 10px;}
+
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>YAZILIM TEST VE KALİTE TEKNİKLERİ ÇALIŞMA DÖKÜMANI</h1>
+    
+    <p>Bu çalışma dökümanı, yazılım mühendisliğinde kalite güvencesi, test süreçleri, geçerleme (validation), doğrulama (verification) ve detaylı test tasarım tekniklerini kapsamlı bir şekilde incelemektedir. İlgili konular matematiksel ve kodsal örneklerle zenginleştirilmiştir.</p>
+
+    <h2>1. Yazılım Mühendisliğinde Kalitenin Yeri</h2>
+    <p>Yazılım mühendisliği; bilgisayar bilimi, yönetim bilimi, ekonomi ve bilişim bilim dallarından yararlanarak sorun çözümünde mühendislik yöntemlerini kullanan bir disiplindir. Temelinde <strong>"Kalite Bakış Açısı"</strong> yer alır ve katmanlı bir yapıya sahiptir.</p>
+
+    <div class="visual-container">
+        <div class="layer-pyramid">
+            <div class="layer layer-4">YAZILIM ARAÇLARI (CASE)</div>
+            <div class="layer layer-3">YÖNTEMLER</div>
+            <div class="layer layer-2">SÜREÇLER</div>
+            <div class="layer layer-1">KALİTE BAKIŞ AÇISI</div>
+        </div>
+        <div class="visual-caption">Şekil 1.1: Yazılım Mühendisliği Katmanlı Yapısı</div>
+    </div>
+
+    <h3>1.1. Yazılım Geliştirme Süreçleri ve Çevik Yaklaşımlar</h3>
+    <p>Yazılım geliştirme süreci; Gereksinim Analizi, Tasarım, Kodlama, Test ve Bakım temel adımlarından oluşur. Bu adımları destekleyen süreçler ise Proje Yönetimi, Kalite Yönetimi, Geçerleme/Doğrulama, Konfigürasyon Yönetimi ve Risk Yönetimidir.</p>
+    <p>Geleneksel modellerin (Waterfall, Spiral) aksine <strong>Çevik (Agile) Yaklaşımlar</strong> (örneğin XP - eXtreme Programming), değişen gereksinimlere hızlı yanıt vermeyi hedefler. Geleneksel modellere göre dinamik kalite değerlendirme daha fazla uygulanır ve kalite işlemleri daha sık aralıklarla yapılır.</p>
+    
+    <div class="highlight">
+        <strong>Test Güdümlü Geliştirme (TDD - Test Driven Development):</strong>
+        <p>TDD stratejisi küçük ve hızlı iterasyonlarla ilerler. Uygulama basamakları:</p>
+        <ol>
+            <li>Birim (Unit) test senaryolarını yazmak.</li>
+            <li>Testi çalıştırmak ve başarısız olduğunu görmek (Henüz kod yazılmadığı için - RED).</li>
+            <li>Testi geçecek minimum kodu yazmak.</li>
+            <li>Testi tekrar çalıştırıp geçtiğini görmek (GREEN).</li>
+            <li>Kodu yeniden düzenlemek ve iyileştirmek (REFACTOR).</li>
+        </ol>
+        <p><em>Not: H. Erdoğmuş'un araştırmasına göre, TDD programcı üretkenliğini artırmakta, kodların ve test sonuçlarının yedeklenmesini teşvik etmektedir.</em></p>
+    </div>
+
+    <h2>2. Yazılım Kalite Temel Kavramları</h2>
+    <p>Kaliteli yazılım; önceden belirlenmiş işlevsel gereksinimlere, yazılım geliştirme standartlarına uygun ve kabul edilebilir hata düzeyinde olan yazılımdır.</p>
+    
+    <h3>2.1. McCall Yazılım Kalite Modeli</h3>
+    <p>McCall, kalite faktörlerini (Fi) üç ana kategoriye ayırmıştır: Ürün Geçişi (Taşınabilirlik, Yeniden Kullanılabilirlik, Birlikte Çalışabilirlik), Ürün Değişiklik (Bakım Yapılabilirlik, Esneklik, Test Edilebilirlik) ve Ürün Kullanımı (Doğruluk, Güvenilirlik, Verimlilik/Etkinlik, Bütünlük, Kullanışlılık).</p>
+    
+    <ul>
+        <li><strong>Doğruluk (Correctness):</strong> Spesifikasyonlara uygunluk derecesi.</li>
+        <li><strong>Güvenirlik (Reliability):</strong> Tasarlanan işlevleri istenilen duyarlıkta yerine getirme.</li>
+        <li><strong>Verimlilik (Efficiency):</strong> Bilgi işlem kaynaklarının (bellek, işlem süresi) verimli kullanımı.</li>
+        <li><strong>Esneklik (Flexibility):</strong> Yazılımda değişiklik yapma kolaylığı.</li>
+    </ul>
+
+    <h3>2.2. Yazılım Kalite Maliyeti</h3>
+    <p>Kaliteyi baştan sağlamanın (hata önleme) maliyeti, sonradan sağlamaya çalışmanın (hata bulma ve düzeltme) maliyetinden çok daha düşüktür. Hata düzeltme maliyet çarpanları kabaca şöyledir: Gereksinim Analizi (0.2), Tasarım (0.5), Birim Test (2), Kabul Testi (5), Bakım Süreci (20+).</p>
+
+    <div class="visual-container">
+        <svg width="400" height="200" viewBox="0 0 400 200">
+            <!-- Eksenler -->
+            <line x1="40" y1="180" x2="380" y2="180" stroke="black" stroke-width="2"/>
+            <line x1="40" y1="180" x2="40" y2="20" stroke="black" stroke-width="2"/>
+            <text x="350" y="195" font-size="10" font-family="Times New Roman">Süreç İlerlemesi</text>
+            <text x="10" y="100" font-size="10" font-family="Times New Roman" transform="rotate(-90 20,100)">Hata Maliyeti</text>
+            
+            <!-- Eğri (Maliyet artışı) -->
+            <path d="M 40 170 Q 200 160 380 20" fill="none" stroke="red" stroke-width="3" />
+            <path d="M 40 170 Q 200 160 380 20" fill="none" stroke="black" stroke-dasharray="4,4" stroke-width="2" />
+        </svg>
+        <div class="visual-container" style="border:none; padding:0; background:transparent;">
+            <p>Hata önleme maliyeti; kalite planlama, teknik gözden geçirme ve eğitimleri içerirken; dış hata maliyeti yazılım canlıya alındıktan sonra ortaya çıkan yüksek düzeltme maliyetleridir.</p>
+        </div>
+        <div class="visual-caption">Şekil 2.1: Süreç İlerlemesine Göre Hata Düzeltme Maliyeti Grafiği</div>
+    </div>
+
+    <h2>3. Geçerleme, Doğrulama ve Gözden Geçirme (Review)</h2>
+    <p>Yazılım kalite değerlendirmesinde iki temel soru sorulur:</p>
+    <ul>
+        <li><strong>Geçerleme (Validation):</strong> "Doğru yazılım üretildi mi?" (Müşteri ihtiyaçlarını karşılıyor mu? - Dinamik testler)</li>
+        <li><strong>Doğrulama (Verification):</strong> "Yazılım doğru yolla üretildi mi?" (Spesifikasyonlara uyuyor mu? - Statik testler)</li>
+    </ul>
+
+    <h3>3.1. Gözden Geçirme Tipleri (Statik Değerlendirme)</h3>
+    <p>Gözden geçirme (Review), kod çalıştırılmadan hataları tespit etme sürecidir (Statik). Hataların %50-65'i tasarım aşamasında yapılır ve gözden geçirme ile %75'i erkenden bulunabilir.</p>
+    <table>
+        <tr>
+            <th>Tip</th>
+            <th>Özellikleri</th>
+        </tr>
+        <tr>
+            <td><strong>Walkthrough (Yapısal Denetim)</strong></td>
+            <td>Gereksinim/Tasarım aktarımı, ön hazırlık yok, anlık geribildirim verilir.</td>
+        </tr>
+        <tr>
+            <td><strong>Informal Review</strong></td>
+            <td>Deneyimli bir kişi dokümanı inceler, resmi bir süreç izlenmez.</td>
+        </tr>
+        <tr>
+            <td><strong>Technical Review</strong></td>
+            <td>Ekip dokümanı teknik açıdan inceler ve geribildirim verir.</td>
+        </tr>
+        <tr>
+            <td><strong>Inspection (İnceleme - Fagan Yöntemi)</strong></td>
+            <td>En resmi süreçtir. Teftiş ekibi (Moderatör, Yazar, Okuyucu, Kayıtçı) kod okuması yapar. Planlama, Hazırlık, İnceleme, Düzeltme adımlarından oluşur.</td>
+        </tr>
+    </table>
+
+    <h2>4. Dinamik Geçerleme: Test Seviyeleri ve V-Modeli</h2>
+    <p>Dinamik testler kodun çalıştırılması ile yapılır. V-Modeli, yazılım geliştirme aşamaları ile test aşamalarının karşılıklı ilişkisini gösterir.</p>
+
+    <div class="visual-container">
+        <svg width="600" height="300" viewBox="0 0 600 300">
+            <!-- Sol Taraf (Development) -->
+            <text x="50" y="40" font-weight="bold" font-family="Times New Roman">Gereksinim Analizi</text>
+            <text x="100" y="90" font-weight="bold" font-family="Times New Roman">Sistem Tasarımı</text>
+            <text x="150" y="140" font-weight="bold" font-family="Times New Roman">Mimari Tasarım</text>
+            <text x="200" y="190" font-weight="bold" font-family="Times New Roman">Birim Tasarımı</text>
+            <text x="280" y="250" font-weight="bold" font-family="Times New Roman" fill="blue">KODLAMA</text>
+            
+            <!-- Sağ Taraf (Testing) -->
+            <text x="400" y="40" font-weight="bold" font-family="Times New Roman">Kabul Testi (UAT)</text>
+            <text x="370" y="90" font-weight="bold" font-family="Times New Roman">Sistem Testi</text>
+            <text x="340" y="140" font-weight="bold" font-family="Times New Roman">Entegrasyon Testi</text>
+            <text x="310" y="190" font-weight="bold" font-family="Times New Roman">Birim Testi</text>
+
+            <!-- Çizgiler -->
+            <path d="M 120 50 L 290 230 L 450 50" fill="none" stroke="gray" stroke-width="2" />
+            
+            <!-- Bağlantılar -->
+            <line x1="160" y1="35" x2="390" y2="35" stroke="red" stroke-dasharray="4" stroke-width="1"/>
+            <line x1="200" y1="85" x2="360" y2="85" stroke="red" stroke-dasharray="4" stroke-width="1"/>
+            <line x1="240" y1="135" x2="330" y2="135" stroke="red" stroke-dasharray="4" stroke-width="1"/>
+        </svg>
+        <div class="visual-caption">Şekil 4.1: V-Model Yaklaşımı ve Doğrulama/Geçerleme Adımları</div>
+    </div>
+
+    <h3>4.1. Test Seviyeleri</h3>
+    <ul>
+        <li><strong>Birim (Unit) Testi:</strong> En küçük parça (modül/fonksiyon) test edilir. Saydam kutu (White-box) tekniği ağırlıklıdır. Bağımlılıkları izole etmek için <em>Driver (Sürücü)</em> ve <em>Stub (Koçan/Kukla)</em> kullanılır.</li>
+        <li><strong>Bütünleme (Entegrasyon) Testi:</strong> Modüller birleştirilerek test edilir. Yukarıdan-aşağıya (Top-down) veya aşağıdan-yukarıya (Bottom-up) entegrasyon yaklaşımları mevcuttur.</li>
+        <li><strong>Sistem Testi:</strong> Tüm sistemin performans, güvenlik, dayanıklılık (stress) gibi gereksinimleri karşılayıp karşılamadığı test edilir.</li>
+        <li><strong>Kabul (Onaylama) Testi:</strong> Müşteri beklentilerinin karşılandığının (Alfa ve Beta testleri ile) onaylanmasıdır.</li>
+    </ul>
+
+    <h2>5. Hata Yönetimi, Türleri ve Risk Analizi</h2>
+    
+    <div class="warning">
+        <strong>Terminoloji:</strong>
+        <ul>
+            <li><strong>Error (Yanılma):</strong> İnsanların aksiyonu sonucu oluşan hatalı mantık veya koddur (Root cause).</li>
+            <li><strong>Fault / Defect / Bug (Kusur):</strong> Yazılımın içine işlenmiş hatalardır. Çalıştırılırsa Failure'a dönüşebilir.</li>
+            <li><strong>Failure (Arıza/Sapma):</strong> Sistemin beklenen sonucu üretememesi, hatanın dışa vurumudur.</li>
+        </ul>
+    </div>
+
+    <h3>5.1. Priority (Öncelik) ve Severity (Önem/Şiddet) Matrisi</h3>
+    <p>Hatalar sınıflandırılırken müşteriye olan etkisi (Priority) ve sisteme olan etkisi/maliyeti (Severity) göz önüne alınır.</p>
+    
+    <div class="matrix">
+        <div></div>
+        <div class="m-header">Severity: YÜKSEK (Sistemi Çökertir)</div>
+        <div class="m-header">Severity: DÜŞÜK (Kozmetik)</div>
+        
+        <div class="m-header" style="writing-mode: vertical-rl; transform: rotate(180deg);">Priority: YÜKSEK</div>
+        <div class="m-high-high"><strong>High/High:</strong> Ana özellik çalışmıyor. Alternatif yol yok. <br/><em>Örn: Login butonu çalışmıyor.</em></div>
+        <div class="m-high-low"><strong>High/Low:</strong> Temel işlevsel değil ama işe etkisi büyük.<br/><em>Örn: Şirket logosunda yazım hatası.</em></div>
+        
+        <div class="m-header" style="writing-mode: vertical-rl; transform: rotate(180deg);">Priority: DÜŞÜK</div>
+        <div class="m-low-high"><strong>Low/High:</strong> Sistem çöküyor ancak müşterinin kullanmadığı bir alan.<br/><em>Örn: Yıllık raporlamada eski bir modüldeki çökme.</em></div>
+        <div class="m-low-low"><strong>Low/Low:</strong> Kozmetik hatalar.<br/><em>Örn: Rapordaki font uyumsuzluğu.</em></div>
+    </div>
+
+    <h3>5.2. Regresyon ve Smoke Testi</h3>
+    <p><strong>Regresyon Testi:</strong> Koda yeni bir özellik eklendiğinde veya bir hata düzeltildiğinde (Bug Fix), bu değişikliğin sistemin önceden çalışan diğer kısımlarını bozup bozmadığını (yan etki - side effect) kontrol etmek için yapılan tekrarlı testlerdir.</p>
+    <p><strong>Duman (Smoke) Testi:</strong> Ürünün temel fonksiyonlarının çalışıp çalışmadığını anlamak için derleme (build) sonrası yapılan hızlı ilk testtir.</p>
+
+    <h2>6. Test Tasarım Teknikleri (Detaylı Analiz ve Örnekler)</h2>
+    
+    <h3>6.1. Kara Kutu (Black Box / Specification Based) Test Teknikleri</h3>
+    <p>Sistemin iç yapısı (kod) bilinmeden, sadece girdiler ve beklenen çıktılar üzerinden yapılan testlerdir. Temel işlevleri denetler.</p>
+
+    <h4>6.1.1. Eşdeğerli Bölümleme (Equivalence Partitioning) ve Sınır Değer Analizi (BVA)</h4>
+    <p><strong>Mantık:</strong> Tüm olası girdileri test etmek imkansızdır (Exhaustive testing is impossible). Bu nedenle veriler benzer davranış sergileyen sınıflara (partition) ayrılır. Hatalar genellikle bu sınıfların uç noktalarında (sınırlarında) toplanır (Boundary Value Analysis).</p>
+    
+    <div class="highlight">
+        <strong>Örnek Problem Hesaplaması: Vergi Sistemi</strong>
+        <p>Bir vergi sisteminde kural şöyledir:</p>
+        <ul>
+            <li>0 TL ile 4000 TL (dahil) arası: Vergisiz (%0)</li>
+            <li>4001 TL ile 5500 TL (4000 + 1500) arası: %10 Vergi</li>
+            <li>5501 TL ile 33500 TL (5500 + 28000) arası: %20 Vergi</li>
+            <li>33501 TL ve üzeri: %40 Vergi</li>
+        </ul>
+        
+        <strong>Eşdeğer Sınıflar (Geçerli Durumlar):</strong>
+        <ol>
+            <li>Sınıf 1: 0 ≤ X ≤ 4000</li>
+            <li>Sınıf 2: 4001 ≤ X ≤ 5500</li>
+            <li>Sınıf 3: 5501 ≤ X ≤ 33500</li>
+            <li>Sınıf 4: 33501 ≤ X</li>
+        </ol>
+        <p><em>Örnek Soru: "Eşdeğerli bölümleme tekniğine göre hangi test verileri aynı kategoriye düşer?"</em><br>
+        Cevap: 28000, 50000, 60000 <strong>YANLIŞTIR</strong> (Çünkü 28000 Sınıf 3'te, diğerleri Sınıf 4'tedir). <br>
+        2800, 4200, 4800 <strong>YANLIŞTIR</strong> (2800 Sınıf 1, diğerleri Sınıf 2).<br>
+        <strong>3000, 3999 DOĞRUDUR</strong> (İkisi de Sınıf 1'in içindedir).</p>
+
+        <strong>Sınır Değerleri (BVA - 2 Değer Yaklaşımı):</strong>
+        <p>Her sınır için (Sınır) ve (Sınır + 1 veya Sınır - 1) test edilir.<br>
+        Test Değerleri: -1 (Geçersiz), 0, 4000, 4001, 5500, 5501, 33500, 33501.</p>
+    </div>
+
+    <h4>6.1.2. Karar Tablosu (Decision Table) ve İş Senaryosu (Use Case) Testi</h4>
+    <p>Karmaşık iş kurallarının olduğu, birden fazla koşulun farklı sonuçlar doğurduğu durumlarda <strong>Karar Tabloları</strong> kullanılır. <strong>İş Senaryoları (Use Cases)</strong> ise aktör ile sistem arasındaki uçtan uca etkileşimi (Temel akış, alternatif akış, hata akışı) test etmek için UML diyagramlarından türetilir.</p>
+
+
+    <h3>6.2. Saydam/Beyaz Kutu (White Box / Structural Based) Test Teknikleri</h3>
+    <p>Yazılımın iç yapısının, algoritmaların ve kod satırlarının incelendiği testlerdir.</p>
+
+    <h4>6.2.1. Test Kapsamı (Coverage) Metrikleri (İşlem Gerektiren Örnekler)</h4>
+    <p>Beyaz kutu testlerinde ne kadar kodun test edildiğini ölçmek hayati önem taşır. Önemli kural: <strong>%100 Karar (Decision) Kapsamı, otomatik olarak %100 Satır (Statement) Kapsamını garanti eder. (SC <= DC)</strong>.</p>
+
+    <div class="code-block">
+<span class="code-comment"># Örnek 1: Satır Kapsamı (Statement/Line Coverage) Hesaplama</span>
+<span class="code-keyword">def</span> bolme_islemi(a, b):
+    <span class="code-keyword">if</span> b == 0:                       <span class="code-comment"># Satır 1</span>
+        <span class="code-keyword">raise</span> ValueError("Hata")     <span class="code-comment"># Satır 2</span>
+    <span class="code-keyword">return</span> a / b                     <span class="code-comment"># Satır 3</span>
+
+<span class="code-comment">""" 
+Eğer sadece bolme_islemi(10, 2) testini (Test Case 1) yazarsak:
+Satır 1 çalışır (b==0 sorgulanır). False olduğu için Satır 2 atlanır. Satır 3 çalışır.
+Çalışan Satır: 2 adet (Satır 1 ve Satır 3)
+Toplam Satır: 3 adet
+Line Coverage = (2/3) * 100 = %66.7
+Satır 2 (Exception durumu) hiç test edilmedi! %100 kapsama ulaşmak için b=0 olan bir test senaryosu daha yazılmalıdır.
+"""</span>
+    </div>
+
+    <div class="code-block" style="margin-top: 10px;">
+<span class="code-comment"># Örnek 2: Dal/Karar Kapsamı (Branch/Decision Coverage) Hesaplama</span>
+<span class="code-keyword">def</span> kullanici_durumu(yas, premium):
+    <span class="code-keyword">if</span> yas >= 18:                    <span class="code-comment"># Dal 1: True / False</span>
+        <span class="code-keyword">if</span> premium:                  <span class="code-comment"># Dal 2: True / False</span>
+            <span class="code-keyword">return</span> "Yetiskin Premium"
+        <span class="code-keyword">else</span>:
+            <span class="code-keyword">return</span> "Yetiskin Normal"
+    <span class="code-keyword">else</span>:
+        <span class="code-keyword">return</span> "Cocuk"
+
+<span class="code-comment">"""
+Sistemde toplam 4 olası karar/dal yolu vardır (Dal1 True, Dal1 False, Dal2 True, Dal2 False).
+Sadece test_yetiskin_premium (yas=25, premium=True) yaparsak:
+Dal 1 (True) çalışır. Dal 2 (True) çalışır.
+Branch Coverage = (Çalışan Dal Sayısı / Toplam Dal Sayısı) = 2 / 4 = %50.
+%100 için gereken senaryolar: 
+1. yas=25, premium=True (Yetişkin Premium)
+2. yas=25, premium=False (Yetişkin Normal)
+3. yas=15 (premium fark etmez, False dalı - Çocuk)
+"""</span>
+    </div>
+
+    <h4>6.2.2. Temel Yollar Testi ve McCabe Döngüsel Karmaşıklık (Cyclomatic Complexity)</h4>
+    <p>Thomas McCabe tarafından geliştirilen bu metrik, koddaki bağımsız yol sayısını bularak, yazılması gereken <strong>minimum bağımsız test senaryosu sayısını</strong> matematiksel olarak hesaplar.</p>
+    <div class="highlight">
+        <strong>Formül: V(G) = E - N + 2</strong>
+        <ul>
+            <li><strong>E (Edges):</strong> Akış grafiğindeki kenar (ok) sayısı</li>
+            <li><strong>N (Nodes):</strong> Akış grafiğindeki düğüm (işlem/karar) sayısı</li>
+            <li><em>Alternatif Formül:</em> Kapalı alan sayısı + 1 veya (Karar düğümü sayısı + 1)</li>
+        </ul>
+        <p><em>Örnek:</em> İçinde 2 adet IF koşulu (ardışık) bulunan bir modülde 2 karar düğümü vardır. V(G) = 2 + 1 = 3 bağımsız test yolu bulunmaktadır.</p>
+    </div>
+
+
+    <h2>7. Birim Test Prensipleri (FIRST) ve Anti-Pattern'lar</h2>
+    <p>Kaliteli bir Unit Test'in (Birim Test) sahip olması gereken özellikler <strong>FIRST</strong> akronimi ile açıklanır:</p>
+    <ul>
+        <li><strong>F - Fast (Hızlı):</strong> Saniyeler içinde yüzlerce test çalışabilmelidir.</li>
+        <li><strong>I - Isolated (İzole):</strong> Her test diğerlerinden bağımsız çalışmalı, birbirini etkilememelidir. Veritabanı veya dış API çağrıları "Mock" (Taklit) objelerle izole edilmelidir.</li>
+        <li><strong>R - Repeatable (Tekrarlanabilir):</strong> Aynı test, her ortamda ve her zaman aynı sonucu vermelidir.</li>
+        <li><strong>S - Self-Validating (Kendi Doğrulayan):</strong> Testin sonucu açıkça Passed (Başarılı) veya Failed (Başarısız) dönmelidir. Gözle kontrol gerektirmemelidir.</li>
+        <li><strong>T - Timely (Zamanında):</strong> Testler kodla birlikte, hatta koddan önce (TDD) yazılmalıdır.</li>
+    </ul>
+
+    <h3>7.1. Test Anti-Pattern'ları (Kaçınılması Gerekenler)</h3>
+    <ul>
+        <li><strong>The Liar (Yalancı Test):</strong> Test geçer (Green) ama içinde <code>assert</code> yoktur, hiçbir şeyi doğrulamaz.</li>
+        <li><strong>The Giant (Dev Test):</strong> Tek bir test metodunun içinde onlarca şeyi test etmeye çalışmak. (AAA - Arrange, Act, Assert kuralına uyulmaz).</li>
+        <li><strong>The Mockery (Aşırı Mock):</strong> Her şeyi mocklayarak gerçek entegrasyonu ve iş mantığını test edemez hale gelmek.</li>
+        <li><strong>The Generous Leftovers (Cömert Artıklar):</strong> Test bittikten sonra veritabanında veya bellekte çöp veri bırakıp diğer testleri bozmak (İzolasyon ihlali).</li>
+    </ul>
+
+
+    <h2>8. Özet ve Kaynakça</h2>
+    <p>Yazılım test süreci, gereksinim analizi aşamasında başlayan, statik incelemelerle desteklenen, çevik iterasyonlarla süreklilik kazanan ve farklı V-Model seviyeleri (Birim, Entegrasyon, Sistem, Kabul) ile dinamik olarak doğrulanan maliyet-etkin bir mühendislik pratiğidir. Hedef <em>"Hata kalmadı" yanılgısına (Absence of error fallacy)</em> düşmeden, risk bazlı yaklaşımlarla kalite seviyesini maksimize etmektir.</p>
+    
+    <h4>Faydalanılan Kaynaklar:</h4>
+    <ul>
+        <li>Jeff Tian, “Software quality engineering: testing, quality assurance, and quantifiable improvement”, John Wiley Pub., 2005</li>
+        <li>William E. Lewis, David Dobbs, Gunasekaran Veerapillai – “Software testing and continuous quality improvement”, Taylor and Francis, 2008</li>
+        <li>Software Quality Journal, Springer, 1992-2018</li>
+        <li>ISTQB Foundation Level Syllabus & Sunum Notları (Dr. Ahmet Unudulmaz, Ezgi Çalışkan)</li>
+    </ul>
+    
+    <hr style="margin-top: 30px; border: 0; border-top: 1px solid #e2e8f0;">
+    <p style="text-align: center; color: #718096; font-size: 7pt;">Bu döküman interaktif bir eğitim materyali olarak standartlara uygun şekilde tasarlanmıştır.</p>
+</div>
+
+</body>
+</html>

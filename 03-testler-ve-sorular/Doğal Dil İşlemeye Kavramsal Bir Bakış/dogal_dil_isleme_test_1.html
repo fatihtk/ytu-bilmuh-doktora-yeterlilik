@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doğal Dil İşlemeye Kavramsal Bir Bakış - Test 1</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 7pt;
+            margin: 20px 40px;
+            background-color: #fff;
+            color: #000;
+        }
+        .header {
+            text-align: center;
+            font-size: 10pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            padding-bottom: 6px;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 30px;
+            column-rule: 1px solid #000;
+        }
+        .q {
+            margin-bottom: 12px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .q p {
+            margin: 0 0 4px 0;
+            font-weight: bold;
+            text-align: justify;
+        }
+        ol {
+            margin: 0;
+            padding-left: 18px;
+            list-style-type: upper-alpha;
+        }
+        li {
+            margin-bottom: 3px;
+            text-align: justify;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 5px 0;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 3px;
+            text-align: center;
+            color: #000;
+            background-color: #fff;
+        }
+        .formula {
+            font-style: italic;
+        }
+        .answer-key {
+            column-span: all;
+            margin-top: 25px;
+            border-top: 2px solid #000;
+            padding-top: 10px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        @media print {
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        DOĞAL DİL İŞLEMEYE KAVRAMSAL BİR BAKIŞ DERSİ DEĞERLENDİRME TESTİ - 1<br>
+        (Kapsam: Ders Slaytları 1 - 16) - Soru Sayısı: 20
+    </div>
+
+    <div class="columns">
+
+        <div class="q">
+            <p>1. Biçimbilim (morfoloji) analizinde, Türkçe "geldi-k" eylemindeki [-k] biçimciğinin aynı anda hem {1. kişi} hem de {çoğul} biçimbirimlerini temsil etmesi özelliği ve kelimenin sadece kökünün sözlükte saklanarak eklere ayırma testleri sonucunda morfolojik analizlerin üretilmesi yöntemi sırasıyla aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Altbiçimciklenme (Allomorphy) – Deklaratif yöntem</li>
+                <li>Sıfır biçimcik (Zero morph) – Kural tabanlı sözlük yöntemi</li>
+                <li>Portmanto biçimcik (Portmanteau morph) – Prosedürlü yöntem</li>
+                <li>Tekçil biçimbirim (Unique morpheme) – Deklaratif yöntem</li>
+                <li>Başkalaşmış biçim (Suppletive form) – Prosedürlü yöntem</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>2. Biçimsel diller ve gramer analizinde kullanılan Yukarıdan-Aşağıya Ayrıştırma (Top-Down Parsing) yöntemi ile ilgili aşağıdaki ifadelerden hangisi doğrudur?</p>
+            <ol>
+                <li>Dilbilgisinin başlangıç simgesi S'den başlayarak hedef tümceyi (w) elde etmek için soldan türetme (leftmost derivation) kurallarını uygular ve etiketi w'nun ön eki olmayan düğümleri ölü düğüm kabul eder.</li>
+                <li>Ayrıştırılacak tümceden (w) başlayarak başlangıç simgesi S'ye ulaşmak için her adımda sağdan öncelikli türetme (rightmost derivation) kurallarını uygular.</li>
+                <li>Sadece Chomsky hiyerarşisindeki Tür-3 (Düzgün) dilbilgisi kuralları üzerinde çalışabilir ve bağlamdan bağımsız dilleri ayrıştıramaz.</li>
+                <li>Ağacın ara düğümlerine yalnızca uç simgeleri (V<sub>T</sub>) yerleştirirken, yaprak düğümlere yalnızca sözdizim değişkenlerini (V<sub>N</sub>) atar.</li>
+                <li>Ayrıştırma işleminin karmaşıklığı, yeniden yazma kurallarının sayısından bağımsız olup tümcedeki simge sayısı ile ters orantılı olarak azalır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>3. Düzenli ifadelerde (Regular Expressions - Regex) işlem önceliği en yüksekten en düşüğe doğru sıralandığında aşağıdaki sıralamalardan hangisi doğrudur ve [^0-9] ifadesindeki şapka (^) sembolünün görevi nedir?</p>
+            <ol>
+                <li>Veya (|) operatörü &gt; Seriler ve bağlayıcılar &gt; Sayaçlar (* + ? {}) &gt; Parantez () ; Satır başındaki rakamları bulma</li>
+                <li>Parantez () &gt; Veya (|) operatörü &gt; Sayaçlar (* + ? {}) &gt; Seriler ve bağlayıcılar ; Sadece 0 ve 9 karakterleriyle eşleşme</li>
+                <li>Sayaçlar (* + ? {}) &gt; Parantez () &gt; Veya (|) operatörü &gt; Seriler ve bağlayıcılar ; Boş satırları tespit etme</li>
+                <li>Seriler ve bağlayıcılar &gt; Parantez () &gt; Sayaçlar (* + ? {}) &gt; Veya (|) operatörü ; Kelime sonundaki rakamları eşleştirme</li>
+                <li>Parantez () &gt; Sayaçlar (* + ? {}) &gt; Seriler ve bağlayıcılar &gt; Veya (|) operatörü ; Karakter sınıfı içinde olumsuzlama (rakam olmayan karakterlerle eşleşme)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>4. Türkçe bir kelimenin biçimbirimsel çözümlemesinde (Morphological Analysis) uygulanan Kök Belirleme ve biçimbirim test algoritması ile ilgili aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Türkçe sondan eklemeli bir dil olduğu için kelimenin olası tüm çekimli ve türemiş halleri hiçbir ayrıştırma yapılmadan doğrudan sözlükte listelenir.</li>
+                <li>Maksimum eşleme (maximal match) algoritması ile önce kelimenin tamamı sözlükte aranır; bulunamazsa sağdan birer harf atılarak kök aranır ve bulunan kök sonrasında kalan kısım kurallara uygun ayrıştırılamazsa yeni kök aranır.</li>
+                <li>Hece düşmesine veya ünsüz yumuşamasına uğrayan köklerin tespiti imkansız olduğundan bu tür kelimeler sözlükte bayrak (flag) kullanılmadan hatalı kabul edilir.</li>
+                <li>Biçimbirimsel çözümleyici, "kalem" gibi birden fazla olası çözümlemesi olan belirsiz kelimelerde cümlenin anlamsal bağlamına bakarak tek bir doğru kök seçmekle görevlidir.</li>
+                <li>Kök bulunduktan sonra kalan ek dizisi üzerinde yalnızca ünlü uyumu kontrolü yapılır; ünsüz sertleşmesi gibi morfofonemik denetimler sözdizimsel analiz aşamasına bırakılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>5. Eşref Adalı'nın Türkçe tümce sınıflandırmasına göre "Parayı ben kazanıyorum, eşim harcıyor." tümcesinin sınıfı ve sözdizimsel analizde kullanılan Genişletilmiş Geçiş Ağlarının (GGA / ATN) sağladığı temel avantaj aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Ortak Öğesiz Birleşik Tümce – Cümledeki tüm kelimelerin anlamsal vektörlerini tek adımda hesaplaması</li>
+                <li>Girişik Tümce – Döngü içermeyen yapısıyla cümle uzunluğunu sabit bir sınırda tutması</li>
+                <li>Ortak Özneli Bağımlı Sıralı Tümce – Yalnızca iki öğeli basit tümceleri kabul ederek belirsizliği önlemesi</li>
+                <li>Ortak Nesneli Bağımlı Sıralı Tümce – Cümle birimlerinin bir kez tanımlandıktan sonra ağdaki döngüler sayesinde sonsuz kez kullanılabilmesi</li>
+                <li>Basit Tümce – Biçimbirimsel analiz aşamasına ihtiyaç duymadan doğrudan sesbirimleri ayrıştırması</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>6. WordNet taksonomisinde iki eş küme (synset) olan c<sub>1</sub> ve c<sub>2</sub>'nin en yakın ortak üst kavramına (LCS) olan IS-A bağ uzaklıkları sırasıyla N<sub>1</sub> = 2 ve N<sub>2</sub> = 4 olarak verilmiştir. Bu ortak üst kavramın kök (root) synset'e olan IS-A bağ uzaklığı N<sub>3</sub> = 3 olduğuna göre, Wu &amp; Palmer (1994) formülü ile hesaplanan anlamsal benzerlik değeri kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplama sonucunda elde edilen Wu &amp; Palmer anlamsal benzerlik değeri tam olarak 0.50 sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen Wu &amp; Palmer anlamsal benzerlik değeri tam olarak 0.25 sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen Wu &amp; Palmer anlamsal benzerlik değeri tam olarak 0.33 sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen Wu &amp; Palmer anlamsal benzerlik değeri tam olarak 0.60 sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen Wu &amp; Palmer anlamsal benzerlik değeri tam olarak 0.75 sayısına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:95%; font-size:6.5pt; margin: 2px auto;">
+                <tr><th>Vurgu Türü (Emphasis)</th><th>Puan</th><th>Vurgu Türü (Emphasis)</th><th>Puan</th></tr>
+                <tr><td>Sentence recency</td><td>100</td><td>Indirect object emphasis</td><td>40</td></tr>
+                <tr><td>Subject emphasis</td><td>80</td><td>Non-adverbial emphasis</td><td>50</td></tr>
+                <tr><td>Existential emphasis</td><td>70</td><td>Head noun emphasis</td><td>80</td></tr>
+                <tr><td>Accusative (direct object)</td><td>50</td><td>Yeni cümleye geçiş kuralı</td><td>Puan / 2</td></tr>
+            </table>
+            <p>7. Söylem analizinde zamir çözümleme için kullanılan RAP (Resolution of Anaphora Procedure) algoritmasının yukarıdaki puan tablosuna göre; birinci cümlede özne (subject), zarf olmayan (non-adverbial) ve başlık ismi (head noun) konumunda bulunan bir "John" varlığının birinci cümle içindeki toplam puanı ile ikinci cümleye geçilirken güncellenen puanı sırasıyla kaçtır?</p>
+            <ol>
+                <li>Birinci cümlede 260 puan alır; ikinci cümleye geçilirken puanı sabit kalarak 260 olarak korunur.</li>
+                <li>Birinci cümlede 280 puan alır; ikinci cümleye geçilirken puanı yarıya indirilerek 140 olur.</li>
+                <li>Birinci cümlede 230 puan alır; ikinci cümleye geçilirken puanı yarıya indirilerek 115 olur.</li>
+                <li>Birinci cümlede 310 puan alır; ikinci cümleye geçilirken puanı yarıya indirilerek 155 olur.</li>
+                <li>Birinci cümlede 350 puan alır; ikinci cümleye geçilirken cataphor cezası uygulanarak 175 olur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>8. Kullanım bilimi (Pragmatik) analizinde; konuşmacının eleştirisinin iddiasını yumuşatmak ve yüzleşmekten kaçınmak amacıyla "Yanılıyor olabilirim ama bence argümanınız hatalı" demesi ile tanışılan bir kişiye bilgi almaktan ziyade sosyal yakınlık kurmak amacıyla "Nasılsın?" diye sorulması sırasıyla hangi kavramlarla ifade edilir?</p>
+            <ol>
+                <li>Deixis (Bağlama Bağımlı Gösterim) – Hyperbole (Mübalağa)</li>
+                <li>Euphemisms (Örtmece / Güzel Adlandırma) – Sarcasm (Alay Etme)</li>
+                <li>Hedging (Korunma / Eleştiriyi Yumuşatma) – Phatic Communication (Sosyal Görev İletişimi)</li>
+                <li>Indirect Speech Acts (Dolaylı Konuşma Eylemi) – Cultural References (Kültürel Referanslar)</li>
+                <li>Implication (İmalı Konuşma) – Use of Silence (Sessizliğin Kullanımı)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>9. Kelime tabanlı istatistiksel dil modellerinde, sözlük boyutu (ayrık kelime sayısı) V = 600 olan bir eğitim derleminde "yapay" kelimesi toplam 400 kez geçmiş, "yapay zeka" bigramı ise 19 kez birlikte görülmüştür. Add-one (Laplace) yumuşatma tekniği uygulandığında P'(zeka | yapay) koşullu olasılık değeri kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplama sonucunda elde edilen yumuşatılmış bigram olasılığı tam olarak 0.019 değerine eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen yumuşatılmış bigram olasılığı tam olarak 0.020 değerine eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen yumuşatılmış bigram olasılığı tam olarak 0.0475 değerine eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen yumuşatılmış bigram olasılığı tam olarak 0.050 değerine eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen yumuşatılmış bigram olasılığı tam olarak 0.033 değerine eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>10. "Attention Is All You Need" makalesi ile tanıtılan Transformer mimarisinin yapısı ve çalışma prensibi hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Girdileri sıralı olarak tek tek işlediği için paralel hesaplamaya uygun değildir ve RNN modellerine göre daha yavaş çalışır.</li>
+                <li>Feed Forward Network (FFN) katmanında 512 boyutlu girdi vektörü 128 boyuta düşürülerek Sigmoid aktivasyon fonksiyonundan geçirilir.</li>
+                <li>Kelimelerin cümle içindeki sıra ve konum bilgisini korumak için yalnızca tekrarlayan (recurrent) gizli durum bağlantılarını kullanır.</li>
+                <li>Encoder bloğunda sağdaki kelimelerin görülmesini engellemek için maskeleme yapılırken, Decoder bloğunda cümle bütünüyle maskesiz işlenir.</li>
+                <li>Öz-dikkat (Self-Attention) hesabında Q ve K<sup>T</sup> matrislerinin çarpımı d<sub>k</sub> boyutunun kareköküne bölünerek softmax fonksiyonundan geçirilir ve Decoder'da sağdaki tokenları gizlemek için Masked Multi-Head Attention kullanılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>11. Kelime gösterilimi (Word Embedding) yöntemlerinden Word2Vec (CBOW ve Skip-gram), FastText ve GloVe modelleri ile ilgili aşağıdaki ifadelerden hangisi doğrudur?</p>
+            <ol>
+                <li>CBOW modeli merkez kelimeden çevre kelimeleri tahmin eder ve çok anlamlı kelimeleri öğrenmede Skip-gram modelinden daha başarılıdır.</li>
+                <li>Skip-gram modeli büyük veri setlerinde ve çok anlamlı kelimelerde CBOW'dan daha başarılıyken; FastText kelimeleri karakter n-gramlarına parçaladığı için eğitim setinde olmayan veya hatalı yazılmış kelimeler için de vektör üretebilir.</li>
+                <li>FastText modeli kelimeleri karakter n-gramlarına bölmeden doğrudan tam kelime olarak sinir ağına verir ve eğitim süresi Word2Vec'ten çok daha kısadır.</li>
+                <li>GloVe modeli kelimelerin birlikte kullanılma (co-occurrence) olasılık istatistiklerini dikkate almaz ve yalnızca pencere gezdirerek yerel bağlamı öğrenir.</li>
+                <li>Word2Vec, FastText ve GloVe içerik bağımlı (context-dependent) modeller olup bir kelimenin cümle içinde değişen her farklı anlamı için dinamik olarak farklı vektörler üretir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>12. Çift yönlü dönüştürücü temsil modeli olan BERT'in eğitiminde kullanılan Maskelenmiş Dil Modeli (Masked Language Modeling - MLM) tekniğine göre; 200 kelimelik bir girdi dizisinde maskeleme işlemi için kaç kelime seçilir ve bu seçilen kelimeler nasıl dönüştürülür?</p>
+            <ol>
+                <li>Toplam 20 kelime (%10) seçilir; tamamı doğrudan [MASK] tokenı ile değiştirilir.</li>
+                <li>Toplam 40 kelime (%20) seçilir; 20 tanesi [MASK] tokenı ile, 20 tanesi rastgele kelimelerle değiştirilir.</li>
+                <li>Toplam 30 kelime (%15) seçilir; 15 tanesi [MASK] tokenı ile değiştirilirken kalan 15 tanesi olduğu gibi bırakılır.</li>
+                <li>Toplam 30 kelime (%15) seçilir; bunların 24 tanesi (%80) [MASK] tokenı ile, 3 tanesi (%10) rastgele başka bir kelimeyle değiştirilir ve 3 tanesi (%10) değiştirilmeden bırakılır.</li>
+                <li>Toplam 50 kelime (%25) seçilir; 40 tanesi (%80) [MASK] tokenı ile değiştirilir ve 10 tanesi (%20) rastgele başka bir kelimeyle değiştirilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>13. Makine öğrenmesinde özellik çıkarımı ve kümeleme amacıyla kullanılan Temel Bileşen Analizi (PCA), Doğrusal Ayırtaç Analizi (LDA) ve Kendi Kendini Düzenleyen Haritalar (SOM) yöntemleri için aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>PCA sınıf bilgisini kullanmadan en yüksek varyanslı ortogonal eksenleri bulurken, LDA sınıf bilgisini kullanarak sınıf içi dağılımı küçük ve sınıflar arası dağılımı büyük yapmaya çalışır; SOM ise K-Means'ten farklı olarak tüm merkezleri kazanan nöronun komşuluklarına göre günceller.</li>
+                <li>PCA eğiticili bir yöntem olup sınıf etiketlerini kullanırken, LDA eğiticisiz bir yöntemdir ve kovaryans matrisinin yalnızca en küçük özdeğerlerini seçer.</li>
+                <li>LDA yönteminde indirgenen yeni özellik uzayının koordinat sayısı her zaman veri setindeki toplam sınıf sayısından daha büyüktür.</li>
+                <li>SOM algoritmasında merkez noktalar arasında hiçbir komşuluk ilişkisi yoktur ve her adımda yalnızca kazanan tek bir küme merkezi güncellenir.</li>
+                <li>PCA ve LDA doğrusal olmayan karar sınırları üretmek için çekirdek (kernel) fonksiyonlarını zorunlu olarak kullanan eğiticili sınıflandırma algoritmalarıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>14. 12.800 örnekten oluşan bir eğitim veri kümesi, mini-batch boyutu (batch_size) 128 olarak belirlenmiş bir derin öğrenme ağında 5 epoch boyunca eğitilecektir. Bu eğitim sürecindeki toplam iterasyon sayısı kaçtır ve LSTM mimarisinde hangi bilginin hücre durumundan (Cell State) unutulacağına veya tutulacağına karar veren kapı hangisidir?</p>
+            <ol>
+                <li>Toplam 100 iterasyon (epoch başına 20 iterasyon) – Output Gate (Çıktı Kapısı)</li>
+                <li>Toplam 640 iterasyon (epoch başına 128 iterasyon) – Input Gate (Girdi Kapısı)</li>
+                <li>Toplam 256 iterasyon (epoch başına 51.2 iterasyon) – Forget Gate (Unutma Kapısı)</li>
+                <li>Toplam 500 iterasyon (epoch başına 100 iterasyon) – Output Gate (Çıktı Kapısı)</li>
+                <li>Toplam 500 iterasyon (epoch başına 100 iterasyon) – Forget Gate (Unutma Kapısı)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>15. Kelime işleme algoritmalarından Minimum Edit Distance yönteminde, "KART" kaynak kelimesini "KURS" hedef kelimesine dönüştürmek için; tüm işlemlerin (ekleme, silme, değiştirme) maliyeti 1 alındığında ve Levenshtein uzaklığına göre (ekleme=1, silme=1, değiştirme=2) alındığında hesaplanan minimum düzenleme mesafeleri ile algoritmanın zaman karmaşıklığı (n ve m uzunluklu dizgiler için) aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Maliyet 1 iken mesafe 1, Levenshtein iken mesafe 2 ; Zaman karmaşıklığı O(n + m)</li>
+                <li>Maliyet 1 iken mesafe 3, Levenshtein iken mesafe 6 ; Zaman karmaşıklığı O(n log m)</li>
+                <li>Maliyet 1 iken mesafe 2, Levenshtein iken mesafe 4 ; Zaman karmaşıklığı O(nm)</li>
+                <li>Maliyet 1 iken mesafe 2, Levenshtein iken mesafe 3 ; Zaman karmaşıklığı O(nm)</li>
+                <li>Maliyet 1 iken mesafe 4, Levenshtein iken mesafe 8 ; Zaman karmaşıklığı O(n<sup>2</sup>)</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>16. Doküman sınıflandırmada kullanılan Naive Bayes yönteminde, tüm sınıflara ait ortak sözlükteki eşsiz kelime sayısı |V| = 8 ve A sınıfındaki toplam kelime sayısı n<sub>A</sub> = 12'dir. Test edilen bir dokümanda yer alan w<sub>1</sub> kelimesi A sınıfında 3 kez, w<sub>2</sub> kelimesi ise A sınıfında 0 (sıfır) kez geçtiğine göre, Laplace yumuşatmalı P(w<sub>1</sub> | A) ve P(w<sub>2</sub> | A) olasılıkları sırasıyla kaçtır?</p>
+            <ol>
+                <li>P(w<sub>1</sub> | A) = 0.25 ve P(w<sub>2</sub> | A) = 0.00</li>
+                <li>P(w<sub>1</sub> | A) = 0.15 ve P(w<sub>2</sub> | A) = 0.05</li>
+                <li>P(w<sub>1</sub> | A) = 0.33 ve P(w<sub>2</sub> | A) = 0.08</li>
+                <li>P(w<sub>1</sub> | A) = 0.20 ve P(w<sub>2</sub> | A) = 0.05</li>
+                <li>P(w<sub>1</sub> | A) = 0.20 ve P(w<sub>2</sub> | A) = 0.10</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>17. Bilgi Çıkarımı (Information Extraction) performans değerlendirmesinde MUC (Message Understanding Conference) tarafından tanımlanan esnek eşleşme (relaxed-match) metriklerine göre; bir sistemin çıkardığı sonuçlarda kesin doğru sayısı COR = 14, kısmi doğru sayısı PAR = 4, fazladan üretilen hatalı sayısı SPU = 4 ve bulunamayan eksik sayısı MIS = 9 olarak ölçülmüştür. Bu sistemin MUC Precision (Kesinlik) ve Recall (Duyarlılık) değerleri sırasıyla kaçtır?</p>
+            <ol>
+                <li>Precision = 0.70 ve Recall = 0.56</li>
+                <li>Precision = 0.80 ve Recall = 0.64</li>
+                <li>Precision = 0.75 ve Recall = 0.60</li>
+                <li>Precision = 0.80 ve Recall = 0.72</li>
+                <li>Precision = 0.85 ve Recall = 0.64</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>18. Görsellerden otomatik metin/altyazı üretme (Image Captioning) sistemleri, veri kümeleri ve web erişilebilirliği için kullanılan alternatif metin (Alt Text) yapıları ile ilgili aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Görsel üzerindeki yazılı metinleri tarayıp çıkarmak için kullanılan Tesseract ve Bitwar gibi OCR araçları, görseldeki nesnelerin arka plan sahnesini yorumlayarak doğal dilde özgün hikaye üretir.</li>
+                <li>MS COCO veri kümesinde her görüntü yalnızca tek bir kelimelik sınıf etiketiyle işaretlenmiş olup cümle düzeyinde altyazı barındırmaz.</li>
+                <li>Görüntü altyazısı üretiminde metin dizisini oluşturmak için kod çözücü (decoder) olarak VGG16 evrişimli sinir ağı, görüntü özniteliklerini çıkarmak için ise kodlayıcı (encoder) olarak LSTM kullanılır.</li>
+                <li>HTML alt metinleri (Alt Text) yalnızca arama motoru optimizasyonu (SEO) için kullanılır; görme engellilerin kullandığı ekran okuyucular bu metinlere erişemez.</li>
+                <li>Görüntünün özniteliklerini çıkarıp düşünce vektörü (thought vector) üretmek için VGG16 gibi CNN mimarisine sahip bir kodlayıcı, bu vektörden altyazı kelimelerini üretmek için ise LSTM veya GRU gibi RNN mimarisine sahip bir kod çözücü kullanılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>19. Bilgiye erişim sistemlerinde Bulanık Erişim (Fuzzy Retrieval) için kullanılan Mix Min Max (MMM) modelinde, bir D dokümanının A<sub>1</sub>, A<sub>2</sub> ve A<sub>3</sub> sorgu terimleri için üyelik dereceleri sırasıyla d<sub>A1</sub> = 0.80, d<sub>A2</sub> = 0.30 ve d<sub>A3</sub> = 0.50'dir. Yumuşatma (softness) katsayıları C<sub>and1</sub> = 0.70 ve C<sub>and2</sub> = 0.30 olarak verildiğine göre, Q<sub>and</sub> = (A<sub>1</sub> and A<sub>2</sub> and A<sub>3</sub>) sorgusu için SIM(Q<sub>and</sub>, D) benzerlik değeri kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplama sonucunda elde edilen MMM bulanık sorgu-doküman benzerlik değeri tam olarak 0.45 sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen MMM bulanık sorgu-doküman benzerlik değeri tam olarak 0.30 sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen MMM bulanık sorgu-doküman benzerlik değeri tam olarak 0.55 sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen MMM bulanık sorgu-doküman benzerlik değeri tam olarak 0.65 sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen MMM bulanık sorgu-doküman benzerlik değeri tam olarak 0.80 sayısına eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>20. A, B, C ve D web sayfalarından oluşan 4 sayfalık bir derlemde başlangıçta her sayfanın PageRank değeri eşit ve 0.25'tir. B sayfası A ve C sayfalarına (toplam 2 link); C sayfası yalnızca A sayfasına (toplam 1 link); D sayfası ise A, B ve C sayfalarının tümüne (toplam 3 link) bağlantı (link) vermektedir. Buna göre A sayfasının güncellenmiş PageRank değeri PR(A) kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplama sonucunda elde edilen güncellenmiş PR(A) değeri yaklaşık 0.750 (3/4) sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen güncellenmiş PR(A) değeri yaklaşık 0.375 (3/8) sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen güncellenmiş PR(A) değeri yaklaşık 0.458 (11/24) sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen güncellenmiş PR(A) değeri yaklaşık 0.542 (13/24) sayısına eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen güncellenmiş PR(A) değeri yaklaşık 0.625 (5/8) sayısına eşittir.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="answer-key">
+        <h2 style="text-align: center; font-size: 9pt; margin: 0 0 8px 0;">CEVAP ANAHTARI</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td><strong>1.</strong> C</td>
+                <td><strong>2.</strong> A</td>
+                <td><strong>3.</strong> E</td>
+                <td><strong>4.</strong> B</td>
+                <td><strong>5.</strong> D</td>
+                <td><strong>6.</strong> A</td>
+                <td><strong>7.</strong> D</td>
+                <td><strong>8.</strong> C</td>
+                <td><strong>9.</strong> B</td>
+                <td><strong>10.</strong> E</td>
+            </tr>
+            <tr>
+                <td><strong>11.</strong> B</td>
+                <td><strong>12.</strong> D</td>
+                <td><strong>13.</strong> A</td>
+                <td><strong>14.</strong> E</td>
+                <td><strong>15.</strong> C</td>
+                <td><strong>16.</strong> D</td>
+                <td><strong>17.</strong> B</td>
+                <td><strong>18.</strong> E</td>
+                <td><strong>19.</strong> A</td>
+                <td><strong>20.</strong> C</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

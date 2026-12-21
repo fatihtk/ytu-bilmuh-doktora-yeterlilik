@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doğal Dil İşlemeye Kavramsal Bir Bakış - Test 2</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 7pt;
+            margin: 20px 40px;
+            background-color: #fff;
+            color: #000;
+        }
+        .header {
+            text-align: center;
+            font-size: 10pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            padding-bottom: 6px;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 30px;
+            column-rule: 1px solid #000;
+        }
+        .q {
+            margin-bottom: 11px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .q p {
+            margin: 0 0 4px 0;
+            font-weight: bold;
+            text-align: justify;
+        }
+        ol {
+            margin: 0;
+            padding-left: 18px;
+            list-style-type: upper-alpha;
+        }
+        li {
+            margin-bottom: 2.5px;
+            text-align: justify;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 5px 0;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 3px;
+            text-align: center;
+            color: #000;
+            background-color: #fff;
+        }
+        .answer-key {
+            column-span: all;
+            margin-top: 25px;
+            border-top: 2px solid #000;
+            padding-top: 10px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        @media print {
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        DOĞAL DİL İŞLEMEYE KAVRAMSAL BİR BAKIŞ DERSİ DEĞERLENDİRME TESTİ - 2<br>
+        (Kavramsal Değerlendirme Sınavı) - Soru Sayısı: 50
+    </div>
+
+    <div class="columns">
+
+        <div class="q">
+            <p>1. Doğal Dil İşleme alanının sabit algoritmalarla doğrudan çözülemeyen bir NP problemi olarak nitelendirilmesinin ve bilgisayarların doğal dilde yazılmış metinleri doğrudan anlayamamasının temel nedeni aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Doğal dillerin yalnızca konuşma dilinden ibaret olması ve bilgisayar donanımlarının ses sinyallerini ikili sayı sistemine dönüştürecek kapasiteden yoksun bulunmasıdır.</li>
+                <li>İnsanların sağduyu, deneyim ve mantıklı düşünebilme kapasitesiyle kolayca çözdüğü çok katmanlı belirsizlikleri ve kuralsızlıkları barındırması; bilgisayarların ise kendilerine öğretilmediği sürece sağduyu ve çıkarım yeteneğine sahip olmamasıdır.</li>
+                <li>Bilgisayarların yalnızca bağlama bağımlı dilleri işleyebilmesi ve insan dillerindeki kelime haznesinin sonlu bir küme olarak tanımlanamamasıdır.</li>
+                <li>Doğal dillerdeki tüm cümlelerin matematiksel olarak tek bir ayrıştırma ağacına sahip olması ancak bu ağacın derinliğinin sonsuza uzanmasıdır.</li>
+                <li>İnsan dillerinde biçimbilim ve sözdizimi kurallarının hiçbir dilde bulunmaması nedeniyle dil modellemesinin yalnızca rastgele tahminlerle yapılmasıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>2. Doğal dilin çözümlenmesinde karşılaşılan zorluklar düşünüldüğünde; "Köprücüler İstanbul'da toplanıyor" cümlesindeki "köprücü" kelimesinin köprü yapan kişi veya briç oyuncusu anlamına gelebilmesi ile "Banu armutları ayılara aç oldukları için verdi" cümlesinde aç olanın kim olduğunun net olmaması sırasıyla hangi belirsizlik türlerini örneklendirir?</p>
+            <ol>
+                <li>Sesbilimsel belirsizlik – Biçimbirimsel belirsizlik</li>
+                <li>Sözdizimsel belirsizlik – Yazımsal belirsizlik</li>
+                <li>Edimsel belirsizlik – Sesbilimsel belirsizlik</li>
+                <li>Kelime anlam belirsizliği – Sözdizimsel ve gönderimsel belirsizlik</li>
+                <li>Biçimbirimsel belirsizlik – Kuralsız konuşma belirsizliği</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>3. Sözdizimsel analiz sürecinde uygulanan Yüzeysel Ayrıştırma (Shallow Parsing) ile Tam Ayrıştırma (Full Parsing) arasındaki kavramsal fark aşağıdakilerden hangisinde doğru açıklanmıştır?</p>
+            <ol>
+                <li>Yüzeysel ayrıştırma cümleyi yalnızca özne ve yüklem öbekleri (NP, VP) gibi temel yapısal bileşenlerine ayırırken; tam ayrıştırma tüm kelimeler arasındaki hiyerarşik ve mantıksal ilişkileri en alt yapraklara kadar eksiksiz çıkarır.</li>
+                <li>Yüzeysel ayrıştırma yalnızca kelimelerin harf ve hece sayılarını hesaplarken; tam ayrıştırma kelimelerin sadece köklerini bulup eklerini tamamen siler.</li>
+                <li>Yüzeysel ayrıştırma birden fazla cümleden oluşan paragrafların ana fikrini çıkarırken; tam ayrıştırma yalnızca tek kelimelik ünlemleri inceler.</li>
+                <li>Yüzeysel ayrıştırma cümlenin konuşmacı niyetini ve alaycılığını çözerken; tam ayrıştırma yalnızca imla hatalarını düzeltir.</li>
+                <li>Yüzeysel ayrıştırma kelimelerin sözlük anlamlarını berraklaştırırken; tam ayrıştırma metni farklı bir dile çevirir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>4. Diller Arası Bilgi Erişimi (Cross-Language Information Retrieval) ve Makine Çevirisi (Machine Translation) sistemlerinin çalışma ilkeleriyle ilgili aşağıdaki ifadelerden hangisi doğrudur?</p>
+            <ol>
+                <li>Diller arası bilgi erişiminde kullanıcı sorguyu hedef dokümanların dilinde yazmak zorundadır; sistem yalnızca kendi dilindeki dokümanları indeksler.</li>
+                <li>Makine çevirisi sistemlerinin eğitilebilmesi için diller arasında ortak hiçbir çeviri örneği bulunmayan tek dilli derlemler yeterlidir.</li>
+                <li>Diller arası bilgi erişimi yalnızca ses sinyallerinin doğrudan başka bir dildeki ses sinyallerine dönüştürülmesi işlemidir.</li>
+                <li>Makine çevirisi sistemlerinde kelimeler bağlamdan bağımsız olarak her zaman sözlükteki ilk anlamlarıyla birebir değiştirildiğinde hatasız çeviri elde edilir.</li>
+                <li>Diller arası bilgi erişiminde bir dilde yöneltilen sorgu hedef dile çevrilerek o dildeki metinlerde arama yapılır; makine çevirisinde ise önceden yapılmış çevirilerin sisteme öğretilebilmesi için paralel bir külliyata (derleme) ihtiyaç duyulur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>5. Dilbiliminde sözcük yapıları incelenirken kullanılan "Kök (Root)", "Gövde / Başsözcük (Lemma)" ve "Köken (Racine)" kavramları arasındaki ayrım aşağıdakilerden hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Kök yalnızca fiillere gelen çekim eklerini, gövde yalnızca isimlere gelen yapım eklerini, köken ise yabancı dillerden alınan sözcükleri ifade eder.</li>
+                <li>Kök sözlükteki madde başı olan türemiş sözcüğü, gövde kelimenin ilk harfini, köken ise kelimenin cümle içinde aldığı son hal ekini temsil eder.</li>
+                <li>Kök bir sözcüğün parçalanamaz anlamlı en küçük biçimini; gövde tümceler kurulurken sözcüğün yüklendiği çekim parçalarından geriye kalan sözlük madde başı bölümünü; köken ise ancak dilin eski dönemlerine gidildiğinde parçalanabilir olduğu anlaşılan fakat bugün daha küçük anlamlı parçalara ayrılamayan sözcükleri ifade eder.</li>
+                <li>Kök ve gövde yalnızca yapay dillerde bulunan simgeleri, köken ise doğal dillerdeki noktalama işaretlerini gösterir.</li>
+                <li>Kök cümlenin yüklemini, gövde cümlenin öznesini, köken ise cümlenin nesnesini oluşturan sözcük öbeklerini tanımlar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>6. Biçimbilimde "Sözcükbirim (Lexeme)", "Sözcükbiçim (Word Form)" ve "Başkalaşmış Biçim (Suppletive Form)" kavramlarının ilişkisi aşağıdakilerden hangisinde doğru açıklanmıştır?</p>
+            <ol>
+                <li>Sözcüğün olası tüm çekimli biçimlenişlerini temsil eden soyut birime sözcükbirim, bunun "ev, evi, evde" gibi gerçekleşmelerine sözcükbiçim, İngilizcedeki "go" sözcükbiriminin "went" olarak kökten tamamen farklılaşmış gerçekleşmesine ise başkalaşmış biçim denir.</li>
+                <li>Sözcükbirim kelimenin aldığı yapım eklerini, sözcükbiçim kelimenin hece sayısını, başkalaşmış biçim ise büyük ünlü uyumuna uyan kelimeleri ifade eder.</li>
+                <li>Sözcükbirim yalnızca cümle sonundaki noktalama işaretlerini, sözcükbiçim bağlaçları, başkalaşmış biçim ise kurallı çoğul eklerini tanımlar.</li>
+                <li>Türkçede sözcükbirimi temsil eden sözcükbiçimler hiçbir zaman tahmin edilemezken, İngilizcede tüm sözcükbiçimler istisnasız kurallı olarak türetilir.</li>
+                <li>Başkalaşmış biçim, bir kelimenin hiçbir ek almadan yalın halde kullanılması durumuna verilen addır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>7. Biçimbirim (morpheme) türleri incelendiğinde; Bağımsız Biçimbirim, Bağımlı Biçimbirim, Tekçil Biçimbirim ve Sıfır Biçimcik kavramları için aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Çekim ekleri ve yapım ekleri cümlede tek başlarına anlamlı kelime olarak kullanılabildikleri için bağımsız biçimbirim sınıfına girerler.</li>
+                <li>Sıfır biçimcik, bir kelimenin aynı anda birden fazla sesli harf barındırması durumudur ve yalnızca birleşik kelimelerde görülür.</li>
+                <li>Tekçil biçimbirim, bir ekin ses uyumlarına göre "-lı, -li, -lu, -lü" şeklinde farklı sesbilimsel içeriklerle görünmesi durumudur.</li>
+                <li>Dilde yalnız başına görülebilen sözcüklere bağımsız biçimbirim; eklere, ölü köklere ve eksiz görünmeyen eylem köklerine bağımlı biçimbirim; yalnızca belirli bir parçası dağılım sergileyip diğer parçası başka hiçbir bağlamda görünmeyen yapılara tekçil biçimbirim; sesbilgisel içerik taşımayan biçimbirim gerçekleşmesine ise sıfır biçimcik denir.</li>
+                <li>Bağımlı biçimbirimler hiçbir zaman kök sözcüklere eklenemez ve yalnızca cümle başında ayrı yazılarak edat görevi üstlenirler.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>8. Türkçe dilbilgisinde fiil çatıları (nesnesine ve öznesine göre çatılar) ile ilgili aşağıdaki kavramsal eşleştirmelerden hangisi doğrudur?</p>
+            <ol>
+                <li>Nesne alabilen fiillere geçişsiz fiil, nesne alamayan fiillere ise geçişli fiil adı verilir.</li>
+                <li>Geçişsiz bir fiile "-r, -t, -tır" eklerinden biri getirilerek fiilin geçişli yapılmasına oldurgan; geçişli bir fiile aynı ekler getirilerek işin bir başkasına yaptırılmasına ettirgen; öznenin yaptığı işten yine kendisinin etkilendiği "-l, -n" ekli fiillere ise dönüşlü çatı denir.</li>
+                <li>Eylemin kim tarafından yapıldığı belli olmayan ve gerçek öznesi bulunmayan "-l, -n" ekli fiillere etken çatılı fiil denir.</li>
+                <li>İşin birden fazla özne tarafından birlikte veya karşılıklı yapıldığını bildiren "-ş, -leş" ekli fiillere edilgen çatılı fiil denir.</li>
+                <li>Ettirgen çatılı fiiller nesne alamayan fiillerden türetilirken, oldurgan çatılı fiiller yalnızca isim köklerine ek-eylem getirilerek oluşturulur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>9. Biçimsel diller kuramında bir dilbilgisi dörtlüsü G = &lt;V<sub>N</sub>, V<sub>T</sub>, P, S&gt; olarak tanımlandığında, bu yapının bileşenleri ve ürettiği dil L(G) hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>V<sub>N</sub> ve V<sub>T</sub> kümeleri birbirinin alt kümesi olup kesişimleri her zaman başlangıç simgesi S'yi ve tüm uç simgeleri içerir.</li>
+                <li>Bir dilin geçerli tümceleri yalnızca sözdizim değişkenlerinden (V<sub>N</sub>) oluşur ve içerisinde hiçbir uç simge (V<sub>T</sub>) barındıramaz.</li>
+                <li>Başlangıç değişkeni S, uç simgeler kümesinin (V<sub>T</sub>) bir elemanıdır ve yeniden yazma kurallarının yalnızca sağ tarafında yer alabilir.</li>
+                <li>Biçimsel bir dil, alfabedeki simgelerden oluşturulan tüm olası dizgileri istisnasız geçerli tümce olarak kabul eder ve geçersiz dizgi kavramı içermez.</li>
+                <li>V<sub>N</sub> (sözdizim değişkenleri) ve V<sub>T</sub> (uç simgeler) kesişimleri boş küme olan ayrık ve sonlu kümelerdir; dilin tümceleri başlangıç simgesi S'den başlanarak yeniden yazma kuralları (P) ile türetilen uç simge dizgileridir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>10. Dilbilgisi ve dillerin sınıflandırılmasında Tür-1 (Bağlama Bağımlı) dilbilgisi ile Tür-2 (Bağlamdan Bağımsız) dilbilgisinin yeniden yazma kuralları arasındaki temel fark nedir?</p>
+            <ol>
+                <li>Tür-1 dilbilgisinde kuralların sol tarafında yalnızca uç simgeler bulunurken, Tür-2 dilbilgisinde kuralların sağ tarafı her zaman boş dizgidir.</li>
+                <li>Tür-1 dilbilgisi yalnızca sonlu sayıda tümce üretebilirken, Tür-2 dilbilgisi yalnızca tek harfli dizgileri türetebilir.</li>
+                <li>Tür-1'de türetme kuralı &alpha; &rArr; &beta; için |&alpha;| &le; |&beta;| kısıtlaması vardır ve bir değişkenin dönüşümü bulunduğu &alpha;<sub>1</sub>A&alpha;<sub>2</sub> bağlamına bağımlıdır; Tür-2'de ise kuralın sol tarafında tek bir değişken (A &rArr; &beta;) yer alır ve bağlamdan bağımsız olarak dönüştürülebilir.</li>
+                <li>Tür-2 dilbilgisi hiyerarşideki en karmaşık ve kısıtlamasız dil sınıfıyken, Tür-1 dilbilgisi en basit ve en dar kapsamlı düzenli dil sınıfıdır.</li>
+                <li>Programlama dilleri tamamen Tür-1 dilbilgisi ile modellenirken, doğal dillerdeki tüm yapılar yalnızca Tür-3 dilbilgisi ile eksiksiz ifade edilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>11. Sağ-doğrusal (Right-linear) ve Sol-doğrusal (Left-linear) dilbilgilerinin kural yapıları ve dil hiyerarşisindeki konumları ile ilgili aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Sağ-doğrusal dilbilgileri Tür-0 sınıfına, sol-doğrusal dilbilgileri ise Tür-1 sınıfına denk olup birbirlerinden tamamen farklı güçte diller türetirler.</li>
+                <li>Sağ-doğrusal dilbilgisinde yeniden yazma kuralının sol tarafında iki değişken bulunurken, sağ tarafında hiçbir uç simge yer alamaz.</li>
+                <li>Sol-doğrusal dilbilgisinde kuralların sağ tarafında istenildiği kadar çok sayıda sözdizim değişkeni ardışık olarak sıralanabilir.</li>
+                <li>Sağ-doğrusal kurallarda sağ tarafta uç simge dizgisinin sonunda en fazla bir değişken (A &rArr; wB veya A &rArr; w), sol-doğrusal kurallarda ise başında en fazla bir değişken (A &rArr; Bw veya A &rArr; w) yer alır ve her ikisi de Tür-3 düzgün dillere denktir.</li>
+                <li>Sağ-doğrusal ve sol-doğrusal dilbilgileri sonlu durum otomatları ile tanınamazlar ve yalnızca yığın belleğe sahip makinelerle ayrıştırılabilirler.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>12. Biçimsel dillerde türetme ağacı (ayrıştırma ağacı), Aşağıdan-Yukarıya Ayrıştırma (Bottom-Up Parsing) ve belirgin olmayan (ambiguous) dil kavramları için aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Aşağıdan-yukarıya ayrıştırmada tümceden (w) başlanarak sağdan öncelikli türetme (rightmost derivation) tersine işletilip başlangıç simgesi S elde edilmeye çalışılır; bir tümceye birden fazla türetme ağacı karşılık geliyorsa o dil belirgin olmayan (muğlak) bir dildir.</li>
+                <li>Türetme ağacının kök düğümünde her zaman bir uç simge yer alır, yaprak düğümlerinde ise yalnızca başlangıç değişkeni S bulunur.</li>
+                <li>Belirgin (unambiguous) bir dilde her tümceye en az üç farklı türetme ağacı karşılık gelmesi zorunludur.</li>
+                <li>Aşağıdan-yukarıya ayrıştırma işleminde her zaman başlangıç simgesi S'den başlanarak soldan öncelikli türetme kuralları uygulanır.</li>
+                <li>Tümceleri birden çok anlam taşıyan belirgin olmayan biçimsel diller, derleyici tasarımında ve programlama dillerinde en çok tercih edilen dillerdir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>13. Düzenli dillerin (Regular Languages) biçimsel tanımı ve Sonlu Durum Otomatları (FSA) ile olan ilişkisi hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Düzenli diller yalnızca kesişim işlemi altında kapalıdır; iki düzenli dilin birleşimi veya birbirine eklenmesi düzenli olmayan bir dil üretir.</li>
+                <li>Kleene yıldızı (closure) işlemi bir düzenli dile uygulandığında dilin sonlu durum otomatı ile tanınabilme özelliğini ortadan kaldırır.</li>
+                <li>Boş küme ve tekil semboller düzenli birer dildir; düzenli diller ekleme (concatenation), birleşim (union) ve Kleene sonlandırması (closure) işlemleri altında kapalıdır ve her düzenli ifade eşdeğer bir sonlu durum otomatına dönüştürülebilir.</li>
+                <li>Bir düzenli ifadeyi sonlu durum otomatına dönüştürmek için geçiş diyagramında epsilon (&epsilon;) geçişlerinin kullanılması kesinlikle yasaktır.</li>
+                <li>Düzenli diller iç içe geçmiş sınırsız sayıda parantez eşleştirme problemini hafıza kullanmadan çözebilen en karmaşık dil sınıfıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>14. Düzenli ifadelerde (Regular Expressions - Regex) kullanılan özel karakterlerin ve sayaçların işlevleriyle ilgili aşağıdaki açıklamalardan hangisi doğrudur?</p>
+            <ol>
+                <li>Düzenli ifadeler büyük ve küçük harf ayrımına duyarsızdır; "s.cak" ifadesi hem "sıcak" hem de "Sıcak" kelimesiyle eşleşir.</li>
+                <li>Nokta (.) herhangi bir tek karakterle eşleşir; soru işareti (?) kendinden önceki karakterin seçimlik (0 veya 1 kez) olduğunu, yıldız (*) 0 veya daha fazla kez tekrarlandığını, artı (+) ise 1 veya daha fazla kez ardışık tekrarlandığını belirtir.</li>
+                <li>Soru işareti (?) kendinden önce gelen karakterin en az iki kez tekrarlanmasını zorunlu kılan bir sayaçtır.</li>
+                <li>Metin içerisindeki gerçek nokta karakterini aramak için noktanın sonuna yıldız (*) işareti konulması gerekir.</li>
+                <li>Köşeli parantez içerisindeki [a-z] ifadesi yalnızca "a", "-" ve "z" olmak üzere üç karakterle eşleşir, aradaki harfleri kapsamaz.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>15. Düzenli ifadelerde ifade sınırlarını ve özel karakter sınıflarını temsil eden operatörler hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>\d operatörü yalnızca harfleri temsil ederken, \w operatörü yalnızca noktalama işaretlerini temsil eder.</li>
+                <li>\s operatörü boşluk olmayan karakterleri bulurken, \S operatörü yalnızca satır sonu ve sekme (tab) boşluklarını bulur.</li>
+                <li>\b operatörü yalnızca satır başındaki ilk karakteri silmek için kullanılır, kelime sınırlarını algılayamaz.</li>
+                <li>{n, m} sayacı kendinden önceki karakterin tam olarak n çarpı m defa tekrarlanması gerektiğini ifade eder.</li>
+                <li>\b operatörü aranan ifadenin önünde veya arkasında boşluk gibi sınırlayıcıları kelime sınırı olarak kabul ederken \B sınır olmayan durumu belirtir; \d, \w, \s sırasıyla rakam, alfanümerik ve boşluk karakterlerini, \D, \W, \S ise bunların olumsuzunu (tümleyenini) temsil eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>16. Doğal dil işleme bilgi düzeylerinden Sesbilgisi (Fonetik) ve Sesbilim (Fonoloji) arasındaki fark ile "Fonetik Dil" kavramı aşağıdakilerden hangisinde doğru tanımlanmıştır?</p>
+            <ol>
+                <li>Fonetik cümlenin öğelerini ve öbek yapılarını incelerken, fonoloji yalnızca kelimelerin sözlük anlamlarını inceler.</li>
+                <li>İngilizce, Fransızca ve Almanca sesbirimlerin doğrudan harflere birebir karşılık geldiği tam fonetik dillerdir.</li>
+                <li>Fonetik akustik işareti giriş alıp konuşma organlarıyla çıkarılan en küçük anlam ayırıcı ses olan fonları inceler; fonoloji dil içindeki seslerin işlevlerini ve sıralı fonemleri inceler; Türkçe, Fince ve Japonca gibi sesbirimlerin doğrudan harflere karşılık geldiği dillere fonetik diller denir.</li>
+                <li>Fon kavramı tüm dünya dillerinde evrensel olarak aynı seslere karşılık gelir ve dilden dile hiçbir farklılık göstermez.</li>
+                <li>Fonoloji metindeki zamirlerin hangi isimlere referans verdiğini çözerken, fonetik yalnızca noktalama işaretlerinin kullanımını denetler.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>17. Biçimbilim düzeyinde "Yazımsal Sözcük (Orthographic Word)" ile "Sesbilimsel Sözcük (Phonological Word)" arasındaki fark ve eklerin (Affixes) gövdeye eklenme konumlarına göre adlandırılması hangi seçenekte doğru verilmiştir?</p>
+            <ol>
+                <li>Yazımsal sözcük yalnızca ünlü uyumuna göre ayrılan birimleri, sesbilimsel sözcük ise iki ucuna boşluk bırakılarak yazılan birimleri ifade eder.</li>
+                <li>Gövdenin sonuna eklenen eklere prefix, gövdenin önüne eklenen eklere ise suffix adı verilir.</li>
+                <li>Gövdenin içerisine eklenen eklere circumfix, gövdeyi hem önden hem arkadan kuşatan eklere ise infix adı verilir.</li>
+                <li>Türkçe sondan eklemeli (bitişken) bir dil olmasına rağmen kelimeler en fazla dört adet biçimbirim (morfem) alabilir.</li>
+                <li>İki ucuna boşluk verilerek yazılan öğeye yazımsal sözcük, ünlü uyumu ve vurgu gibi sesbilimsel ölçütlere dayandırılan birime sesbilimsel sözcük denir; ekler ise gövdenin önünde (prefix), sonunda (suffix), içinde (infix) veya hem önünde hem arkasında (circumfix) yer alabilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>18. Biçimbirimsel çözümleme (Morphological Analysis) gerçekleştirilirken ihtiyaç duyulan üç temel eleman ve bunların görevleri aşağıdakilerden hangisinde doğru eşleştirilmiştir?</p>
+            <ol>
+                <li>Sözlük (Lexicon) dildeki tüm gövde ve ekleri yapısal bayraklarla tutar; Biçimbirimsel Kurallar (Morphotactics) morfemlerin eklenme sırasını belirler; İmla Kuralları (Orthographic Rules) ise morfemler bağlanırken oluşan ünlü düşmesi, ünlü daralması ve ünsüz yumuşaması gibi değişimleri tanımlar.</li>
+                <li>Sözlük yalnızca noktalama işaretlerini tutar; Biçimbirimsel Kurallar cümledeki özne-yüklem uyumunu denetler; İmla Kuralları ise kelimelerin eş anlamlılarını bulur.</li>
+                <li>Sözlük sadece yabancı kelimeleri saklar; Biçimbirimsel Kurallar kelimelerin ses tellerinde nasıl üretildiğini açıklar; İmla Kuralları ise paragraf özetleme yapar.</li>
+                <li>Biçimbirimsel çözümlemede sadece Sözlük yeterlidir; eklerin diziliş sırası veya ses değişimleri için herhangi bir kural kümesine ihtiyaç duyulmaz.</li>
+                <li>İmla Kuralları kelimelerin vektör uzayındaki kosinüs benzerliğini hesaplarken, Biçimbirimsel Kurallar yalnızca zamir çözümlemesi yapar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>19. Kelime oluşturma ve biçimbirimsel süreçlerde karşılaşılan Birleştirme (Compounding), Adlaştırma (Nominalization) ve Ekleşik Sözcük (Cliticization) kavramları hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Nominalization iki bağımsız ismin hiçbir ek almadan yan yana gelmesi, compounding ise fiillerin geçmiş zamanla çekimlenmesidir.</li>
+                <li>Cliticization yalnızca tam bağımsız kök sözcüklerin sözlükteki ilk anlamlarını kaybetmesi sürecidir.</li>
+                <li>Proclitics kendisinden önce gelen kelimeye bitişik yazılan çoğul ekleriyken, enclitics yalnızca cümlenin ilk kelimesinden önce gelen tanımlıklardır.</li>
+                <li>Birden fazla gövde halindeki kelimenin birleşmesine compounding; fiil ve sıfatlardan türetme ekleriyle isim türetilmesine nominalization; vurgu bakımından kendisinden sonraki (proclitics) veya önceki (enclitics) kelimeye bağımlı olan yapıların kullanımına ise cliticization denir.</li>
+                <li>Compounding ve nominalization işlemleri kelimenin sözcük türünü ve anlamını hiçbir zaman değiştiremeyen çekim işlemleri olarak sınıflandırılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>20. Sözdizimsel analizde kullanılan Sözcük Türü Etiketleme (POS Tagging) kavramı ve Türkçe ile İngilizce arasındaki yapısal farklılıklar dikkate alındığında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>İngilizcede sözcük sırası tamamen serbesttir ve ön durum ekleri (preposition) bulunmaz; Türkçede ise sözcük sırası son derece katıdır ve tanımlıklar (the, a) yaygın olarak kullanılır.</li>
+                <li>Benzer sözdizimsel davranışlara sahip kelimelerin sınıflandırılmasına POS denir; İngilizcede katı sözcük sırası, tanımlıklar, ön edatlar ve kurallı/kuralsız eylem ayrımı varken, Türkçede özgür sıralı sözdizimi, zengin yapım/çekim sonekleri ve zaman-kişi bilgisini içeren kurallı eylem yapısı vardır.</li>
+                <li>Türkçede sıfatlar ve zarflar hiçbir kısıtlama olmaksızın cümlede istedikleri konumda yer değiştirebilir ve bu değişim cümlenin anlamını etkilemez.</li>
+                <li>İngilizcede yan tümceyi ana tümceye bağlayan "which, that, who" gibi öğelerin birebir yapısal karşılıkları Türkçede de aynı şekilde zorunlu olarak kullanılır.</li>
+                <li>Bir kelime doküman içerisinde hangi cümlede geçerse geçsin yalnızca tek bir POS sınıfına dahil olabilir ve etiketi bağlama göre değişemez.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>21. Türkçe tümcelerde öbek yapısı (Phrase Structure) ve tümcenin öğelerinin bağlamdan bağımsız dilbilgisi çerçevesinde bulunma kuralları için aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Tümcenin öğeleri içinde yüklemin ağırlığı bulunduğundan ilk olarak çekimli eylemler, ek-eylem eki alan ad kümeleri ve birleşik eylemler üzerinden yüklemin bulunması yeğlenir; ad öbekleri ise ilgi eki, iyelik eki, önadlar, belirteçler ve ilgeçlerle kurulan yapılar üzerinden tespit edilir.</li>
+                <li>Türkçe tümcelerde özne ve yüklem ikincil öğeler olup tümcelerin çoğunda bulunmaz; dolaylı tümleç ve zarf tümleci ise her tümcede bulunması zorunlu kurucu öğelerdir.</li>
+                <li>Türkçede eylemsiler (fiilimsiler) tümce içerisinde hiçbir zaman ad, önad veya belirteç görevinde kullanılamazlar ve yalnızca ana yüklem olurlar.</li>
+                <li>Ad öbeklerine eklenen ilgeçler ve zaman bildiren ifadeler hiçbir zaman ad öbeği sınırları içerisine dahil edilmezler.</li>
+                <li>Türkçe tümcelerin öğeleri belirlenirken biçimbirimsel çözümleme ve belirsizlik giderme yapılmadan doğrudan rastgele kelime grupları seçilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>22. Sözdizimsel analizde kullanılan Bağımlılık Çözümlemesi (Dependency Parsing) ve Bağlamdan Bağımsız Dilbilgisi (CFG) yaklaşımları hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Bağımlılık çözümlemesi doğal dil işleme sürecinin sesbilimsel analiz aşamasında gerçekleştirilir ve yalnızca harflerin ses uyumunu inceler.</li>
+                <li>Bağlamdan bağımsız dilbilgisi kelimeler arasındaki ilişkileri yönlendirilmiş oklarla gösterirken, bağımlılık çözümlemesi yalnızca düzenli ifadeleri kullanır.</li>
+                <li>Bağımlılık çözümlemesi bilgi çıkarımı, makine çevirisi ve duygu analizi gibi görevlerde kullanılamaz; yalnızca imla denetimi için tasarlanmıştır.</li>
+                <li>Bağlamdan bağımsız dilbilgisinde olasılık tabanlı çözümler kullanılamaz, her tümceye ve ağaca eşit ağırlık verilmesi zorunludur.</li>
+                <li>Bağımlılık çözümlemesi cümledeki kelimeler arasındaki dilbilgisel ilişkileri ve sentaktik bağımlılıkları yönlendirilmiş bağlantılar olarak temsil eder; CFG ise kelime ile cümlenin sözdizimini betimleyen ağaç yapısı arasındaki bağıntıyı kural veya olasılık tabanlı olarak belirler.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>23. Kelime Anlam Belirsizliği Giderme (Word Sense Disambiguation - WSD) çalışmalarında uygulanan "Seçilmiş Sözcük Yaklaşımı" ile "Tüm Sözcükler Yaklaşımı" arasındaki fark aşağıdakilerden hangisidir?</p>
+            <ol>
+                <li>Seçilmiş sözcük yaklaşımında metindeki bütün kelimeler aynı anda otomatik etiketlenirken, tüm sözcükler yaklaşımında yalnızca edatlar ve bağlaçlar incelenir.</li>
+                <li>Seçilmiş sözcük yaklaşımında küçük bir kelime grubu seçilip tüm anlamları listelenerek insan tarafından eksiksiz etiketlenir; tüm sözcükler yaklaşımında ise verideki bütün kelimeler aynı anda sisteme yüklenip kök, büyük harf kullanımı ve cümle öğesi gibi özelliklerle sınıflandırıcıları eğitmek üzere işaretlenir.</li>
+                <li>Seçilmiş sözcük yaklaşımı hiçbir insan etiketlemesi gerektirmeyen tamamen denetimsiz bir kümeleme yöntemidir.</li>
+                <li>Tüm sözcükler yaklaşımında kelimelerin cümlenin hangi öğesi olduğu veya büyük harfle yazılıp yazılmadığı bilgisi kesinlikle kullanılmaz.</li>
+                <li>Her iki yaklaşım da kelimelerin içinde bulunduğu bağlamı tamamen göz ardı ederek yalnızca sözlükteki ilk anlamı seçmeye dayanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>24. Bilgi tabanlı kelime anlam belirsizliği giderme yöntemlerinden olan Lesk algoritmasının çalışma prensibi, zayıf yönleri ve geliştirilmiş varyantları hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Lesk algoritması sözlük kullanmadan yalnızca kelime vektörlerinin Öklid uzaklığını hesaplayarak bağlam kümelemesi yapar.</li>
+                <li>Lesk algoritmasında tümcedeki bağlaç ve edat gibi işlevsel kelimeler en yüksek ağırlıkla tutulurken, anlam taşıyan içerik kelimeleri tamamen çıkarılır.</li>
+                <li>Türkçe için Lesk algoritması çalıştırılırken kelimelerin kök veya gövde biçimleri yerine yalnızca aldıkları çekim ekleri karşılaştırılır.</li>
+                <li>Lesk algoritması belirsizliği giderilecek sözcüğün sözlükteki açıklaması ve örnek tümceleri ile bağlamdaki kelimelerin örtüşme sayısını hesaplayıp en çok örtüşen anlamı atar; sözlük açıklamalarında örnek tümcedeki kelimelerin geçmemesi veya eşit örtüşme olması zayıf yönleridir; Uyarlanmış Lesk ise bağlamdaki diğer sözcüklerin tanımlarını da kontrole dahil eder.</li>
+                <li>Derlem tabanlı denetimsiz yöntemler, bilgi tabanlı Lesk algoritmasına göre her zaman çok daha yüksek doğrulukta sonuç üretir ve gerçekleştirilmesi en kolay yöntemdir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>25. Kelime Ağı (WordNet) veritabanının yapısı ve içerisinde tanımlanan anlamsal ilişkiler (Synset, Hypernym, Hyponym, Meronym, Troponym, Entails) ile ilgili aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>WordNet içerisinde yalnızca isim soylu kelimeler yer alır; fiiller, sıfatlar ve zarflar bu hiyerarşik yapıya dahil edilmez.</li>
+                <li>Anlamsal kapsamı daha dar ve spesifik olan terimlere hypernym, anlamsal kapsamı daha geniş olan üst kavramlara ise hyponym denir.</li>
+                <li>Eş anlamlı kelimeler synset adı verilen kümelerde tutulur; üst kavram-alt kavram ilişkisi hypernym/hyponym, parça-bütün ilişkisi meronym/holonym ile gösterilir; fiillerde bir eylemin nasıl yapıldığının çeşidini gösteren ilişkiye troponym (örn. yürümek &rarr; gezinmek), bir eylemin diğerini zorunlu kılmasına ise entails (örn. horlamak &rarr; uyumak) denir.</li>
+                <li>Sözlük ilişkisi ile sözcük benzerliği aynı kavramlardır; "benzin" ve "araba" kelimeleri yüksek sözcük benzerliğine sahip eş anlamlı iki kelimedir.</li>
+                <li>WordNet üzerindeki bütün anlamsal ilişkilerin yüzde doksanını zıt anlamlılık (antonym) ilişkisi oluşturur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>26. Kelime anlamları arasındaki Eş Anlamlılık dereceleri, Karşıt Anlamlılık türleri, Eş Seslilik (Homophony) ve Çok Anlamlılık (Polysemy) kavramları için aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Derecelendirilebilen karşıtlıkta (örn. uzun/kısa) bir kelimenin olumsuzu ("kısa değil") doğrudan karşıt kelimenin ("uzun") kendisine eşdeğer anlam taşır.</li>
+                <li>Derecelendirilemeyen karşıtlıkta (örn. ölü/canlı) kavramlar arasında "daha" ve "çok" zarflarıyla derecelendirilebilen yumuşak bir geçiş vardır.</li>
+                <li>Eş seslilikte bir sözcüğün temel anlamından benzetme yoluyla yeni anlamlar türetilirken, çok anlamlılıkta kelimeler arasında hiçbir anlamsal bağ yoktur.</li>
+                <li>Dildeki eş anlamlı sözcüklerin tamamı her bağlamda ve her eşdizimlilik yapısında birbirinin yerine hiçbir anlam kaybı olmadan kullanılabilir.</li>
+                <li>Derecelendirilemeyen karşıtlıkta (örn. bekar/evli) olumsuz biçimler birbirleriyle eşit anlam taşır ("bekar değil" = "evli"), birbirinin karşıtını içeren "öğretmen/öğrenci" ilişkisine bakışımlı karşıtlık denir; aynı ses/yazıma sahip bağımsız anlamlı sözcüklere eş seslilik, temel anlamdan benzetmeyle türeyen anlam ilişkisine ise çok anlamlılık (polysemy) denir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>27. Söylem (Discourse) ve Kullanım Bilimi (Pragmatik) analizinde yer alan gönderim türleri (Anaphora, Cataphora) ile bağlam türleri (Düz, Dilsel, Fiziksel, Sosyal Bağlam) hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Cataphora kendisinden önce geçen bir isme referans verirken, anaphora metinde daha sonra gelecek olan bir ifadeye önceden atıfta bulunur.</li>
+                <li>Bir ifadenin kendisinden önceki öncül isme referans vermesine anaphora, gelecekte kullanılacak bir ifadeye önceden işaret etmesine cataphora denir; konuşmanın anlamının gerçekleştiği mekana bağlı olması fiziksel bağlam, bulunulan kültüre ve toplumsal normlara bağlı olması ise sosyal bağlam olarak adlandırılır.</li>
+                <li>Pragmatik analiz yalnızca tek bir cümlenin içindeki kelimelerin sözlük anlamlarıyla ilgilenir ve dış dünya bilgisini veya konuşmacı niyetini dikkate almaz.</li>
+                <li>Düz bağlam, konuşan ve dinleyenlerin temel bilgileri bilmediği ve tümcelerdeki anlam belirsizliğinin en yüksek olduğu bağlam türüdür.</li>
+                <li>"Öldü" yerine "vefat etti" ifadesinin kullanılması pragmatik analizde mübalağa (hyperbole) olarak adlandırılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>28. Harf tabanlı dil modellerinde kullanılan yaklaşım dereceleri (zero-order, first-order, second-order, third-order approximation) ve Zipf Yasası ile ilgili aşağıdaki ifadelerden hangisi doğrudur?</p>
+            <ol>
+                <li>Sıfırıncı derece (zero-order) yaklaşımda her harfin görülme olasılığı kendisinden önce gelen üç harfin frekansına doğrudan bağlıdır.</li>
+                <li>İkinci derece (second-order) yaklaşımda harfler birbirinden tamamen bağımsız olup alfabedeki tüm harfler eşit olasılıkla üretilir.</li>
+                <li>Sıfırıncı derecede harfler birbirinden bağımsız ve eşit olasılıklıdır, birinci derecede dildeki harf dağılımlarına göre bağımsız üretilir, ikinci ve üçüncü derecede ise önceki bir veya iki harfe bağlıdır; Zipf yasasına göre bir dildeki kelimeler kullanım sıklığına göre sıralandığında sıklık değeri sıra numarasıyla ters orantılı olarak hızla düşer.</li>
+                <li>Zipf yasasına göre bir derlemde kullanım sıklığı en yüksek olan ilk sıradaki kelimeler her zaman en nadir kullanılan teknik terimlerdir.</li>
+                <li>Aynı dil ailesi içerisinde yer alan dillerin hece frekansları karşılaştırıldığında aralarında hiçbir istatistiksel benzerlik bulunamaz.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>29. Kelime tabanlı istatistiksel dil modellerinde Markov yaklaşımı (N-gram), veri seyrekliği (sparse data) sorunu ve Back-off yumuşatma yöntemi için aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Markov yaklaşımı gelecek kelimeyi tahmin etmek için tüm geçmiş kelimeler yerine önceki N-1 kelimeyi kullanır; eğitim derleminde görülmeyen N-gramların olasılığının sıfır çıkmasını önlemek için kullanılan Back-off yönteminde ise N-gram frekansı sıfır olduğunda özyinelemeli olarak N-1 gram modeline dönülür.</li>
+                <li>N-gram modellerinde N değeri büyüdükçe modelin duyarlılığı azalır ve eğitim matrisindeki veri seyrekliği (sparsity) tamamen ortadan kalkar.</li>
+                <li>Bigram dil modelinde bir cümlenin olasılığı, her kelimenin kendisinden sonra gelen iki kelimeye olan koşullu olasılıklarının toplamına eşittir.</li>
+                <li>Back-off yönteminde üçlü (trigram) frekansı sıfır çıktığında doğrudan beşli (5-gram) modele geçilerek olasılık tahmin edilir.</li>
+                <li>Eğitim derleminde yer almayan bir kelime dizisinin olasılığının sıfır olarak hesaplanması konuşma tanıma ve makine çevirisi performansını olumlu etkiler.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>30. İstatistiksel dil modellerinde görünmeyen olayların olasılığını tahmin etmek için kullanılan Good-Turing yumuşatma yaklaşımına göre; toplam 200 kelimelik (token) bir gözlem kümesinde A kelimesi 80 kez, B kelimesi 60 kez, C kelimesi 55 kez ve D, E, F, G, H kelimeleri ise yalnızca 1'er kez görülmüştür. Buna göre bir sonraki kelimenin daha önce hiç görülmemiş yeni bir kelime türü olma olasılığı kaçtır?</p>
+            <ol>
+                <li>Matematiksel hesaplama sonucunda elde edilen yeni bir tür görülme olasılığı tam olarak 0.005 (1/200) değerine eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen yeni bir tür görülme olasılığı tam olarak 0.040 (8/200) değerine eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen yeni bir tür görülme olasılığı tam olarak 0.015 (3/200) değerine eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen yeni bir tür görülme olasılığı tam olarak 0.025 (5/200) değerine eşittir.</li>
+                <li>Matematiksel hesaplama sonucunda elde edilen yeni bir tür görülme olasılığı tam olarak 0.275 (55/200) değerine eşittir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>31. Büyük Dil Modelleri (LLM) ve Üretken Yapay Zeka (Generative AI) kapsamında yer alan Ön Eğitim (Pre-training), İnce Ayar (Fine-tuning), Sıfır Atış (Zero-Shot) ve Çok Modlu (Multimodal) model kavramları için aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Büyük dil modellerinde ince ayar (fine-tuning) işlemi, modelin sıfırdan petabaytlarca genel internet verisiyle ilk kez eğitilmesi sürecidir.</li>
+                <li>Sıfır atış (zero-shot) modelleri, yalnızca eğitim sırasında binlerce etiketli örneğini gördükleri tek bir dar görevde tahmin yapabilen modellerdir.</li>
+                <li>Çok büyük veri kümeleriyle genel dil görevleri için önceden eğitilen (pre-trained) bir modelin daha küçük ve alana özgü verilerle belirli bir alana uyarlanmasına ince ayar (fine-tuning) denir; özel eğitim verisi olmadan yeni görevleri yerine getirebilen modellere sıfır atış modeli, hem metin hem görüntü verileriyle çalışanlara ise çok modlu (multimodal) model denir.</li>
+                <li>Çok modlu (multimodal) modeller yalnızca metin girdisi alıp yalnızca metin çıktısı üretebilen tek yönlü istatistiksel modellerdir.</li>
+                <li>Büyük dil modellerinde veri ve parametre sayısı arttıkça modelin problem çözme performansı her zaman ters orantılı olarak düşer.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>32. Transformer mimarisinde yer alan Konumsal Kodlama (Positional Encoding), Çapraz Dikkat (Cross-Attention), İleri Beslemeli Ağlarda Boyut Genişletme (Forward Expansion) ve Kodlayıcı/Kod Çözücü kullanım varyantları hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Transformer mimarisi her görevde zorunlu olarak hem Encoder hem de Decoder bloklarını birlikte kullanır; bu bloklar birbirinden ayrı çalıştırılamaz.</li>
+                <li>Paralel işleme sırasında kelimelerin sıra bilgisini korumak için sinüzoidal Positional Encoding kullanılır; Decoder içindeki Cross-Attention bloğunda K ve V matrisleri Encoder'dan, Q matrisi ise önceki katmandan alınır; ayrıca metin sınıflandırma gibi tek yönlü görevlerde sadece Encoder, metin üretimi gibi üretici görevlerde ise sadece Decoder kullanılabilir.</li>
+                <li>Cross-Attention mekanizması yalnızca Encoder bloğunun ilk katmanında yer alır ve Decoder bloğuyla hiçbir bilgi alışverişi yapmaz.</li>
+                <li>Forward Expansion işleminde Multi-Head Attention çıktısının boyutu dört kat küçültülerek öğrenilen özelliklerin dar bir alana sıkıştırılması sağlanır.</li>
+                <li>Positional Encoding işlemi kelimelerin anlamsal köklerini bulmak için kullanılan kural tabanlı bir morfolojik ayrıştırıcıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>33. Kelimelerin vektör uzayında temsil edilmesinde kullanılan farklı gösterim yaklaşımlarının (Kelime-Doküman vektörü, Komşu Bağlam vektörü ve Karakter Trigram vektörü) yakaladığı benzerlik türleri aşağıdakilerden hangisinde doğru eşleştirilmiştir?</p>
+            <ol>
+                <li>Kelime-Doküman vektörü yalnızca yazım hatalarını, Karakter Trigram vektörü ise yalnızca eş anlamlı kelimeleri yakalar.</li>
+                <li>Komşu Bağlam vektörü yalnızca kelimelerin harf sayılarını karşılaştırırken, Karakter Trigram vektörü dokümanların konusunu belirler.</li>
+                <li>Üç vektör gösteriminin tamamı hangi özellik seçilirse seçilsin her zaman birebir aynı kosinüs benzerlik değerini ve aynı kelime eşleşmelerini üretir.</li>
+                <li>Kelimelerin birlikte geçtikleri dokümanlara dayalı vektörler konusal benzerliği (topical similarity), komşu kelime bağlamına dayalı vektörler aynı tür/kategori benzerliğini (typical similarity), karakter 3-gramlarına dayalı vektörler ise yazım ve düzenleme mesafesi (edit-distance) benzerliğini yakalar.</li>
+                <li>Karakter Trigram vektörleri yalnızca kelimelerin cümle içindeki özne veya yüklem olma görevlerini temsil etmek için kullanılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>34. Kelime-bağlam çiftlerinin ilişkisini ölçen Noktasal Karşılıklı Bilgi (Pointwise Mutual Information - PMI) kavramı ile Gömme Matrisi (Embedding Matrix) yapısı hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>PMI iki kelimenin birlikte görülme olasılığını ayrı ayrı görülme olasılıklarının çarpımına oranlayarak logaritmasını alır; d boyutlu kelime vektörleri ve m kelimelik bir sözlük için Gömme Matrisi (d &times; m) boyutundadır ve her sütunda bir kelimenin yoğun (dense) vektörü yer alır.</li>
+                <li>One-hot gösteriminde vektörler çok düşük boyutlu ve yoğun (dense) iken, kelime gömmelerinde (word embeddings) vektörler sözlük boyutu kadar yüksek ve seyrektir (sparse).</li>
+                <li>Gömme Matrisi içerisinde yalnızca cümlenin noktalama işaretleri tutulur ve matrisin boyutu doküman sayısının karesine eşittir.</li>
+                <li>PMI değeri negatif çıkan iki kelime, derlem içerisinde her zaman yan yana ve birlikte kullanılan eş anlamlı kelimelerdir.</li>
+                <li>Kelime analojisi işlemlerinde (örn. Kral - Erkek + Kadın = Kraliçe) vektörler arasındaki mesafe yalnızca Hamming uzaklığı ile ölçülebilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>35. Bilgi erişiminde doküman sıralama için Kelime Gömmeleri (Word Embeddings) kullanımı ile Kelime Gösterilimi modellerinin sınıflandırılması (İçerikten Bağımsız ve İçerik Bağımlı) hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Geleneksel bilgi erişim sistemleri kelimelerin anlamsal komşularını bulurken, kelime gömmeleri yalnızca aranan kelimenin dokümanda tam olarak kaç kez geçtiğini sayar.</li>
+                <li>Bag of Words ve TF-IDF tahminleme tabanlı içerik bağımlı modellerken, BERT ve ELMO frekans tabanlı içerikten bağımsız modellerdir.</li>
+                <li>Word2Vec ve GloVe modelleri bir kelimenin cümle içindeki her farklı anlamı için o cümleye özel farklı bir vektör üreten içerik bağımlı modellerdir.</li>
+                <li>BERT modelinin eğitiminde kullanılan Next Sentence Prediction (NSP) tekniği, bir kelimenin karakter n-gramlarını tahmin etmek için kullanılır.</li>
+                <li>Geleneksel bilgi erişim sistemleri terim eşleştirmeye (kelimenin geçiş sayısına) dayanırken kelime gömmeleri aranan kavramla ilişkili terimleri de yakalar; ayrıca Bag of Words, TF-IDF, Word2Vec, GloVe ve FastText içerikten bağımsız (context-independent), ELMO ve BERT gibi modeller ise içerik bağımlı (context-dependent) gösterimlerdir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>36. Makine öğrenmesinde özellik seçimi (feature selection) için kullanılan Filtre (Filter) yöntemleri ile Sarmalayıcı (Wrapper / Alt küme seçiciler) yöntemlerin çalışma ilkeleri aşağıdakilerden hangisinde doğru karşılaştırılmıştır?</p>
+            <ol>
+                <li>Filtre yöntemleri N adet özellik için 2<sup>N</sup> adet sınıflandırıcı eğitimi yaparken, Wrapper yöntemleri hiçbir sınıflandırıcı kullanmadan yalnızca standart sapmayı hesaplar.</li>
+                <li>Filtre yöntemleri (Bilgi Kazancı, S2N oranı vb.) her özelliği tek tek ele alıp sınıfla olan değişimini inceler ve S2N oranında sınıflar arası ortalama farkı fazla, sınıf içi dağılımı az olan özellikleri seçer; Wrapper yöntemleri ise özellik alt kümelerinin sınıflandırma performansını ölçerek ileriye doğru ekleme veya geriye doğru eleme ile en iyi alt kümeyi arar.</li>
+                <li>Sinyalin Gürültüye Oranı (S2N) yönteminde sınıflar arası ortalamaların birbirine eşit, sınıf içi standart sapmaların ise en büyük olduğu özellikler tercih edilir.</li>
+                <li>Wrapper yöntemlerinde tüm olası 2<sup>N</sup> alt kümenin tamamını denemek doğrusal O(N) karmaşıklığa sahip olduğu için büyük veri kümelerinde en hızlı yöntemdir.</li>
+                <li>Özellik seçimi yöntemleri var olan özellikleri seçmek yerine tüm özelliklerin doğrusal birleşimlerinden özvektörler üreterek yeni bir uzay kurar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>37. Karar ağaçları ve özellik seçiminde kullanılan Entropi ile Bilgi Kazancı (Information Gain) kavramlarına göre; 8 pozitif ve 8 negatif örnekten oluşan 16 örneklik bir S veri kümesinin başlangıç entropisi kaçtır ve bu küme A özelliğine göre bölündüğünde oluşan iki alt kümenin birinde 8 pozitif (0 negatif), diğerinde 8 negatif (0 pozitif) örnek yer alıyorsa A özelliğinin Bilgi Kazancı kaç olur?</p>
+            <ol>
+                <li>Başlangıç entropisi 1.00 ve alt kümelerin entropileri 0.00 olduğundan A özelliğinin Bilgi Kazancı tam olarak 1.00 olur; karar ağacında en düşük alt küme entropi toplamını (en yüksek kazancı) veren bu özellik karar düğümüne yerleştirilir.</li>
+                <li>Başlangıç entropisi 0.00 ve alt kümelerin entropileri 1.00 olduğundan A özelliğinin Bilgi Kazancı tam olarak 0.00 olur.</li>
+                <li>Başlangıç entropisi 0.50 ve alt kümelerin entropileri 0.50 olduğundan A özelliğinin Bilgi Kazancı tam olarak 0.25 olur.</li>
+                <li>Başlangıç entropisi 0.811 ve alt kümelerin entropileri 0.811 olduğundan A özelliğinin Bilgi Kazancı tam olarak 0.811 olur.</li>
+                <li>Başlangıç entropisi 2.00 ve alt kümelerin entropileri 1.00 olduğundan A özelliğinin Bilgi Kazancı tam olarak 1.00 olur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>38. Makine öğrenmesinde kullanılan sınıflandırma algoritmalarının (Doğrusal Regresyon, Destek Vektör Makineleri - SVM, Karar Ağaçları, K-En Yakın Komşu - KNN ve Yapay Sinir Ağları) çalışma prensipleriyle ilgili aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Tek bir yapay sinir hücresinden oluşan Perceptron, doğrusal olarak ayrılamayan tüm karmaşık veri kümelerini hiçbir hata yapmadan ayırabilir.</li>
+                <li>K-En Yakın Komşu (KNN) algoritması eğitim aşamasında çok katmanlı ağırlık matrislerini geriye yayılımla öğrenen ve test aşamasında eğitim verisine ihtiyaç duymayan bir yöntemdir.</li>
+                <li>Destek Vektör Makineleri (SVM), iki sınıfa da en yakın olan ve sınıfların tam içinden geçen doğruyu bulmayı amaçlayan eğiticisiz bir kümeleme algoritmasıdır.</li>
+                <li>Karar ağaçları verileri bölerken anlaşılır kurallar üretemez ve yalnızca sürekli sayısal çıktılar üreten regresyon problemlerinde çalışabilir.</li>
+                <li>SVM sınıfları birbirinden ayıran ve her iki sınıfa da en uzak olan optimum sınırı (hyperplane) bulur ve doğrusal ayrılamayan verileri daha yüksek boyutlu uzaya taşır; KNN eğitim işlemi yapmayan örnek tabanlı bir yöntemdir; doğrusal olmayan karar sınırları üretebilmek için ise geriye yayılım algoritmasıyla eğitilen çok katmanlı perceptronlar kullanılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>39. Makine öğrenmesi modellerinde Model Karmaşıklığı, Aşırı Öğrenme (Overfitting), Eksik Öğrenme (Underfitting) ve Çapraz Geçerleme (K-Fold Cross Validation) kavramları arasındaki ilişki aşağıdakilerden hangisinde doğru ifade edilmiştir?</p>
+            <ol>
+                <li>Modelin karmaşıklığı arttıkça hem eğitim kümesindeki hata hem de test kümesindeki hata sonsuza kadar birlikte sıfıra doğru düşer.</li>
+                <li>Eksik öğrenme (underfitting), modelin eğitim verisindeki tüm gürültüyü ve istisnaları aşırı karmaşık eğrilerle ezberlemesi durumudur.</li>
+                <li>Modelin karmaşıklığı arttığında eğitim hatası düşerken optimum noktadan sonra verinin ezberlenmesi (overfitting) nedeniyle test hatası yükselmeye başlar; modelin çok basit kalıp veri ilişkisini yansıtamamasına ise underfitting denir; çapraz geçerlemede veri N eşit gruba bölünüp her seferinde bir grup test, kalanlar eğitim için kullanılarak işlem N kez tekrarlanır.</li>
+                <li>Çapraz geçerleme yönteminde N gruba bölünen verinin tamamı aynı anda hem eğitim hem de test kümesi olarak tek seferde kullanılır.</li>
+                <li>Aşırı öğrenme yaşayan bir model, eğitim sırasında hiç görmediği yeni test verileri üzerinde en yüksek genelleme başarısını gösterir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>40. Eğiticisiz öğrenme yöntemlerinden K-Ortalama (K-Means) kümeleme algoritmasının çalışma mantığına göre; tek boyutlu uzayda verilen {2, 4, 6, 20, 24} örnekleri K = 2 küme merkezine atandığında birinci kümede {2, 4, 6} ve ikinci kümede {20, 24} örnekleri yer almaktadır. Bu adımda güncellenen yeni küme merkezleri sırasıyla kaç olur ve algoritma ne zaman sonlandırılır?</p>
+            <ol>
+                <li>Yeni küme merkezleri 2 ve 24 olur; algoritma yalnızca ilk iterasyon sonunda merkezler ne olursa olsun durdurulur.</li>
+                <li>Yeni küme merkezleri 6 ve 20 olur; algoritma tüm örnekler tek bir kümede toplanıncaya kadar devam eder.</li>
+                <li>Yeni küme merkezleri 12 ve 44 olur; algoritma kullanıcı tarafından belirlenen öğrenme oranı sıfırlanıncaya kadar çalışır.</li>
+                <li>Her kümedeki örneklerin ortalaması alınarak yeni küme merkezleri sırasıyla 4 ve 22 olarak hesaplanır; merkezlerde değişiklik olduğu sürece atama ve ortalama alma adımları tekrar edilir ve küme değiştiren örnek kalmayıncaya kadar işleme devam edilir.</li>
+                <li>Yeni küme merkezleri 3 ve 21 olur; algoritma örneklerin sınıf etiketleriyle entropi kazancı eşitlenince sonlandırılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>41. Derin öğrenme mimarilerinde İleri Beslemeli Ağlar (Feed Forward Networks) ile Yinelenen Sinir Ağları (RNN) arasındaki fark ve RNN yapılarında görülen Gradyan Yok Olması / Büyümesi (Vanishing / Exploding Gradient) problemi hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>İleri beslemeli ağlar kendi içlerinde döngüsel bir belleğe sahipken, RNN modelleri zamana ve sıraya bağlı verileri işleyemez.</li>
+                <li>RNN modellerinde gradyan yok olması problemi yalnızca kısa ve iki kelimelik cümlelerde ortaya çıkar; uzun metinlerde bu sorun görülmez.</li>
+                <li>Sigmoid aktivasyon fonksiyonu girdileri [-100, +100] aralığına genişlettiği için gradyan yok olması problemini tamamen ortadan kaldırır.</li>
+                <li>Gradyan büyümesi (exploding gradient) problemini çözmek için ağdaki tüm ağırlıklar sıfır ile çarpılarak eğitim durdurulur.</li>
+                <li>İleri beslemeli ağlar sadece o anki girdiyi işlerken RNN'ler önceki adımların çıktısını gizli katman döngüsüyle sonraki adıma aktararak sıralı verileri hatırlar; ancak uzun dizilerde türevlerin çarpımı nedeniyle oluşan gradyan yok olması/büyümesi sorunu cümle başındaki bilgilerin unutulmasına yol açar ve bu sorunu çözmek için ReLU aktivasyonu, uygun başlangıç ağırlıkları, eşik değer (threshold) veya LSTM mimarisi kullanılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>42. Derin öğrenme modellerinin eğitiminde kullanılan Mini-Batch Boyutu (Batch Size), Öğrenme Oranı (Learning Rate) ve Seyreltme (Dropout) hiperparametrelerinin etkileriyle ilgili aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Mini-batch boyutu 1 seçildiğinde (Stochastic Gradient Descent) hata grafiğinde hiçbir salınım veya zikzak oluşmaz ve gürültü öğrenme riski sıfırdır.</li>
+                <li>Öğrenme oranı çok büyük seçildiğinde eğitim süresi aşırı uzar ancak minimum noktaya ulaşılması her zaman garanti altına alınır.</li>
+                <li>Batch boyutu 1 seçildiğinde her veri sonrası güncelleme yapıldığı için salınım (zikzak) artar ve yerel optimuma takılma riski doğar; öğrenme oranı çok küçük seçilirse eğitim uzar, çok büyük seçilirse minimum nokta atlanır; Dropout ise tam bağlı katmanlarda belirli eşik altındaki veya rastgele düğümleri çıkararak zayıf bilgilerin unutulmasını ve başarımın artmasını sağlar.</li>
+                <li>Batch Gradient Descent (batch boyutu = tüm veri seti) kullanıldığında ağırlık güncellemeleri çok hızlı gerçekleşir ve en düşük işlem gücüne ihtiyaç duyulur.</li>
+                <li>Dropout (seyreltme) katmanı yalnızca test aşamasında çalıştırılır ve ağdaki tüm katmanlarda zorunlu olarak aynı seyreltme oranının kullanılması gerekir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>43. Derin öğrenmede kullanılan Eğitim (Train), Doğrulama (Validation) ve Test veri kümelerinin amaçları ile Uzun Kısa Süreli Hafıza (LSTM) ağındaki kapıların (Gate) görevleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Validation veri kümesi hiperparametreler ayarlanırken modeli değerlendirmek için kullanılırken, modelin nihai doğruluğu (accuracy) daha önce hiç görmediği Test veri kümesi ile ölçülür; LSTM'de ise Forget Gate bilginin ne kadar unutulacağına, Input Gate hücre durumunun (Cell State) nasıl güncelleneceğine, Output Gate ise bir sonraki katmana gönderilecek gizli duruma karar verir.</li>
+                <li>Modelin nihai doğruluk (accuracy) başarısını raporlamak için Eğitim ve Doğrulama veri kümelerinin ortalamasını kullanmak en doğru yaklaşımdır.</li>
+                <li>LSTM mimarisinde anlamlı bilgiyi hücreler boyunca taşıyan ana hat Output Gate olup, Cell State yalnızca hatalı verileri silmekle görevlidir.</li>
+                <li>Geleneksel Encoder-Decoder RNN mimarisinde dikkat (Attention) mekanizması kullanıldığında yalnızca en son gizli katman bilgisi Decoder'a aktarılır.</li>
+                <li>Negatif değerlerin önemli olduğu derin öğrenme modellerinde ReLU fonksiyonu negatif değerleri korurken, PReLU fonksiyonu tüm negatif değerleri sıfırlar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>44. Kelime işleme algoritmalarından Metin Ağaçları (Trie) ve Sonek Ağaçları (Suffix Tree) veri yapılarının özellikleri ile ilgili aşağıdaki ifadelerden hangisi doğrudur?</p>
+            <ol>
+                <li>Trie ağacında bir metni aramak için gereken işlem sayısı aranan metnin uzunluğuna değil, ağaçta kayıtlı olan toplam kelime sayısına bağlıdır.</li>
+                <li>Trie ağacında kök düğüm boş metni ifade eder, bir düğümden aynı harfi taşıyan sadece bir dal çıkabilir ve arama maliyeti ağaçta ne kadar bilgi bulunduğundan bağımsız olarak aranan metnin boyutu kadardır; m uzunluğundaki bir metnin tüm soneklerini sıkıştırılmış yapıda tutan Suffix Tree'de ise n uzunluğundaki bir alt dizgi O(n) zamanda aranabilir ve kök olmayan her ara düğümün en az 2 yaprağı vardır.</li>
+                <li>Trie ağacının maksimum derinliği her zaman alfabedeki toplam harf sayısının karesine eşittir.</li>
+                <li>Suffix Tree yapısında bir düğümden çıkan farklı kenarlar aynı karakter ile başlayabilir ve yaprak düğümler etiketlenmez.</li>
+                <li>Sıkıştırılmış Trie ağacı, standart Trie ağacına göre hafızada çok daha fazla düğüm ve alan kaplayan verimsiz bir yapıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>45. Dizgi karşılaştırma algoritmalarında En Uzun Ortak Alt Dizgi (Longest Common Subsequence - LCS) ile En Uzun Ortak Alt Katar (Longest Common Substring) arasındaki fark ve X = "ACTTGCG" ile Y = "ATTCGG" dizgilerinin LCS analizi için aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Alt dizgi (subsequence) kavramında karakterlerin metin içinde kesintisiz ve bitişik olarak yer alması zorunluyken, alt katarda (substring) bitişiklik şartı yoktur.</li>
+                <li>"ACTTGCG" dizgisi için "TTA" dizgisi soldan sağa sırayı koruyan geçerli bir alt dizgi (subsequence) örneğidir.</li>
+                <li>X = "ACTTGCG" ve Y = "ATTCGG" dizgilerinin LCS uzunluğu 3 olup ortak alt dizgisi yalnızca "TTG" olarak bulunur.</li>
+                <li>Alt dizgide (subsequence) karakterlerin soldan sağa sırayı koruması yeterli olup ardışık (bitişik) olmaları şart değildir, alt katarda (substring) ise ardışıklık zorunludur; X = "ACTTGCG" ve Y = "ATTCGG" dizgileri için dinamik programlama ile bulunan LCS "ATTGG" olup uzunluğu 5'tir.</li>
+                <li>LCS dinamik programlama algoritmasında iki karakter eşleştiğinde (x<sub>i</sub> = y<sub>j</sub>) tablo hücresinin değeri sıfırlanarak başa dönülür.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>46. Doküman sınıflandırmada Çok Boyutlu Verilerle Çalışmanın zorlukları, Önemsiz Kelimelerin Elenmesi (Stop-word / Document Frequency Thresholding) ve Soyut Özellik Çıkarımı (Abstract Feature Extraction - AFE) yöntemi hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Veri uzayının boyut sayısı (p) arttıkça noktaların merkeze yakın kalma oranı artar ve sınıflandırma yapmak için gereken örnek sayısı azalır.</li>
+                <li>Boyut sayısı p arttıkça verilerin merkeze yakın bulunma oranı (1/2)<sup>p</sup> şeklinde düşüp sınırlara yığılır ve gerekli temsilci nokta sayısı 10<sup>p</sup> şeklinde üstel artar; özellik belirlemede hem çok yüksek frekanslı işlevsel kelimeler hem de tüm derlemde sadece 1-3 kez geçen çok düşük frekanslı kelimeler elenir; AFE yöntemi ise özdeğer veya SVD kullanmadan terimlerin sınıflar üzerindeki olasılıksal dağılımlarından sınıf sayısı (k) kadar yeni özellik çıkarır.</li>
+                <li>Kelime torbası (bag-of-words) yönteminde kelimelerin doküman içindeki tam konumları ve birbirlerine göre sıralanışları en önemli özelliktir.</li>
+                <li>AFE yönteminde çıkarılan yeni özelliklerin sayısı her zaman doküman sayısının karesine eşittir ve kovaryans matrisinin özdeğerleriyle hesaplanır.</li>
+                <li>Metin sınıflandırmada en yüksek ayırt ediciliğe sahip olan önemli kelimeler, frekans dağılım grafiğinin en sağ ucunda yer alan bağlaç ve edatlardır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>47. Büyük metin kütüphaneleri veya arama motorları kullanılarak kelimelerin anlamsal benzerliklerinin ölçülmesi ve Çok Boyutlu Ölçekleme (ÇBÖ / Multi-dimensional Scaling) yöntemiyle ilgili aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>İki kelimenin anlamsal olarak yakın konumlandırılabilmesi için mutlaka aynı doküman içerisinde doğrudan yan yana geçmiş olmaları şarttır.</li>
+                <li>N adet kelimenin birbirleriyle olan ikili benzerlik matrisini oluşturmak için arama motoruna yalnızca N adet sorgu göndermek yeterlidir.</li>
+                <li>Aralarındaki mesafelerin/benzerliklerin bilindiği ancak uzaysal koordinatlarının bilinmediği durumlarda örnekleri az boyutlu bir uzayda ifade etmek için Çok Boyutlu Ölçekleme (ÇBÖ) kullanılır; N kelime için N(N-1)/2 sorgu gerekir ve iki kelime birlikte hiç geçmese bile ortak kullanıldıkları üçüncü bir kelime sayesinde birbirlerine yakın konumlandırılabilirler.</li>
+                <li>Çok Boyutlu Ölçekleme yöntemi yalnızca eğitim verisindeki kelimelerin sınıf etiketlerini kullanarak çalışan eğiticili bir sınıflandırma algoritmasıdır.</li>
+                <li>Kelimelerin koordinatları bulunduktan sonra boyut sayısının azaltılması, SVM ve EM gibi algoritmaların sınıflandırma/kümeleme başarısını her zaman düşürür.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>48. Bilgi Çıkarımı (Information Extraction) sistemlerinde kullanılan Varlık İsmi Tanıma (NER) kategorileri, etiketleme formatları (IOB / BILOU) ve Kural Tabanlı (Bilgi Mühendisliği) yaklaşımlar hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>MUC standartlarında tanımlanan ENAMEX kategorisi gün ve tarih ifadelerini, TIMEX kategorisi ise kişi ve organizasyon isimlerini temsil eder.</li>
+                <li>BILOU etiketleme formatında "B" etiketi herhangi bir kategoriye ait olmayan kelimeleri, "O" etiketi ise çok kelimeli bir varlık isminin ilk kelimesini gösterir.</li>
+                <li>Kural tabanlı NER yaklaşımları alandan tamamen bağımsız olup bir alan için yazılan kurallar hiçbir değişiklik yapılmadan tüm alanlara uyarlanabilir.</li>
+                <li>NER işleminde ENAMEX (kişi, yer, organizasyon), NUMEX (para, yüzde) ve TIMEX (zaman, tarih) olmak üzere 3 temel kategori vardır; BILOU formatında B başlangıç, I devam, L son, O varlık dışı ve U tek kelimelik varlıkları gösterir; kural tabanlı yaklaşımlar ise az eğitim verisiyle yüksek kesinlik sağlasa da geliştirme maliyeti yüksek ve alana bağımlıdır.</li>
+                <li>Özel isimler her zaman büyük harfle başladığı için yalnızca büyük harf kontrolü yapan basit bir kural tüm NER belirsizliklerini çözmeye yeterlidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>49. Web ortamından bilgi çıkarımında uygulanan Kaynak Seçimi (Güvenilir Sayfalar), Dinamik Web Sayfalarından Satır Belirleme ve Alışveriş Robotlarının çalışma adımları ile ilgili aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Dinamik web sayfalarından bilgi çıkarılırken her satırdaki HTML etiket sayısının birbirinden tamamen farklı ve rastgele olması kuralına dayanılır.</li>
+                <li>Kaynak seçimi yönteminde arama motoruna yalnızca şablon gönderilir; bilginin çıkarıldığı web sayfasının güvenilirliği veya URL özellikleri dikkate alınmaz.</li>
+                <li>Alışveriş robotları kullanıcının sorgusunu aldıktan sonra satıcı sitelere gitmek yerine fiyatları rastgele tahmin ederek kendi veritabanından üretir.</li>
+                <li>"Tüm X'ler Y'dir" ilişkisini keşfetmek için kullanılan şablon çıkarma yönteminde bilinen X, Y ikilileri kullanılmaz, şablonlar tamamen elle yazılır.</li>
+                <li>Kaynak seçiminde şablonlara ek olarak doğru bilgi çıkarılan güvenilir sayfaların özellikleri de sorguya eklenir; veritabanlarından dinamik oluşturulan web sayfalarında ise tablo satırlarını bulmak için her satırdaki HTML etiket sayısının birbirine yakın/eşit olması ve en fazla etiket içeren tekrarlı çevrimin satırı göstermesi kuralları kullanılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>50. Bilgiye Erişim (Information Retrieval - IR) modellerinden Standart Boolean Model, Vektör Uzayı Modeli (TF-IDF) ve Gizli Anlambilimsel Dizinleme (Latent Semantic Indexing - LSI) ile ilgili aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Standart Boolean modeli terim ağırlıklarını dikkate almaz ve sonuçları önem sırasına dizemez; TF-IDF ağırlıklandırması her belgede geçen yaygın terimleri cezalandırır; LSI ise içerik kelimelerinden oluşan terim-doküman matrisine Tekil Değer Ayrışımı (SVD) uygulayarak ortak kelimeleri olmasa bile eş anlamlı ve anlamsal olarak yakın dokümanları yakalar.</li>
+                <li>Standart Boolean modelinde sorgudaki her terime TF-IDF ağırlığı verilir ve döndürülen dokümanlar kosinüs benzerliğine göre sıralanır.</li>
+                <li>TF-IDF formülünde bir kelimenin geçtiği doküman sayısı toplam doküman sayısına eşit olduğunda o kelimenin IDF ağırlığı maksimum değere ulaşır.</li>
+                <li>LSI yönteminde SVD uygulandıktan sonra terim-doküman matrisinde ortaya çıkan negatif değerler, ilgili kelimenin o dokümanda en yüksek sıklıkla geçtiğini gösterir.</li>
+                <li>Geleneksel bilgi erişim sistemlerinde dokümanlar sürekli değiştiği için her gün yeniden indekslenirken, web arama motorlarında belgeler tamamen durağan (statik) kabul edilir.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="answer-key">
+        <h2 style="text-align: center; font-size: 9pt; margin: 0 0 8px 0;">CEVAP ANAHTARI</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td><strong>1.</strong> B</td>
+                <td><strong>2.</strong> D</td>
+                <td><strong>3.</strong> A</td>
+                <td><strong>4.</strong> E</td>
+                <td><strong>5.</strong> C</td>
+                <td><strong>6.</strong> A</td>
+                <td><strong>7.</strong> D</td>
+                <td><strong>8.</strong> B</td>
+                <td><strong>9.</strong> E</td>
+                <td><strong>10.</strong> C</td>
+            </tr>
+            <tr>
+                <td><strong>11.</strong> D</td>
+                <td><strong>12.</strong> A</td>
+                <td><strong>13.</strong> C</td>
+                <td><strong>14.</strong> B</td>
+                <td><strong>15.</strong> E</td>
+                <td><strong>16.</strong> C</td>
+                <td><strong>17.</strong> E</td>
+                <td><strong>18.</strong> A</td>
+                <td><strong>19.</strong> D</td>
+                <td><strong>20.</strong> B</td>
+            </tr>
+            <tr>
+                <td><strong>21.</strong> A</td>
+                <td><strong>22.</strong> E</td>
+                <td><strong>23.</strong> B</td>
+                <td><strong>24.</strong> D</td>
+                <td><strong>25.</strong> C</td>
+                <td><strong>26.</strong> E</td>
+                <td><strong>27.</strong> B</td>
+                <td><strong>28.</strong> C</td>
+                <td><strong>29.</strong> A</td>
+                <td><strong>30.</strong> D</td>
+            </tr>
+            <tr>
+                <td><strong>31.</strong> C</td>
+                <td><strong>32.</strong> B</td>
+                <td><strong>33.</strong> D</td>
+                <td><strong>34.</strong> A</td>
+                <td><strong>35.</strong> E</td>
+                <td><strong>36.</strong> B</td>
+                <td><strong>37.</strong> A</td>
+                <td><strong>38.</strong> E</td>
+                <td><strong>39.</strong> C</td>
+                <td><strong>40.</strong> D</td>
+            </tr>
+            <tr>
+                <td><strong>41.</strong> E</td>
+                <td><strong>42.</strong> C</td>
+                <td><strong>43.</strong> A</td>
+                <td><strong>44.</strong> B</td>
+                <td><strong>45.</strong> D</td>
+                <td><strong>46.</strong> B</td>
+                <td><strong>47.</strong> C</td>
+                <td><strong>48.</strong> D</td>
+                <td><strong>49.</strong> E</td>
+                <td><strong>50.</strong> A</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

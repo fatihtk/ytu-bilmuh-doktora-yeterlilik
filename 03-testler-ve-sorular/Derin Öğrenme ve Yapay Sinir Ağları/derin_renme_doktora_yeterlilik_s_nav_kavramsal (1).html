@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derin Öğrenme ve Yapay Sinir Ağları Doktora Yeterlilik Sınavı</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+.header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+.columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #ccc; }
+.q { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+.q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+li { margin-bottom: 3px; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 6.5pt; }
+th, td { border: 1px solid #000; padding: 3px; text-align: center; }
+.svg-container { text-align: center; margin: 5px 0; }
+.answer-key { column-span: all; margin-top: 40px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    DERİN ÖĞRENME VE YAPAY SİNİR AĞLARI DOKTORA YETERLİLİK SINAVI<br>
+    (Kapsam: Temel Kavramlar, Ağ Mimarileri, Kayıp Fonksiyonları ve Optimizasyon) - Süre: 120 Dakika
+</div>
+
+<div class="columns">
+
+<div class="q"><p>1. Gözetimli öğrenme modellerinde gerçek dünya girdilerinin (tablosal veriler, metinler, görüntüler, molekül çizgeleri) işlenmesi ile görüntü alt yazılama (image captioning) veya metinden görüntü üretimi gibi karmaşık görevlerde etiketsiz verilerden yararlanma fikri nasıl açıklanır?</p>
+<ol>
+<li>Gerçek dünya verileri sayısal vektörlere dönüştürülmeden doğrudan metin veya piksel nesnesi olarak ağa verilir; etiketsiz veriler ise yalnızca modelin çıktı boyutunu küçültmek amacıyla eğitim sonunda kullanılır.</li>
+<li>Yapısal olmayan görüntü ve metin verileri yalnızca tek katmanlı doğrusal regresyon modelleriyle işlenebilir; etiketsiz verilerin kullanılması ise gözetimli öğrenme görevlerinde modelin genelleme yeteneğini her zaman bozar.</li>
+<li>Her türlü gerçek dünya girdisi önce ikili (binary) tam sayılara yuvarlanır; etiketsiz veriler ise kayıp fonksiyonundaki gradyanları sıfırlayarak modelin sadece tek bir olası doğru cevabı ezberlemesini zorunlu kılar.</li>
+<li>Gerçek dünya girdileri modele verilmeden önce sayısal vektörlere dönüştürülür; çıktıların kendi içsel kurallara (dilbilgisi veya doğal görüntü kuralları gibi) uyduğu karmaşık görevlerde, devasa miktardaki etiketsiz veriden verinin "gramerini" öğrenmek gözetimli öğrenme görevini çok daha kolaylaştırır.</li>
+<li>Model girdileri ve çıktıları arasında her zaman birebir ve tekil bir doğruluk ilişkisi bulunduğundan, doğal dil veya görüntü üretiminde birden fazla geçerli çıktı olamaz ve etiketsiz veriler bu süreçte hiçbir bilgi sağlamaz.</li>
+</ol></div>
+
+<div class="q"><p>2. Gözetimsiz öğrenme (Unsupervised Learning) çatısı altında yer alan Üretici Modellerde (Generative Models) "Gizli Değişkenler" (Latent Variables) kavramının rolü ve gizli uzayda "Ara Değerleme" (Interpolation) yapılmasının mantığı nedir?</p>
+<ol>
+<li>Gizli değişkenler gözlemlenen veriden çok daha yüksek boyutlu olup piksellerin doğrudan karesini tutar; ara değerleme ise iki görüntünün piksellerini üst üste toplayarak bulanık bir ortalama görüntü elde etmektir.</li>
+<li>Düşük boyutlu bir gizli uzaydan (latent space) rastgele örneklenen vektörler derin bir ağ aracılığıyla yüksek boyutlu gözlemlenen verilere eşlenir; gizli uzay verinin temel kurallarını kodladığı için iki gizli vektör arasındaki ara noktalardan üretim yapmak anlamsal olarak yumuşak ve gerçekçi geçişler sağlar.</li>
+<li>Gizli değişkenler yalnızca gözetimli sınıflandırma modellerinde sınıf etiketlerini saklamak için kullanılır; ara değerleme ise eğitim setindeki aykırı değerleri (outliers) tespit edip veri setinden silme işlemidir.</li>
+<li>Olasılıksal olmayan üretici modeller gizli değişkenleri tamamen ortadan kaldırarak yalnızca sabit tek bir örnek üretir; ara değerleme ise sadece zaman serisi verilerinde gelecekteki ödülleri tahmin etmek için uygulanır.</li>
+<li>Gizli uzaydaki her bir boyut girdi görüntüsündeki tek bir piksele birebir karşılık gelir; bu nedenle gizli değişkenler üzerinde yapılan doğrusal geçişler görüntünün yalnızca parlaklık seviyesini artırıp azaltır.</li>
+</ol></div>
+
+<div class="q">
+<table>
+<tr><th>Görsel Görev Türü</th><th>Model Girdisi</th><th>Model Çıktısının Yapısı</th><th>Problem Sınıfı</th></tr>
+<tr><td>Görüntü Sınıflandırma</td><td>RGB Görüntü</td><td>Sınıf Olasılıkları Vektörü</td><td>Çok Sınıflı Sınıflandırma</td></tr>
+<tr><td>Görüntü Segmentasyonu</td><td>RGB Görüntü</td><td>Her Piksel İçin Sınıf Etiketi (0/1)</td><td>Çok Değişkenli İkili Sınıflandırma</td></tr>
+<tr><td>Derinlik Tahmini (Depth)</td><td>RGB Görüntü</td><td>Her Piksel İçin Uzaklık Değeri</td><td>Çok Değişkenli Regresyon</td></tr>
+<tr><td>Poz Tahmini (Pose)</td><td>RGB Görüntü</td><td>İskelet Eklemlerinin Koordinatları</td><td>Çok Değişkenli Regresyon</td></tr>
+</table>
+<p>3. Ders notlarında incelenen yukarıdaki görsel gözetimli öğrenme görevleri tablosuna göre, Görüntü Segmentasyonu, Derinlik Tahmini ve Poz Tahmini görevlerinin ortak mimari gereksinimi aşağıdakilerden hangisidir?</p>
+<ol>
+<li>Her üç görev de girdi görüntüsünden yalnızca tek bir skaler sayı ürettiği için, çıktı katmanında tek nöronlu sığ bir tam bağlı ağ kullanılması yeterlidir.</li>
+<li>Görüntü segmentasyonu sürekli sayılar üretirken derinlik tahmini ayrık sınıflar ürettiği için, bu görevlerde evrişim katmanları yerine yalnızca döngüsel ağlar kullanılır.</li>
+<li>Poz tahmini ve derinlik tahmini görevlerinde çıktı boyutu her zaman iki (2) ile sınırlı olduğundan, bu modellerde gizli katman kullanılmasına gerek yoktur.</li>
+<li>Bu üç görevde de girdi pikselleri arasındaki uzamsal komşuluk ilişkisi önemsizdir ve görüntüyü düzleştirip doğrudan Softmax katmanına bağlamak en yüksek başarıyı verir.</li>
+<li>Her üç görev de tek bir değer yerine uzamsal yapıya sahip çok sayıda çıktı (çok değişkenli ayrık veya sürekli tahmin) ürettiğinden, genellikle görüntüyü önce sıkıştırıp sonra tekrar genişleten evrişimli kodlayıcı-kod çözücü (encoder-decoder) ağlarla çözülürler.</li>
+</ol></div>
+
+<div class="q"><p>4. Gözetimli öğrenme notasyonunda yer alan model denklemi \(\mathbf{y} = \mathbf{f}[\mathbf{x}, \boldsymbol{\phi}]\) ifadesinde; girdi \(\mathbf{x}\), parametreler \(\boldsymbol{\phi}\) ve fonksiyon ailesi \(\mathbf{f}[\cdot]\) arasındaki kavramsal ilişki nasıldır?</p>
+<ol>
+<li>Model denklemi \(\mathbf{f}[\mathbf{x}, \boldsymbol{\phi}]\) olası matematiksel denklemlerden oluşan geniş bir aileyi temsil eder; parametre vektörü \(\boldsymbol{\phi}\) ise bu aile içerisinden girdi \(\mathbf{x}\)'i çıktı \(\mathbf{y}\)'ye eşleyen belirli bir tekil denklemi seçer.</li>
+<li>Girdi vektörü \(\mathbf{x}\) eğitim sırasında gradyan inişiyle güncellenen öğrenilebilir parametreleri temsil ederken; \(\boldsymbol{\phi}\) veri setindeki sabit özellikleri gösteren girdi değişkenidir.</li>
+<li>Fonksiyon \(\mathbf{f}[\cdot]\) yalnızca doğrusal toplama işlemlerini içerebilir; parametre \(\boldsymbol{\phi}\) ise modelin katman sayısını ve gizli birim genişliğini belirleyen dışsal hiperparametredir.</li>
+<li>Parametreler \(\boldsymbol{\phi}\) her bir test örneği için çıkarım (inference) anında sıfırdan yeniden hesaplanırken; girdi \(\mathbf{x}\) tüm veri seti boyunca sabit kalan tekil bir skalerdir.</li>
+<li>Model denklemi yalnızca eğitim aşamasında kullanılır; çıkarım aşamasında ise \(\mathbf{f}[\mathbf{x}, \boldsymbol{\phi}]\) denklemi tamamen silinerek doğrudan kayıp fonksiyonu \(L[\boldsymbol{\phi}]\) üzerinden tahmin üretilir.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="220" height="95" viewBox="0 0 220 95">
+<rect x="25" y="10" width="160" height="70" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<ellipse cx="120" cy="45" rx="55" ry="25" fill="none" stroke="#888" stroke-width="1" transform="rotate(-15 120 45)"/>
+<ellipse cx="120" cy="45" rx="35" ry="15" fill="none" stroke="#555" stroke-width="1" transform="rotate(-15 120 45)"/>
+<ellipse cx="120" cy="45" rx="15" ry="6" fill="none" stroke="#000" stroke-width="1.2" transform="rotate(-15 120 45)"/>
+<circle cx="50" cy="25" r="2.5" fill="#000"/>
+<circle cx="72" cy="38" r="2.5" fill="#000"/>
+<circle cx="95" cy="44" r="2.5" fill="#000"/>
+<circle cx="120" cy="45" r="3" fill="#000"/>
+<polyline points="50,25 72,38 95,44 120,45" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="2,2"/>
+<text x="80" y="92" font-size="7.5">Kesişim, \(\phi_0\)</text>
+<text x="3" y="50" font-size="7.5">Eğim, \(\phi_1\)</text>
+</svg>
+</div>
+<p>5. Tek boyutlu doğrusal regresyon modelinde En Küçük Kareler kayıp fonksiyonu \(L[\boldsymbol{\phi}] = \sum_{i=1}^I (\phi_0 + \phi_1 x_i - y_i)^2\) için çizilen yukarıdaki eş yükselti (kontur) grafiği neyi temsil etmektedir?</p>
+<ol>
+<li>Yatay ve dikey eksenler eğitim verisindeki \((x_i, y_i)\) noktalarını, elipsler ise modelin ürettiği doğrusal olmayan sınıflandırma sınırlarını temsil etmektedir.</li>
+<li>Elips halkaları ağdaki gizli katmanların sayısını göstermekte olup, kesikli çizgi modelin eğitim verisini ezberleyerek aşırı öğrenmeye (overfitting) gidişini simgeler.</li>
+<li>Her bir kapalı elips eğrisi kayıp fonksiyonunun \(L[\phi_0, \phi_1]\) sabit ve eşit olduğu parametre kombinasyonlarını (eş-kayıp eğrilerini) gösterir; kesikli çizgi ise başlangıç parametrelerinden kaybın en düşük olduğu merkeze doğru yapılan optimizasyon adımlarını temsil eder.</li>
+<li>Merkezdeki nokta kayıp fonksiyonunun en yüksek olduğu tepe noktasını, dış halkalar ise kaybın sıfır olduğu optimal parametre bölgelerini ifade etmektedir.</li>
+<li>Grafik yalnızca test veri setinin dağılımını göstermekte olup, parametrelerin değişimi eğitim kaybı üzerinde hiçbir değişiklik yaratmamaktadır.</li>
+</ol></div>
+
+<div class="q"><p>6. Basit doğrusal regresyon modelinde optimal parametreler kapalı formda (analitik olarak tek adımda) veya tüm parametre uzayını tarayarak (exhaustive search) bulunabilirken, derin sinir ağlarında neden iteratif Gradyan İnişi kullanılmak zorundadır?</p>
+<ol>
+<li>Derin sinir ağlarında parametre sayısı her zaman iki veya üç ile sınırlı olduğundan kapalı form denklemleri çok hızlı çalışır ancak donanım belleğini bozar.</li>
+<li>Derin ağlar doğrusal olmayan yüksek dereceden bileşke fonksiyonlar olduğu için analitik kapalı form çözümü yoktur; ayrıca milyonlarca parametre bulunduğundan tüm kombinasyonları taramak (exhaustive search) hesaplama açısından imkansızdır.</li>
+<li>Kapalı form çözümleri yalnızca sınıflandırma problemlerinde çalışırken, gradyan inişi algoritması sadece tek değişkenli doğrusal regresyon modellerinde uygulanabilir.</li>
+<li>Izgara araması (exhaustive search) derin ağlarda gradyan inişinden çok daha az işlem gerektirir ancak yalnızca dışbükey (convex) kayıp yüzeylerinde yerel minimumlara takılır.</li>
+<li>Derin sinir ağlarının kayıp fonksiyonları türevlenebilir olmadığı için analitik yöntemler çalışmaz ve gradyan inişi hiçbir türev bilgisi kullanmadan rastgele tahmin yapar.</li>
+</ol></div>
+
+<div class="q"><p>7. Tek girdili (\(x\)), üç gizli birimli (\(h_1, h_2, h_3\)) ve tek çıktılı (\(y\)) bir sığ sinir ağının \(y = \phi_0 + \sum_{d=1}^3 \phi_d \text{ReLU}[\theta_{d0} + \theta_{d1}x]\) denklemiyle parçalı doğrusal bir fonksiyon oluşturma süreci hangi ardışık adımlarla gerçekleşir?</p>
+<ol>
+<li>Önce girdi \(x\) doğrudan ReLU fonksiyonundan geçirilir, ardından üç farklı bias eklenir ve son adımda tüm gizli birimler birbiriyle çarpılarak çıktı üretilir.</li>
+<li>Önce çıktı ağırlıkları \(\phi_d\) ile girdi toplanır, sonra bu toplamların karesi alınır ve en son adımda \(\theta_{d0}\) parametreleriyle bölünerek kırılma noktaları silinir.</li>
+<li>Girdi verisi önce Softmax katmanıyla olasılıklara dönüştürülür, ardından her bir olasılık bağımsız birer basamak fonksiyonundan geçirilerek sabit doğrular oluşturulur.</li>
+<li>Önce girdi \(x\)'in üç ayrı doğrusal fonksiyonu (\(\theta_{d0} + \theta_{d1}x\)) hesaplanır, ardından ReLU ile negatif kısımları sıfıra kırpılarak gizli birimler (\(h_d\)) oluşturulur, sonra bu birimler \(\phi_d\) ile ağırlıklandırılıp ölçeklenir ve son olarak toplanıp \(\phi_0\) ile kaydırılır.</li>
+<li>Üç gizli birim girdi eksenini üç eşit parçaya böler ve her parçada diğer birimlerden tamamen bağımsız olarak yalnızca tek bir ağırlık parametresi aktif olur.</li>
+</ol></div>
+
+<div class="q"><p>8. Tek bir skaler girdisi (\(x\)), \(D=4\) adet ReLU gizli birimi ve iki ayrı çıktısı (\(y_1, y_2\)) bulunan sığ bir sinir ağında, üretilen \(y_1(x)\) ve \(y_2(x)\) parçalı doğrusal fonksiyonlarının geometrik ilişkisi hakkında aşağıdakilerden hangisi doğrudur?</p>
+<ol>
+<li>Her iki çıktı fonksiyonu da aynı gizli birimleri kullandığı için girdi ekseni (\(x\)) üzerindeki kırılma (eklem/joint) noktalarının konumları her iki çıktıda da birebir aynıdır; ancak her çıktı kendi \(\phi\) ağırlıklarına sahip olduğundan doğru parçalarının eğimleri ve yükseklikleri farklıdır.</li>
+<li>İki çıktı fonksiyonunun kırılma noktaları birbirinden tamamen farklı konumlarda oluşur; ancak doğru parçalarının eğimleri her iki çıktıda da zorunlu olarak birbirine eşittir.</li>
+<li>Çıktı sayısı ikiye çıkarıldığında gizli birimlerin yarısı birinci çıktıya, diğer yarısı ikinci çıktıya ayrılır ve her çıktı yalnızca ikişer kırılma noktasına sahip olur.</li>
+<li>Birinci çıktı parçalı doğrusal bir fonksiyon üretirken, ikinci çıktı aynı gizli birimleri paylaşması nedeniyle doğrusal olmayan pürüzsüz bir parabol eğrisine dönüşür.</li>
+<li>İki çıktılı bir sığ ağda ikinci çıktının eklenmesi birinci katmandaki \(\theta\) parametrelerinin sayısını iki katına çıkarır ve toplam doğrusal bölge sayısını karesine yükseltir.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="180" height="95" viewBox="0 0 180 95">
+<rect x="30" y="5" width="120" height="80" fill="#f9f9f9" stroke="#000" stroke-width="1.2"/>
+<line x1="30" y1="25" x2="150" y2="65" stroke="#000" stroke-width="1.5"/>
+<line x1="55" y1="5" x2="115" y2="85" stroke="#000" stroke-width="1.5"/>
+<line x1="30" y1="70" x2="140" y2="5" stroke="#000" stroke-width="1.5"/>
+<polygon points="75,32 95,25 89,51" fill="#ccc" stroke="#000" stroke-width="1"/>
+<text x="155" y="83" font-size="7.5">\(x_1\)</text>
+<text x="15" y="15" font-size="7.5">\(x_2\)</text>
+</svg>
+</div>
+<p>9. İki girdili (\(x_1, x_2\)), üç ReLU gizli birimli (\(h_1, h_2, h_3\)) ve tek çıktılı (\(y\)) sığ bir sinir ağının girdi düzlemini böldüğü yukarıdaki diyagrama göre, ağın oluşturduğu yüzeyin geometrik yapısı nasıldır?</p>
+<ol>
+<li>Her bir gizli birim girdi düzleminde dairesel bir halka oluşturur ve çıktı yüzeyi bu halkaların kesişiminden doğan küresel kubbelerden meydana gelir.</li>
+<li>Üç gizli birim 2 boyutlu girdi uzayını yalnızca üç paralel şeride böler ve her şeridin içinde çıktı değeri sabit kalarak merdiven basamakları oluşturur.</li>
+<li>Doğrular yalnızca eğitim verisindeki örnekleri birbirine bağlayan poligon kenarlarıdır; ağın ürettiği fonksiyon bu doğrular boyunca kesintiye uğrayarak tanımsızlaşır.</li>
+<li>İki boyutlu girdilerde ReLU fonksiyonu düzlemi bölemediği için ağ yalnızca tek bir eğik düzlem üretebilir ve şekildeki doğrular sadece koordinat eksenlerini temsil eder.</li>
+<li>Her bir gizli birim \(\theta_{d0} + \theta_{d1}x_1 + \theta_{d2}x_2 = 0\) denklemiyle girdi düzlemini ikiye bölen bir kırılma doğrusu tanımlar; bu doğruların kesişimi düzlemi dışbükey çokgenlere (convex polygons) ayırır ve çıktı fonksiyonu her çokgenin üzerinde düz bir eğik yüzey parçası oluşturur.</li>
+</ol></div>
+
+<div class="q"><p>10. Genel bir sığ sinir ağında girdi boyutu \(D_i\), gizli katmandaki birim sayısı \(D\) ve çıktı boyutu \(D_o\) olarak verildiğinde, ağın öğrenilebilir parametrelerinin (ağırlıklar ve biaslar) katmanlar arasındaki dağılım mantığı nasıldır?</p>
+<ol>
+<li>Girdi katmanındaki her bir özellik için birer bias, çıktı katmanındaki her birim için ise yalnızca tek bir ortak ağırlık parametresi tanımlanarak toplam \(D_i + D_o\) parametre kullanılır.</li>
+<li>Gizli katmandaki birim sayısı \(D\) yalnızca aktivasyon fonksiyonunun türünü belirler; ağdaki toplam ağırlık sayısı gizli birim sayısından bağımsız olarak \(D_i \times D_o\) değerine eşittir.</li>
+<li>İlk katmanda her bir gizli birim tüm \(D_i\) girdiden ağırlık alır ve kendine ait bir bias içerir (\(D(D_i + 1)\)); ikinci katmanda ise her bir çıktı birimi tüm \(D\) gizli birimden ağırlık alır ve kendine ait bir bias içerir (\(D_o(D + 1)\)).</li>
+<li>Tüm gizli birimler aynı ortak bias parametresini paylaşırken, girdi katmanı doğrudan çıktı katmanına bağlanarak ara katmandaki ağırlık matrisini devre dışı bırakır.</li>
+<li>Parametre sayısı yalnızca eğitim veri setindeki örneklem sayısına (\(I\)) bağlı olup, ağın girdi veya çıktı boyutlarının değişmesi ağırlık matrislerinin boyutunu etkilemez.</li>
+</ol></div>
+
+<div class="q"><p>11. Sığ bir sinir ağında gizli birimlerdeki ReLU aktivasyon fonksiyonu yerine "Basamak Fonksiyonu" (Heaviside Step Function) veya "Lojistik Sigmoid" fonksiyonu kullanıldığında ağın ürettiği fonksiyon ailesinin geometrisi nasıl değişir?</p>
+<ol>
+<li>Basamak fonksiyonu kullanıldığında çıktı parçalı sabit (merdiven şeklinde süreksiz) bölgelerden oluşur; Sigmoid kullanıldığında ise keskin eklem noktaları yumuşayarak pürüzsüz ve kıvrımlı eğrilere dönüşür.</li>
+<li>Basamak fonksiyonu kullanıldığında ağ tamamen doğrusal bir doğru üretirken; Sigmoid fonksiyonu kullanıldığında ağ yalnızca negatif değerler üreten keskin kırılmalı doğrular oluşturur.</li>
+<li>Her iki fonksiyon da ReLU ile birebir aynı parçalı doğrusal (piecewise linear) bölgeleri üretir, sadece ağın toplam parametre sayısını yarıya indirir.</li>
+<li>Basamak fonksiyonu türevlenebilir olduğu için gradyan inişini hızlandırırken; Sigmoid fonksiyonu her noktada sıfır türeve sahip olduğu için ağırlıkların güncellenmesini engeller.</li>
+<li>Sigmoid fonksiyonu girdi uzayındaki doğrusal bölge sayısını sonsuza çıkarırken; basamak fonksiyonu tüm gizli birimleri iptal ederek çıktıyı sıfıra sabitler.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="230" height="90" viewBox="0 0 230 90">
+<rect x="15" y="10" width="80" height="65" fill="#f9f9f9" stroke="#000" stroke-width="1"/>
+<line x1="15" y1="25" x2="95" y2="55" stroke="#555" stroke-width="1.2"/>
+<line x1="40" y1="10" x2="75" y2="75" stroke="#555" stroke-width="1.2"/>
+<line x1="15" y1="60" x2="85" y2="10" stroke="#555" stroke-width="1.2"/>
+<text x="25" y="86" font-size="7">(a) 1. Katman Kesimleri</text>
+<line x1="102" y1="42" x2="128" y2="42" stroke="#000" stroke-width="1.2"/>
+<polygon points="128,42 123,39 123,45" fill="#000"/>
+<rect x="135" y="10" width="80" height="65" fill="#f9f9f9" stroke="#000" stroke-width="1"/>
+<line x1="135" y1="25" x2="215" y2="55" stroke="#888" stroke-width="1"/>
+<line x1="160" y1="10" x2="195" y2="75" stroke="#888" stroke-width="1"/>
+<line x1="135" y1="60" x2="205" y2="10" stroke="#888" stroke-width="1"/>
+<polyline points="145,10 165,32 179,42 190,75" fill="none" stroke="#000" stroke-width="1.8" stroke-dasharray="3,1"/>
+<text x="142" y="86" font-size="7">(b) 2. Katman Kesimi</text>
+</svg>
+</div>
+<p>12. İki boyutlu girdi uzayında çalışan iki gizli katmanlı bir derin ağda, yukarıdaki (a) ve (b) diyagramlarında gösterildiği gibi ikinci gizli katmandaki tek bir nöronun oluşturduğu kırılma sınırının (kesikli kalın çizgi) her çokgen bölgede yön değiştirerek bükülmesinin nedeni nedir?</p>
+<ol>
+<li>İkinci katmandaki nöronlar ReLU yerine ikinci dereceden polinomsal aktivasyon fonksiyonları kullandığı için düzlemi eğrisel olarak keserler.</li>
+<li>İlk katmandaki ağırlıklar her iterasyonda rastgele sıfırlandığı için ikinci katmanın kesim doğruları eğitim sırasında kopuk parçalar halinde dağılır.</li>
+<li>İkinci katman girdi verisiyle hiçbir bağlantıya sahip olmadığından, oluşturduğu kırılma çizgileri birinci katmanın çokgen sınırlarıyla kesişemez.</li>
+<li>Çokgen bölgelerin her birinde tüm gizli birimler tamamen inaktif (sıfır) olduğu için ikinci katman bu bölgelerde yalnızca sabit bir düzlem üretebilir.</li>
+<li>İlk katman 2 boyutlu uzayı her birinde farklı bir doğrusal dönüşümün geçerli olduğu dışbükey çokgenlere (katlanmış düzlemlere) ayırır; ikinci katmanın uyguladığı düzlemsel kesim bu farklı eğimlere sahip çokgenlerin üzerinden geçerken orijinal girdi uzayında kırıklı (bükülmüş) bir sınır olarak görünür.</li>
+</ol></div>
+
+<div class="q"><p>13. Tek girdili (\(x\)), her iki gizli katmanında üçer adet ReLU birimi bulunan iki katmanlı bir derin ağda; ikinci gizli katmandaki ReLU aktivasyonlarından hemen önceki "pre-aktivasyon" değerleri (\(\mathbf{f}_1 = \boldsymbol{\beta}_1 + \boldsymbol{\Omega}_1 \mathbf{h}_1\)) girdi \(x\)'in fonksiyonu olarak nasıl yorumlanır?</p>
+<ol>
+<li>Girdi \(x\)'in hiçbir kırılma noktası içermeyen üç adet tamamen düz ve kesintisiz doğrusal fonksiyonu olarak yorumlanır.</li>
+<li>İlk katmanın 3 gizli birimini paylaşan, dolayısıyla \(x\) ekseni üzerinde aynı 3 eklem (joint) konumuna sahip olan 3 çıktılı sığ bir sinir ağının ürettiği üç ayrı parçalı doğrusal fonksiyon olarak yorumlanır; ardından gelen ikinci ReLU bu parçalı doğruları sıfır seviyesinden tekrar kırparak yeni eklemler üretir.</li>
+<li>Çıktıları yalnızca \(0\) ve \(1\) değerlerini alabilen üç adet ayrık basamak fonksiyonunun toplamı olarak yorumlanır.</li>
+<li>Her biri sadece tek bir kırılma noktasına sahip olan ve birbiriyle hiçbir ortak parametre paylaşmayan üç bağımsız doğrusal regresyon modeli olarak yorumlanır.</li>
+<li>İkinci katman pre-aktivasyonları doğrudan kayıp fonksiyonunun türevine eşit olup girdi \(x\) değişse bile sabit kalan üç skaler sayıdır.</li>
+</ol></div>
+
+<div class="q"><p>14. Derin sinir ağlarında katman sayısı (\(K\)) ve her katmandaki gizli birim sayısı (\(D_k\)) gibi büyüklüklerin "Hiperparametre" olarak adlandırılmasının ve ağırlıklar (\(\boldsymbol{\Omega}\)) gibi doğrudan eğitim kaybı üzerinden gradyan inişiyle öğrenilememesinin nedeni nedir?</p>
+<ol>
+<li>Hiperparametreler ağın kapasitesini hiç etkilemediği için hangi değer seçilirse seçilsin model her zaman aynı eğitim ve test hatasını üretir.</li>
+<li>Katman ve nöron sayıları sürekli (continuous) değişkenler olduğundan türevleri her zaman sonsuza gider ve yalnızca test aşamasında güncellenebilir.</li>
+<li>Bu büyüklükler ağın mimari iskeletini ve denklem ailesinin kapasitesini belirleyen ayrık (discrete) seçimlerdir; eğitimden önce sabitlenmeleri gerekir ve eğer doğrudan eğitim kaybını düşürmek için büyütülürlerse model kolayca aşırı öğrenmeye (overfitting) sürüklenir, bu yüzden ayrı bir doğrulama (validation) süreciyle aranırlar.</li>
+<li>Ağırlık matrisleri eğitimden önce insan uzmanlar tarafından elle sabitlenirken, katman sayısı geri yayılım algoritmasıyla her mini-yığında otomatik olarak değiştirilir.</li>
+<li>Hiperparametre optimizasyonu yalnızca doğrusal regresyon modellerinde geçerli olup derin sinir ağlarında derinlik ve genişlik her zaman birbirine eşit seçilmek zorundadır.</li>
+</ol></div>
+
+<div class="q"><p>15. Derin bir sinir ağı, aynı parametre sayısına sahip sığ bir ağa kıyasla çok daha fazla doğrusal bölge (linear regions) oluşturabilmesine rağmen, derin ağın oluşturduğu bu bölgelerin sığ ağdakinden temel yapısal farkı nedir?</p>
+<ol>
+<li>Derin ağın oluşturduğu doğrusal bölgelerin tamamı birbirinden tamamen bağımsız eğimlere sahiptir ve hiçbir bölge diğer bölgenin parametrelerinden etkilenmez.</li>
+<li>Derin ağdaki doğrusal bölgeler yalnızca negatif girdi değerlerinde oluşurken, pozitif girdi değerlerinde ağ her zaman tek bir yatay doğru üretir.</li>
+<li>Sığ ağın oluşturduğu bölgeler girdi uzayını katlayarak simetriler yaratırken, derin ağ uzayı hiç katlamadan yalnızca birbirine paralel kesimler yapar.</li>
+<li>Derin ağ bölgeleri fonksiyonları üst üste katlayarak (composition/folding) ürettiği için oluşan çok sayıdaki doğrusal bölge arasında güçlü geometrik bağımlılıklar ve simetriler vardır; yani her bir bölgenin eğimi ve konumu birbirinden bağımsız olarak keyfi biçimde ayarlanamaz.</li>
+<li>Derin ağlarda katman sayısı arttıkça oluşturulan doğrusal bölgelerin genişliği büyür ve toplam bölge sayısı sığ ağın altına düşer.</li>
+</ol></div>
+
+<div class="q"><p>16. Hem sığ hem de derin sinir ağları Evrensel Yaklaşım Teoremine (Universal Approximation Theorem) uymaktadır. Tek gizli katmanlı bir sığ ağın temsil edebildiği herhangi bir fonksiyonu, daha fazla katmana sahip derin bir ağın da kesin olarak temsil edebileceği teorik olarak nasıl gösterilir?</p>
+<ol>
+<li>Derin ağın tüm katmanlarındaki ağırlık matrisleri sıfıra eşitlenerek sığ ağın ürettiği tüm parçalı doğrusal bölgeler tek bir noktada toplanır.</li>
+<li>Derin ağdaki tüm ReLU aktivasyon fonksiyonları kaldırılıp yerine Softmax konularak sığ ağın çıktısı olasılıksal olarak kopyalanır.</li>
+<li>Sığ ağın gizli birimleri derin ağın yalnızca en son çıktı katmanına yerleştirilir ve önceki tüm gizli katmanlar girdi verisini silmek üzere ayarlanır.</li>
+<li>Derin ağların sığ ağları taklit edebilmesi için her katmandaki nöron sayısının üstel olarak azaltılması ve bias terimlerinin tamamen çıkarılması gerekir.</li>
+<li>Derin ağın ilk gizli katmanı sığ ağın fonksiyonunu birebir hesaplayacak şekilde ayarlanır; takip eden diğer gizli katmanların ise gelen pozitif/kaydırılmış değerleri değiştirmeden aynen geçiren "Birim Fonksiyonu" (Identity Function) hesaplaması sağlanarak aynı çıktı üretilir.</li>
+</ol></div>
+
+<div class="q"><p>17. Kayıp fonksiyonlarının tasarımında sıkça kullanılan üstel fonksiyon (\(y = \exp[x]\)) ve doğal logaritma fonksiyonunun (\(y = \log[x]\)) ders notlarında vurgulanan temel eşleme ve dönüşüm özellikleri nelerdir?</p>
+<ol>
+<li>Üstel fonksiyon \((-\infty, \infty)\) aralığındaki tüm gerçek sayıları \((0, \infty)\) pozitif aralığına eşlerken, logaritma fonksiyonu \((0, \infty)\) aralığını \((-\infty, \infty)\) aralığına eşler; ayrıca \(\log[a \cdot b] = \log[a] + \log[b]\) kuralı sayesinde çarpımları toplama işlemine dönüştürür.</li>
+<li>Üstel fonksiyon yalnızca pozitif sayıları negatif sayılara dönüştürürken, logaritma fonksiyonu negatif sayıları \([0, 1]\) aralığındaki olasılıklara sıkıştırır.</li>
+<li>Logaritma fonksiyonu toplam halindeki terimleri çarpıma dönüştürürken (\(\log[a+b] = \log[a]\log[b]\)), üstel fonksiyon tüm girdileri sıfır ile bir arasına kırpar.</li>
+<li>Her iki fonksiyon da doğrusal olduğu için ağın katmanları arasında kullanıldığında parçalı doğrusal eklem noktalarının sayısını iki katına çıkarır.</li>
+<li>Logaritma fonksiyonu monoton azalan bir yapıya sahip olduğundan, bir olasılık dağılımının tepe noktasını (maksimumunu) minimum noktasına dönüştürür.</li>
+</ol></div>
+
+<div class="q"><p>18. Gözetimli öğrenmede kayıp fonksiyonları oluşturulurken modelin doğrudan tekil bir \(\mathbf{y}\) tahmini yapmak yerine, girdi \(\mathbf{x}\) verildiğinde çıktılar üzerinde bir koşullu olasılık dağılımı \(Pr(\mathbf{y}|\mathbf{x}) = Pr(\mathbf{y}|\boldsymbol{\theta} = \mathbf{f}[\mathbf{x}, \boldsymbol{\phi}])\) tahmin etmesinin kavramsal amacı nedir?</p>
+<ol>
+<li>Eğitim verisindeki girdi özelliklerinin tamamını silerek modelin yalnızca çıktı etiketlerinin aritmetik ortalamasını sabit bir sayı olarak öğrenmesini sağlamaktır.</li>
+<li>Ağın parametre sayısını azaltmak ve geri yayılım sırasında türev alma zorunluluğunu ortadan kaldırarak modeli tamamen deterministik hale getirmektir.</li>
+<li>Gerçek dünya verilerindeki belirsizliği ve gürültüyü modelleyebilmek için her \(\mathbf{x}\) girdisine karşılık olası \(\mathbf{y}\) çıktılarının olasılık dağılımını tanımlamak ve eğitim verisindeki gerçek \(\mathbf{y}_i\) çıktılarının bu dağılım altındaki olasılığını maksimize etmektir.</li>
+<li>Çıktı uzayındaki tüm sürekli değerleri ikili (0 veya 1) kategorilere dönüştürerek regresyon problemlerini sınıflandırma problemine indirgemektir.</li>
+<li>Modelin test aşamasında girdi \(\mathbf{x}\)'e ihtiyaç duymadan rastgele gürültüden yeni eğitim verileri üretmesini şart koşmaktır.</li>
+</ol></div>
+
+<div class="q"><p>19. Tek değişkenli regresyonda çıktının Normal (Gauss) dağılımdan geldiği (\(Pr(y|\mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\left[-\frac{(y-\mu)^2}{2\sigma^2}\right]\)) ve ağın ortalamayı (\(\mu = f[x, \phi]\)) tahmin ettiği varsayıldığında, Negatif Log-Olabilirlik (NLL) minimizasyonunda varyans \(\sigma^2\) terimine ne olur?</p>
+<ol>
+<li>Varyans \(\sigma^2\) terimi ağın ağırlık matrisleriyle doğrudan çarpıldığı için \(\sigma^2\) büyüdükçe optimal \(\hat{\phi}\) parametrelerinin değerleri de üstel olarak büyür.</li>
+<li>Negatif logaritma alındığında \(\sigma^2\) terimi üstel hale gelir ve En Küçük Kareler toplamının yerine geçerek hata terimini \((y_i - f[x_i, \phi])\) ifadesinden bağımsızlaştırır.</li>
+<li>Varyansın sabit olduğu varsayıldığında model eğitim verisine uyum sağlayamaz ve kayıp fonksiyonu her zaman negatif sonsuza doğru ıraksar.</li>
+<li>Sabit varyans \(\sigma^2\) varsayımı altında, NLL ifadesindeki \(\frac{1}{2}\log[2\pi\sigma^2]\) toplam terimi \(\phi\)'ye bağlı olmadığından ve \(\frac{1}{2\sigma^2}\) pozitif bir ölçekleme çarpanı olduğundan, kaybı minimize eden konum (\(\hat{\phi} = \arg\min_\phi L[\phi]\)) \(\sigma^2\)'den etkilenmez ve doğrudan En Küçük Kareler kaybı elde edilir.</li>
+<li>Varyans parametresi her zaman sıfıra (\(0\)) eşitlenerek paydadaki bölme işlemi sadeleştirilir ve mutlak hata (L1) kayıp fonksiyonu türetilir.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="210" height="90" viewBox="0 0 210 90">
+<line x1="20" y1="75" x2="195" y2="75" stroke="#000" stroke-width="1.2"/>
+<line x1="107" y1="80" x2="107" y2="10" stroke="#000" stroke-width="1.2"/>
+<line x1="20" y1="15" x2="195" y2="15" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="20" y1="45" x2="195" y2="45" stroke="#aaa" stroke-width="1" stroke-dasharray="2,2"/>
+<path d="M 20 74 C 75 74, 85 45, 107 45 C 129 45, 139 16, 195 16" fill="none" stroke="#000" stroke-width="1.8"/>
+<circle cx="107" cy="45" r="3" fill="#000"/>
+<text x="190" y="86" font-size="7.5">\(z\)</text>
+<text x="90" y="13" font-size="7.5">\(1.0\)</text>
+<text x="90" y="43" font-size="7.5">\(0.5\)</text>
+<text x="95" y="86" font-size="7.5">\(0\)</text>
+</svg>
+</div>
+<p>20. İkili sınıflandırmada ağın ham çıktısı \(z = f[\mathbf{x}, \boldsymbol{\phi}]\) yukarıdaki Lojistik Sigmoid fonksiyonundan geçirildiğinde (\(\lambda = \sigma[z]\)), çıkarım (inference) aşamasındaki karar sınırı ve İkili Çapraz Entropi kaybının \(L = -\sum [ (1-y_i)\log(1-\lambda_i) + y_i\log(\lambda_i) ]\) davranışı nasıldır?</p>
+<ol>
+<li>Karar sınırı \(z = 0.5\) noktasındadır; model gerçek etiketi \(y=1\) olan bir örneğe \(\lambda \to 0\) tahmini verdiğinde kayıp değeri sıfıra yaklaşarak ödüllendirilir.</li>
+<li>\(\lambda = 0.5\) olasılık eşiği ham ağ çıktısının \(z = f[\mathbf{x}, \boldsymbol{\phi}] = 0\) olmasına karşılık gelir (\(z>0\) ise \(y=1\), \(z\le 0\) ise \(y=0\) seçilir); eğer gerçek etiket \(y_i=1\) iken model \(\lambda_i \to 0\) tahmin ederse \(-\log(\lambda_i)\) terimi sonsuza giderek ağır bir ceza uygular.</li>
+<li>Sigmoid fonksiyonu yalnızca pozitif \(z\) değerlerinde tanımlı olduğu için negatif \(z\) üreten tüm örnekler eğitim kaybından otomatik olarak çıkarılır.</li>
+<li>Gerçek etiket \(y_i=0\) olduğunda kayıp denklemindeki her iki terim de sıfırlanır ve model yalnızca pozitif sınıfa ait örnekler üzerinden ağırlık günceller.</li>
+<li>Karar sınırı \(z = 1.0\) noktasında yer alır ve tahmin olasılığı \(\lambda = 0.5\) olduğunda İkili Çapraz Entropi kaybı her zaman sıfır (\(0\)) değerini alır.</li>
+</ol></div>
+
+<div class="q"><p>21. Çok sınıflı sınıflandırmada \(K\) adet ham ağ çıktısını (\(f_1, \dots, f_K\)) Kategorik dağılım parametrelerine (\(\lambda_k = \frac{\exp[f_k]}{\sum_{k'=1}^K \exp[f_{k'}]}\)) dönüştüren Softmax fonksiyonunun sınıflar arası etkileşim özelliği nedir?</p>
+<ol>
+<li>Her bir sınıfın olasılığı \(\lambda_k\) yalnızca kendi ham çıktısı \(f_k\)'ya bağlıdır; diğer sınıfların ham çıktılarının değişmesi \(\lambda_k\) değerini hiçbir şekilde etkilemez.</li>
+<li>Softmax fonksiyonu yalnızca en büyük ham çıktıya \(1\), diğer tüm sınıflara tam olarak \(0\) değeri atayan türevlenemez bir basamak fonksiyonudur.</li>
+<li>Üstel fonksiyon tüm çıktıları pozitif yaparken paydadaki toplam tüm \(\lambda_k\) değerlerinin toplamını \(1\)'e zorlar; bu nedenle tek bir sınıfın ham çıktısı \(f_k\) arttığında kendi olasılığı yükselirken diğer tüm sınıfların olasılıkları toplamı korumak için düşer.</li>
+<li>Tüm ham çıktılara (\(f_1, \dots, f_K\)) aynı sabit \(c\) sayısı eklendiğinde Softmax çıktılarının en büyük sınıfı değişir ve olasılık dağılımı tamamen bozulur.</li>
+<li>Negatif ham çıktılar Softmax fonksiyonuna girdiğinde negatif olasılıklar üretilir ve yalnızca pozitif çıktılar toplamda bire eşitlenir.</li>
+</ol></div>
+
+<div class="q">
+<table>
+<tr><th>Tahmin Edilecek Çıktı Türü</th><th>Değer Aralığı</th><th>Olasılık Dağılımı</th><th>Aktivasyon Dönüşümü</th></tr>
+<tr><td>Pozitif Gerçek Sayılar (Örn: Süre)</td><td>\(y \in (0, \infty)\)</td><td>Üstel (Exponential)</td><td>\(\theta = \exp[f[x, \phi]]\)</td></tr>
+<tr><td>Sayma Verileri (Örn: Olay Sayısı)</td><td>\(y \in \{0, 1, 2, \dots\}\)</td><td>Poisson</td><td>\(\theta = \exp[f[x, \phi]]\)</td></tr>
+<tr><td>Yön / Açı Verileri</td><td>\(y \in (-\pi, \pi]\)</td><td>Von Mises</td><td>\(\theta = f[x, \phi]\)</td></tr>
+</table>
+<p>22. Ders notlarında verilen genel kayıp fonksiyonu oluşturma tarifine ve yukarıdaki tabloya göre, standart regresyon ve sınıflandırma dışındaki farklı veri tipleriyle çalışırken izlenen temel prensip nedir?</p>
+<ol>
+<li>Çıktı verisinin tanım kümesine (domain) uygun bir olasılık dağılımı seçilir, ağ çıktısının bu dağılımın parametre kısıtlamalarını (örneğin Poisson hız parametresinin pozitif olma şartını \(\exp[\cdot]\) ile) sağlaması için uygun bir son katman dönüşümü uygulanır ve dağılımın Negatif Log-Olabilirliği minimize edilir.</li>
+<li>Hangi veri tipi veya değer aralığı olursa olsun her zaman Normal dağılım varsayılır ve yalnızca çıktı katmanına ReLU eklenerek En Küçük Kareler kaybı kullanılır.</li>
+<li>Sayma verileri ve açısal veriler sürekli olmadığı için bu problemlerde olasılık dağılımı kullanılamaz ve ağ yalnızca kural tabanlı karar ağaçlarıyla eğitilir.</li>
+<li>Dağılım parametresi \(\theta\)'yı pozitif tutmak için üstel fonksiyon yerine her zaman Lojistik Sigmoid kullanılır çünkü tüm dağılım parametreleri \([0, 1]\) aralığında olmak zorundadır.</li>
+<li>Farklı veri tiplerinde kayıp fonksiyonu oluşturmak için girdi verisi \(\mathbf{x}\)'in dağılımı değiştirilir, çıktı \(\mathbf{y}\) üzerinde ise hiçbir olasılıksal varsayım yapılmaz.</li>
+</ol></div>
+
+<div class="q"><p>23. Gerçek veri dağılımı \(p(y)\) ile model dağılımı \(q(y|\boldsymbol{\theta})\) arasındaki Çapraz Entropi \(H(p, q) = -\int p(y)\log[q(y|\boldsymbol{\theta})]dy\) formülünde, gerçek eğitim verisinin \(\{y_i\}_{i=1}^I\) noktasal gözlemlerinden oluşması (Dirac delta fonksiyonları toplamı: \(p(y) = \frac{1}{I}\sum_{i=1}^I \delta(y - y_i)\)) denklemi nasıl dönüştürür?</p>
+<ol>
+<li>Dirac delta fonksiyonları integrali tamamen sıfırladığı için Çapraz Entropi kaybı tüm eğitim örneklerinde sabit sıfır değerini alır ve model ağırlıklarından bağımsızlaşır.</li>
+<li>Noktasal kütle dağılımı integrali yalnızca gözlemlenen \(\{y_i\}\) noktalarındaki model log-olasılıklarının ortalamasına (\(-\frac{1}{I}\sum_{i=1}^I \log[Pr(y_i | \mathbf{f}[\mathbf{x}_i, \boldsymbol{\phi}])] \)) indirger; bu da Çapraz Entropi minimizasyonunun Maksimum Olabilirlikteki Negatif Log-Olabilirlik (NLL) minimizasyonuyla birebir aynı olduğunu gösterir.</li>
+<li>Dirac delta fonksiyonları yalnızca ikili sınıflandırmada tanımlı olduğundan bu dönüşüm sürekli regresyon problemlerinde Çapraz Entropinin kullanılmasını engeller.</li>
+<li>İntegral işlemi çarpım işlemine dönüşerek modelin tahmin ettiği olasılıkların logaritmasını ortadan kaldırır ve doğrudan karesel hata toplamını verir.</li>
+<li>Gerçek veri dağılımı \(p(y)\) model parametrelerine bağlı hale gelir ve eğitim sırasında ağ sadece kendi ürettiği tahminlerin entropisini maksimize eder.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="210" height="85" viewBox="0 0 210 85">
+<line x1="20" y1="70" x2="195" y2="70" stroke="#000" stroke-width="1.2"/>
+<path d="M 25 20 Q 105 95 185 15" fill="none" stroke="#000" stroke-width="1.5"/>
+<line x1="40" y1="34" x2="40" y2="70" stroke="#555" stroke-width="1" stroke-dasharray="2,2"/>
+<line x1="170" y1="29" x2="170" y2="70" stroke="#555" stroke-width="1" stroke-dasharray="2,2"/>
+<line x1="80" y1="56" x2="80" y2="70" stroke="#000" stroke-width="1"/>
+<line x1="130" y1="53" x2="130" y2="70" stroke="#000" stroke-width="1"/>
+<circle cx="40" cy="34" r="2.5" fill="#000"/>
+<circle cx="170" cy="29" r="2.5" fill="#000"/>
+<circle cx="80" cy="56" r="2.5" fill="#555"/>
+<circle cx="130" cy="53" r="2.5" fill="#555"/>
+<text x="35" y="80" font-size="7.5">\(a\)</text>
+<text x="77" y="80" font-size="7.5">\(b\)</text>
+<text x="127" y="80" font-size="7.5">\(c\)</text>
+<text x="167" y="80" font-size="7.5">\(d\)</text>
+</svg>
+</div>
+<p>24. Gradyan inişinde mevcut noktada gradyan yönü belirlendikten sonra en uygun adım büyüklüğünü (\(\alpha\)) bulmak için kullanılan ve yukarıdaki şekilde gösterilen "Doğrusal Arama" (Line Search / Bracketing) yöntemi nasıl çalışır ve derin öğrenmede neden pratik değildir?</p>
+<ol>
+<li>Aralığı \([a, d]\) her adımda iki katına çıkararak fonksiyonun maksimum noktasını arar; derin öğrenmede ise yalnızca ilk epoch'ta kullanılması zorunludur.</li>
+<li>Noktalar arasındaki türevleri çarparak ağırlıkları sıfırlar; derin öğrenmede çok hızlı çalıştığı için tüm modern optimizasyon algoritmalarının temelini oluşturur.</li>
+<li>Yalnızca \(a\) ve \(d\) sınır noktalarındaki gradyan yönlerini karşılaştırır ve ara noktalarda kayıp fonksiyonunu hiç hesaplamadan rastgele bir adım boyutu seçer.</li>
+<li>Arama aralığı yalnızca tek bir parametre için geçerli olup birden fazla parametresi olan modellerde gradyan vektörü boyunca tek boyutlu arama tanımlanamaz.</li>
+<li>Minimumu içeren \([a, d]\) aralığını iç noktalardaki (\(b, c\)) kayıp değerlerini karşılaştırarak adım adım daraltır (örneğin \(L[b] > L[c]\) ise yeni aralığı \([b, d]\) yapar); ancak her tekil ağırlık güncellemesinde dev veri seti ve milyonlarca parametreli ağ üzerinde defalarca ileri yayılım (kayıp hesabı) gerektirdiği için derin öğrenmede aşırı maliyetlidir.</li>
+</ol></div>
+
+<div class="q"><p>25. Ders notlarında incelenen iki parametreli Gabor modeli \(f[x, \boldsymbol{\phi}] = \sin[\phi_0 + 0.06 \cdot \phi_1 x] \exp\left(-\frac{(\phi_0 + 0.06 \cdot \phi_1 x)^2}{32}\right)\) örneğinin optimizasyon açısından gösterdiği en önemli gerçek nedir?</p>
+<ol>
+<li>İki veya daha az parametreye sahip olan tüm matematiksel modellerin En Küçük Kareler kayıp yüzeyi her zaman tam dışbükey (convex) bir çanak şeklindedir.</li>
+<li>Çok az sayıda parametreye (yalnızca \(\phi_0\) ve \(\phi_1\)) sahip basit bir doğrusal olmayan modelin bile kayıp yüzeyi dışbükey olmayabilir (non-convex) ve çok sayıda yerel minimum ile eyer noktası içerebilir; bu nedenle standart gradyan inişi doğru "vadide" başlatılmazsa küresel minimuma ulaşacağının garantisi yoktur.</li>
+<li>Sinüs ve üstel fonksiyonlar bir arada kullanıldığında kayıp fonksiyonunun gradyanı her noktada sıfır olur ve hiçbir optimizasyon algoritması parametreleri güncelleyemez.</li>
+<li>Dışbükey olmayan kayıp yüzeylerinde küresel minimumun hangi vadide olduğu eğitim başlamadan önce analitik olarak her zaman kesin biçimde bilinebilir.</li>
+<li>Gabor modelinin kayıp yüzeyindeki yerel minimumların tamamı aynı kayıp değerine sahip olduğu için hangi çukura inilirse inilsin model veriyi kusursuz öğrenir.</li>
+</ol></div>
+
+<div class="q"><p>26. Stokastik Gradyan İnişi (SGD) uygulanırken mini-yığınların (minibatches) eğitim veri setinden "yerine koymadan örnekleme" (sampling without replacement) yoluyla çekilmesinin ve bir "Devir" (Epoch) kavramının oluşturulmasının nedeni nedir?</p>
+<ol>
+<li>Her eğitim örneğinin bir epoch boyunca modele eşit sayıda (tam olarak bir kez) katkıda bulunmasını garanti etmek ve bazı örneklerin şans eseri defalarca seçilip bazılarının hiç görülmemesini önlemektir.</li>
+<li>Eğitim veri setindeki örnek sayısını her iterasyonda kalıcı olarak azaltarak bir epoch sonunda veri setini tamamen boşaltmak ve eğitimi sonlandırmaktır.</li>
+<li>Yerine koymadan örnekleme yapıldığında mini-yığın gürültüsü tamamen ortadan kalkar ve algoritma tam yığın (full-batch) gradyan inişiyle birebir aynı adımları atar.</li>
+<li>Aynı mini-yığının ardışık iterasyonlarda tekrar tekrar kullanılmasını sağlayarak GPU belleğindeki veri transferini tamamen durdurmaktır.</li>
+<li>Yalnızca kayıp değeri en düşük olan kolay örnekleri seçip zor örnekleri eğitim dışı bırakarak kayıp fonksiyonunun hızlıca sıfıra inmesini sağlamaktır.</li>
+</ol></div>
+
+<div class="q"><p>27. Stokastik Gradyan İnişinde (SGD) tüm veri seti üzerindeki ortalama kaybın "Ampirik Risk" (beklenen değer: \(L = \frac{1}{n}\sum_{i=1}^n L_i = \mathbb{E}_{i}[L_i]\)) olarak ifade edilmesi, mini-yığın (minibatch) kullanımını matematiksel olarak nasıl temellendirir?</p>
+<ol>
+<li>Beklenen değer yalnızca tüm \(n\) örnek toplandığında hesaplanabildiği için, mini-yığın gradyanı gerçek gradyandan tamamen bağımsız ve yanlı (biased) bir yön gösterir.</li>
+<li>Mini-yığın kullanımı hesaplama karmaşıklığını \(\mathcal{O}(m)\)'den \(\mathcal{O}(n^2)\)'ye çıkarır ancak kayıp yüzeyini dışbükey hale getirdiği için tercih edilir.</li>
+<li>Toplam kayıp tüm örnekler üzerindeki beklenen değer olduğundan, rastgele seçilen \(m \ll n\) boyutundaki küçük bir mini-yığın üzerinden hesaplanan ortalama gradyan da gerçek tam-yığın gradyanının yansız (unbiased) bir istatistiksel tahmincisidir ve \(\mathcal{O}(n)\) yerine \(\mathcal{O}(m)\) maliyetle anlamlı güncellemeler sağlar.</li>
+<li>Ampirik risk minimizasyonu gereği mini-yığın boyutu \(m\) her zaman modeldeki toplam parametre sayısına eşit seçilmek zorundadır.</li>
+<li>Küçük bir mini-yığın üzerinden tahmin edilen gradyanın varyansı her zaman sıfır olduğu için öğrenme oranının ayarlanmasına gerek kalmaz.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="220" height="80" viewBox="0 0 220 80">
+<ellipse cx="115" cy="40" rx="90" ry="30" fill="none" stroke="#888" stroke-width="1"/>
+<ellipse cx="115" cy="40" rx="65" ry="20" fill="none" stroke="#555" stroke-width="1"/>
+<ellipse cx="115" cy="40" rx="35" ry="10" fill="none" stroke="#000" stroke-width="1"/>
+<circle cx="115" cy="40" r="2.5" fill="#000"/>
+<polyline points="35,22 45,57 55,23 65,55 75,25 85,53 95,28 105,47 115,40" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="15" y="43" font-size="7.5">\(w_2\)</text>
+<text x="110" y="78" font-size="7.5">\(w_1\)</text>
+</svg>
+</div>
+<p>28. Yukarıdaki eş-kayıp kontur diyagramında görüldüğü gibi, dikey eksende (\(w_2\)) çok dik bir eğime, yatay eksende (\(w_1\)) ise çok yatay/düz bir eğime sahip dar bir vadide standart SGD algoritmasının yaşadığı temel ikilem nedir?</p>
+<ol>
+<li>Standart SGD yatay eksende çok büyük adımlar atarak hedefi aşarken, dikey eksende gradyan sıfır olduğu için hiçbir hareket gerçekleştiremez.</li>
+<li>Dar vadilerde gradyan vektörü her zaman doğrudan merkezdeki minimum noktasına işaret eder ancak ağırlıklar sıfırlandığı için güncelleme durur.</li>
+<li>Standart SGD her iki ekseni birbirinden bağımsız iki ayrı öğrenme oranıyla ölçeklediği için vadinin dışına çıkarak tepe noktalarına tırmanır.</li>
+<li>Zikzaklı hareket yalnızca öğrenme oranı sıfır seçildiğinde ortaya çıkar; öğrenme oranı büyütüldüğünde zikzaklar tamamen kaybolur ve düz bir çizgi oluşur.</li>
+<li>Standart SGD tüm yönleri aynı skaler öğrenme oranıyla (\(\alpha\)) ölçekler; dik olan \(w_2\) yönünde ıraksamayı (taşmayı) önlemek için \(\alpha\) küçük ve muhafazakar seçilmek zorunda kalınır, bu da gradyanın küçük olduğu yatay \(w_1\) vadisi boyunca ilerlemenin aşırı yavaşlamasına yol açar.</li>
+</ol></div>
+
+<div class="q"><p>29. Momentumlu Gradyan İnişinde (\(\mathbf{v}^{k+1} = \beta \mathbf{v}^k - \alpha \nabla_{\boldsymbol{\theta}} L(\boldsymbol{\theta}^k)\), \(\boldsymbol{\theta}^{k+1} = \boldsymbol{\theta}^k + \mathbf{v}^{k+1}\)) kullanılan momentum/sürtünme hiperparametresi \(\beta \in [0, 1)\) (genellikle \(0.9\)) hız vektörü \(\mathbf{v}\) üzerinde nasıl bir etki yaratır?</p>
+<ol>
+<li>\(\beta = 0.9\) seçildiğinde geçmiş gradyanlar tamamen silinir ve yalnızca o anki mini-yığının gradyanı on kat küçültülerek ağırlıklara eklenir.</li>
+<li>Hız vektörü \(\mathbf{v}\) geçmiş gradyanların üstel ağırlıklı hareketli ortalamasını tutar; ardışık gradyanlar aynı yöne işaret ettiğinde hız birikerek adımları büyütür, işaret değiştiren dik yönlerde ise birbirini götürerek salınımları sönümler ve yerel çukurları aşacak atalet (ivme) kazandırır.</li>
+<li>Momentum katsayısı \(\beta\) yalnızca skaler bir sayı olup gradyan vektörünün yönünü değiştirmeden tüm ağırlıkları aynı sabit değere eşitler.</li>
+<li>\(\beta\) değeri bire (\(1.0\)) yaklaştıkça geçmiş gradyanların etkisi azalır ve algoritma standart (momentumsuz) stokastik gradyan inişine dönüşür.</li>
+<li>Hız vektörü \(\mathbf{v}\) her iterasyonda gradyanların karesini alarak öğrenme oranını böler ve aynı yöndeki adımların giderek küçülmesine neden olur.</li>
+</ol></div>
+
+<div class="q"><p>30. RMSProp ve Adam gibi adaptif optimizasyon algoritmalarında ikinci moment hesaplanırken gradyanların eleman bazında karesinin (\(\nabla_{\boldsymbol{\theta}} L \circ \nabla_{\boldsymbol{\theta}} L\)) alınmasının ve güncelleme paydasına \(\epsilon \approx 10^{-8}\) sabitinin eklenmesinin nedeni nedir?</p>
+<ol>
+<li>Eleman bazında kare alma işlemi negatif gradyanları silerek ağırlıkların yalnızca pozitif yönde büyümesini sağlamak için uygulanır; \(\epsilon\) ise öğrenme oranını ikiye katlar.</li>
+<li>Karesel çarpım tüm parametrelerin gradyanlarını tek bir skaler sayıda toplar; \(\epsilon\) sabiti ise eğitimin ilk adımında ağırlıkları sıfırlamak için kullanılır.</li>
+<li>Eleman bazında kare alma işlemi birinci türevi ikinci türeve (Hessian matrisine) dönüştürür; \(\epsilon\) ise matrisin determinantını pozitif tutar.</li>
+<li>Her bir parametrenin kendi eksenindeki gradyan büyüklüğünü (merkezlenmemiş varyansını) diğer parametrelerden bağımsız olarak takip edip o eksenin adım boyutunu ayrı ölçeklemek için eleman bazında kare alınır; \(\epsilon\) ise karesel ortalama sıfıra yaklaştığında sıfıra bölme (division by zero) hatasını ve sayısal patlamayı önler.</li>
+<li>Paydadaki \(\epsilon\) sabiti gradyanların çok büyük olduğu dik yamaçlarda adımları büyütmek için kullanılır ve genellikle \(10\) से büyük seçilir.</li>
+</ol></div>
+
+<div class="q"><p>31. Eğer her bir parametre yönündeki gradyanı geçmiş ortalamasını almadan doğrudan kendi anlık büyüklüğüne (\(\frac{\partial L / \partial \phi_i}{\sqrt{(\partial L / \partial \phi_i)^2} + \epsilon}\)) bölersek (Normalize Edilmiş Gradyanlar) nasıl bir davranış ortaya çıkar ve Adam algoritması bunu nasıl geliştirir?</p>
+<ol>
+<li>Anlık normalizasyon yapıldığında gradyan büyüklüğü tamamen korunur ve algoritma standart gradyan inişiyle birebir aynı adımları atar.</li>
+<li>Anlık normalizasyon yalnızca sıfır gradyanlı yönlerde hareket üretir, eğimin yüksek olduğu yönlerde ise ağırlık güncellemesini tamamen durdurur.</li>
+<li>Adam algoritması ikinci momenti (karesel gradyanları) denklemden tamamen çıkararak yalnızca birinci dereceden momentum kullanır.</li>
+<li>Anlık normalizasyon öğrenme oranını her adımda otomatik olarak azaltır ve minimum noktasına ulaşıldığında salınım yapmadan tam olarak durur.</li>
+<li>Anlık normalizasyonda gradyanın büyüklüğü sadeleştiği için eğim ne kadar dik veya düz olursa olsun her koordinat yönünde yalnızca işaret yönünde (\(\pm \alpha\)) sabit büyüklükte adım atılır ve minimuma yakınsanamaz; Adam ise hem gradyanın kendisine hem de karesine üstel hareketli ortalama (momentum) ve sapma düzeltmesi uygulayarak düzgün ve kararlı bir yakınsama sağlar.</li>
+</ol></div>
+
+<div class="q"><p>32. İç içe geçmiş (bileşke) bir fonksiyon olan \(f[x] = \beta_3 + \omega_3 \cos[\beta_2 + \omega_2 \exp[\beta_1 + \omega_1 \sin[\beta_0 + \omega_0 x]]]\) modelinde, ileri ve geri yayılım algoritması kullanmak yerine her bir parametrenin (\(\beta_k, \omega_k\)) türev denklemini analitik olarak ayrı ayrı açıp hesaplamanın temel kusuru nedir?</p>
+<ol>
+<li>Ayrı ayrı açılan analitik türev ifadeleri matematiksel olarak yanlıştır ve zincir kuralı iç içe geçmiş fonksiyonlarda doğrudan uygulanamaz.</li>
+<li>Erken katmanlardaki parametrelerin türev denklemleri açıldığında, daha üst katmanlara ait aynı alt ifadeler (örneğin \(\sin[\beta_0 + \omega_0 x]\), \(\exp[\cdot]\) ve türev çarpanları) her parametre için defalarca tekrar tekrar görünür; bu ortak ara değerleri saklamadan her seferinde baştan hesaplamak büyük bir işlem israfı (redundancy) yaratır.</li>
+<li>Analitik türev alındığında yalnızca \(\beta_3\) ve \(\omega_3\) parametrelerinin türevi bulunabilir, iç katmanlardaki \(\beta_0\) ve \(\omega_0\) parametrelerinin türevi her zaman sıfır çıkar.</li>
+<li>İleri ve geri yayılım algoritması analitik türevlerden farklı bir sayısal sonuç ürettiği için gradyan inişinde daha büyük adımlar atılmasını sağlar.</li>
+<li>Bileşke fonksiyonlarda türev almak için ileri yayılım yapılmasına gerek yoktur; ara değerler bilinmeden de geriye doğru tüm sayısal türevler tek adımda bulunabilir.</li>
+</ol></div>
+
+<div class="q"><p>33. Geri yayılım (Backpropagation) sezgisine göre; bir katmandaki \(\omega\) ağırlığı önceki katmandaki bir gizli birimin \(h\) aktivasyonu ile çarpılarak sonraki katmana iletilmektedir. Önceki katmandaki \(h\) aktivasyonunun büyüklüğü, \(\omega\) ağırlığının kayıp fonksiyonu üzerindeki türevini (\(\frac{\partial \ell}{\partial \omega}\)) nasıl etkiler?</p>
+<ol>
+<li>Ağırlık \(\omega\) doğrudan önceki katmanın aktivasyonu \(h\) ile çarpıldığı için, \(\omega\)'daki küçük bir değişimin ağ çıktısına ve kayba etkisi \(h\) ile doğru orantılıdır (örneğin \(h\) iki katına çıkarsa \(\omega\)'nın etkisi iki katına çıkar, \(h=0\) ise \(\omega\)'nın türevi sıfır olur); bu yüzden ağırlık türevlerini hesaplamak için ileri yayılımdaki aktivasyonları bilmek şarttır.</li>
+<li>Önceki katmandaki \(h\) aktivasyonunun büyüklüğü \(\omega\) ağırlığının türevini hiç etkilemez; türev yalnızca sonraki katmanın bias parametresine bağlıdır.</li>
+<li>Eğer önceki katmandaki aktivasyon \(h=0\) ise, \(\omega\) ağırlığının kayıp üzerindeki türevi sonsuza gider ve ağırlık en büyük güncellemeyi alır.</li>
+<li>Aktivasyon \(h\) büyüdükçe \(\omega\) ağırlığının kayıp üzerindeki etkisi ters orantılı olarak küçülür çünkü geri yayılımda aktivasyon değerine bölme işlemi yapılır.</li>
+<li>Bir ağırlığın türevini hesaplamak için yalnızca o ağırlığın mevcut değerini bilmek yeterlidir, ağdaki hiçbir aktivasyon değerinin saklanmasına gerek yoktur.</li>
+</ol></div>
+
+<div class="q"><p>34. Vektör-matris formundaki geri yayılımda, \(\mathbf{f}_k = \boldsymbol{\beta}_k + \boldsymbol{\Omega}_k \mathbf{h}_k\) katmanındaki ağırlık matrisine göre kısmi türev neden \(\frac{\partial \ell_i}{\partial \boldsymbol{\Omega}_k} = \frac{\partial \ell_i}{\partial \mathbf{f}_k} \mathbf{h}_k^T\) (dış çarpım / outer product) şeklinde, bias vektörüne göre türev ise \(\frac{\partial \ell_i}{\partial \boldsymbol{\beta}_k} = \frac{\partial \ell_i}{\partial \mathbf{f}_k}\) şeklinde elde edilir?</p>
+<ol>
+<li>Bias vektörü ileri yayılımda aktivasyonlarla çarpıldığı için türevi birim matrise eşittir; ağırlık matrisi ise toplama işlemine girdiği için dış çarpım alınır.</li>
+<li>Dış çarpım işlemi ağırlık matrisinin boyutunu tek bir skaler sayıya indirgemek için kullanılır; böylece tüm katman tek bir ortak gradyanla güncellenir.</li>
+<li>\(\mathbf{h}_k^T\) devriğinin alınmasının tek nedeni aktivasyon vektöründeki negatif değerleri pozitife çevirmektir; bias türevinde ise \(\mathbf{h}_k\) doğrudan sıfır kabul edilir.</li>
+<li>\(\boldsymbol{\Omega}_k\) matrisinin \((p, q)\) elemanı yalnızca \(q\)'uncu aktivasyon \(h_{k,q}\)'yu çarparak \(p\)'inci çıktı \(f_{k,p}\)'ye katkıda bulunur, dolayısıyla türevi \(\frac{\partial \ell_i}{\partial f_{k,p}} h_{k,q}\) çarpımıdır ve tüm elemanlar için bu yapı \(\frac{\partial \ell_i}{\partial \mathbf{f}_k} \mathbf{h}_k^T\) dış çarpım matrisini verir; \(\boldsymbol{\beta}_k\) ise doğrudan \(\mathbf{f}_k\)'ya eklendiği için çarpanı \(1\)'dir.</li>
+<li>Ağırlık matrisinin türevi hesaplanırken üst katmandan gelen \(\frac{\partial \ell_i}{\partial \mathbf{f}_k}\) vektörü kullanılmaz, yalnızca bir önceki katmanın ağırlık matrisiyle çarpım yapılır.</li>
+</ol></div>
+
+<div class="q"><p>35. Geri yayılım (Backpropagation) algoritmasının donanımsal paralel çalışma kapasitesi ve bellek (memory) gereksinimi açısından avantaj ve dezavantajları nelerdir?</p>
+<ol>
+<li>Ağın tüm katmanlarının ileri ve geri yayılım işlemleri aynı anda paralel olarak tek adımda hesaplanabilir ve ileri yayılımdan hiçbir veri saklanmaz.</li>
+<li>Geri yayılım hiç bellek tüketmeyen bir algoritmadır ancak bir mini-yığın içindeki örneklerin her birini zorunlu olarak tek tek ve sırayla işler.</li>
+<li>Sadece basit matris çarpımları ve ReLU eşiklemesi gerektirdiği için son derece verimlidir ve bir mini-yığın (batch) içindeki farklı örnekler paralel işlenebilir; ancak ileri yayılımdaki tüm ara aktivasyonları saklamak zorunda olduğu için çok bellek tüketir (memory hungry) ve katmanlar arasında doğası gereği ardışıktır (sequential).</li>
+<li>Geri yayılım algoritması yalnızca CPU üzerinde çalışabilir çünkü ReLU fonksiyonunun gösterge fonksiyonu (\(\mathbb{I}[\mathbf{f}_k > 0]\)) paralel matris işlemcilerinde hesaplanamaz.</li>
+<li>Bellek tüketimi ağın derinliğinden ve mini-yığın boyutundan tamamen bağımsız olup yalnızca çıktı katmanındaki sınıf sayısıyla belirlenir.</li>
+</ol></div>
+
+<div class="q">
+<table>
+<tr><th>İleri Yayılım İşlemi (Forward)</th><th>Geri Yayılım Yerel Türevi (Backward)</th></tr>
+<tr><td>Toplama: \(z = x + y\)</td><td>\(\frac{\partial z}{\partial x} = 1, \quad \frac{\partial z}{\partial y} = 1\) (Gradyanı iki kola aynen dağıtır)</td></tr>
+<tr><td>Çarpma: \(z = x \cdot y\)</td><td>\(\frac{\partial z}{\partial x} = y, \quad \frac{\partial z}{\partial y} = x\) (Gradyanı çapraz girdilerle çarpar)</td></tr>
+<tr><td>ReLU: \(z = \max(0, x)\)</td><td>\(\frac{\partial z}{\partial x} = \mathbb{I}[x > 0]\) (Yalnızca \(x>0\) ise gradyanı geçirir)</td></tr>
+</table>
+<p>36. Modern derin öğrenme kütüphanelerinde (örneğin PyTorch) kullanılan "Algoritmik Türev Alma" (Algorithmic / Automatic Differentiation) mekanizması, yukarıdaki hesaplama grafiği kurallarını kullanarak eğitimi nasıl gerçekleştirir?</p>
+<ol>
+<li>Ağın tamamının sembolik türev denklemini tek bir devasa metin satırı olarak türetir ve ileri yayılım yapmadan doğrudan bu sembolik denklemi çözer.</li>
+<li>İleri yayılım sırasında yapılan her temel matematiksel işlemi bir hesaplama grafiğine kaydeder ve her düğümün basit yerel türev kuralını kullanarak, geri yayılımda üstten gelen gradyanı (`grad_output`) zincir kuralıyla otomatik olarak girişlere (`grad_input`) doğru yayar.</li>
+<li>Türev kurallarını kullanmak yerine her ağırlığı sırayla \(\epsilon\) kadar artırıp kayıp fonksiyonunu yeniden hesaplayarak sonlu farklar (finite differences) yöntemiyle gradyan bulur.</li>
+<li>Toplama düğümlerinde gelen gradyanı sıfırlarken, çarpma düğümlerinde gelen gradyanı her iki kola da hiçbir değişiklik yapmadan birebir kopyalar.</li>
+<li>Algoritmik türev alma işlemi öğrenme oranını ve ağırlık başlatma yöntemini (He initialization) türev grafiğinin içinden otomatik olarak belirleyerek hiperparametreleri kaldırır.</li>
+</ol></div>
+
+<div class="q"><p>37. Bir görüntü veri setindeki tüm eğitim ve test görüntülerinin piksellerini, eğitime başlamadan önce aynı sabit rastgele permütasyonla (piksel konumlarını karıştırarak) yeniden dizersek; Tam Bağlı (Fully Connected) bir ağ ile Evrişimli Sinir Ağının (CNN) eğitimi bu durumdan nasıl etkilenir?</p>
+<ol>
+<li>Tam bağlı ağ tüm pikselleri karıştırılmış olsa bile tamamen çöker ve hiçbir şey öğrenemez; CNN ise ağırlık paylaşımı sayesinde pikseller karıştırılsa bile aynı başarıyı korur.</li>
+<li>Her iki ağ mimarisi de piksellerin uzamsal sırasına bağımlı olmadığı için hem tam bağlı ağ hem de CNN karıştırılmış görüntülerde orijinaliyle aynı test başarısını verir.</li>
+<li>Piksellerin yerinin karıştırılması görüntünün toplam parlaklığını değiştirmediği için CNN mimarisindeki yerel filtreler komşu pikselleri bulmaya devam eder.</li>
+<li>Tam bağlı ağlar yalnızca tek boyutlu ses sinyallerinde çalıştığı için ne orijinal ne de pikselleri karıştırılmış görüntüler üzerinde eğitilebilir.</li>
+<li>Tam bağlı ağda her girdi birimi her gizli birime bağımsız ağırlıklarla bağlandığından piksellerin uzamsal komşuluk sırasının hiçbir önemi yoktur ve aynı sonucu verir; ancak CNN yerel komşuluk (nearby pixels) istatistiğine dayandığı için pikseller karıştırıldığında yerel yapısı bozulur ve performansı düşer.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="220" height="80" viewBox="0 0 220 80">
+<rect x="20" y="10" width="60" height="60" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="24" y="22" font-size="6.5">\(\omega_{11} \omega_{12} \omega_{13} \omega_{14} \omega_{15}\)</text>
+<text x="24" y="34" font-size="6.5">\(\omega_{21} \omega_{22} \omega_{23} \omega_{24} \omega_{25}\)</text>
+<text x="24" y="46" font-size="6.5">\(\omega_{31} \omega_{32} \omega_{33} \omega_{34} \omega_{35}\)</text>
+<text x="24" y="58" font-size="6.5">\(\omega_{41} \omega_{42} \omega_{43} \omega_{44} \omega_{45}\)</text>
+<text x="24" y="68" font-size="6.5">\(\omega_{51} \omega_{52} \omega_{53} \omega_{54} \omega_{55}\)</text>
+<text x="22" y="79" font-size="7">(a) Tam Bağlı \(\boldsymbol{\Omega}\)</text>
+<rect x="125" y="10" width="65" height="60" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="130" y="22" font-size="6.5">\(\omega_{2} \ \ \omega_{3} \ \ \ 0 \ \ \ 0 \ \ \ 0\)</text>
+<text x="130" y="34" font-size="6.5">\(\omega_{1} \ \ \omega_{2} \ \ \omega_{3} \ \ 0 \ \ \ 0\)</text>
+<text x="130" y="46" font-size="6.5">\(0 \ \ \ \omega_{1} \ \ \omega_{2} \ \ \omega_{3} \ \ 0\)</text>
+<text x="130" y="58" font-size="6.5">\(0 \ \ \ \ 0 \ \ \ \omega_{1} \ \ \omega_{2} \ \ \omega_{3}\)</text>
+<text x="130" y="68" font-size="6.5">\(0 \ \ \ \ 0 \ \ \ \ 0 \ \ \ \omega_{1} \ \ \omega_{2}\)</text>
+<text x="132" y="79" font-size="7">(b) Evrişim \(\boldsymbol{\Omega}\)</text>
+</svg>
+</div>
+<p>38. Bir evrişim katmanı aslında Tam Bağlı (Fully Connected) bir katmanın özel bir durumu olarak yazılabilir. Yukarıdaki (a) ve (b) ağırlık matrislerinde görüldüğü üzere, boyut \(D=5\) ve filtre boyutu \(K=3\) (\(S=1\), sıfır dolgulu) olan 1D evrişim katmanının ağırlık matrisi \(\boldsymbol{\Omega}\) nasıl bir yapıya sahiptir?</p>
+<ol>
+<li>Tam bağlı katman \(D^2=25\) bağımsız ağırlık içerirken; evrişim katmanının ağırlık matrisinde yerel bölge dışındaki tüm bağlantılar sıfırdır (\(0\)) ve her satırda aynı \((\omega_1, \omega_2, \omega_3)\) ağırlıkları birer kaydırılarak tekrarlandığı için yalnızca \(3\) ağırlık (ve \(1\) ortak bias) öğrenilir.</li>
+<li>Evrişim ağırlık matrisinin tüm elemanları sıfırdan farklı olup her satırda tamamen bağımsız yeni filtre ağırlıkları tanımlanarak parametre sayısı artırılır.</li>
+<li>Tam bağlı ağırlık matrisi yalnızca köşegen üzerinde ağırlık barındırırken, evrişim ağırlık matrisi sadece köşegen dışındaki uzak pikselleri birbirine bağlar.</li>
+<li>Evrişim katmanı matris çarpımı olarak ifade edilemez çünkü sıfır dolgusu (zero padding) işlemi doğrusal olmayan bir üstel dönüşüm gerektirir.</li>
+<li>Adım boyutu \(S=2\) yapıldığında evrişim ağırlık matrisinin satır sayısı iki katına çıkar ve sıfır olan elemanların tamamı bire (\(1\)) eşitlenir.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="200" height="75" viewBox="0 0 200 75">
+<circle cx="20" cy="55" r="4.5" fill="#ccc" stroke="#000"/><circle cx="45" cy="55" r="4.5" fill="#ccc" stroke="#000"/><circle cx="70" cy="55" r="4.5" fill="#ccc" stroke="#000"/><circle cx="95" cy="55" r="4.5" fill="#ccc" stroke="#000"/><circle cx="120" cy="55" r="4.5" fill="#ccc" stroke="#000"/><circle cx="145" cy="55" r="4.5" fill="#ccc" stroke="#000"/><circle cx="170" cy="55" r="4.5" fill="#ccc" stroke="#000"/>
+<circle cx="70" cy="18" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="120" cy="18" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="20" y1="50" x2="67" y2="22" stroke="#000" stroke-width="1.2"/>
+<line x1="70" y1="50" x2="70" y2="23" stroke="#000" stroke-width="1.2"/>
+<line x1="120" y1="50" x2="73" y2="22" stroke="#000" stroke-width="1.2"/>
+<line x1="70" y1="50" x2="117" y2="22" stroke="#555" stroke-width="1.2" stroke-dasharray="2,2"/>
+<line x1="120" y1="50" x2="120" y2="23" stroke="#555" stroke-width="1.2" stroke-dasharray="2,2"/>
+<line x1="170" y1="50" x2="123" y2="22" stroke="#555" stroke-width="1.2" stroke-dasharray="2,2"/>
+<text x="17" y="68" font-size="6.5">1</text><text x="42" y="68" font-size="6.5">2</text><text x="67" y="68" font-size="6.5">3</text><text x="92" y="68" font-size="6.5">4</text><text x="117" y="68" font-size="6.5">5</text><text x="142" y="68" font-size="6.5">6</text><text x="167" y="68" font-size="6.5">7</text>
+</svg>
+</div>
+<p>39. Yukarıdaki 1D evrişim bağlantı diyagramında alt sıradaki 7 girdi düğümünden üst sıradaki 2 çıktı düğümüne olan bağlantılar gösterilmiştir. Bu evrişim katmanının hiperparametreleri (Filtre boyutu \(K\), Adım \(S\), Genişletme/Dilation \(d\) ve Dolgu türü) aşağıdakilerden hangisidir?</p>
+<ol>
+<li>Filtre boyutu \(K=5\), adım \(S=1\), genişletme \(d=1\) ve sıfır dolgulu (zero padding) evrişimdir.</li>
+<li>Filtre boyutu \(K=3\), adım \(S=1\), genişletme \(d=2\) ve sıfır dolgulu (zero padding) evrişimdir.</li>
+<li>Her bir çıktı düğümüne \(3\) bağlantı geldiği için filtre boyutu \(K=3\), bağlantılar birer girdi atlayarak (\(1, 3, 5\)) bağlandığı için genişletme \(d=2\), ikinci çıktı düğümü \(2\) birim sağdan (\(3, 5, 7\)) başladığı için adım \(S=2\) ve sınır dışına taşma olmadığı için geçerli (valid / dolgusuz) evrişimdir.</li>
+<li>Filtre boyutu \(K=2\), adım \(S=3\), genişletme \(d=1\) ve geçerli (valid) evrişimdir.</li>
+<li>Filtre boyutu \(K=3\), adım \(S=3\), genişletme \(d=3\) ve sıfır dolgulu (zero padding) evrişimdir.</li>
+</ol></div>
+
+<div class="q"><p>40. Evrişimli sinir ağlarında tek bir evrişim filtresi uygulamanın yarattığı bilgi kaybı sorunu nedir ve ağda "Kanallar" (Channels / Feature Maps) kullanılarak bu sorun nasıl çözülür?</p>
+<ol>
+<li>Tek bir evrişim filtresi pikselleri ağırlıklı olarak ortalar (birleştirir) ve ReLU negatif değerleri sıfıra kırptığı için girdi bilgisinin bir kısmını kaçınılmaz olarak kaybeder; bunu telafi etmek için paralel olarak çok sayıda farklı filtre uygulanıp çıktıları kanallar (özellik haritaları) halinde yığılarak zengin özellikler korunur.</li>
+<li>Tek bir evrişim filtresi görüntünün boyutunu sıfıra indirdiği için kullanılır; kanallar ise yalnızca görüntünün çözünürlüğünü (genişlik ve yüksekliğini) artırmak için eklenir.</li>
+<li>Kanalların kullanılmasının tek sebebi RGB görüntülerdeki üç renk kanalını birbirinden ayırıp ağın sonunda sadece tek bir piksellik çıktı elde etmektir.</li>
+<li>Paralel kullanılan tüm kanallar birebir aynı ağırlıklara ve aynı bias değerine sahip olduğu için birbirinin kopyası olan özellik haritaları üretirler.</li>
+<li>Girdi kanal sayısı \(C_i\) ve çıktı kanal sayısı \(C_o\) olduğunda, her bir çıktı kanalı yalnızca tek bir girdi kanalına bakabilir ve kanallar arası bilgi karıştırılamaz.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="220" height="90" viewBox="0 0 220 90">
+<line x1="25" y1="75" x2="195" y2="75" stroke="#000" stroke-width="1.2"/>
+<line x1="25" y1="75" x2="25" y2="10" stroke="#000" stroke-width="1.2"/>
+<path d="M 28 20 Q 50 72 190 74" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M 28 20 Q 60 50 190 48" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="4,2"/>
+<path d="M 28 20 Q 55 70 190 73" fill="none" stroke="#888" stroke-width="1"/>
+<path d="M 28 20 Q 65 65 190 66" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="1.5,1.5"/>
+<text x="125" y="42" font-size="6.5">Tam Bağlı Test (%40)</text>
+<text x="125" y="62" font-size="6.5">CNN Test (~%7)</text>
+<text x="115" y="86" font-size="7">Adımlar (Steps)</text>
+<text x="2" y="45" font-size="7">% Hata</text>
+</svg>
+</div>
+<p>41. Ders notlarındaki MNIST-1D deneyinde; 150.185 parametreli Tam Bağlı ağ ile 2.050 parametreli Evrişimli Ağ (CNN) karşılaştırıldığında her ikisi de eğitim hatasını sıfıra indirmekte, ancak yukarıdaki grafikte görüldüğü gibi CNN test setinde çok daha düşük hata vermektedir. Bu durum "Tümevarımsal Önyargı" (Inductive Bias) kavramıyla nasıl açıklanır?</p>
+<ol>
+<li>Tam bağlı ağın parametre sayısı daha fazla olduğu için eğitim verisini hiç öğrenememiş ve eksik öğrenme (underfitting) nedeniyle test setinde yüksek hata yapmıştır.</li>
+<li>CNN yerel bağlantılar ve ağırlık paylaşımı (kaydırma eşdeğişkenliği) sayesinde ağın her konumu benzer şekilde işlemesini zorunlu kılar; bu güçlü tümevarımsal önyargı, aranacak denklem ailesini küçülterek yalnızca problem için mantıklı (plausible) çözümlere odaklanmasını ve çok daha iyi genelleme yapmasını sağlar.</li>
+<li>CNN modeli eğitim sırasında test veri setini de gördüğü için test hatası düşüktür; tam bağlı ağ ise yalnızca tek bir örnek üzerinde eğitilmiştir.</li>
+<li>Parametre sayısı az olan her model, mimari yapısından bağımsız olarak görüntü ve sinyal işleme görevlerinde her zaman daha düşük test hatası üretir.</li>
+<li>Tam bağlı ağlar kaydırma dönüşümlerine karşı doğal olarak eşdeğişken (equivariant) olduğu için MNIST-1D verisindeki konum farklarını ayırt edememiştir.</li>
+</ol></div>
+
+<div class="q"><p>42. Boyutu \(N \times N\) olan bir görüntüye \(F \times F\) boyutunda bir evrişim filtresi \(S\) adımıyla (stride) ve dolgusuz olarak uygulandığında çıktı boyutu \(\frac{N - F}{S} + 1\) formülüyle hesaplanır. Eğer \(N=7, F=3\) ve adım \(S=3\) seçilirse (\(\frac{7-3}{3} + 1 = 2.\overline{3}\)) ne olur?</p>
+<ol>
+<li>Filtre görüntünün dışına taşarak eksik kalan pikselleri otomatik olarak görüntünün ortasındaki piksellerle doldurur ve \(3 \times 3\) boyutunda çıktı üretir.</li>
+<li>Kesirli sonuç çıktığında evrişim katmanı filtre boyutunu otomatik olarak \(F=1\)'e düşürerek görüntünün tamamını tek piksellik adımlarla tarar.</li>
+<li>Çıktı özellik haritası kesirli sayıda piksel (\(2.33 \times 2.33\)) içerecek şekilde oluşturulur ve bir sonraki katmanda bu kesirli pikseller karesel olarak büyütülür.</li>
+<li>Filtre son adımda görüntünün sınırına tam oturmaz ve geride işlenmemiş artık pikseller kalır (geçersiz/uyumsuz adım boyutu); pratikte kütüphaneler ya hata verir ya da taban fonksiyonu (\(\lfloor \cdot \rfloor\)) uygulayarak son pikselleri kırpıp \(2 \times 2\) çıktı üretir.</li>
+<li>Adım boyutu \(S=3\) olduğunda çıktı boyutu girdi boyutundan bağımsız olarak her zaman \(3 \times 3\) olarak sabitlenir.</li>
+</ol></div>
+
+<div class="q"><p>43. Eğitimli bir Evrişimli Sinir Ağının (CNN) katmanlarındaki filtrelerin yakaladığı görsel özellikler (Zeiler & Fergus görselleştirmeleri) ilk katmandan derin katmanlara doğru ilerledikçe nasıl bir hiyerarşi sergiler?</p>
+<ol>
+<li>İlk katmandaki filtreler doğrudan tam nesne sınıflarını (köpek yüzü, araba tekerleği) yakalarken, en derin katmanlardaki filtreler yalnızca basit yatay ve dikey kenarları algılar.</li>
+<li>Ağın tüm katmanlarındaki filtreler derinlikten bağımsız olarak yalnızca görüntünün ortalama renk parlaklığını ölçen kutu filtreleri (box filters) öğrenir.</li>
+<li>İlk katmandaki filtreler yatay/dikey kenarlar ve renk geçişleri gibi basit yerel özellikleri yakalar; orta katmanlar köşeler, daireler ve dokuları birleştirir; daha derin katmanlar ise genişleyen bakış alanı sayesinde nesne parçalarını ve karmaşık bütünsel kavramları yakalar.</li>
+<li>Evrişim filtrelerinin ağırlıkları eğitim boyunca sabit tutulduğu için tüm katmanlar yalnızca Sobel ve Gauss bulanıklaştırma filtrelerinden oluşur.</li>
+<li>Derin katmanlara gidildikçe nöronların bakış alanı (receptive field) tek bir piksele kadar daraldığı için son katmanlar sadece tekil piksel gürültülerini yakalar.</li>
+</ol></div>
+
+<div class="q">
+<table>
+<tr><th>Yukarı Örnekleme (Upsampling) Yöntemi</th><th>Çalışma Prensibi</th><th>Öğrenilebilir Parametre</th></tr>
+<tr><td>Kopyalama (Duplicate / Nearest)</td><td>Her değeri komşu hücrelere aynen kopyalar</td><td>Yok</td></tr>
+<tr><td>Maksimum Yukarı Örnekleme (Max-Upsampling)</td><td>Değeri, kodlayıcıdaki Max-Pooling'de seçildiği konuma geri yazar, diğerlerini sıfırlar</td><td>Yok</td></tr>
+<tr><td>Çift Doğrusal Ara Değerleme (Bilinear)</td><td>Mevcut değerler arasında doğrusal ağırlıklı geçiş hesaplar</td><td>Yok</td></tr>
+<tr><td>Evrişimli Devrik / Ters Evrişim (Transposed Conv)</td><td>Her bir girdiyi filtre ağırlıklarıyla çarparak daha geniş çıktıya dağıtıp toplar</td><td>Var (Filtre Ağırlıkları)</td></tr>
+</table>
+<p>44. Semantik segmentasyon gibi piksel bazlı tahmin yapan Kodlayıcı-Kod Çözücü (Encoder-Decoder) ağlarda çözünürlüğü tekrar artırmak için kullanılan yukarıdaki yöntemler karşılaştırıldığında aşağıdakilerden hangisi doğrudur?</p>
+<ol>
+<li>Kopyalama, Max-Upsampling ve Bilinear yöntemleri sabit matematiksel kurallarla boyutu büyütürken (Max-Upsampling kodlayıcıdaki havuzlama indislerini kullanır); Ters Evrişim (Transposed Convolution) adım boyutu \(S>1\) olan evrişimin bağlantı yönünü tersine çevirerek (1 girdiden \(K\) çıktıya katkıda bulunarak) öğrenilebilir filtrelerle yukarı örnekleme yapar.</li>
+<li>Max-Upsampling yöntemi kodlayıcı ağa ihtiyaç duymadan her zaman sol üst köşedeki pikseli bir (\(1\)) yapıp diğer tüm pikselleri rastgele gürültüyle doldurur.</li>
+<li>Ters Evrişim (Transposed Convolution) işlemi standart evrişim matrisinin matematiksel tersini (\(\boldsymbol{\Omega}^{-1}\)) alarak görüntüyü hiçbir bilgi kaybı olmadan orijinal piksellerine döndürür.</li>
+<li>Çift doğrusal ara değerleme (Bilinear interpolation) ağdaki en fazla öğrenilebilir ağırlık parametresine sahip olan katmandır ve geri yayılımla filtrelerini günceller.</li>
+<li>Yukarı örnekleme katmanları yalnızca görüntü sınıflandırma ağlarının en başında kullanılır; segmentasyon ağlarında ise çözünürlük her zaman küçültülerek tek piksele indirilir.</li>
+</ol></div>
+
+<div class="q"><p>45. Doğal Dil İşleme (NLP) modellerinde metni girdi birimlerine (token) ayırırken neden doğrudan "Kelime Bazlı" (Word-level) ayrıştırma yerine "Alt-Kelime Parçalama" (Sub-word Tokenization) yöntemi tercih edilir?</p>
+<ol>
+<li>Alt-kelime parçalama yöntemi sözlükteki toplam kelime sayısını sonsuza çıkararak her cümlenin tek bir token ile temsil edilmesini sağlar.</li>
+<li>Kelime bazlı ayrıştırmada noktalama işaretleri otomatik olarak anlaşılırken, alt-kelime yönteminde tüm noktalama işaretleri ve ekler metinden tamamen silinir.</li>
+<li>Alt-kelime parçalama yalnızca tek harfli karakterleri kullanarak cümlenin dizi uzunluğunu maksimuma çıkarır ve kelime köklerini tamamen yok sayar.</li>
+<li>Kelime bazlı modellerde aynı kökün farklı ek almış halleri (walk, walks, walked, walking) otomatik olarak aynı vektöre atanırken, alt-kelime yönteminde bunlar tamamen ilişkisiz kabul edilir.</li>
+<li>Kelime bazlı yaklaşımda özel isimler veya nadir kelimeler sözlük dışında kalır (bilinmeyen kelime sorunu), noktalama işaretlerini ele almak zordur ve aynı kelimenin farklı ek almış varyasyonları (walk, walked, walking) arasındaki ilişki kurulamaz; alt-kelime (sub-word) parçalama ise sık geçen kök ve ekleri birleştirerek bu sorunları çözer.</li>
+</ol></div>
+
+<div class="q"><p>46. Nokta Çarpım Öz-Dikkat (Dot-Product Self-Attention) mekanizmasında; değerler \(\mathbf{v}_m = \boldsymbol{\beta}_v + \boldsymbol{\Omega}_v \mathbf{x}_m\) girdinin doğrusal bir fonksiyonudur ve çıktılar ReLU gibi bir aktivasyon fonksiyonu kullanılmadan bu değerlerin ağırlıklı toplamı \(\mathbf{sa}_n = \sum_{m=1}^N a[\mathbf{x}_m, \mathbf{x}_n] \mathbf{v}_m\) olarak hesaplanır. Buna rağmen Öz-Dikkat katmanı neden bütünüyle doğrusal olmayan (nonlinear) bir işlemdir?</p>
+<ol>
+<li>Öz-dikkat katmanı aslında tamamen doğrusal bir işlemdir ve doğrusal olmama özelliği yalnızca ağın en sonundaki sınıflandırma katmanından gelir.</li>
+<li>Değer vektörleri \(\mathbf{v}_m\) hesaplanırken girdi vektörlerinin karesi alındığı için dikkat ağırlıkları sabit kalsa bile çıktı doğrusal olmayan bir polinoma dönüşür.</li>
+<li>Dikkat ağırlıkları \(a[\mathbf{x}_m, \mathbf{x}_n]\), girdilerden üretilen sorgu ve anahtarların iç çarpımının (\(\mathbf{q}_n^T \mathbf{k}_m\)) Softmax fonksiyonundan geçirilmesiyle hesaplanır; yani ağırlıkların kendisi girdiye bağlıdır ve girdinin bir fonksiyonu yine girdinin başka bir doğrusal fonksiyonuyla (\(\mathbf{v}_m\)) çarpıldığı için (hiper-doğrusal / çarpımsal etkileşim) işlem bütünüyle doğrusal değildir.</li>
+<li>Sorgu ve anahtar matrisleri \(\boldsymbol{\Omega}_q, \boldsymbol{\Omega}_k\) her zaman ReLU aktivasyonundan geçirildikten sonra birbirleriyle toplanarak doğrusal olmama özelliği sağlanır.</li>
+<li>Öz-dikkat katmanındaki doğrusal olmama özelliği yalnızca girdi cümlesindeki kelime sayısı \(N\) çift sayı olduğunda ortaya çıkar, tek sayılı dizilerde işlem doğrusaldır.</li>
+</ol></div>
+
+<div class="q">
+<div class="svg-container">
+<svg width="220" height="80" viewBox="0 0 220 80">
+<circle cx="35" cy="60" r="6" fill="#eee" stroke="#000"/><text x="32" y="63" font-size="7">\(\mathbf{v}_1\)</text>
+<circle cx="110" cy="60" r="6" fill="#eee" stroke="#000"/><text x="107" y="63" font-size="7">\(\mathbf{v}_2\)</text>
+<circle cx="185" cy="60" r="6" fill="#eee" stroke="#000"/><text x="182" y="63" font-size="7">\(\mathbf{v}_3\)</text>
+<circle cx="35" cy="18" r="6" fill="#ccc" stroke="#000"/><text x="30" y="20" font-size="6.5">\(\mathbf{sa}_1\)</text>
+<circle cx="110" cy="18" r="6" fill="#ccc" stroke="#000"/><text x="105" y="20" font-size="6.5">\(\mathbf{sa}_2\)</text>
+<circle cx="185" cy="18" r="6" fill="#ccc" stroke="#000"/><text x="180" y="20" font-size="6.5">\(\mathbf{sa}_3\)</text>
+<line x1="35" y1="54" x2="108" y2="24" stroke="#000" stroke-width="2.2"/>
+<line x1="110" y1="54" x2="110" y2="24" stroke="#555" stroke-width="1"/>
+<line x1="185" y1="54" x2="112" y2="24" stroke="#aaa" stroke-width="0.6" stroke-dasharray="2,2"/>
+<text x="50" y="45" font-size="6.5">\(0.8\)</text>
+<text x="113" y="45" font-size="6.5">\(0.15\)</text>
+<text x="152" y="45" font-size="6.5">\(0.05\)</text>
+</svg>
+</div>
+<p>47. Öz-dikkat mekanizmasının ders notlarında "Yönlendirme" (Attention as Routing) olarak tanımlanması ve yukarıdaki diyagramda \(\mathbf{sa}_2\) çıktısını oluştururken \(\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3\) değerlerinden gelen bağlantı kalınlıklarının (dikkat ağırlıklarının) standart bir sinir ağından farkı nedir?</p>
+<ol>
+<li>Standart bir ağda bağlantı ağırlıkları eğitim bittikten sonra tüm girdiler için sabit kalırken; öz-dikkat katmanında \(\mathbf{v}_m\) değerlerini \(\mathbf{sa}_n\) çıktılarına bağlayan dikkat ağırlıkları (\(\text{Softmax}[\mathbf{K}^T\mathbf{q}_n]\)) bizzat girdi kelimelerinin kendisi tarafından dinamik olarak belirlenir (örneğin zamirin ilgili isme güçlü bağlanması gibi) ve bilgiyi girdiye göre yönlendirir.</li>
+<li>Dikkat ağırlıkları (\(0.8, 0.15, 0.05\)) eğitim sırasında doğrudan geri yayılımla öğrenilen sabit parametrelerdir ve hangi cümle girerse girsin her zaman aynı kelimeleri birbirine bağlar.</li>
+<li>Her bir çıktı \(\mathbf{sa}_n\) yalnızca kendi konumundaki \(\mathbf{v}_n\) değerinden bilgi alabilir; farklı kelimeler arasındaki çapraz yönlendirme bağlantıları her zaman sıfırdır.</li>
+<li>Değer vektörleri \(\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3\) birbirinden tamamen farklı ağırlık matrisleriyle (\(\boldsymbol{\Omega}_{v1}, \boldsymbol{\Omega}_{v2}, \boldsymbol{\Omega}_{v3}\)) üretildiği için cümle uzadıkça parametre sayısı doğrusal olarak artar.</li>
+<li>Yönlendirme ağırlıklarının toplamı her zaman girdi cümlesindeki kelime sayısına (\(N\)) eşit olmak zorundadır ve negatif değerler alabilir.</li>
+</ol></div>
+
+<div class="q"><p>48. Saf Nokta Çarpım Öz-Dikkat (Dot-Product Self-Attention) işleminin girdi kelimelerinin sırasının değiştirilmesine (permütasyona) karşı davranışı nasıldır ve "The man ate the fish" ile "The fish ate the man" gibi cümleleri ayırt edebilmek için ne yapılır?</p>
+<ol>
+<li>Öz-dikkat işlemi kelime sırasına doğal olarak duyarlıdır ve kelimelerin yeri değiştiğinde tamamen farklı dikkat ağırlıkları ürettiği için ek bir işleme gerek duymaz.</li>
+<li>Öz-dikkat işlemi girdi sırasının karıştırılmasına (permütasyona) karşı eşdeğişkendir (equivariant); yani kelimelerin sırası değiştiğinde çıktılar da birebir aynı içerikle sadece yer değiştirmiş olur, bu yüzden kelime sırası bilgisini modele kazandırmak için girdilere sabit veya öğrenilebilir Konum Kodlamaları (Positional Encodings) eklenir (veya göreceli konum dikkat matrisine dahil edilir).</li>
+<li>Kelime sırasını korumak için öz-dikkat katmanındaki Softmax fonksiyonu kaldırılır ve yerine kelimeleri soldan sağa tek tek işleyen evrişim filtreleri konulur.</li>
+<li>Konum kodlaması yalnızca çıktı katmanındaki olasılıkları sıralamak için kullanılır ve girdi kelime gömmeleri (embeddings) üzerinde hiçbir değişiklik yapmaz.</li>
+<li>Kelimelerin sırası değiştirildiğinde öz-dikkat katmanındaki sorgu ve anahtar çarpımları sıfırlanır ve model tüm kelimeler için aynı ortalama vektörü üretir.</li>
+</ol></div>
+
+<div class="q"><p>49. Çok Başlı Öz-Dikkat (Multi-Head Self-Attention) katmanında girdi gömme boyutu \(D\) ve baş (head) sayısı \(H\) olduğunda; her bir dikkat başının iç boyutları ve üretilen \(H\) adet paralel çıktının birleştirilme süreci nasıl işler?</p>
+<ol>
+<li>Her bir dikkat başı girdi boyutu \(D\)'nin \(H\) katı (\(D \cdot H\)) büyüklüğünde sorgu ve anahtar üretir, ardından bu çıktılar eleman bazında birbiriyle çarpılarak boyut küçültülür.</li>
+<li>\(H\) adet dikkat başının tamamı aynı \(\boldsymbol{\Omega}_v, \boldsymbol{\Omega}_q, \boldsymbol{\Omega}_k\) ağırlık matrislerini paylaşır ve sadece farklı öğrenme oranlarıyla eğitilerek ortalamaları alınır.</li>
+<li>Çok başlı dikkat yapısında her baş cümlenin yalnızca tek bir kelimesini işler; dolayısıyla baş sayısı \(H\) her zaman cümledeki kelime sayısı \(N\)'ye eşit olmak zorundadır.</li>
+<li>Paralel başların ürettiği çıktılar birbirine eklenmeden önce her birine ayrı bir ReLU aktivasyonu uygulanır ve yalnızca en yüksek aktivasyonlu başın çıktısı seçilir.</li>
+<li>Verimliliği korumak için her bir dikkat başındaki değer, sorgu ve anahtar vektörlerinin boyutu genellikle \(D/H\) olarak bölünür; \(H\) adet bağımsız öz-dikkat başının ürettiği \((D/H) \times N\) boyutlu çıktılar dikey olarak uç uca birleştirilir (concatenation) ve son bir doğrusal ağırlık matrisi \(\boldsymbol{\Omega}_c\) ile çarpılarak tekrar \(D \times N\) boyutuna harmanlanır.</li>
+</ol></div>
+
+<div class="q"><p>50. Tam bir Transformer katmanı (Transformer Layer) içerisinde yer alan "Çok Başlı Öz-Dikkat" (Multi-Head Self-Attention) alt bloğu ile hemen ardından gelen "Çok Katmanlı Algılayıcı / İleri Beslemeli Ağ" (MLP / Feed-Forward Network) alt bloğunun görev paylaşımı nasıldır?</p>
+<ol>
+<li>Öz-dikkat bloğu her kelimeyi diğer kelimelerden bağımsız olarak işlerken; MLP bloğu cümledeki tüm kelimeleri tek bir uzun vektörde birleştirerek kelimeler arası bilgi alışverişini sağlar.</li>
+<li>Hem öz-dikkat bloğu hem de MLP bloğu kelimeler arasında çapraz iç çarpımlar yapar; aralarındaki tek fark MLP bloğunda atlama bağlantısı (residual connection) bulunmamasıdır.</li>
+<li>Öz-dikkat bloğu yalnızca ilk katmanda çalışır, sonraki tüm Transformer katmanlarında öz-dikkat kaldırılarak sadece tam bağlı MLP ağları kullanılır.</li>
+<li>Çok başlı öz-dikkat bloğu tüm kelime temsillerinin birbiriyle etkileşime girerek bağlamsal bilgi alışverişi yapmasını sağlar; ardından gelen MLP bloğu ise (her iki bloğun etrafında atlama bağlantıları ve LayerNorm ile birlikte) her bir kelime temsili üzerinde ayrı ayrı (konum bazında bağımsız ve paralel olarak) çalışarak temsillere doğrusal olmayan kapasite katar.</li>
+<li>MLP bloğu kelime dizisinin uzunluğunu (\(N\)) yarıya indirerek alt örnekleme yaparken, öz-dikkat bloğu kelime sayısını tekrar iki katına çıkarır.</li>
+</ol></div>
+
+</div>
+
+<div class="answer-key">
+    <h2 style="text-align: center;">CEVAP ANAHTARI</h2>
+    <table style="width:100%; font-size:7pt;">
+        <tr>
+            <td>1. D</td><td>11. A</td><td>21. C</td><td>31. E</td><td>41. B</td>
+        </tr>
+        <tr>
+            <td>2. B</td><td>12. E</td><td>22. A</td><td>32. B</td><td>42. D</td>
+        </tr>
+        <tr>
+            <td>3. E</td><td>13. B</td><td>23. D</td><td>33. A</td><td>43. C</td>
+        </tr>
+        <tr>
+            <td>4. A</td><td>14. C</td><td>24. E</td><td>34. D</td><td>44. A</td>
+        </tr>
+        <tr>
+            <td>5. C</td><td>15. D</td><td>25. B</td><td>35. C</td><td>45. E</td>
+        </tr>
+        <tr>
+            <td>6. B</td><td>16. E</td><td>26. A</td><td>36. B</td><td>46. C</td>
+        </tr>
+        <tr>
+            <td>7. D</td><td>17. A</td><td>27. C</td><td>37. E</td><td>47. A</td>
+        </tr>
+        <tr>
+            <td>8. A</td><td>18. C</td><td>28. E</td><td>38. A</td><td>48. B</td>
+        </tr>
+        <tr>
+            <td>9. E</td><td>19. D</td><td>29. B</td><td>39. C</td><td>49. E</td>
+        </tr>
+        <tr>
+            <td>10. C</td><td>20. B</td><td>30. D</td><td>40. A</td><td>50. D</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

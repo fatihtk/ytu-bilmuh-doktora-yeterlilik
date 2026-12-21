@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazılım Kalite ve Test Teknikleri Doktora Yeterlilik Sınavı V10</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 7pt; margin: 20px 40px; background-color: #fff; color: #000; }
+        .header { text-align: center; font-size: 10pt; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+        .columns { column-count: 2; column-gap: 30px; column-rule: 1px solid #ccc; }
+        .q { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+        .q p { margin: 0 0 4px 0; font-weight: bold; text-align: justify; }
+        ol { margin: 0; padding-left: 18px; list-style-type: upper-alpha; }
+        li { margin-bottom: 3px; text-align: justify; }
+        table { width: 100%; border-collapse: collapse; margin: 5px 0; }
+        th, td { border: 1px solid #000; padding: 3px; text-align: center; }
+        .answer-key { column-span: all; margin-top: 30px; border-top: 2px solid #000; padding-top: 10px; page-break-before: always; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        YAZILIM KALİTE VE TEST TEKNİKLERİ DOKTORA YETERLİLİK SINAVI (V10)<br>
+        (Kapsam: Yazılım Kalite Yönetimi, Doğrulama-Geçerleme ve İleri Test Teknikleri) - Soru Sayısı: 50
+    </div>
+
+    <div class="columns">
+
+        <div class="q">
+            <p>1. Kurumsal bir yazılım organizasyonunda bilgisayar destekli yazılım mühendisliği (CASE) araçlarının projelerde kullanılmasına ilişkin stratejik karar mekanizması ile bu araçların yazılım mühendisliği katmanlı mimarisindeki konumu aşağıdakilerin hangisinde doğru ilişkilendirilmiştir?</p>
+            <ol>
+                <li>CASE araçları yazılım mühendisliği katmanlı yapısının en alt temelini oluşturduğundan, süreç ve yöntem katmanları tanımlanmadan önce her projede zorunlu olarak satın alınır ve yalnızca Tedarikçi Sözleşme Yönetimi belgesinde tanımlanır.</li>
+                <li>Yazılım mühendisliği yalnızca donanım elektroniği ve fizik bilimlerinden yararlandığı için CASE araçları süreç katmanının altında yer alır ve bu araçların kullanımına yalnızca bakım aşamasında son kullanıcılar tarafından karar verilir.</li>
+                <li>Katmanlı mimaride kalite bakış açısı en üst katmanda, CASE araçları ise en alt katmanda yer alır; özel amaçlı yazılım geliştirme araçlarının gerekip gerekmeyeceği yalnızca Teknik İnceleme Özet Raporu içerisinde belirtilir.</li>
+                <li>CASE araçları mühendislik yöntemleri ile süreçler katmanının tam ortasında konumlanır ve bu araçların projede kullanılıp kullanılmayacağı yalnızca kodlama tamamlandıktan sonra hazırlanan Konfigürasyon Denetimi raporunda yer alır.</li>
+                <li>Bilgisayar bilimi, yönetim bilimi, ekonomi ve bilişim dallarından yararlanan yazılım mühendisliğinin temelinde kalite bakış açısı, üzerinde süreçler, yöntemler ve en üstte yazılım araçları (CASE tool) yer alır; özel amaçlı bu araçların desteğinin gerekip gerekmeyeceği ise Kalite Güvencesi Planı'nda belirtilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>2. Bir yazılım projesinin süreç mimarisi kurgulanırken; yazılımın hazırlanması için yürütülen "Esas Süreç Adımları" ile bu adımların sağlıklı işlemesini güvence altına alan "Destek Süreç Adımları" arasındaki işlevsel ayrım aşağıdakilerin hangisinde doğru yapılmıştır?</p>
+            <ol>
+                <li>Proje yönetimi, risk yönetimi, kalite yönetimi ve yazılım ölçümü doğrudan yazılımın hazırlanması için yürütülen esas süreç adımları iken; gereksinim analizi, tasarım ve kodlama yalnızca dış denetçilerin yürüttüğü destek süreç adımlarıdır.</li>
+                <li>Yazılım konfigürasyon yönetimi ve yeniden kullanılabilirlik yönetimi esas süreç adımlarının merkezinde yer alırken; test ve bakım faaliyetleri yazılım geliştirme yaşam döngüsünün dışında kalan isteğe bağlı destek adımlarıdır.</li>
+                <li>Gereksinim analizi, tasarım, kodlama, test ve bakım yazılımın hazırlanması için temel işlemler olan esas süreç adımlarıdır; proje yönetimi, kalite yönetimi, geçerleme, doğrulama, formal ve teknik gözden geçirme, yazılım konfigürasyon yönetimi, yeniden kullanılabilirlik yönetimi, yazılım ölçümü ve risk yönetimi ise destek süreç adımlarıdır.</li>
+                <li>Formal ve teknik gözden geçirme ile geçerleme ve doğrulama adımları kodlamanın yerine geçen esas süreç adımları iken; gereksinim analizi ve ayrıntılı tasarım yalnızca bakım aşamasında uygulanan destek süreç adımlarıdır.</li>
+                <li>Esas süreç adımları yalnızca şelale modelinde uygulanan yönetim faaliyetleridir; destek süreç adımları ise yalnızca çevik projelerde geliştiricilerin tek başına yürüttüğü derleme ve hata ayıklama işlemleridir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>3. Yazılım geliştirme süreci adımlarının hangi sırada ve düzende uygulanacağını tanımlayan süreç modelleri incelendiğinde; Helezon (Spiral) Modelin altı aşamalı yapısı ve dört evrimsel proje halkası ile diğer başlıca süreç modelleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Başlıca modeller Klasik doğrusal akış (Waterfall), Prototip, Artımlı (Incremental), Helezon (Spiral), Hızlı Uygulama Geliştirme (RAD) ve Birleştirilmiş Süreç (Unified Process) modelleridir; Spiral model ise Müşteri İletişim, Planlama, Risk Analizi, Mühendislik, Yapım ve Değişim ile Müşteri Değerlendirme aşamalarından ve merkezden dışa Kavram geliştirme, Yeni ürün geliştirme, Ürün zenginleştirme ve Ürün bakım projesi halkalarından oluşur.</li>
+                <li>Spiral modelde risk analizi ve müşteri değerlendirme aşamaları bulunmaz; model merkezden dışa doğru yalnızca Birim testi, Entegrasyon testi, Sistem testi ve Kabul muayenesi olmak üzere dört test halkasından oluşur.</li>
+                <li>Hızlı Uygulama Geliştirme (RAD) ve Birleştirilmiş Süreç (Unified Process) birer yazılım geliştirme süreç modeli olmayıp yalnızca veritabanı yük testi araçlarıdır; Spiral modelin Mühendislik aşamasında ise yalnızca kullanıcı eğitimi verilir.</li>
+                <li>Spiral modelin Yapım ve Değişim aşamasında yalnızca ilk fizibilite çalışmaları ve teknik risk analizleri yapılırken; gerçekleştirme (kodlama), test, kurulum ve belgeleme işlemleri yalnızca Planlama aşamasında yürütülür.</li>
+                <li>Klasik doğrusal akış (Waterfall) modelinde tüm aşamalar eşzamanlı sarmallar halinde yürütülürken; Spiral modelde bir aşama tamamen bitip onaylanmadan diğerine geçilmeyen tek seferlik doğrusal bir akış uygulanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>4. Geleneksel sistem geliştirme modellerine alternatif olarak ortaya çıkan Çevik (Agile) yaklaşımların kalite değerlendirme karakteristikleri ve eXtreme Programming (XP) metodolojisinin yapısal bileşenleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Çevik yaklaşımlarda statik kalite değerlendirme dinamik değerlendirmeden çok daha fazla uygulanır, kalite işlemleri sürecin en son adımında başlar ve uzun aralıklarla gerçekleştirilir.</li>
+                <li>XP metodolojisi karmaşık ön tasarım, bireysel kod mülkiyeti, uzun aralıklı büyük sürümler ve haftada 60 saatlik çalışma hızı pratiklerine dayanarak gereksinim değişimlerini proje sonuna kadar dondurur.</li>
+                <li>Çevik yaklaşımlarda doğruluk ve süreklilik yalnızca bağımsız dış denetim (audit) raporlarıyla sağlanır; kullanıcı hikayeleri, birim testler ve müşteri geri beslemesi çevik modellerde kullanılmaz.</li>
+                <li>Geleneksel modellere göre çevik modellerde dinamik kalite değerlendirme statik değerlendirmeden daha fazla uygulanır, kalite işlemleri sürecin daha erken adımlarında başlar ve daha az aralıklarla yapılır; XP ise Basitlik, İletişim, Geri Besleme ve Cesaret temel değerleri ile planlama oyunu, küçük/kısa aralıklı yayımlar, sistem metaforu, basit tasarım, test, refactoring, eşle programlama, ortak kod mülkiyeti, sürekli tümleştirme, 40 saat/hafta hız, ekip üyesi müşteri ve kodlama standartları özelliklerine sahiptir.</li>
+                <li>XP metodolojisinde müşterinin geliştirme ekibiyle iletişim kurması kapsam kaymasına yol açtığı için yasaklanmıştır ve çalışan kodun yeniden tasarlanması (refactoring) cesaret değerine aykırı kabul edilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>5. Küçük ve hızlı iterasyonlarla ilerleyen Test Güdümlü Yazılım Geliştirme (TDD) metodolojisinin "Red - Green - Refactor" döngüsü, geliştiricilere sağladığı mühendislik avantajları ve H. Erdoğmuş tarafından yapılan deneysel araştırmanın sonuçları birlikte değerlendirildiğinde aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>TDD döngüsünde önce üretim kodu yazılıp yeşil (Green) olduğu görülür, ardından kodu bozan bir test yazılıp kırmızıya (Red) çevrilir; deneysel araştırmaya göre bu yöntem programcı üretkenliğini düşürmekte ancak kaliteyi kesin olarak artırmaktadır.</li>
+                <li>TDD'de önce başarısız birim test yazılır (Red), testi geçecek minimum kod yazılıp geçtiği görülür (Green) ve işlevselliği bozmadan kod iyileştirilir (Refactor); bu süreç yüksek test kapsamı ve kendi kendini belgeleyen (living documentation) modüler kod sağlarken, H. Erdoğmuş'un araştırmasında TDD'nin üretkenliği artırdığı ancak daha iyi kalite sağlayamadığı ve başarısının kod/test sonuçlarını yedeklemeyi teşvik etmeyle alakalı olduğu görülmüştür.</li>
+                <li>Green (Yeşil) adımında gelecekteki tüm olası ihtiyaçları karşılayan en karmaşık kod yazılırken, Refactor adımında testlerin başarısı bozularak kodun dış davranışı tamamen değiştirilir.</li>
+                <li>H. Erdoğmuş'un 24 lisans öğrencisiyle yaptığı araştırmada sonra-test yaklaşımının programcıyı kod yedeklemeye teşvik ettiği ve önce-test (TDD) yaklaşımına göre çok daha yüksek üretkenlik sağladığı kanıtlanmıştır.</li>
+                <li>TDD yaklaşımı geliştiriciyi kodlamadan önce gereksinimleri düşünmekten alıkoyar, kodda değişiklik (refactoring) yapma korkusunu artırır ve yalnızca geleneksel şelale modelinde uygulanabilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:95%; font-size:6.5pt; margin: 0 auto;">
+                <tr><th>Alt Kalite Özellikleri (m<sub>j</sub>)</th><th>Doğruluk (m<sub>1</sub> = 80)</th><th>Hata Toleransı (m<sub>2</sub> = 90)</th><th>Çalışabilirlik (m<sub>3</sub> = 70)</th><th>Eğitim (m<sub>4</sub> = 85)</th><th>İletişim Yapılabilirlik (m<sub>5</sub> = 75)</th></tr>
+                <tr><th>Regresyon Katsayıları (c<sub>j</sub>)</th><td>c<sub>1</sub> = 0.55</td><td>c<sub>2</sub> = 0.45</td><td>k<sub>1</sub> = 0.40</td><td>k<sub>2</sub> = 0.30</td><td>k<sub>3</sub> = 0.30</td></tr>
+            </table>
+            <p>6. McCall Yazılım Kalite Modelinde kalite faktörleri (F<sub>i</sub>) doğrudan ölçülemeyip alt özelliklere (m<sub>j</sub>) bağlı doğrusal regresyon denklemi veya faktör analizi (diskriminant fonksiyonu) ile kestirilmektedir. Yukarıdaki tabloda verilen alt özellik ölçümlerine ve ağırlık katsayılarına göre, McCall modelindeki alt özellik-faktör bağlantıları dikkate alındığında bu yazılımın "Güvenirlik (Reliability)" ve "Kullanılabilirlik (Usability)" faktörlerinin kestirilen değerleri sırasıyla kaçtır?</p>
+            <ol>
+                <li>Güvenirlik faktörü doğruluk ve hata toleransına bağlı olduğundan (0.55 &times; 80) + (0.45 &times; 90) = 44 + 40.5 = 84.5 olarak; Kullanılabilirlik faktörü ise çalışabilirlik, eğitim ve iletişim yapılabilirliğe bağlı olduğundan (0.40 &times; 70) + (0.30 &times; 85) + (0.30 &times; 75) = 28 + 25.5 + 22.5 = 76.0 olarak kestirilir.</li>
+                <li>Güvenirlik faktörü (80 + 90) / 2 = 85.0 olarak; Kullanılabilirlik faktörü ise (70 + 85 + 75) / 3 = 76.6 olarak katsayılardan bağımsız aritmetik ortalama ile kestirilir.</li>
+                <li>Güvenirlik faktörü çalışabilirlik ve eğitime bağlı olduğundan (0.40 &times; 70) + (0.30 &times; 85) = 53.5 olarak; Kullanılabilirlik faktörü ise doğruluk ve hata toleransına bağlı olduğundan 84.5 olarak kestirilir.</li>
+                <li>Güvenirlik faktörü (0.45 &times; 80) + (0.55 &times; 90) = 85.5 olarak; Kullanılabilirlik faktörü ise (0.30 &times; 70) + (0.40 &times; 85) + (0.30 &times; 75) = 77.5 olarak kestirilir.</li>
+                <li>Güvenirlik faktörü (0.55 &times; 80) + (0.40 &times; 70) = 72.0 olarak; Kullanılabilirlik faktörü ise (0.45 &times; 90) + (0.30 &times; 85) + (0.30 &times; 75) = 88.5 olarak kestirilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>7. Yazılım kalite faktörlerinin tanımları ve McCall Kalite Modelindeki alt özellik bağlantıları incelendiğinde; "Sınama Yapılabilirlik (Testability)", "Esneklik (Flexibility)", "Yeniden Kullanılabilirlik (Reusability)" ve "Bağlanabilirlik (Interoperability)" kavramları hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Sınama yapılabilirlik yetkisiz kişilerin veriye girişini önleme olanağıdır ve yalnızca erişim kontrolü ile erişim denetimi alt özelliklerine bağlıdır.</li>
+                <li>Esneklik yazılımın farklı donanımlarda kullanılma olanağıdır; Yeniden kullanılabilirlik ise öğrenme, işletme ve çıktı yorumlamada kolaylık derecesidir.</li>
+                <li>Bağlanabilirlik algoritmanın gerektirdiği bellek miktarı ve işlem süresi gideridir; Sınama yapılabilirlik ise bir sistemin diğerine bağlanabilme olanağıdır.</li>
+                <li>Yeniden kullanılabilirlik hatanın yerini bulma ve düzeltme olanağıdır; Esneklik ise spesifikasyonlara uygunluk ve müşteri isteklerini karşılama derecesidir.</li>
+                <li>Sınama yapılabilirlik yazılımın doğruluğunu sınamada kolaylık (basitlik, conciseness, instrumentation, ifade edilebilirlik, modulariteye bağlı), Esneklik yazılımda değişiklik yapma kolaylığı, Yeniden kullanılabilirlik yazılımın tümünün/bir bölümünün başka uygulamada kullanılma olanağı (basitlik, genelleştirilebilirlik, modularite, yazılım sistemi ve makine bağımsızlığına bağlı), Bağlanabilirlik ise bir sistemin diğerine bağlanabilme olanağıdır (modularite, iletişim ve veri genelliğine bağlı).</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:95%; font-size:6.5pt; margin: 0 auto;">
+                <tr><th>SDLC Aşaması</th><th>Gereksinim Analizi (0.2)</th><th>Tasarım (0.5)</th><th>Birim Testi (2.0)</th><th>Kabul Testi (5.0)</th><th>Bakım Süreci (20.0)</th></tr>
+                <tr><th>X Stratejisi (Yakalanan Hata)</th><td>40 Hata</td><td>20 Hata</td><td>10 Hata</td><td>4 Hata</td><td>1 Hata</td></tr>
+                <tr><th>Y Stratejisi (Yakalanan Hata)</th><td>10 Hata</td><td>10 Hata</td><td>15 Hata</td><td>20 Hata</td><td>20 Hata</td></tr>
+            </table>
+            <p>8. Yazılım geliştirme sürecinde hata bulma olasılığı (P) süreç ilerledikçe azalırken hata düzeltme gideri (TL) zamanla orantılı olarak artmaktadır. Yukarıdaki tabloda, her ikisinde de toplam 75 hata bulunan X ve Y stratejilerinin aşamalara göre yakaladıkları hata sayıları ve aşama birim maliyet katsayıları verilmiştir. Buna göre X ve Y stratejilerinin toplam hata düzeltme maliyetleri ve İç/Dış hata maliyeti dağılımları hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>X stratejisinin toplam düzeltme maliyeti 100 birim, Y stratejisinin toplam düzeltme maliyeti 300 birimdir; kabul testinde düzeltilen hatalar dış hata maliyeti kapsamında değerlendirilir.</li>
+                <li>X stratejisinin toplam düzeltme maliyeti 78 birim (8 + 10 + 20 + 20 + 20) olup bunun 58 birimi iç hata, 20 birimi dış hata maliyetidir; Y stratejisinin toplam düzeltme maliyeti ise 537 birim (2 + 5 + 30 + 100 + 400) olup bunun 137 birimi iç hata, 400 birimi dış hata maliyetidir.</li>
+                <li>X stratejisinin toplam düzeltme maliyeti 58 birim, Y stratejisinin toplam düzeltme maliyeti 400 birimdir; birim testinde düzeltilen hatalar hata önleme maliyeti kapsamında değerlendirilir.</li>
+                <li>X stratejisinin toplam düzeltme maliyeti 90 birim, Y stratejisinin toplam düzeltme maliyeti 650 birimdir; bakım sürecinde ortaya çıkan 20 birimlik katsayı iç hata maliyetini temsil eder.</li>
+                <li>Her iki stratejide de toplam hata sayısı 75 olduğu için toplam düzeltme maliyetleri birbirine eşittir; çünkü hata bulma olasılığı (P) bakım aşamasında en yüksek seviyeye ulaşır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>9. Yazılım geliştirme sürecinde kaliteyi yükseltmek amacıyla; "Gereksinim analizi", "Modüllere ayırma", "Ayrıntılı tasarım" ve "Sınama" aşamalarında yapılması öğütlenen mühendislik çabaları ile "Yazılım Kalite Sağlama Aktiviteleri" hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Gereksinim analizinde yalnızca makine bağımsızlığına, modüllere ayırmada yalnızca kullanıcı eğitimine, ayrıntılı tasarımda yalnızca performans ölçümüne, sınamada ise yalnızca ön tasarımın değiştirilmesine çaba gösterilmesi öğütlenir.</li>
+                <li>Modüllere ayırma aşamasında modüllerin birbirine sıkı bağımlı olmasına, ayrıntılı tasarımda doğruluk faktörünün ihmal edilmesine, sınama aşamasında ise yalnızca kaynak kod satırlarının sayılmasına ağırlık verilmelidir.</li>
+                <li>Değişim yönetimi, konfigürasyon yönetimi, eğitim ve risk yönetimi faaliyetleri kalite sağlama aktivitesi sayılmaz; kalite yalnızca kabul muayenesinde yapılan testlerle sağlanır.</li>
+                <li>Kaliteyi yükseltmek için gereksinim analizinde sistemin kolayca kullanılıp öğrenilir olmasına ve istenmeyen hallerin planlı değiştirilmesine, modüllere ayırmada taşınabilirlik ve bağlanabilirliğe, ayrıntılı tasarımda doğruluk faktörüne, sınamada ise doğruluk ve performans vb. diğer faktörlerin ölçümüne çaba gösterilmesi öğütlenir; kalite sağlama aktiviteleri ise standartlar, geçerleme/doğrulama, gözden geçirme/denetim, test, hata/kusur analizi, değişim/konfigürasyon yönetimi, eğitim ve risk yönetimidir.</li>
+                <li>Sınama aşamasında doğruluk ve performans ölçümü yapılması süreci yavaşlattığı için önerilmez; istenmeyen hallerin planlı olarak değiştirilmesi çabası yalnızca teslim sonrası bakım aşamasına bırakılmalıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>10. Yazılım süreçlerinin ve ortaya çıkan ürünün tutarlı, güvenilir, ölçülebilir ve yüksek kalitede olmasını sağlayan "Yazılım Mühendisliği Standartları"nın sınıflandırıldığı üç temel ölçüt ile "Süreç Standartları" ve "Ürün/Kodlama Standartları" örnekleri aşağıdakilerin hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Standartlar yalnızca şirket cirosuna, sunucu kapasitesine ve programlama diline göre sınıflandırılır; ISO/IEC 25010 bir süreç standardı iken ISO/IEC 12207 bir ürün/kodlama standardıdır.</li>
+                <li>Yazılım geliştirme aşamasına göre sınıflamada yalnızca kodlama ve birim test adımları yer alır; proje yönetimi, gereksinim tanımı ve konfigürasyon yönetimi standart kapsamına girmez.</li>
+                <li>Standartlar yazılım geliştirme aşamasına (Proje Yönetimi, Gereksinim Tanımı, Tasarım, Kodlama, Güvenlik ve Geçerlilik, Konfigürasyon Yönetimi, Kalite Güvencesi), kaynağına ve değerlendirme ölçütünün tipine göre üç biçimde sınıflandırılır; ayrıca projenin nasıl yürütüleceğini belirleyen Süreç Standartları (ISO/IEC 12207, IEEE) ve çıktının yapısını belirleyen Ürün/Kodlama Standartları (ISO/IEC 25010 kalite modeli, şirket içi kod isimlendirme kuralları, güvenlik standartları) olarak iki temel kategoriye ayrılır.</li>
+                <li>Süreç standartları yalnızca kaynak kod içindeki değişken isimlendirme kurallarını belirlerken; ürün standartları yalnızca proje yöneticisinin toplantı takvimini belirler.</li>
+                <li>Standartlar yalnızca donanım üreticileri için geçerli olup çevik veya geleneksel yazılım geliştirme süreçlerinde standart kullanılması yaratıcılığı engellediği için reddedilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>11. Geliştirici ve kullanıcının birlikte belirlediği yönetim yapısı, sorumluluklar, etkinlikler, yetenekler ve kaynaklardan oluşan "Kalite Yönetim Sistemi"nin işleyişi ile kalitenin belirlenmesinde kullanılan üç değerlendirme yaklaşımı aşağıdakilerin hangisinde doğru analiz edilmiştir?</p>
+            <ol>
+                <li>Kalite yönetim sistemi yalnızca bağımsız dış denetçiler tarafından oluşturulur; kalitenin belirlenmesinde ise Halstead ve McCabe ölçüleri sübjektif takdir, uzman görüşleri ise doğrudan objektif ölçü olarak kullanılır.</li>
+                <li>ISO 9001, IEEE, DOD gibi standartlar Kalite Yönetim Sistemini (Kalite El Kitabı, Standartlar ve Kalite Kontrolları) şekillendirerek projelerin (Proje A, B, Y) standartlarını oluşturur; kalitenin belirlenmesinde ise (1) doğrudan objektif kalite ölçüleri (Halstead ve McCabe ölçüleri, performans ölçümü), (2) kaliteye koşut değişen dolaylı ölçüler (doğruluk ile korelasyon halindeki test uygulamaları) ve (3) uzmanların kişisel takdirine başvurma yolları kullanılır.</li>
+                <li>Doğruluk ile korelasyon halindeki test uygulamaları doğrudan objektif kalite ölçüsü iken; performans ölçümü ve döngüsel karmaşıklık ölçümü yalnızca dolaylı ve sübjektif ölçülerdir.</li>
+                <li>Her proje kendi bağımsız kalite yönetim sistemini sıfırdan kurarak proje sonunda uluslararası standartları yeniden yazar; kalite ölçümünde ise yalnızca satış gelirleri dikkate alınır.</li>
+                <li>Yazılım kalite yönetimi yalnızca dinamik testlerin koşturulmasından ibaret olup süreç modellerini, ölçüm yöntemlerini ve konfigürasyon yönetimini kapsam dışı bırakır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:95%; font-size:6.5pt; margin: 0 auto;">
+                <tr><th>Projedeki Toplam Hata</th><th>Tasarımda Yapılan Hata Oranı</th><th>Tasarım Gözden Geçirmesinde Bulunma Oranı</th><th>Sınama Öncesi Maliyet Çarpanı</th><th>Sınama Sırası Maliyet Çarpanı</th><th>Kullanım Aşaması Maliyet Çarpanı</th></tr>
+                <tr><td>200 Hata</td><td>%60 (120 Hata)</td><td>%75 (90 Hata &rarr; 1x Maliyet)</td><td>6 Kat</td><td>15 Kat</td><td>67 Kat</td></tr>
+            </table>
+            <p>12. Yazılım geliştirmedeki hataların %50-65'i tasarım aşamasında yapılmakta ve tasarım gözden geçirmeleri sırasında bu hataların %75'i bulunup düzeltilebilmektedir. Yukarıdaki tabloda verilen projede, tasarım gözden geçirmesinde bulunamayan %25'lik tasarım hatasının (30 hata) 10'una sınama öncesinde, 10'una sınama sırasında ve 10'una kullanım aşamasında rastlanmıştır. Bu 120 tasarım hatasının toplam düzeltme gideri kaç birimdir?</p>
+            <ol>
+                <li>Gözden geçirmede 90 birim, sınama öncesinde 30 birim, sınama sırasında 75 birim ve kullanım aşamasında 200 birim olmak üzere toplam 395 birim gider gerekir.</li>
+                <li>Gözden geçirmede 90 birim, sınama öncesinde 60 birim, sınama sırasında 100 birim ve kullanım aşamasında 500 birim olmak üzere toplam 750 birim gider gerekir.</li>
+                <li>Gözden geçirmede 120 birim, sınama öncesinde 50 birim, sınama sırasında 150 birim ve kullanım aşamasında 670 birim olmak üzere toplam 990 birim gider gerekir.</li>
+                <li>Gözden geçirmede 90 birim (90 &times; 1), sınama öncesinde 60 birim (10 &times; 6), sınama sırasında 150 birim (10 &times; 15) ve kullanım aşamasında 670 birim (10 &times; 67) olmak üzere toplam 970 birim gider gerekir.</li>
+                <li>Gözden geçirmede 90 birim, sınama öncesinde 150 birim, sınama sırasında 670 birim ve kullanım aşamasında 60 birim olmak üzere toplam 970 birim gider gerekir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>13. Yazılım geliştirme sürecinde uygulanan "Gözden Geçirme (Review)" toplantılarının amaçları, katılımcı rolleri, küçük projelerdeki uygulama riski ve "Gözden Geçirmenin Ne Olmadığı" ilkeleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Gözden geçirme bir proje özeti ve geliştirme ekibinin kişisel/politik performans değerlendirmesidir; toplantıda yalnızca proje yöneticisi ve müşteri bulunur.</li>
+                <li>Küçük projelerde yazılımı geliştiren kişinin kendi kodunu gözden geçirmesi, hataları üçüncü kişilere göre çok daha kolay ve duyarlı görmesini sağladığı için en güvenilir yöntemdir.</li>
+                <li>Gözden geçirme yalnızca bilgi verme toplantısı olup eğitim ortamı veya kalite sağlama aktivitesi değildir; ürün dokümanlarının kalite ve miktarı bu toplantılarda incelenmez.</li>
+                <li>Gözden geçirme toplantılarında yazılımın büyüklüğü ne olursa olsun en az 10 farklı kişinin bulunması zorunludur ve roller daha az sayıdaki kişiler arasında kesinlikle paylaşılamaz.</li>
+                <li>İşlevsel, mantıksal ve gerçekleştirme hatalarını bulup gidermeyi, gereksinim/standart uyumunu ve proje yönetimini kolaylaştırmayı amaçlayan teknik bir değerlendirme ve eğitim ortamıdır; ancak proje özeti, ekibin politik/kişisel değerlendirmesi veya sadece bilgi verme toplantısı değildir; toplantıda lider/görevli, kullanıcı temsilcisi, kalite güvence temsilcisi, kayıtçı ve üretici bulunur ve küçük projelerde işlemin doğrudan geliştiren tarafından yapılması (üçüncü kişinin hataları daha kolay/duyarlı görebileceği nedeniyle) sakıncalı bulunmaktadır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>14. Yazılım geliştirme sürecinin durak noktalarında (milestone) uygulanan gözden geçirme basamaklarından "Sistem Analizi", "Yazılım Geliştirme Planı", "Gereksinim Analizi", "Yazılım Tasarımı" ve "Yazılım Kodlama" aşamalarında yapılan denetimler ile gözden geçirme standartları örnekleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Sistem analizinde spesifikasyonların işlev/görev dağıtımı, ana işlev/arabirim/performans/tasarım kısıtları ve teknolojik yapılabilirlik; Geliştirme planında proje riski, kaynak yeterliği ve üretim/maliyet/zaman tahminleri; Gereksinim analizinde bilgi alanı tutarlığı, prototip üzerindeki kullanıcı görüş/onayı ve onaylama kriterleri; Tasarımda önce ön tasarım (mimari, modül bağımsızlığı) sonra ayrıntılı tasarım; Kodlamada ise kaynak programa dönüştürme doğruluğu, yazım hataları, standartlara uyum ve açıklama tutarlığı incelenir (SDR, SSR, PDR ve TRR başlıca gözden geçirme standartları örnekleridir).</li>
+                <li>Gereksinim analizinde yalnızca kaynak kodun yazım hataları incelenirken; oluşturulan prototip üzerindeki kullanıcı görüş ve onayı yalnızca Bakım ve Onarım basamağında alınır.</li>
+                <li>Yazılım tasarımı basamağında önce ayrıntılı tasarım, daha sonra ön tasarım gözden geçirilir ve modüllerin işlevsel bağımsızlığı yerine birbirine sıkı bağımlı olması hedeflenir.</li>
+                <li>Yazılım geliştirme planı basamağında proje riskleri ve kaynak yeterliği hiç ele alınmaz; yalnızca veritabanı tablolarının silinme hızları ve ağ kabloları denetlenir.</li>
+                <li>SDR, SSR, PDR ve TRR standartları yalnızca yazılım müşteriye teslim edildikten sonra canlı ortamda oluşan donanım arızalarını raporlamak için kullanılan dinamik test standartlarıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>15. Statik geçerleme yöntemi olan "Genel Yazılım İnceleme (Inspection) Süreci"nin üç ana aşaması, birinci aşamada cevap aranan beş temel hazırlık sorusu ve Fagan İnceleme Sürecinin bileşenleri aşağıdakilerin hangisinde doğru tanımlanmıştır?</p>
+            <ol>
+                <li>İnceleme süreci kodların çalıştırılmasıyla yürütülür; hazırlık aşamasında yalnızca sunucu fiyatları ve lisans süreleri sorulur; hatalar ise kayıt altına alınmadan silinir.</li>
+                <li>Düzeltme ve tamamlama aşamasında bulunan hatalar müşteri tarafından düzeltilir ve istenen sonuçlar elde edilemese bile yeniden inceleme yapılmasına izin verilmez.</li>
+                <li>Genel süreç; (1) Planlama ve Hazırlık (İncelemenin amaç/hedefleri nelerdir? İncelenecek parçalar hangileridir? Kim yapacak? Kişiler hangi özellikleri taşımalı? Hangi inceleme teknikleri ve takip eylemleri uygulanacak? sorularına yanıt arar), (2) İnceleme ve Toparlama (hataların tespit edilip kayıt altına alınması) ve (3) Düzeltme ve Tamamlama (sorumlularca düzeltilip takip edilmesi; istenen sonuç elde edilemezse yeniden inceleme için başa dönülmesi) aşamalarından oluşur; Fagan süreci ise Planlama, Gözden Geçirme, Kişisel Kod İnceleme, İnceleme Toplantısı, Düzeltme ve Tamamlama/Rapor adımlarını kapsar.</li>
+                <li>Fagan inceleme sürecinde kişisel kod inceleme ve inceleme toplantısı adımları yer almaz; tüm inceleme yalnızca proje yöneticisinin tek başına kodu okumasıyla tamamlanır.</li>
+                <li>Yazılım incelemelerine yalnızca çalışan prototip girdi oluşturabilir; gereksinim spesifikasyonu, formal spesifikasyon ve yüksek seviye tasarım belgeleri statik incelemeye tabi tutulamaz.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>16. Yazılım incelemesi (inspection) sırasında uygulanan "Kod Okuma" tekniğinin metodolojik yapısı ile İnceleme Ekibinin rolleri ve toplantı sonunda düzenlenen "Teknik İnceleme Özet Raporu"nun içeriği hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Kod okuma yalnızca yukarıdan-aşağıya doğru program parçalara bölünmeden yapılır; raporda ise yalnızca projenin bütçe sapması açıklanarak projenin iptaline karar verilir.</li>
+                <li>Kod okuma yalnızca aşağıdan-yukarıya doğru yapılır ve alt programların bütünüyle uyumu incelenmez; inceleme ekibinde ise yazar ve kayıtçı rollerine yer verilmez.</li>
+                <li>Teknik inceleme özet raporunda hangi hataların bulunduğu ve kimin gözden geçirdiği gizli tutulur; sonuç olarak tüm iş ürünleri hiçbir düzeltme yapılmaksızın kabul edilir.</li>
+                <li>Etkili bir kod okuma hem yukarıdan-aşağıya hem de aşağıdan-yukarıya incelemenin birleşimi olmalı, program en küçük parçalara (fonksiyon, prosedür, altprogram) ayrılarak önce kendi iç bütünlüğü/doğruluğu sonra programın bütünüyle uyumu incelenmelidir; İnceleme Sorumlusu, İnceleyiciler, Yazar, Kod Okuyucu ve Kayıtçıdan oluşan ekip Teknik İnceleme Özet Raporunda neyin/kimin gözden geçirdiğini ve bulunan hataları açıklayarak (a) değişiklik yapılmaksızın kabul, (b) belirtilen önemsiz hataların düzeltilmesi koşulu ile kabul veya (c) reddedilerek düzeltme sonunda yeniden incelenmesi kararlarından birini verir.</li>
+                <li>Kod okuma işlemi yalnızca kodu yazan geliştirici tarafından toplantı bittikten sonra yapılır; inceleme toplantısında ise bulunan hataların kodları o anda yeniden yazılarak derlenir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>17. Yazılım sınama (testing) işleminin yazılımın yeterliğini denetlediği dört temel boyut ile yazılım tasarımının en küçük birimi olan modül üzerinde paralel yürütülen "Birim (Ünite) Testi"nin sınadığı beş yapısal unsur ve birim test ortamı bileşenleri aşağıdakilerin hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Sınama yalnızca görsel ve finansal yeterliği denetler; birim testinde ise modüllerin iç yapısı gizlenerek yalnızca son kullanıcı arayüzü ve veritabanı şifrelemesi kara kutu yöntemiyle sınanır.</li>
+                <li>Sınama yazılımın (a) fonksiyonel, (b) performans, (c) dayanıklılık ve (d) yapısal bakımlardan yeterliğini denetler; saydam kutu testi olarak çok sayıdaki modül üzerinde paralel yürütülen Birim testinde ise modülün arabirimi, lokal veri yapısı, kontrol yapıları arasındaki ana yollar, hata arama yolları ve modül sınırları sınanır (bağımsız olmayan modüllerde veriyi iletip sonucu yazan Test Sürücü/Driver ve alt programı temsil eden kukla Koçan/Stub geliştirilir).</li>
+                <li>Birim testinde lokal veri yapıları ve modül sınırları sınanmaz; test programlarının geliştirilmesine ise yalnızca tüm kodlama ve sistem testleri tamamlandıktan sonra başlanır.</li>
+                <li>Birim test ortamında Koçan (Stub) test programı verisini alarak test edilecek modüle ileten üst ara program iken; Test Sürücü (Driver) test edilen modülün çağırdığı kukla alt programdır.</li>
+                <li>Sınama yalnızca derleyici sözdizimi hatalarını denetler; birim testi ise tüm modüller birleştirildikten sonra yalnızca tek bir ana modül üzerinde seri olarak yürütülür.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>18. Tek başına çalıştıkları birim testleriyle doğrulanmış modüllerin "yazılım arabirimi (software interface)" üzerinden birleştirildiği "Bütünleme (Entegrasyon) Testi"nin yapılmasını zorunlu kılan beş teknik sorun ile birleştirme yaklaşımları aşağıdakilerin hangisinde doğru analiz edilmiştir?</p>
+            <ol>
+                <li>Birim testinden geçen modüller birleştirildiğinde hiçbir teknik sorun çıkmaz; bütünleme testi yalnızca donanım sunucularının elektrik tüketimini ölçmek için yapılan formalite bir testtir.</li>
+                <li>Yukarıdan aşağıya birleştirmede en alt düzey birimlerden başlanarak test sürücüleri (driver) kullanılırken; aşağıdan yukarıya birleştirmede ana denetim biriminden başlanarak koçanlar (stub) kullanılır.</li>
+                <li>Big-Bang (bütün olarak sınama) yaklaşımında modüller birer birer kademeli olarak eklenir ve birimler arası eşzamanlılık veya veri kaybı bu yaklaşımda test edilemez.</li>
+                <li>Bütünleme testi yalnızca kullanıcı kabul muayenesi tamamlandıktan sonra müşteri ortamında yürütülür ve modüller arasındaki yazılım arabirimlerini kontrol etmez.</li>
+                <li>Birleştirme sırasında veri kaybı, dikkatsizlik nedeniyle birbirini ters etkileme, alt fonksiyonların birleştirilmesiyle beklenen ana fonksiyonun gerçekleşmemesi, her birinde göze alınabilen hata toleranslarının eklenerek büyümesi ve genel (global) veri yapılarının sorun yaratması nedeniyle uygulanır; bütün olarak (Big-Bang: tüm modüller aynı anda) veya artırmalı (Yukarıdan aşağı: ana denetim biriminden koçanlarla; Aşağıdan yukarı: alt düzey birimlerden sürücülerle) olarak gerçekleştirilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>19. Bilgisayar sisteminin donanım ve yazılım alt sistemlerinden oluşması nedeniyle yazılımın tüm sistem içerisinde denetlendiği "Sistem Testi"nin dört uygulanma biçimi ile "Performans Testi"nde gerçekleştirilen işlemler ve cevap aranan sorular hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Sistem testi yalnızca tekil bir fonksiyonun iç döngülerini sınar; performans testinde ise yalnızca kaynak kodun fiziksel satır sayısı ve yorum satırları ölçülür.</li>
+                <li>Dayanıklılık (stres) testi sistemin bilgi hırsızlığından korunmasını kanıtlarken; güvenlik testi gerçek zamanlı sistemlerde işlem süresinin uyarlığını ölçer.</li>
+                <li>Sistem testi düzeltme/kurtarma, güvenlik (dış müdahale/bilgi hırsızlığı koruma), dayanıklılık/stres (miktar, frekans, hacim bakımından anormal yüklenme) ve yetenek/performans (işlem süresi uyarlığı, her test basamağında uygulanır) biçimlerinde yürütülür; Performans testinde ise performans seviyelerinin belirlenmesi, belirli yük altında çalışma zamanı performansının ölçülmesi ve sistem ayarlamaları (tuning) yapılarak gereksinim karşılama, normal davranış, trafik artışlarının etkisi, hangi kullanıcı seviyesinde problem yaşandığı ve düşüşün hangi bileşenden kaynaklandığı sorularına cevap aranır.</li>
+                <li>Yetenek (performans) testi yalnızca kabul muayenesi bittikten sonra tek bir kez uygulanabilir; diğer test basamaklarında yeteneğin sınanması metodolojik olarak imkansızdır.</li>
+                <li>Performans testinde sistem ayarlamaları (tuning) yapılması yasaktır ve performans seviyelerindeki düşüşün hangi bileşenden kaynaklandığı bu test kapsamında araştırılmaz.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>20. Bütünleme testi sonunda bir paket halinde derlenen ve arabirim hataları düzeltilen yazılıma uygulanan "Onaylama Testi" ile "Yazılım Kabul ve Teslim Süreç Akışı" şemasındaki girdiler, ara süreçler ve çıktılar aşağıdakilerin hangisinde doğru yapılandırılmıştır?</p>
+            <ol>
+                <li>Yazılımın müşteri ve kullanıcı beklentilerini gerçekleştirme olanağını denetleyen bu akışta; "Bütünleşmiş yazılım, Gereksinimler ve Kullanıcı belgeleri" girdileriyle yürütülen "Onaylama testi" ara süreci ile "Kullanıcı belgeleri, Tasarım belgeleri, Kayıtlar ve Test belgeleri" girdileriyle yürütülen "Düzenin incelenmesi" ara süreci birleşerek "Kabul muayenesi"ne ve oradan nihai çıktı olan "Yazılımın teslimi"ne ulaşır.</li>
+                <li>Tasarım belgeleri, kayıtlar ve test belgeleri yalnızca Onaylama testi ara sürecine girdi oluştururken; Bütünleşmiş yazılım ve gereksinimler yalnızca Düzenin incelenmesi ara sürecine girer.</li>
+                <li>Kullanıcı belgeleri ne Onaylama testinde ne de Düzenin incelenmesi sürecinde kullanılır; Kabul muayenesi tamamlandıktan sonra ilk kez birim ve bütünleme testlerine başlanır.</li>
+                <li>Onaylama testi modüller henüz birleştirilmeden önce geliştiriciler tarafından yapılan ilk saydam kutu testidir ve çıktısı doğrudan düşük düzey tasarım belgesidir.</li>
+                <li>Kabul muayenesi adımı Onaylama testi ve Düzenin incelenmesi süreçlerinden çok daha önce (gereksinim analizi evresinde) gerçekleştirilir ve test belgeleri bu süreçte kullanılmaz.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>21. Yapısal denetim amacıyla modül düzeyinde uygulanan "Saydam Kutu (White-Box) Testi"nin garanti ettiği dört temel durum, "Temel Yollar Testi"nin beş uygulama adımı ve buna ek yürütülen "Döngü Testi"nin bulmayı amaçladığı üç spesifik döngü kusuru aşağıdakilerin hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Saydam kutu testi dış spesifikasyonları sınar; temel yollar testinde akış grafı çizilmez; döngü testinde ise yalnızca veritabanı CRUD bütünlüğü ve ağ gecikmeleri aranır.</li>
+                <li>Saydam kutu testi yalnızca kararların doğru (True) durumlarını dener; temel yollar testinde McCabe ölçüsü kullanılmaz; döngü testinde ise yalnızca ekran renk uyumsuzlukları aranır.</li>
+                <li>Saydam kutu testi; bağımsız yolların en az bir kez çalışacağını, mantıksal kararların doğru/yanlış durumlarının deneneceğini, döngülerin kendi içinde/çevresinde işlerliğini ve iç veri yapılarının geçerliliğini garanti eder; Temel yollar testi akış grafı çizmek, McCabe döngüsel karmaşıklığını saptamak, bağımsız yolların temel grubunu belirlemek, her yol için test programı düzenlemek ve uygulayıp beklenen sonuçla karşılaştırmak adımlarıyla yürütülürken; Döngü testi döngü içindeki başlama hatalarını, indeksleme ve artırma hatalarını ve döngüyü sınırlama hatalarını bulmayı amaçlar.</li>
+                <li>Döngü testi temel yollar analizinin yerine geçen bir kara kutu testidir ve döngü içerisindeki başlama veya sınırlama hatalarını bulması teknik olarak mümkün değildir.</li>
+                <li>Temel yollar testi ve döngü testi yalnızca kaynak kod derlenmeden önce Fagan inceleme ekibi tarafından kağıt üzerinde yürütülen statik geçerleme teknikleridir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>22. Yazılımın bütünlenmesi sırasında yazılım arabirimi üzerinde yapılan "Kara Kutu (Black-Box) Test Modeli"nin işleyişi, ortaya çıkardığı beş hata kategorisi ve başlıca kara kutu test yöntemleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Saydam kutu testinin tamamlayıcısı olan bu modelde "anormal davranışlara sebep olan girişler (G)" sisteme verilerek "mevcut hataları ortaya çıkaran çıkışlar (Ç)" elde edilir; hatalı/eksik işlevler, arabirim hataları, veri yapıları ve veritabanı erişim hataları, performans hataları ile başlama/bitirme hataları bulunur; başlıca yöntemleri ise eşdeğerli bölümleme, sınır değer analizi (hem girdi hem çıktı alanında uygulanır), neden-sonuç grafı çizimi ve veri onaylama testidir.</li>
+                <li>Kara kutu testi saydam kutu testinin tam alternatifi olduğundan aynı projede ikisi birlikte uygulanamaz; sınır değer analizi ise yalnızca girdi alanında uygulanabilir, çıktı alanında uygulanamaz.</li>
+                <li>Eşdeğerli bölümleme yönteminde girdi alanı veri sınıflarına bölünmez; sınır değer analizinde ise hataların merkezde toplandığı varsayımıyla yalnızca medyan ve ortalama değerler seçilir.</li>
+                <li>Kara kutu test modelinde yalnızca geçerli ve normal girdiler kullanılır; veri yapılarındaki ve veritabanı erişimindeki hatalar ile başlama/bitirme hataları bu modelle bulunamaz.</li>
+                <li>Neden-sonuç grafı çizimi ve veri onaylama testi yalnızca modül içindeki yerel değişkenlerin bellek adreslerini kontrol eden saydam kutu birim testi teknikleridir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>23. Sınama sonucu saptanan hata ve eksiklerin nedenlerinin bulunup düzeltildiği "Hata Giderme (Debugging)" süreci, yazılımdaki bug nedenlerinin birincil kaynağı ve altı "Hata Düzeyi"nin (Ölümcül, Kritik, Büyük, Orta, Küçük, Görünüm) test/teslimat kararlarına etkisi aşağıdakilerin hangisinde doğru açıklanmıştır?</p>
+            <ol>
+                <li>Hata giderme işlemi yalnızca test uzmanları tarafından yapılır, bug nedenleri tamamen bakım aşamasından kaynaklanır ve Küçük hata düzeltilmeden yazılım teslim edilemez.</li>
+                <li>Kritik hata testin devam etmesini tamamen engellerken; Ölümcül hatada testler kesintisiz devam eder ve ürün bu hata ile müşteriye hiçbir sorun doğurmadan teslim edilebilir.</li>
+                <li>Görünüm hataları sistemin çökmesine yol açan en tehlikeli hatalardır; Büyük ve Orta hatalar ise yalnızca kaynak koddaki yorum satırlarının eksikliğinden kaynaklanır.</li>
+                <li>Belirtiler ile nedenlerin karşılaştırılıp hataların geliştiricilerce düzeltildiği hata giderme sürecinde bug nedenleri büyük oranda gereksinim analizinden kaynaklanır; Ölümcül hatalar testin devamını engeller, Kritik hatada test devam eder ama düzeltilmeden yazılım teslim edilemez, Büyük hata giderilmeden teslimi zararlıdır, Orta hata ile teslim edildiğinde telafisi mümkün sorunlar çıkartabilir, Küçük hata ile önemli sonuç doğurmadan teslim edilebilir, Görünüm hataları ise renk, font ve büyüklük ile ilişkili hatalardır.</li>
+                <li>Orta ve Küçük hatalarda test süreci derhal durdurulur; Büyük hata ise yalnızca kullanıcı kılavuzundaki yazı tipi uyuşmazlığını ifade ettiği için teslimata engel oluşturmaz.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>24. Birim test (Unit Testing) süreçlerinin sağladığı altı temel fayda, Test Piramidinin üç katmanı (Unit, Integration, E2E) arasındaki yapısal denge ve birim testlerin sağlaması gereken "FIRST" prensipleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Test piramidinin en tabanında yavaş (dakika/saat), tüm altyapıya bağlı ve yüksek maliyetli E2E testler yüzlerce sayıda; en tepesinde ise milisaniyeler süren Unit testler az sayıda yer alır.</li>
+                <li>Unit test erken hata tespiti, kaliteli kod, güvenli ortam, hızlı geliştirme süreci, kod hakimiyeti ve dokümantasyon sağlar; piramidin tabanında çok hızlı (ms), tek fonksiyonlu, bağımlılıksız/mock kullanan, düşük maliyetli, yüzlerce Unit Test; ortasında orta hızlı (sn), tek/birkaç modüllü, gerçek servisli, orta maliyetli, onlarca Integration Test; tepesinde yavaş (dk/saat), tüm sistemi/altyapıyı kapsayan, yüksek maliyetli, az sayıda E2E Test bulunur; FIRST prensipleri ise Fast, Isolated, Repeatable, Self-Validating ve Timely olup ihlal edilirse test takımı fayda değil yük haline gelir.</li>
+                <li>FIRST prensiplerinden Isolated tüm birim testlerin birbirine ve gerçek veritabanına bağımlı çalışmasını, Repeatable ise her çalıştırmada farklı bir rastgele sonuç üretmesini ifade eder.</li>
+                <li>Self-Validating prensibi birim testlerin içinde assert kullanılmamasını ve sonucun geliştirici tarafından ekran çıktılarından manuel olarak yorumlanmasını şart koşar.</li>
+                <li>Integration (Entegrasyon) testleri hiçbir gerçek servis kullanmadan yalnızca tek bir fonksiyonu milisaniyeler içinde izole test ederken; Unit testler tüm sistemi uçtan uca saatlerce test eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>25. Birim test tasarımında kullanılan yaklaşımlar ve desenler (Golden Master, Parameterized Test, BDD, AAA, Mock/Stub, Builder) ile kaçınılması gereken altı Anti-Pattern (The Liar, The Giant, The Mockery, The Secret Catcher, The Generous Leftovers, The Slow Poke) aşağıdakilerin hangisinde doğru eşleştirilmiştir?</p>
+            <ol>
+                <li>Golden Master yeni projelerde kod silme tekniğidir; The Liar tek testin çok fazla şeyi test etmesi, The Giant ise testin hiçbir şeyi test etmeden geçmesidir.</li>
+                <li>Parameterized Test aynı test kodunu her veri seti için kopyalayıp yapıştırarak kod tekrarını artırır; The Secret Catcher ise testlerin gereksiz yere yavaş çalışmasıdır.</li>
+                <li>BDD (Behavior Driven Development) yalnızca makine dilinde test yazar; The Mockery hiç mock kullanmamayı, The Generous Leftovers ise aşırı mock kullanımını ifade eder.</li>
+                <li>AAA (Arrange-Act-Assert) ve Builder desenleri birim testlerde kaçınılması gereken en tehlikeli anti-pattern'lar iken; The Liar ve The Giant en faydalı tasarım desenleridir.</li>
+                <li>Golden Master spesifikasyonu olmayan legacy kodda mevcut çıktıyı baseline olarak yakalayıp güvenli refactoring sağlar, Parameterized Test tek test yapısı ve çoklu veri setiyle doğrusal kodla üstel kapsam sağlar, BDD doğal dil formatında iş gereksinimlerine odaklanır; Anti-pattern'lardan The Liar hiçbir şeyi test etmeden geçen testi, The Giant çok fazla şeyi test eden dev testi, The Mockery gerçek entegrasyonu bozan aşırı mock kullanımını, The Secret Catcher exception yakalayıp test etmemeyi, The Generous Leftovers temizlik yapılmayıp testlerin birbirini etkilemesini, The Slow Poke ise yavaş testleri ifade eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:95%; font-size:6.5pt; margin: 0 auto;">
+                <tr><th>Satır No</th><th>Kaynak Kod (<code>kredi_kontrol(gelir, puan, kefil_var)</code>)</th><th>Yapısal Açıklama</th></tr>
+                <tr><td>Satır 1</td><td><code>if gelir &lt; 20000:</code></td><td>Karar 1 (True / False: 2 Dal)</td></tr>
+                <tr><td>Satır 2</td><td><code>&nbsp;&nbsp;&nbsp;&nbsp;return "Gelir Yetersiz"</code></td><td>Yürütülebilir dönüş satırı</td></tr>
+                <tr><td>Satır 3</td><td><code>if puan &ge; 1500 and kefil_var:</code></td><td>Karar 2 (True / False: 2 Dal; Bileşik Koşul)</td></tr>
+                <tr><td>Satır 4</td><td><code>&nbsp;&nbsp;&nbsp;&nbsp;return "Kredi Onaylandı"</code></td><td>Yürütülebilir dönüş satırı</td></tr>
+                <tr><td>Satır 5</td><td><code>return "Ek İnceleme Gerekli"</code></td><td>Yürütülebilir dönüş satırı</td></tr>
+            </table>
+            <p>26. Yukarıdaki tabloda verilen 5 yürütülebilir satırlı ve 2 karar noktalı (toplam 4 dal içeren) fonksiyonda yalnızca <code>kredi_kontrol(35000, 1600, True)</code> şeklinde tek bir test senaryosu çalıştırılmıştır. Bu test koşumu sonucunda elde edilen "Line Coverage (Satır Kapsamı)" ve "Branch Coverage (Dal Kapsamı)" yüzdeleri kaçtır ve Mutasyon Testi (Mutation Testing) bu süreçte neyi denetler?</p>
+            <ol>
+                <li>Test sırasında yalnızca Satır 1, 3 ve 4 çalışıp Satır 2 ve 5 çalışmadığı için Line Coverage 3/5 = %60'tır; Karar 1'in False dalı (1 dal) ile Karar 2'nin True dalı (1 dal) çalışıp diğer 2 dal çalışmadığı için Branch Coverage 2/4 = %50'dir; Mutasyon Testi ise kodu kasıtlı olarak bozarak yazılan testlerin bu hataları yakalayıp yakalayamadığını test eder.</li>
+                <li>Test sırasında Satır 1, 2, 3 ve 4 çalıştığı için Line Coverage 4/5 = %80'dir; toplam 4 dalın 3'ü çalıştığı için Branch Coverage 3/4 = %75 olarak hesaplanır.</li>
+                <li>Tüm satırlar ve tüm karar dalları çalıştırıldığı için Line Coverage 5/5 = %100 ve Branch Coverage 4/4 = %100 olup kodun tamamen hatasız (bug-free) olduğu kanıtlanmıştır.</li>
+                <li>Test sırasında yalnızca Satır 1 ve 4 çalıştığı için Line Coverage 2/5 = %40'tır; yalnızca tek bir dal çalıştığı için Branch Coverage 1/4 = %25 olarak hesaplanır.</li>
+                <li>Line Coverage 4/5 = %80 ve Branch Coverage 2/4 = %50'dir; Mutasyon testi ise kodda hiçbir değişiklik yapmadan sadece çalışma hızını ölçen bir performans testidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>27. Uluslararası Yazılım Test Nitelikleri Kurulu (ISTQB) sertifikasyon mimarisinin üç ana sütunu (AGILE, CORE, SPECIALIST) ile "Yedi Test Prensibi" kapsamında aşağıdaki değerlendirmelerden hangisi doğrudur?</p>
+            <ol>
+                <li>CORE sütunu altında yalnızca AI Testing ve Game Testing yer alırken; yedi test prensibine göre bir yazılım ürününün tüm girdi kombinasyonlarını %100 test etmek mümkündür.</li>
+                <li>SPECIALIST sütunu altında yalnızca Certified Tester ve Test Manager yer alırken; "Hata kalmadı yanılgısı" yazılımda hiç hata bulunamamasının ürünün başarılı olduğunu kanıtladığını savunur.</li>
+                <li>CORE sütunu Foundation (Certified Tester), Advanced (Test Analyst, Technical Test Analyst, Test Manager) ve Expert (Test Management, Improving The Test Process) seviyelerinden; AGILE sütunu Agile Tester, Agile Technical Tester ve Agile Test Leadership At Scale modüllerinden; SPECIALIST sütunu ise Acceptance, AI, Automotive, Gambling, Game, Mobile, Model-Based, Performance, Security, Test Automation Engineer ve Usability Testing modüllerinden oluşur; 7 prensip ise testin hatalılığı gösterdiği, %100 test edilemeyeceği, erken test, hataların kümelenmesi, böcek ilacı paradoksu, içerik bağımlılığı ve hata kalmadı yanılgısıdır.</li>
+                <li>AGILE sütunu altında hiçbir Foundation seviyesi sertifika bulunmaz; "Böcek ilacı paradoksu" ise test senaryolarının proje boyunca asla güncellenmemesi gerektiğini ifade eder.</li>
+                <li>Expert Level sertifikaları yalnızca SPECIALIST sütunundaki kullanılabilirlik testlerinde bulunur; "Test içerik bağımlıdır" prensibi ise tüm yazılımların aynı şekilde test edilmesini şart koşar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>28. ISTQB terminolojisinde "Error (Yanlış) - Fault/Defect (Kusur/Bug) - Failure (Arıza)" nedensellik zinciri, "Defect ve Bug" arasındaki sektörel kullanım farkı ve yazılımların hatalı olmasına yol açan kök nedenler hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Sistemin çalışırken beklentiden sapmasına Error, insanın yaptığı dikkatsizliğe Defect, kaynak koddaki mantık bozukluğuna ise Failure adı verilir.</li>
+                <li>ISTQB terminolojisinde Defect ve Bug birbirinden tamamen zıt iki kavramdır; Defect yalnızca donanım yanmasını, Bug ise yalnızca kullanıcıların şifre unutmasını ifade eder.</li>
+                <li>Zaman baskısı, karmaşık mimari ve yeni teknolojiler yazılımların hatalı olmasına yol açmaz; hatalar yalnızca erken test yapılması ve kodlama standartlarına uyulması nedeniyle oluşur.</li>
+                <li>Test uzmanları koddaki kusurları bularak doğrudan kaynak kodu değiştirip hata ayıklama (debugging) yaparken; geliştiriciler yalnızca arızaları loglayıp test raporu yayınlar.</li>
+                <li>İnsanların aksiyonu sonucu oluşan yanlış karar Error (Mistake), bunun kodda/dokümanda oluşturduğu bozukluk Fault (Defect/Bug), bu kusurun çalıştırılmasıyla sistemde gözlemlenen sapma ise Failure (Arıza) olarak tanımlanır (sektörde Defect resmi loglanan sapmayı, Bug ise koddaki teknik pürüzleri ifade eder); hatalar zaman baskısı, insani yanılma payı, deneyimsizlik, ekip içi yanlış iletişim, kod/tasarım/mimari/problem karmaşıklığı, arayüz yanlış anlaşılmaları ve tecrübe edilmemiş yeni teknolojilerden kaynaklanır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>29. Hata yönetiminde kullanılan "Priority (Öncelik)" ve "Severity (Önem)" dörtlü matrisinin analizi ile ISTQB "Test Süreçleri" akışındaki beş aşamanın (Test Planı, Test Analiz, Test Tasarımı, Test Uyarlama, Test Uygulama) içerdiği alt faaliyetler hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Giriş (Login) butonunun çalışmaması Low Priority - Low Severity örneğiyken; bir rapordaki yazı tipi uyuşmazlığı High Priority - High Severity örneğidir.</li>
+                <li>Priority hatanın müşteriye etkisini, Severity ise sisteme etkisini/çözüm maliyetini gösterir (Login çalışmaması: High Priority-High Severity; Yanlış yazılmış şirket logosu: High Priority-Low Severity; Düzenli kullanılmayan yıllık rapordaki hesaplama hatası: Low Priority-High Severity; Rapordaki font uyuşmazlığı: Low Priority-Low Severity); Test süreçlerinde ise Test Planı (Master Test Plan, Rol/Sorumluluk, Risk/Kaynak/Efor), Test Analiz (Doküman İnceleme, Neyin Test Edileceğinin Tespiti), Test Tasarımı (Test Case Özellikleri, İsimleri, Limitler/Koşullar), Test Uyarlama (Test Prosedür, Test Case İçerik) ve Test Uygulama (Test Dizayn Çalıştırma, Test Ortamı) yer alır.</li>
+                <li>Şirket logosunun yanlış yazılması Low Priority - High Severity örneğiyken; düzenli kullanılmayan yıllık rapordaki hesaplama hatası High Priority - Low Severity örneğidir.</li>
+                <li>Test Planı aşamasında yalnızca test dizayn çalıştırma ve test ortamı kurulumu yapılırken; Master Test Plan ve rol/sorumluluklar yalnızca Test Uygulama aşamasında belirlenir.</li>
+                <li>Neyin test edileceğinin tespiti ve doküman inceleme yalnızca Test Uyarlama aşamasında yapılırken; test prosedürleri yalnızca Test Analiz aşamasında oluşturulur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>30. Kurumsal test yönetiminde "Test Basis", "Test Object", "Test Policy", "Test Strategy", "Test Objectives" ve "Test Approach" tanımları, bunların "FedEx Analojisi"ndeki karşılıkları ve "Bir Test Stratejisi Nasıl Yazılır?" şemasındaki 12 bileşen aşağıdakilerin hangisinde doğru verilmiştir?</p>
+            <ol>
+                <li>Test Basis test edilen nihai üründür; Test Object ise teste girdi olan gereksinim belgeleridir; FedEx analojisinde taşımacılık yapması Test Approach olarak tanımlanır.</li>
+                <li>Test Policy en az 200 sayfalık teknik test senaryosu adımlarından oluşurken; Test Strategy yalnızca 1 sayfalık genel şirket vizyonunu ifade eder.</li>
+                <li>FedEx analojisinde paketi 3 saatte göndermesi Test Policy, uçak ve araba ile taşıması ise Test Object kavramına karşılık gelir; giriş/çıkış koşulları stratejide yer almaz.</li>
+                <li>Test Basis teste girdi olan dokümanların tamamı (dayanak), Test Object test edilen ürün, Test Policy firmanın testten ne anladığını/standartları/organizasyon yapısını içeren 3-5 sayfalık doküman (Taşımacılık yapması), Test Strategy yapılması gereken test aktivite/tiplerini ve nasıl yapılacağını anlatan doküman (Uçak ve araba ile taşıması), Test Objectives testin hedefi (Paketi 3 saatte göndermesi), Test Approach ise test yaklaşımıdır (Uçakla göndermesi); Test Stratejisi ise Test levels, Scope, Entry and Exit Conditions, Environment, Team Responsibilities, Testing Tools, Technique, Defect Management, Release Control, Metrics and Reporting, Risk Mitigation ve Summary olmak üzere 12 bileşenden oluşur.</li>
+                <li>Bir test stratejisi dokümanında kusur yönetimi (Defect Management), sürüm kontrolü (Release Control) ve risk azaltma (Risk Mitigation) konularına yer verilmesi yasaktır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>31. Çevik Scrum çerçevesinde uygulanan "Risk Bazlı Test Yaklaşımı" mimarisi ile ISTQB ve ders notlarındaki "Ürün (Teknik) Riski", "Proje Riski" ve "İşletme Riski" sınıflandırması aşağıdakilerin hangisinde doğru analiz edilmiştir?</p>
+            <ol>
+                <li>Scrum'da Risk Identification ve Risk Analysis yalnızca Sprint Review gününde müşterilerce yapılırken; Test Design ve Test Execution yalnızca Sprint Planning gününde yapılır.</li>
+                <li>Noel tatili (Christmas shutdown) sırasında çalışma gerektiren bir proje takvimi veya test ortamının zamanında hazır olmaması doğrudan Ürün Riskine örnektir.</li>
+                <li>Beklenen güvenlik özelliklerinin sistem mimarisi tarafından desteklenmemesi veya performans sorununa yol açan bir kusur doğrudan Proje Riskine örnektir.</li>
+                <li>Scrum'da Sprint Planning &amp; Refinement (Plan) evresinde PO, Scrum Team, TeA ve Arch tarafından Risk Identification, Risk Analysis ve Test Planning; Other Sprint Days (Design &amp; Execution) evresinde Tester tarafından Test Design ve Test Execution; Sprint Review (Control) evresinde ise Tester tarafından yapılan Test Evaluation çıktısıyla Risk Control yürütülür; ayrıca fonksiyonalite, güvenlik, güvenilirlik, kullanılabilirlik, performans, bakım, yük-kapasite, veri kalitesi ve arayüz/entegrasyon Ürün (Teknik) Riski; kapsam (scope), zaman çizelgesi (timeline), kaynak (resource) ve dokümantasyon yeterliliği Proje Riski; ürünün piyasası ile ilgili belirsizlikler ise İşletme Riskidir.</li>
+                <li>Risk bazlı test yaklaşımında etki (impact) ve olasılık matrisi kullanılmaz; tüm test kapsamı öğeleri (test scope items) eşit öncelikte kabul edilerek rastgele sırada koşturulur.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>32. Dört temel test seviyesinin (Birim Testi, Entegrasyon Testi, Sistem Testi, Kullanıcı Kabul Testi) dayanak aldığı "Girdi" dokümanları ve sınadığı "Test Objesi" ile bu seviyelerin "Fonksiyonel" ve "Fonksiyonel Olmayan" test çeşitleriyle kesişimi hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Birim testinin girdisi kullanıcı test senaryoları, test objesi ise nihai üründür; Kullanıcı kabul testinin girdisi ise detaylı dizayn olup test objesi yalnızca veritabanı modülüdür.</li>
+                <li>Fonksiyonel testler yalnızca Birim ve Entegrasyon test seviyelerinde uygulanabilirken; Fonksiyonel olmayan testler yalnızca Sistem ve Kullanıcı Kabul test seviyelerinde uygulanabilir.</li>
+                <li>Entegrasyon testinin girdisi yalnızca kaynak kod satırları olup test objesi Alfa ve Beta testleridir; Sistem testinin test objesi ise yalnızca izole edilmiş tekil bir fonksiyondur.</li>
+                <li>Fonksiyonel test çeşitleri arasında taşınabilirlik, sürdürülebilirlik ve performans yer alırken; fonksiyonel olmayan test çeşitleri arasında doğruluk ve uygunluk yer alır.</li>
+                <li>Birim Testi (Girdi: Unit/Komponent gereksinimleri, Detaylı dizayn &rarr; Obje: Unit/Komponent, Yazılım modülü, DB modül); Entegrasyon Testi (Girdi: SW ve Sistem dizaynı, Workflow, Use Case, Risk analiz raporları &rarr; Obje: Alt sistem, Interfaces); Sistem Testi (Girdi: SW ve Sistem gereksinimleri, Sistem risk analiz raporları, Use Case &rarr; Obje: Sistem, Tam entegre edilmiş uygulamalar); Kullanıcı Kabul Testi (Girdi: Kullanıcı test senaryoları &rarr; Obje: Nihai ürün, Alfa + Beta testleri) şeklinde eşleşir ve dört seviyenin tamamında hem Fonksiyonel (Doğruluk, Uygunluk, Uyumluluk) hem de Fonksiyonel Olmayan (Güvenilirlik, Kullanılabilirlik, Taşınabilirlik, Sürdürülebilirlik, Performans: Load/Stress) testler uygulanabilir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:95%; font-size:6.5pt; margin: 0 auto;">
+                <tr><th>Kredi Dilimi</th><th>Talep Edilen Kredi Tutarı (TL)</th><th>Uygulanan Faiz Oranı</th></tr>
+                <tr><td>Geçersiz Bölge</td><td>0 TL ve altındaki tutarlar (Tutar &le; 0)</td><td>Hata: Geçersiz Kredi Talebi</td></tr>
+                <tr><td>1. Dilim</td><td>10.000 TL'ye kadar (1 &le; Tutar &le; 10.000)</td><td>%0 (Faizsiz Destek Kredisi)</td></tr>
+                <tr><td>2. Dilim</td><td>Sonraki 15.000 TL için (10.001 &le; Tutar &le; 25.000)</td><td>%1.5 İndirimli Faiz</td></tr>
+                <tr><td>3. Dilim</td><td>Sonraki 75.000 TL için (25.001 &le; Tutar &le; 100.000)</td><td>%2.5 Standart Faiz</td></tr>
+                <tr><td>4. Dilim</td><td>100.000 TL üzerindeki meblağlar (Tutar &gt; 100.000)</td><td>%3.5 Ticari Faiz</td></tr>
+            </table>
+            <p>33. Yukarıdaki tabloda kuralları verilen ve toplam 5 denklik payına (1 geçersiz + 4 geçerli) sahip olan kredi hesaplama sisteminde; Denklik Sınıfı (Equivalence Partitioning) ve Sınır Değer Analizi (Boundary Value Analysis) teknikleri uygulandığında aşağıdaki değerlendirmelerden hangisi doğrudur?</p>
+            <ol>
+                <li><code>{8.000, 15.000, 22.000}</code> veri grubu aynı denklik sınıfına düşmektedir; 2. ve 3. dilimler arasındaki sınır değer analizi için <code>15.000</code> ve <code>75.000</code> değerleri seçilmelidir.</li>
+                <li><code>{30.000, 65.000, 95.000}</code> veri grubunun tamamı 3. Dilim (25.001&ndash;100.000 TL) denklik sınıfına düşer; 3. ve 4. dilimler arasındaki sınır değer analizi için <code>100.000</code> ve <code>100.001</code> değerleri kullanılmalıdır ve yalnızca <code>{5.000, 40.000, 80.000, 150.000}</code> test verileri çalıştırıldığında 5 paydan 3'ü (1., 3. ve 4. dilimler) kapsandığı için Denklik Payı Kapsamı %60 (3/5) olur.</li>
+                <li>%100 denklik payı kapsamı elde etmek için yalnızca geçerli paylardan seçilen <code>{5.000, 20.000, 50.000, 120.000}</code> verileri yeterlidir; geçersiz bölge kapsama hesabına dahil edilmez.</li>
+                <li><code>{20.000, 50.000, 110.000}</code> veri grubu aynı denklik sınıfına düşmektedir; <code>{-500, 5.000, 30.000, 70.000, 90.000}</code> test seti ise %100 denklik payı kapsamı sağlar.</li>
+                <li>Sınır değer analizi yalnızca birim test seviyesinde uygulanabilir; bu tabloda 1. ve 2. dilimleri ayıran sınır değerleri <code>15.000</code> ve <code>15.001</code> sayılarıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>34. Kara kutu (Specification-Based) test tasarım tekniklerinden "İş Senaryosu (Use Case) Test Tekniği" ve "Karar Tablosu Test Tekniği"nin yapısal özellikleri ile çevrimiçi alışveriş sistemi (Online Shopping System) diyagramındaki bağlantılar hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>İş senaryosu testi yalnızca kaynak kodun içindeki yerel değişkenleri kontrol eder; çevrimiçi alışveriş sisteminde ise "Log in" senaryosu diğer tüm senaryoları <code>&lt;&lt;include&gt;&gt;</code> eder.</li>
+                <li>Karar tablosu tekniği yalnızca sayısal sınır değerlerin bir eksiği ve bir fazlasını hesaplar; İş senaryosu testinde ise istisnai ve hatalı (exception) akışlar kesinlikle test edilmez.</li>
+                <li>Karar tablosu tekniği "Durum" ve "Aksiyon" bileşenlerine dayanır; İş senaryosu (Use Case) tekniği ise sistemin bir veya daha fazla aktör (Customer, Authentication servisi, Identity Provider, Credit Payment Service) ile işbirliği içinde gerçekleştirebileceği davranışları önkoşullar ve artkoşullarla tanımlar, tanımlanmış tüm davranışları (Temel akış, Alternatif akış, İstisnai/Hatalı akış) denemek için tasarlanır ve Online Shopping System diyagramında "Make purchase" senaryosu hem "View items" hem de "Complete checkout" senaryolarını <code>&lt;&lt;include&gt;&gt;</code> ilişkisiyle kapsar.</li>
+                <li>Online Shopping System diyagramında hiçbir <code>&lt;&lt;include&gt;&gt;</code> ilişkisi bulunmaz ve Customer aktörü dışındaki servis aktörleri diyagramda yer almaz.</li>
+                <li>Hem İş senaryosu testi hem de Karar tablosu testi yalnızca kod çalıştırılmadan yürütülen statik gözden geçirme teknikleri olup dinamik testlerde kullanılamazlar.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>35. Yapısal (White-Box) test tasarım tekniklerinden "Komut Kapsamı (Statement Coverage - SC)" ile "Karar Kapsamı (Decision Coverage - DC)" arasındaki matematiksel ve mantıksal bağıntı aşağıdakilerin hangisinde doğru açıklanmıştır?</p>
+            <ol>
+                <li>Komut kapsamı çalıştırılan yürütülebilir komutların toplam çalıştırılabilir komut sayısına oranı iken, karar kapsamı karar noktalarındaki kontrol akışlarının (<code>if</code> için doğru ve yanlış çıktı, <code>case</code> için tüm olası çıktılar) takip edilmesidir; <code>else</code> kolu boş olan bir <code>if</code> yapısında koşulun doğru olduğu tek bir test %100 SC sağlarken False dalını çalıştırmadığı için %100 DC sağlamaz, bu nedenle %100 karar kapsamı %100 komut kapsamını garanti eder ancak tersi doğru değildir (SC &le; DC).</li>
+                <li>%100 komut kapsamına ulaşılması her durumda %100 karar kapsamına ulaşılmasını matematiksel olarak garanti eder; çünkü çalıştırılan her komut tüm yanlış (False) dalları da otomatik tetikler.</li>
+                <li>%50 karar kapsamına ulaşılması, akış grafının yapısından bağımsız olarak her zaman tam %50 komut kapsamına ulaşılmasını garanti eder.</li>
+                <li>Bir <code>case</code> (switch) yapısında yalnızca ilk seçeneğin çalıştırılması %100 karar kapsamı elde etmek için yeterli olup diğer olası çıktıların test edilmesine gerek yoktur.</li>
+                <li>Karar kapsamı oranı döngü içeren programlarda hiçbir zaman %100 değerine ulaşamaz ve her zaman komut kapsamı oranından daha küçük kalır (DC &lt; SC).</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>36. Tecrübeye Dayalı Test Teknikleri (Hata Tahmini, Checklist Bazlı, Atak, Keşif Testi) ile Statik Test Tasarım Teknikleri (Walkthrough, Informal Review, Technical Review, Management Review, Audit, Inspection) karşılaştırıldığında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Atak tekniği bağımsız denetim grubunun proje risk dokümanlarını incelediği yazılı bir statik teknik iken; Audit sözel olarak sistemde hata arayan dinamik bir tekniktir.</li>
+                <li>Keşif testi tüm senaryoların 6 ay önceden yazılıp kod çalıştırılmadan incelendiği statik bir teknik iken; Walkthrough önce testin koşulup sonra yazıldığı 1 gün süreli dinamik bir tekniktir.</li>
+                <li>Management Review teftiş ekibinin kodu yazan kişi ile inceleme yaptığı teknik iken; Inspection yalnızca gereksinim aktarımı yapılan ve hazırlık gerektirmeyen gayri resmi tekniktir.</li>
+                <li>Checklist bazlı testte deneyim hiç kullanılmaz ve kontrol listesi bulunmaz; Technical Review'da ise ekip dokümanı teknik açıdan incelemez ve geri bildirim vermez.</li>
+                <li>Tecrübeye dayalı tekniklerden Hata Tahmini tecrübeli kişiye, Checklist Bazlı deneyime göre hazırlanmış listeye, Atak sözel olarak ataklarla hata tespitine, Keşif Testi ise önce testin koşulup sonra yazılmasına (yazılıdır, süre 1 gün) dayanır; Statik tekniklerde ise Walkthrough gereksinim aktarımı (hazırlık yok), Informal Review deneyimli kişinin incelemesi, Technical Review ekibin teknik incelemesi, Management Review proje kapsam-risk dokümanlarının incelenmesi, Audit bağımsız denetim grubunun incelemesi, Inspection ise teftiş ekibinin incelemesidir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>37. Bir projede "Test Otomasyonu"na geçiş kararını belirleyen kriterler ve otomasyonun uygulanma biçimleri ile yapay zeka destekli yazılım geliştirme/test projesindeki 7 adımlı iş akışı ve doğrulama döngüleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Otomasyon kararı "Ne için yapılacak, Periyot, Olgunluk &amp; Bakım, Teknoloji" kriterlerine göre verilir ve "Unit/Component/Integration/System test toolları, Regresyon testini simüle etmek, Son kullanıcıyı simüle etmek" şeklinde uygulanır; yapay zeka projesinde ise (1) SRS hazırlanır, (2) uygulama yazılır, (3) prompt kullanmadan senaryolar çıkarılır, (4) prompt kullanarak ana (fonksiyonel), alternatif (fonksiyonel olmayan), risk analizi ve riske göre alternatif senaryolar çıkarılır, (5) %100 gereksinim kapsamı ve (6) %100 risk indirgeme kontrol edilerek eksiklik varsa prompt düzenlenip 4. madde tekrar koşulur ve (7) olası hata listesi oluşturulur.</li>
+                <li>Test otomasyonu yalnızca bir kez çalıştırılacak küçük ve olgunlaşmamış projelerde kullanılır; yapay zeka projesinde ise prompt kullanmadan test senaryosu çıkarılması yasaktır.</li>
+                <li>Yapay zeka destekli projede gereksinim kapsamının %50 ve risk indirgeme oranının %30 olması yeterli kabul edilir; eksiklik olsa bile prompt düzenlenip tekrar koşulmasına izin verilmez.</li>
+                <li>Otomasyonda uygulamanın bakım maliyeti veya çalışma periyodu dikkate alınmaz; yapay zeka projesinde ise yalnızca fonksiyonel test senaryoları çıkarılıp risk analizi kapsam dışı bırakılır.</li>
+                <li>Yapay zeka projesinde SRS dokümanı hazırlanmadan önce olası hata listesi oluşturulur ve tüm test senaryoları yalnızca uygulama canlıya alındıktan sonra çıkarılır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>38. Yazılım testi alanında "Doğru Bilinen Yanlışlar (Mitler)", "Yazılım Testinin Amacı", "Dikkat Edilecek Hususlar" ve bir "Test Uzmanının Görevleri" birlikte değerlendirildiğinde aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>"Yazılım test edildi ise hatasızdır", "Baştan sona komple test mümkündür" ve "Kaçan hata test uzmanı yüzündendir" ifadeleri yazılım mühendisliğinin kanıtlanmış temel ilkeleridir.</li>
+                <li>Test uzmanının ürün kalitesinden tek başına sorumlu olduğu ve tek görevinin hata bulmak olduğu doğrudur; risk analizi yapmak veya test raporu yayınlamak test uzmanının görevi değildir.</li>
+                <li>Test faaliyeti yalnızca tamamen geliştirilmiş yazılım için en sonda yapılan pahalı bir işlemdir ve test otomasyonunun tek amacı test zamanını kısaltmaktır.</li>
+                <li>Testin amacı kod geliştirme masrafını azaltmak, çalışmadan önce kaliteyi ölçmek, hataların tekrarını önlemek, zaman/maliyet tasarrufu ve saygınlıktır (çalıştırılarak ve en kritik yerler başlangıçtan itibaren test edilmelidir); "pahalı/zaman alıcı olduğu, sadece bitmiş yazılım için yapıldığı, test edildi ise hatasız olduğu, komple testin mümkün olduğu, kaçan hatanın test uzmanı yüzünden olduğu, kaliteden tek başına sorumlu olduğu, otomasyonun sadece zamanı kısaltmak için olduğu, herkesin test edebileceği ve tek görevinin hata bulmak olduğu" doğru bilinen yanlışlardır; test uzmanı ürünü/ihtiyacı anlamalı, risk analizi yapıp senaryoları sınıflandırmalı, hataları raporlamalı, çözülen hataları onaylamalı, yüksek riskleri tekrar test etmeli ve rapor yayınlamalıdır.</li>
+                <li>Çözülen hataların tekrar test edilip onay alınması ve yüksek riskli alanların yeniden test edilmesi zaman kaybı olduğundan test uzmanı tarafından yapılmamalıdır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>39. Uygulama geliştirme aşamasında yapılan beş temel hata türü (Sözdizimi, Çalışma zamanı, Mantıksal, Mimari ve tasarım, Belgelendirme) ile "Arıza Tespit Yaklaşımları" ve "Performans/Kalite İçin Bazı Kavramlar" aşağıdakilerin hangisinde doğru analiz edilmiştir?</p>
+            <ol>
+                <li>Mantıksal hatalar yalnızca derleme öncesindeki harf yanlışlarını ifade ederken; Sözdizimi hataları uygulamanın farklı sırada çalışıp yanlış matematiksel sonuç üretmesini ifade eder.</li>
+                <li>Kusur Ağacı Analizi ve İnsan Hata Toleransı yalnızca kullanıcı arayüzü renk uyumunu ölçmek için kullanılır; Hata/kusur yoğunluğu ise yazılımda hiç hata olmadığını kanıtlar.</li>
+                <li>Sözdizimi (Syntax) yazım yanlışlarını, Çalışma zamanı (Runtime) uygulama açılırkenki hataları, Mantıksal hata sonucu yanlış vermeyi, Mimari ve tasarım hatası farklı sonuç vermeyi ve farklı sırada çalışmayı, Belgelendirme hatası ise dokümantasyon yanlışlarını ifade eder; Arıza tespit yaklaşımları Arıza Durumu ve Etki Analizi (AMEA), Arıza Durumu Etki ve Kritiklik Analizi, İnsan Hata Toleransı ve Kusur Ağacı Analizi olup; Hata/Kusur Yoğunluğu, Hata/Kusur Tespit Yüzdesi, Arıza Oranı ve Arızalar Arası Geçen Süre temel performans ve kalite kavramlarıdır.</li>
+                <li>Çalışma zamanı (Runtime) hataları yalnızca basılı kullanıcı kılavuzundaki eksik sayfalardan kaynaklanır; Mimari ve tasarım hataları ise kodun çalışmasını hiçbir şekilde etkilemez.</li>
+                <li>Güncellik problemi gibi gerekli işleri engelleyen kusurlar veya sistemin beklenenden sapması (arıza/anomali) yazılım kalitesi ölçümlerinde dikkate alınmaz.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <table style="width:95%; font-size:6.5pt; margin: 0 auto;">
+                <tr><th>Risk Kodu</th><th>Sistem Açısından Etki Derecesi</th><th>Müşteri Açısından Öncelik Derecesi</th><th>Gerçekleşme Olasılığı Derecesi</th></tr>
+                <tr><td>RISK-01</td><td>Veri Kaybı (1)</td><td>Zorunlu (2)</td><td>Muhtemel (1)</td></tr>
+                <tr><td>RISK-02</td><td>İşlevsellik Kaybı (2)</td><td>Önemli (3)</td><td>Mümkün (2)</td></tr>
+                <tr><td>RISK-03</td><td>Kısmi İşlevsellik Kaybı (4)</td><td>İsteğe Bağlı (5)</td><td>İhtimal Dahilinde Olmayan (3)</td></tr>
+            </table>
+            <p>40. Risklerin ölçeklendirilmesi tablosuna göre RPN (Risk Öncelik Numarası) puanı üç boyutun (Sistem Açısından 1-5, Müşteri Açısından 1-5, Gerçekleşme Olasılığı 1-3) çarpımı olarak hesaplanmaktadır. Yukarıdaki tabloda verilen RISK-01, RISK-02 ve RISK-03 risklerinin RPN puanları sırasıyla kaçtır ve ölçeklendirme tablosunda Sistem/Müşteri açısından "3" ve "4" puanlarına karşılık gelen kategoriler hangileridir?</p>
+            <ol>
+                <li>RPN puanları üç değerin toplamı alınarak sırasıyla 4, 7 ve 12 olarak hesaplanır; sistem açısından 3 puan Veri Kaybını, 4 puan ise İşlevsellik Kaybını ifade eder.</li>
+                <li>RPN puanları üç değerin çarpımıyla sırasıyla RISK-01 = 2 (1&times;2&times;1), RISK-02 = 12 (2&times;3&times;2) ve RISK-03 = 60 (4&times;5&times;3) olarak hesaplanır; ölçeklendirme tablosunda 3 puan sistem açısından "Giderilebilir İşlevsellik Kaybı" ve müşteri açısından "Önemli" kategorisini, 4 puan ise sistem açısından "Kısmi İşlevsellik Kaybı" ve müşteri açısından "Düzeltilmesi iyi olacak" kategorisini ifade eder.</li>
+                <li>RPN puanları sırasıyla 2, 6 ve 20 olarak hesaplanır; müşteri açısından 3 puan Acil durumunu, 4 puan ise Zorunlu durumunu ifade eder.</li>
+                <li>RPN puanları sırasıyla 10, 20 ve 30 olarak hesaplanır; gerçekleşme olasılığı açısından 1 puan İhtimal Dahilinde Olmayan, 3 puan ise Muhtemel durumunu ifade eder.</li>
+                <li>RPN puanları sırasıyla 60, 12 ve 2 olarak hesaplanır; sistem açısından 5 puan Veri Kaybını, 1 puan ise Kozmetik hatayı ifade eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>41. Yazılımda ölçme kavramları kapsamında; "Doğrudan, Dolaylı ve Türetilmiş Ölçme" tanımları, "Temel ve Türetilmiş Ölçüler" ayrımı ve "Yazılımın Büyüklüğünü Ölçme" boyutları (İşlevsellik, Karışıklık, Tekrar Kullanma, Uzunluk: Fiziksel ve Mantıksal Sayma) hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Değerler doğrudan gözlenebiliyorsa Doğrudan (uzunluk), gözlenemiyorsa Dolaylı (sıcaklık), iki veya daha fazla değişkene bağlıysa Türetilmiş ölçmedir; kod uzunluğu (satır), test süresi (zaman) ve test hata sayısı Temel Ölçüler iken, test hata sayısı/oranı, modül hata yoğunluğu ve gereksinim değişikliği Türetilmiş Ölçülerdir; yazılım büyüklüğü ölçümünde ise Fiziksel Sayma "kod satır sayısı"nı, Mantıksal Sayma "anahtar sözcük ve mantıksal işlemleri (if, then, else, end, begin)" esas alır.</li>
+                <li>Değerler doğrudan gözlenebiliyorsa Dolaylı (uzunluk), gözlenemiyorsa Doğrudan (sıcaklık) ölçmedir; modül hata yoğunluğu temel ölçü, kod satır sayısı ise türetilmiş ölçüdür.</li>
+                <li>Yazılım uzunluğunun fiziksel sayımında <code>if, then, else, end, begin</code> gibi anahtar sözcükler sayılırken; mantıksal sayımda yalnızca toplam fiziksel satır sayısı sayılır.</li>
+                <li>Gereksinim değişikliği ve modül hata yoğunluğu tek bir değişkene bağlı doğrudan gözlenebilen temel ölçüler iken; test süresi (zaman) türetilmiş bir ölçüdür.</li>
+                <li>Yazılımın büyüklüğünü ölçmede işlevsellik, karışıklık ve tekrar kullanma boyutları kullanılmaz; yalnızca kaynak kod dosyasının diskte kapladığı megabayt alanı ölçülür.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>42. Seviyelerine göre yazılım testlerinden "Sistem Testleri" altında yürütülen "Performans Testi", "Yük Testi", "Kurtarma Testi", "Güvenlik Testi", "Taşınabilirlik Testi" ve "Kullanılabilirlik Testi"nin odak noktaları ve alt bileşenleri ile Kabul Testlerindeki Alfa/Beta testleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Yük testi yalnızca bilgi sızıntısını ve şifre kırmayı test ederken; Güvenlik testi veri hacmi, veri debisi ve kapasite sınırlarını ölçer.</li>
+                <li>Performans testi beklentiyi karşılayıp karşılamadığını ve darboğaz belirlemeyi; Yük testi sistemin sınırını zorlayarak en fazla ne kadar veri işlediğini (Veri Hacmi, Veri Debisi, Kapasite testi); Kurtarma testi ana yazılımın çökmesi halinde devreye girmeyi; Güvenlik testi bilgi sızıntısını (Zaafiyet Taraması, Penetrasyon/Sızma, Risk Belirleme, Şifre Kırma); Taşınabilirlik testi yeni bir ortamda test etmeyi; Kullanılabilirlik testi ise kullanıcının hareketlerini gözlemlemeyi (Öğrenilebilirlik, Verimlilik, Memnuniyet, Hatırlanabilirlik, Hatalar) kapsar; Kabul testlerinde Alfa testi geliştirici kurum içinde, Beta testi ise kurum dışında gerçek kullanıcıların kendi ortamlarında yapılır.</li>
+                <li>Kurtarma testi yalnızca yazılımın yeni bir işletim sistemine taşınmasını test ederken; Taşınabilirlik testi ana yazılım çöktüğünde veritabanını kurtarmayı test eder.</li>
+                <li>Kullanılabilirlik testi sunucunun işlemci ve bellek darboğazlarını ölçerken; Performans testi yalnızca kullanıcının arayüzü hatırlanabilirlik ve memnuniyet derecesini gözlemler.</li>
+                <li>Alfa testi geliştiricinin kontrolü dışındaki saha ortamlarında potansiyel müşterilerce yapılırken; Beta testi kurum içinde yalnızca kodu yazan geliştirici tarafından yürütülür.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>43. Fonksiyonalitesine göre testlerin sınıflandırılmasında "Fonksiyonel Test" ile "Fonksiyonel Olmayan Test"in yedi temel kriter (Yürütme sırası, Odak alanı, Kullanım, Amaç, Gereksinim, Manuel test zorluğu, İşlevsellik odağı) açısından karşılaştırılması ile Kara, Beyaz ve Gri Kutu yaklaşımlarının özellikleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Fonksiyonel testler sonra yürütülür, müşteri beklentisine odaklanır, performansı doğrular, manuel uygulanması zordur ve yazılımın "nasıl çalıştığını" test eder.</li>
+                <li>Kara kutu yaklaşımında iç yapı bilgisi tamdır ve algoritma testine %100 uygundur; Beyaz kutu yaklaşımında ise iç yapı bilgisi yoktur ve testi son kullanıcılar yapar.</li>
+                <li>Fonksiyonel testler önce yürütülür, müşteri gereksinimine odaklanır, davranışı/eylemi doğrular, fonksiyonel spesifikasyonlara dayanır, manuel uygulanması kolaydır ve "ne yaptığını" test eder; Fonksiyonel olmayan testler ise sonra yürütülür, müşteri beklentisine odaklanır, performansı doğrular, performans spesifikasyonlarına dayanır, manuel uygulanması zordur ve "nasıl çalıştığını" test eder; ayrıca Beyaz kutu algoritma testine uygun olan tek yaklaşımdır (parça parça geliştirici yapar, dış etken önemsizdir), Gri kutu ise Ortogonal Dizi, Matris Testi, Regresyon Testi ve Model Testi tekniklerini kullanır (iç yapı bilgisi kısmen vardır, algoritma testine uygun değildir).</li>
+                <li>Gri kutu yaklaşımı yalnızca Temel Yol, Veri Akış ve Döngü tekniklerini kullanır; tek parça halinde yazılım geliştirici tarafından yürütülür ve algoritma testine en uygun yaklaşımdır.</li>
+                <li>Fonksiyonel olmayan testler önce yürütülür, müşteri gereksinimine odaklanır, davranışı doğrular, manuel uygulanması kolaydır ve uygulamanın "ne yaptığını" test eder.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>44. Kara kutu test tasarım yaklaşımlarından "Durum Geçişi (State Transition)" diyagramlarında kullanılan modelleme elemanları ile "Denklik Sınıfı" ve "Sınır Değer" analizlerinin uygulama kuralları hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Durum geçiş diyagramlarında Kabul/Final durumu bulunması mutlak suretle zorunludur; Durum ok işaretiyle, Geçiş ise daire sembolüyle gösterilir.</li>
+                <li>Denklik sınıfı tekniğinde yalnızca tüm geçersiz değerlere sahip tek bir test senaryosu oluşturmak tüm geçersiz koşulları doğrulamak için en doğru ve eksiksiz yaklaşımdır.</li>
+                <li>Sınır değer analizinde denklik sınıfı belirlenmeden yalnızca rastgele merkez değerler seçilir ve sınır değerin bir öncesi veya bir sonrası kesinlikle denenmez.</li>
+                <li>Aksiyon/Eylem bir durumun değişmesine sebep olan dış etken olup daire içinde gösterilir; Olay ise durum değişikliğiyle başlatılan işlem olup eğik çizgi (/) ile gösterilir.</li>
+                <li>Durum geçişinde Durum (daire ile gösterilir) olayın beklenen halini, Başlangıç durumu işleme başlamayı, Kabul/Final durumu kabul edilebilir durumu (zorunlu değildir), Geçiş (ok &rarr; ile gösterilir) bir durumdan başkasına geçişi, Olay (yazı ile gösterilir) durumun değişmesine sebep olan şeyi, Aksiyon/Eylem (/ işareti ile gösterilir) ise durum değişikliği ile başlatılan işlemi ifade eder; ayrıca Denklik sınıfı sürekli değer aralığı, ayrık değerler ve tek seçimli değerleri kapsar (tüm geçersiz değerlere sahip tek bir test senaryosu yazmak doğru değildir) ve sınır değer analizinde sınırın kendisi, bir öncesi ve bir sonrası denenir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>45. Test yapılan ortam açısından "Front-End Testing" ile "Back-End Testing" süreçlerinin teknik kapsamı ve popüler araçları, "Selenium WebDriver" mimarisi ve "Manuel Testten Neden Vazgeçilemeyeceği" sorusunun gerekçeleri aşağıdakilerin hangisinde doğru birleştirilmiştir?</p>
+            <ol>
+                <li>Front-End Testing sunucu ve veritabanı CRUD işlemlerini Postman ve JMeter ile test ederken; Back-End Testing grafiksel arayüzün (GUI) tarayıcı uyumluluğunu Cypress ve Puppeteer ile test eder.</li>
+                <li>Otomasyon en ileri seviyede kullanıldığında manuel test tamamen ortadan kalkar; özellikle sürekli değişen HTML kodları ve Captcha doğrulamaları yalnızca otomasyon araçlarıyla test edilebilir.</li>
+                <li>Back-End Testing sürecinde API veya veritabanı kullanılmaz, yalnızca son kullanıcıların ekran başındaki tıklama hızları ve animasyon akıcılığı gözlemlenir.</li>
+                <li>Front-End Testing kullanıcının gördüğü GUI'nin görsel/işlevsel doğruluğunu, tarayıcı/cihaz uyumluluğunu (Responsive) ve UX'i (Cypress, Selenium, Playwright, Jest, Puppeteer ile) doğrular; Back-End Testing GUI olmadan kod/API üzerinden JSON/XML yanıtlarını, HTTP durum kodlarını (200 OK, 404 Not Found), veritabanı CRUD bütünlüğünü, yetkilendirme/SQL Injection güvenliğini ve yükü (Postman, JUnit, PyTest, Mocha, Apache JMeter ile) test eder; 4 bileşenli Selenium'da WebDriver tarayıcının kopyasını oluşturup web elementleri üzerinde işlem yapan açık kaynaklı API koleksiyonudur; ayrıca küçük projeler, UX/UI ağırlıklı işler, Captcha, hızlı sonuç gereken durumlar, sürekli değişen HTML kodları ve Ad Hoc (Maymun) testleri nedeniyle manuel testten vazgeçilemez.</li>
+                <li>Ekipte hiç manuel test uzmanı yoksa otomasyon uzmanlarının kod yazmadan önce uygulamayı manuel olarak çalıştırıp davranışlarını gözlemlemesi kesinlikle yasaktır.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>46. Yazılım geliştirme ve kullanım aşamalarında yürütülen "Smoke Testing (Duman Testi)", "Sanity Testing (Sağlamlık Testi)", "Regression Testing (Regresyon Testi)", "Re-test", "Uyumluluk Testi (Compatibility Testing)", "E2E (End-to-End) Testing" ve "Ad Hoc Testing (Kurgusuz/Maymun Testi)" kavramlarının tanımları ve odak farkları hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Smoke testi spesifik bir değişiklikten sonra yalnızca tek bir bileşeni derinlemesine incelerken; Sanity testi yazılımın tüm bileşenlerine yüzeysel dokunan geniş ve sığ bir genel kabul testidir.</li>
+                <li>Re-test yazılımda değiştirilmeyen tüm modüllerin baştan sona taranması iken; Regresyon testi yalnızca düzeltilen tek bir hatanın bulunduğu test senaryosunun tekrar çalıştırılmasıdır.</li>
+                <li>Smoke testi en önemli özelliklerin çalıştığını doğrulamak için her bileşene dokunan ("geniş") ancak hızlı ("sığ") yapılan genel kabul edilebilirlik kontrolüdür; Sanity testi spesifik bir değişikliğin/kısıtlamanın ardından belirli bir işlevin/bileşenin sağlığını hızlıca kontrol eder; Regresyon testi yeni işlev eklendiğinde, kusur düzeltildiğinde veya ortam/3. taraf bileşen değiştiğinde değiştirilmeyen tarafların yan etki kontrolüdür (Re-test ise sadece giderilen bug'ın tekrar testidir); Uyumluluk testi uyumluluk matrislerine dayalı farklı ortam/tarayıcı/cihaz kombinasyonlarını doğrular; E2E testi iş süreçlerini üretim benzeri koşullarda baştan sona (front-end, back-end ve 3. taraf bileşenlerle) test eder; Ad Hoc testi ise planlı testler sonrası senaryosuz ve rastgele yürütülen kurgusuz testtir.</li>
+                <li>E2E testi yalnızca son kullanıcının gördüğü görsel ekranı kontrol edebilir, arka plandaki back-end adımlarını veya 3. taraf bileşenleri kontrol etmesi imkansızdır.</li>
+                <li>Ad Hoc (Maymun) testi planlı testler başlamadan önce ayrıntılı test tasarım teknikleriyle hazırlanan, her adımı zorunlu olarak dokümante edilen ve tüm hataları bulmayı garanti eden resmi bir testtir.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>47. Statik testler (Statik Analiz ve Gözden Geçirmeler) ile Dinamik testlerin birbirini tamamlayıcı doğası, sorumluluk dağılımı ve "yalnızca statik testler ile bulunabilen sürdürülebilirlik kusurları" ile "dinamik testte çalışma zamanında saptanabilen arızalar" hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Statik testler yazılımı fiilen çalıştırarak çalışma zamanı arızalarını (failures) gözlemlerken; dinamik testler yazılım çalıştırılmadan doğrudan doküman ve kod kusurlarını (defects) bulur.</li>
+                <li>Hatalı modülerleştirme, birimlerin tekrar kullanılabilirliğinin düşük olması ve değiştirilmesi zor olan kodlar gibi sürdürülebilirlik kusurları yalnızca dinamik yük ve stres testleriyle bulunabilir.</li>
+                <li>Çalışma zamanı (run-time) çökmeleri, bellek sızıntıları (memory leaks), performans darboğazları ve farklı tarayıcı/donanım uyumsuzlukları yalnızca kod çalıştırılmadan yapılan statik analizle saptanabilir.</li>
+                <li>Statik testler çalışma ürünlerini çalıştırmadan doğrudan kusurları (defects) bulup iç kaliteyi iyileştirir ve çoğu sürdürülebilirlik hatası (hatalı modülerleştirme, düşük tekrar kullanılabilirlik, analiz edilmesi/değiştirilmesi zor kodlar) ile ölü kodlar, kullanılmayan/yanlış referanslı değişkenler ve izlenebilirlik boşlukları statik test/analiz ile bulunur; Dinamik testler ise yazılım fiilen çalıştırıldığında tetiklenen arızaları (failures: çalışma zamanı çökmeleri, bellek sızıntıları, performans darboğazları, iş mantığı/API/veritabanı hataları, UI bozuklukları, SQLi/XSS açıkları) saptar (Birim/Bileşen Entegrasyon geliştiricilerce, Sistem/Bütünlük bağımsız test uzmanlarınca, Kabul ise son kullanıcı/müşterilerce yürütülür).</li>
+                <li>Birim ve bileşen entegrasyon testleri yalnızca son kullanıcılar tarafından yürütülürken; kullanıcı kabul testleri yalnızca yazılım geliştiriciler tarafından statik analiz araçlarıyla yürütülür.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>48. Yazılım iş ürünlerinin değerlendirildiği "Review (Gözden Geçirme)" üst kavramı ile "Inspection (Teftiş)" arasındaki altı temel metodolojik fark ve dört gözden geçirme yönteminin (Gayri Resmi Gözden Geçirme, Üzerinden Geçme / Walkthrough, Teknik Gözden Geçirme, Teftiş / Inspection) karşılaştırma tablosu kriterleri hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Her teftiş (inspection) bir gözden geçirmedir ancak her gözden geçirme bir teftiş değildir; Inspection hiçbir esnekliğe yer vermeyen katı bir süreçtir, spesifik kontrol listelerine ve giriş-çıkış kriterlerine bağlıdır, yazar tarafından kesinlikle yönetilemez (bağımsız Moderatör yönetir ve Yazıcı/Scribe kayıt tutar), toplantı öncesi bireysel hazırlık ve sayısal metrik toplama zorunludur ve tartışma/çözüm üretme yerine tek amacı kusurları (defect) sistematik tespit edip raporlamaktır (Walkthrough'u ise Yazar yönetir, senaryo/prova/simülasyonla öğrenme amaçlanır; Teknik Gözden Geçirmeyi Moderatör yönetir, alternatifler ve teknik çözümler tartışılır ancak kontrol listesi ve metrikler yalnızca Teftişte zorunludur).</li>
+                <li>Her gözden geçirme (review) mutlak suretle bir teftiştir (inspection); Inspection toplantısını kodu yazan kişi (Yazar) yönetir ve toplantının temel amacı alternatif tasarımları tartışıp çözümleri o anda kodlamaktır.</li>
+                <li>Gayri Resmi Gözden Geçirmede (Informal Review) moderatör, yazıcı, bireysel hazırlık, kontrol listesi, gözden geçirme raporu ve metriklerin toplanması mutlak suretle zorunludur.</li>
+                <li>Üzerinden Geçme (Walkthrough) yöntemini bağımsız bir Moderatör yönetir, yazıcı bulundurulması yasaktır ve prova veya simülasyon çalışmaları yapılmasına izin verilmez.</li>
+                <li>Teknik Gözden Geçirmede (Technical Review) bireysel hazırlık gerekmez, yazıcı bulunmaz ve toplantı sonunda herhangi bir gözden geçirme raporu veya hata/kusur kaydı oluşturulmaz.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>49. Çevik süreçler (Scrum, Kanban, XP) ve Geleneksel modeller (Şelale, V-Model, Sarmal, Artırımlı, Yinelemeli, Prototip) ile Gereksinim Mühendisliği kapsamında yürütülen "Gereksinim Analizi" sürecinin "Kapsam Kaymasını (Scope Creep)" önleme mekanizması ve dört uygulama adımı hakkında aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>Kanban 1-4 haftalık sabit sprintler kullanırken Scrum WIP sınırları kullanır; Artırımlı model mevcut yapıyı yontarken Yinelemeli model mini-şelale parçaları ekler.</li>
+                <li>Gereksinim analizi yalnızca proje başlangıcının ilk gününde yapılır ve çevik (Agile) yöntemlerde sprintler boyunca gereksinimler bir daha analiz edilmez; kapsam kayması ise projeye sınırsız yeni özellik ekleme hedefidir.</li>
+                <li>Gereksinimlerin yoruma açık ve esnek bırakılması kalite güvence ekiplerinin net test senaryoları üretmesini kolaylaştırır; uygulama adımlarında ise önce SRS belgesi yazılır, en son müşteriyle görüşülür.</li>
+                <li>Analiz ve çözümleme adımında bütçe ve teknoloji açısından yapılabilirlik (fizibilite) değerlendirmesi yapılmaz; toplanan tüm ham veriler çelişkileriyle birlikte doğrudan kaynak koda dönüştürülür.</li>
+                <li>Scrum 1-4 haftalık Sprintlerle, Kanban WIP (Devam Eden İş) sınırlarıyla, XP mühendislik pratikleriyle ilerler; Geleneksel modellerde Şelale doğrusal, V-Model sol-sağ test eşleşmeli, Sarmal 4 çeyrekli risk odaklı, Artırımlı yeni parçalar ekleyen mini-şelale, Yinelemeli mevcut yapıyı yontan, Prototip ise belirsizlikte çalışan taslak üreten modeldir; Kapsam Yönetimi ve Kalite Güvence/Test Tasarımı altında yer alan Gereksinim Analizi ise sınırları net çizerek kapsam kaymasını (scope creep) önler, yoruma açık olmayan net metriklerle test edilebilirliği mümkün kılar ve Toplanma (Elicitation), Analiz (çelişkileri giderme, önceliklendirme, fizibilite), Belgelendirme (SRS veya User Stories) ve Geçerleme/Doğrulama adımlarıyla yürütülür.</li>
+            </ol>
+        </div>
+
+        <div class="q">
+            <p>50. Yazılım ölçümü, teslim sonrası bakım, konfigürasyon yönetimi ve süreç iyileştirme modelleri (İç ve Dış Kalite Ölçütleri, McCabe, Function Point, CK Metrikleri, Güvenilirlik Modelleri, Bakım Yüzdeleri, Konfigürasyon Adımları, CMMI ve People CMM) bütüncül olarak değerlendirildiğinde aşağıdakilerden hangisi doğrudur?</p>
+            <ol>
+                <li>İç kalite ölçütleri (güvenilirlik, kullanışlılık, performans) canlı ortamda son kullanıcılarca ölçülürken; Dış kalite ölçütleri (modülerlik, kod karmaşıklığı) yazılım çalıştırılmadan statik analizle ölçülür; yazılım bakımının ise %80'i hata düzeltmedir.</li>
+                <li>Yapısal özellikler (bakım yapılabilirlik, test edilebilirlik, okunabilirlik/modülerlik, esneklik, kod karmaşıklığı) çalıştırılmadan ölçülen İç Kalite Ölçütleri, çalışma zamanı davranışları (güvenilirlik, kullanışlılık, performans/verimlilik, doğruluk, birlikte çalışabilirlik) Dış Kalite Ölçütleridir; McCabe döngü karmaşıklığını (en fazla 10 olmalı), Function Point girdi/çıktı/dosya ile büyüklüğü, CK Metrikleri nesneye yönelik 6 yapıyı, Güvenilirlik modelleri (Schneidewind, Jelinski, Execution Time) sürede bulunan hatayı ölçer; Bakımın %50'si uyarlama, %25'i iyileştirme, %21'i hata düzeltme, %4'ü diğerdir; Konfigürasyon 4 adımda (tanım, değişiklik kontrolü, denetim, raporlama) yürütülür; CMMI (Düzey 1: yok, Düzey 2: Yönetilebilir, Düzey 3: Tanımlı, Düzey 4: Sayısal Yönetilebilir, Düzey 5: Eniyilenebilir) sürece, P-CMM ise çalışan yeteneklerine odaklanır.</li>
+                <li>McCabe ölçeği girdi, çıktı ve dosya sayılarını sayarak büyüklüğü ölçer (en az 50 olmalıdır); CK metrikleri ise ne kadar sürede ne kadar hata bulunduğunu ölçen zaman tabanlı güvenilirlik modelleridir.</li>
+                <li>CMMI modelinde 1. Düzeyde (Başlangıç) tüm temel süreç alanları yer alır; People CMM modelinde ise Koçluk ve Sürekli İş Gücü İnovasyonu 2. Düzeyde (Tekrarlanabilir), Tazminat ve Eğitim 5. Düzeyde yer alır.</li>
+                <li>Ölçme ilkelerinde tanımlama adımı yazılımın türünden ve programlama yaklaşımından bağımsızdır; ayrıca elde edilen ölçüm sonuçlarının yazılım ekibine geri beslenmesi (bildirilmesi) süreci bozduğu için yasaktır.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="answer-key">
+        <h2 style="text-align: center; font-size: 9pt; margin: 0 0 8px 0;">CEVAP ANAHTARI</h2>
+        <table style="width:100%; font-size:7pt;">
+            <tr>
+                <td>1. E</td><td>6. A</td><td>11. B</td><td>16. D</td><td>21. C</td><td>26. A</td><td>31. D</td><td>36. E</td><td>41. A</td><td>46. C</td>
+            </tr>
+            <tr>
+                <td>2. C</td><td>7. E</td><td>12. D</td><td>17. B</td><td>22. A</td><td>27. C</td><td>32. E</td><td>37. A</td><td>42. B</td><td>47. D</td>
+            </tr>
+            <tr>
+                <td>3. A</td><td>8. B</td><td>13. E</td><td>18. E</td><td>23. D</td><td>28. E</td><td>33. B</td><td>38. D</td><td>43. C</td><td>48. A</td>
+            </tr>
+            <tr>
+                <td>4. D</td><td>9. D</td><td>14. A</td><td>19. C</td><td>24. B</td><td>29. B</td><td>34. C</td><td>39. C</td><td>44. E</td><td>49. E</td>
+            </tr>
+            <tr>
+                <td>5. B</td><td>10. C</td><td>15. C</td><td>20. A</td><td>25. E</td><td>30. D</td><td>35. A</td><td>40. B</td><td>45. D</td><td>50. B</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>
